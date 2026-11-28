@@ -37,7 +37,7 @@ def source(family,width,variant):
         eqs=[f"∃ k : Nat, (s * col) * ({j}+1) + s * twist = s * k" for j in range(width)]
         prop="∃ l : Nat, l ≤ 1 ∧ ∃ s : Nat, s = 2 ^ l ∧ ∀ twist col : Nat, "+conjunction(eqs)
         intro=["refine ⟨1, by decide, 2, by decide, ?_⟩","intro twist col"]
-        es=[f"⟨col * ({j}+1) + twist, by rw [Nat.mul_add, Nat.mul_assoc]⟩" for j in range(width)]
+        es=[f"⟨col * ({j}+1) + twist, ((congrArg (fun x : Nat => x + 2 * twist) (Nat.mul_assoc 2 col ({j}+1))).trans (Nat.mul_add 2 (col * ({j}+1)) twist).symm)⟩" for j in range(width)]
     else:raise ValueError(family)
     proof="  "+"\n  ".join(intro)+"\n"
     if variant=="factored":proof+="  as_aux_lemma =>\n    exact "+term(es)+"\n"
