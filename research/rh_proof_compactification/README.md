@@ -74,3 +74,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-06 / bounded interface retention (2026-11-29)
 
 [Expanded compiled graphs and fixed-order exact retention](GRH_C_BOUNDED_RETENTION.md) analyzes both successful second-hop artifacts. All 33 roots resolve. Exact scheduling peaks at 520 readable and 1,134 compact unit handles. The readable graph reaches its local lower bound of 458 with 106 reloads at the chosen order; the retention algorithm agrees with 2,048 exhaustive interval oracles. [Summary](grhc_expanded_summary.json), [hosted export run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46168881266). These are abstract handle costs, not actual verifier memory. Native refactoring targets are Data.seesaw and Data.exists_indexDvd_Bmu_divisible.
+
+## RH-COMP-07 / uniform witnesses and native factoring (2026-11-29)
+
+[Quantifier-safe auxiliary theorem campaign](GRH_C_NATIVE_FACTORING.md) prepares three independently pinned source variants for Data.seesaw and Data.exists_indexDvd_Bmu_divisible, with a hosted native Lean-only factoring benchmark and kernel replay gate. A separate exact linear uniform-subspace campaign passed 672 systems: 353 required common codimension exceeding every local codimension. [Finite receipt](grhc_uniform_subspace_receipt.json). Actual GRH recompilation and verifier resource comparison remain pending.
