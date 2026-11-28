@@ -29,7 +29,7 @@ def variants(s,i):
     p=s.index(start); q=s.index(end,p)
     first=s[p:q]
     # Only wrap the first already-solved Prop goal. The other goal stays intact.
-    a="  · as_aux_lemma =>\n    "+first[4:].split("\n",1)[0]+"\n"
+    a="  ·\n    as_aux_lemma =>\n      "+first[4:].split("\n",1)[0]+"\n"
     a+="".join("  "+line if line.strip() else line for line in first.splitlines(keepends=True)[1:])
     x=once(s,first,a)
     # Second goal is a separate candidate, not combined in the initial comparison.
