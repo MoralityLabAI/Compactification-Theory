@@ -9,6 +9,7 @@ import pathlib
 import random
 import sys
 import zipfile
+from rh_comp_08_12 import interval_dual, verify_interval_certificate
 
 PINS = {
     "readable": (15272592206, "bb5e29bbbf1487e53eaecb74a111cf5d5b70bafe88f1440a52ed13d30731af32"),
@@ -108,6 +109,51 @@ def schedule(d):
         return best
     assert backward(0)==opt
     lb=max(len(f[k])+1 for k in keys)
+    # Retain completed internal sinks to the end; external handle semantics
+    # remain identical to the original RH-COMP-06 replay.
+    sinkmask=full ^ functools.reduce(int.__or__, deps, 0)
+    def retention_cost(s,i):
+        return cost(s,i)+(s&sinkmask).bit_count()
+    @functools.lru_cache(None)
+    def retention_opt(s):
+        if s==full:return 0
+        return min(max(retention_cost(s,i),retention_opt(s|1<<i)) for i in ready(s))
+    opt_ret=retention_opt(0)
+    assert opt<=opt_ret<=opt+sinkmask.bit_count()
+    @functools.lru_cache(None)
+    def common(s):
+        if s==full:return ()
+        for i in ready(s):
+            if cost(s,i)<=opt and retention_cost(s,i)<=opt_ret:
+                tail=common(s|1<<i)
+                if tail is not None:return (i,)+tail
+        return None
+    common_order=common(0)
+    ret_order=[]; s=0
+    while s!=full:
+        i=min(ready(s),key=lambda i:(max(retention_cost(s,i),retention_opt(s|1<<i)),i))
+        ret_order.append(i);s|=1<<i
+    def retained_peak(o):
+        s=0;p=0
+        for i in o:
+            assert i in ready(s)
+            p=max(p,retention_cost(s,i));s|=1<<i
+        assert s==full
+        return p
+    assert retained_peak(ret_order)==opt_ret
+    if common_order is not None:
+        assert replay(common_order)==opt and retained_peak(common_order)==opt_ret
+    first_excess=None;s=0
+    external_ids=sorted(boundary)
+    for step,i in enumerate(order):
+        p=cost(s,i)
+        if first_excess is None and p>lb:
+            l,r=frontier(s)
+            first_excess={"step":step,"allocated":names[keys[i]],"peak_at_step":p,
+                "internal_live":[names[keys[j]] for j in range(n) if l>>j&1],
+                "external_handles":[j for k,j in enumerate(external_ids) if (r|ext[i])>>k&1]}
+        s|=1<<i
+    assert (first_excess is None)==(opt==lb)
     def policy(kind,seed=0):
         s=0; out=[]; rng=random.Random(seed)
         while s!=full:
@@ -127,7 +173,11 @@ def schedule(d):
             "internal_body_refs":sorted(names[i] for i in body[r["id"]]&ids),
             "internal_type_refs":sorted(names[i] for i in refs(r,"type")&ids)} for r in rows],
         "schedule":{"reachable_ideals":len(dp),"transitions":trans,"local_lb":lb,
-            "optimal_peak":opt,"lexical_peak":policy("lexical"),"greedy_peak":policy("greedy"),
+            "optimal_peak":opt,"star_gap":opt-lb,"first_star_excess":first_excess,
+            "retention_optimal_peak":opt_ret,"retention_star_gap":opt_ret-lb,
+            "sink_convention_penalty":opt_ret-opt,"common_optimal_order":None if common_order is None else [names[keys[i]] for i in common_order],
+            "retention_optimal_order":[names[keys[i]] for i in ret_order],
+            "lexical_peak":policy("lexical"),"greedy_peak":policy("greedy"),
             "random_256_min":samples[0],"random_256_median":(samples[127]+samples[128])/2,
             "random_256_max":samples[-1],"optimal_order":[names[keys[i]] for i in order]},
     }
@@ -162,6 +212,7 @@ def test():
             if all(sum(a<=t<=b for i,(a,b) in enumerate(rs) if s>>i&1)<=c for t,c in enumerate(cap)):
                 best=s.bit_count()
         assert len(x)==best
+        assert verify_interval_certificate(rs,cap,x,interval_dual(rs,cap))
         checks+=1
     return checks
 
@@ -185,6 +236,8 @@ def evaluate(d,order,cap):
             if b==a+1:adjacent+=1
             else:gaps.append((a+1,b-1)); keys.append((i,a,b))
     keep=select_intervals(gaps,slots); loads=total-adjacent-len(keep)
+    dual=interval_dual(gaps,slots)
+    assert verify_interval_certificate(gaps,slots,keep,dual)
     last=set(); replayed=0; peak=0; kept_gap={keys[i] for i in keep}
     for t,es in enumerate(ext):
         retained=set()
@@ -199,12 +252,13 @@ def evaluate(d,order,cap):
     return {"feasible":True,"mandatory_peak":max(mandatory),"peak":peak,"loads":loads,
         "minimum_possible_loads":len(positions),"reloads":loads-len(positions),
         "uncached_loads":total,"retained_nontrivial_gaps":len(keep),
-        "total_nontrivial_gaps":len(gaps),"adjacent_reuses":adjacent}
+        "total_nontrivial_gaps":len(gaps),"adjacent_reuses":adjacent,
+        "retention_certificate":{"capacity":slots,"intervals":gaps,"selected":sorted(keep),"dual":dual}}
 
 def main():
     if len(sys.argv)!=3:
         raise SystemExit("usage: python grhc_expanded_schedule.py READABLE.zip COMPACT.zip")
-    out={"schema":"grhc-expanded-schedule-v1","ci_run":46168881266,
+    out={"schema":"grhc-expanded-schedule-v2","ci_run":46168881266,
         "interval_oracle_trials":test(),"results":{}}
     for e,p in zip(PINS,sys.argv[1:]):
         d=read(e,p); v=schedule(d); s=v["schedule"]
