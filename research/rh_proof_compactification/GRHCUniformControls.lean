@@ -5,7 +5,8 @@ namespace GRHCUniformControls
 -- Per-twist witnesses do not imply a uniform scalar.
 theorem pointwise : ∀ t : Bool, ∃ c : Bool, c = t := fun t => ⟨t, rfl⟩
 theorem no_uniform : ¬ (∃ c : Bool, ∀ t : Bool, c = t) := by
-  rintro ⟨c, h⟩
+  intro h
+  obtain ⟨c, h⟩ := h
   cases c
   · exact Bool.noConfusion (h true)
   · exact Bool.noConfusion (h false)
