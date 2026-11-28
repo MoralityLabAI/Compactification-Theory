@@ -1,0 +1,53 @@
+{
+  "schema": "grh-c-native-manifest-v1",
+  "pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "external_exports": {
+    "readable": {
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-solution.ndjson.zst",
+      "bytes_uncompressed": 4485867644,
+      "sha256_uncompressed": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1"
+    },
+    "compact": {
+      "url": "https://math.mit.edu/~drew/shortgrh/compact-solution.ndjson.zst",
+      "bytes_uncompressed": 5172274528,
+      "sha256_uncompressed": "ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b"
+    }
+  },
+  "config": {
+    "readable": {
+      "edition": "grh",
+      "module": "New.Reduction.MainInequality",
+      "roots": [
+        "New.star_inequality",
+        "New.Data.span_short_integralRamified_eq_top",
+        "New.Data.indexLe_normalizedPoincare",
+        "New.Data.enough_forms",
+        "New.Data.integral_forms_long"
+      ],
+      "prefixes": [
+        "New."
+      ]
+    },
+    "compact": {
+      "edition": "grh-compact",
+      "module": "New.Main",
+      "roots": [
+        "star_inequality",
+        "Data.exists_family_covolumeSq_le",
+        "Data.short_forms",
+        "Data.enough_forms",
+        "Data.integral_forms_long",
+        "Data.abs_mainHeight_add_remainder_le"
+      ],
+      "prefixes": [
+        "New.",
+        "Data.",
+        "star_inequality",
+        "eventually_primeError_le_rpow"
+      ]
+    }
+  },
+  "scope": "Root identifiers source-inspected, resolve in compiled environment or fail. Internal statements in separate editions are not asserted definitionally equal."
+}
