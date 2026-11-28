@@ -24,7 +24,7 @@ MODELS = [
     ("b2-2b", f"{M}/ternary-bonsai-2-2b/Ternary-Bonsai-2-2B-PTQ1_0.gguf", None, [], "5G", 10240),
     ("b2-4b", f"{M}/ternary-bonsai-2-4b/Ternary-Bonsai-2-4B-PTQ1_0.gguf", None, [], "6G", 8192),
     ("b2-9b", f"{M}/ternary-bonsai-2-9b/Ternary-Bonsai-2-9B-PTQ1_0.gguf", None, [], "8G", 5120),
-    ("b2-27b", f"{M}/ternary-bonsai-2-27b/Ternary-Bonsai-2-27B-PTQ1_0.gguf", None, [], "12G", 3072),
+    # Bonsai 2 27B dropped 2026-11-29: Bonsai 2.5 27B replaces it
     ("b25-27b", f"{M}/ternary-bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
      f"{M}/ternary-bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
      ["--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.1"], "12G", 3072),
