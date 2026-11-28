@@ -96,12 +96,25 @@ def main():
                 probe=run([lean,str(HERE/"GRHCFixtureProbe.lean")],folder,local)
                 recs=[json.loads(l.split("\t",1)[1]) for l in probe.splitlines() if l.startswith("GRHC_FIXTURE\t")]
                 if len(recs)!=1:raise RuntimeError("missing/duplicate native receipt "+probe[-8000:])
-                if "does not depend on any axioms" not in probe:
-                    raise RuntimeError("unexpected axiom output "+probe[-8000:])
+                axiom_lines=[line for line in probe.splitlines() if line.startswith("'GRHCFixture.root' ")]
+                if len(axiom_lines)!=1:
+                    raise RuntimeError("missing or ambiguous root axiom report "+probe[-8000:])
+                if axiom_lines[0]=="'GRHCFixture.root' does not depend on any axioms":
+                    axioms=[]
+                else:
+                    match=re.fullmatch(r"'GRHCFixture.root' depends on axioms: \[(.*?)\]",axiom_lines[0])
+                    if not match:raise RuntimeError("unexpected axiom format "+probe[-8000:])
+                    axioms=sorted(x.strip() for x in match.group(1).split(",") if x.strip())
+                if not set(axioms)<={"propext"}:
+                    raise RuntimeError("unexpected axiom budget "+repr(axioms))
+                if variant=="inline":
+                    baseline_axioms=axioms
+                elif axioms!=baseline_axioms:
+                    raise RuntimeError("factoring changed exact baseline axiom set")
                 rows.append({"family":family,"width":width,"variant":variant,
                     "source_sha256":hashlib.sha256(code.encode()).hexdigest(),
                     "olean_bytes":(folder/"Fixture.olean").stat().st_size,
-                    "kernel_replay":"passed","axioms":[],"measurement":recs[0],
+                    "kernel_replay":"passed","axioms":axioms,"measurement":recs[0],
                     "compile_trials":times[variant],
                     "median_seconds":statistics.median(r["seconds"] for r in times[variant]),
                     "median_peak_rss_kib":statistics.median(r["peak_rss_kib"] for r in times[variant])})
