@@ -150,3 +150,14 @@ def test_binary_adapter_forward_uses_quantized_weights():
     assert torch.allclose(lin(x), lin_fp(x), atol=1e-5)   # a float LoRA holding the 1-bit values = the export
     lin(x).sum().backward()
     assert lin.lora_A.grad is not None and lin.lora_B.grad is not None
+
+
+def test_rotate_is_adjoint_of_inverse_rotate():
+    """Tied output heads (2B, 4B) use the embedding's latent rows as a folded linear: rotate(x) . z == x . inverse_rotate(z)."""
+    import torch
+    from bonsai_gym.packed import hadamard_matrix, inverse_rotate, rotate
+    g = torch.Generator().manual_seed(0)
+    h = hadamard_matrix(64)
+    s = torch.where(torch.rand(256, generator=g) < 0.5, -1.0, 1.0)
+    x, z = torch.randn(3, 256, generator=g), torch.randn(5, 256, generator=g)
+    assert torch.allclose(rotate(x, s, h) @ z.T, x @ inverse_rotate(z, s, h).T, atol=1e-4)

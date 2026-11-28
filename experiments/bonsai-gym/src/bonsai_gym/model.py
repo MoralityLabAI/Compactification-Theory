@@ -269,7 +269,14 @@ def load_packed_qwen35(path: str | Path, device="cuda", dtype=torch.bfloat16, n_
     ec, es, _ = packed("token_embd.weight")
     if "token_embd.weight" not in inverse:
         raise ValueError("token_embd is expected to be a Hadamard-latent table")
-    out = linear("output.weight")
+    if "output.weight" in g.tensors:
+        out = linear("output.weight")
+    else:
+        # Tied head (Ternary Bonsai 2 2B and 4B have no output.weight; llama.cpp then uses token_embd). The table
+        # stores latent rows z = rotate(e) (embed() restores e = inverse_rotate(z)), the same convention as a folded
+        # linear's rows, so logits x @ E^T = rotate(x) @ Z^T: the table's codes as a folded linear.
+        cols = g.tensors["token_embd.weight"].row_length
+        out = PackedLinear("output.weight", ec, es, cols, signs[cols], hmat, None, chunk_elems)
     out.chunk = max(1, (1 << 25) // out.in_features)
     model = PackedQwen35(cfg, layers, ec, es, signs[cfg.n_embd], out,
                          _small(g, "output_norm.weight", device), hmat, dtype)
