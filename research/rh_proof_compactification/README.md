@@ -54,3 +54,7 @@ For a proof representation P and checker K define C(P,K)=(source bytes, export b
 5. Primary prospective endpoint: fraction of fresh equivalent tasks accepted under the same hard memory/time cap; secondary: paired log peak RSS/time among jointly accepted roots, total cost including failed candidates and verifier calls. Seed-group by dependency neighborhood, not random proof tokens. No claim of universal savings or new mathematics. A positive result must transfer across held-out families and report a second checker separately.
 
 Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP verifier interfaces. Keep the already public RH editions in reference/evaluation-only custody; use independently created and frozen training roots for generalization.
+
+## RH-COMP-02 / GRH-C (2026-11-28)
+
+[Exact scheduling and observation-complete proof interfaces](GRH_C_INTERFACES.md) extends the existing RH-COMP-01 study using the same pinned upstream. On the compact 11-module induced sample, exact subset DP lowers the live source-byte proxy from 39,679 to its certified optimum 32,240. The separate finite linear continuation campaign matches explicit-state partition refinement on 288 systems, with delayed-observability controls and exact future-word certificates. See [graph receipt](grhc_interface_receipt.json) and [continuation receipt](grhc_continuation_receipt.json). These results are model-specific; compiled dependencies and native verifier measurements remain pending.
