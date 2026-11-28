@@ -78,3 +78,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-07 / uniform witnesses and native factoring (2026-11-29)
 
 [Quantifier-safe auxiliary theorem campaign](GRH_C_NATIVE_FACTORING.md) prepares three independently pinned source variants for Data.seesaw and Data.exists_indexDvd_Bmu_divisible, with a hosted native Lean-only factoring benchmark and kernel replay gate. A separate exact linear uniform-subspace campaign passed 672 systems: 353 required common codimension exceeding every local codimension. [Finite receipt](grhc_uniform_subspace_receipt.json). Actual GRH recompilation and verifier resource comparison remain pending.
+
+## ProofCompactBench Fable 5.2 distillation synthesis (2026-11-29)
+
+[Fable 5.2 research synthesis](FABLE_DISTILLATION_SYNTHESIS.md) links the capped 24-task (+6 sanitized-feedback repair) `claude-fable-5-2` pilot in `EvalMath` PR #113 (`24/24` exact optimal certificates, `22/24` post-repair trace acceptance, `$3.51` total spend) to `RH-COMP-01`..`07`, documenting the single-use factoring closure penalty, sink-convention invariance, primal-dual retention bounds, linear pullback-functor duality, and four `MathCan` Lean 4 formalization targets. No raw API prose is committed.
