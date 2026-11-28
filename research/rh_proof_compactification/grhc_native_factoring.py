@@ -58,9 +58,12 @@ def main():
     out=a.output.resolve();work=a.work.resolve()
     work.mkdir(parents=True,exist_ok=False)
     env=os.environ.copy()
-    lean=shutil.which("lean");checker=shutil.which("leanchecker")
-    if not lean or not checker:raise RuntimeError("Lean and leanchecker required")
+    lean=shutil.which("lean")
+    if not lean:raise RuntimeError("Lean required")
     version=run([lean,"--version"],work,env)
+    prefix=pathlib.Path(run([lean,"--print-prefix"],work,env).strip())
+    checker=str(prefix/"bin"/"leanchecker")
+    if not pathlib.Path(checker).is_file():raise RuntimeError("leanchecker missing from pinned toolchain")
     if "version 4.35.0" not in version:raise RuntimeError("toolchain mismatch")
     rows=[]
     # Native negative control: weakening uniform witnesses changes the proposition.
