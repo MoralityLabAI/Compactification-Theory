@@ -58,3 +58,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-02 / GRH-C (2026-11-28)
 
 [Exact scheduling and observation-complete proof interfaces](GRH_C_INTERFACES.md) extends the existing RH-COMP-01 study using the same pinned upstream. On the compact 11-module induced sample, exact subset DP lowers the live source-byte proxy from 39,679 to its certified optimum 32,240. The separate finite linear continuation campaign matches explicit-state partition refinement on 288 systems, with delayed-observability controls and exact future-word certificates. See [graph receipt](grhc_interface_receipt.json) and [continuation receipt](grhc_continuation_receipt.json). These results are model-specific; compiled dependencies and native verifier measurements remain pending.
+
+## RH-COMP-03 / dual cancellation (2026-11-28)
+
+[Source role map, sharp scalar bounds and native gate](GRH_C_DUAL_CANCELLATION.md) identifies the different readable/compact cancellation arguments. The exact campaign checked 524,880 scalar cases and 154,880 sharpness witnesses across the compact and joint constructions. The capped compiled-expression probe is staged; native execution needs a prebuilt pinned Lean checkout. [Receipt](grhc_cancellation_receipt.json).
