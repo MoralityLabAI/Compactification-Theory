@@ -62,3 +62,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-03 / dual cancellation (2026-11-28)
 
 [Source role map, sharp scalar bounds and native gate](GRH_C_DUAL_CANCELLATION.md) identifies the different readable/compact cancellation arguments. The exact campaign checked 524,880 scalar cases and 154,880 sharpness witnesses across the compact and joint constructions. The capped compiled-expression probe is staged; native execution needs a prebuilt pinned Lean checkout. [Receipt](grhc_cancellation_receipt.json).
+
+## RH-COMP-04 / export-stream dependencies (2026-11-28)
+
+[Disk-backed export indexing and exact scheduling](GRH_C_EXPORT_INDEX.md) parses Lean's published Nat.add_succ example (434 expressions, 32 declarations); 96 independent expression walks agree and the synthetic disk-backed fixture passed hosted CI. The condensed 19-component graph has a certified proxy optimum of 301 versus 492 lexical. Full pinned GRH root-probe CI is staged separately; no GRH compiled reference results are claimed yet. [Fixture receipt](grhc_export_fixture_receipt.json), [schedule receipt](grhc_export_schedule_receipt.json).
