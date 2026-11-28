@@ -27,7 +27,7 @@ def term(es):
 def source(family,width,variant):
     if family=="seesaw":
         # Fixed c, then per-twist Ψ, then every column.
-        eqs=[f"((c + twist) + col + {j}) = ((col + (c + twist)) + {j})" for j in range(width)]
+        eqs=[f"(psi + col + {j}) = ((col + (c + twist)) + {j})" for j in range(width)]
         prop="∃ c : Nat, 0 < c ∧ ∀ twist : Nat, ∃ psi : Nat, psi = c + twist ∧ ∀ col : Nat, "+conjunction(eqs)
         intro=["refine ⟨1, by decide, ?_⟩","intro twist","refine ⟨1 + twist, rfl, ?_⟩","intro col"]
         es=[f"congrArg (fun n : Nat => n + {j}) (Nat.add_comm (1 + twist) col)" for j in range(width)]
