@@ -1,13 +1,14 @@
 """Upload trained bonsai-gym adapters to the Hugging Face Hub (private repos by default) with a model card built
 from each run's result.json and, where the run has one, its eval-split score summary.
 
-  python -m adaptergym.hf_push adapters.json [--public] [--dry-run]
+  python -m adaptergym.hf_push adapters.json [--public] [--dry-run] [--token-file FILE]
 
 adapters.json: [{"repo": "AlephFunk/<name>", "run": "<run dir with adapter.gguf + result.json>",
                  "base": "<base model: hub id or file name>", "base_gguf": "<local base GGUF, hashed into the card>",
                  "about": "<one paragraph: what the adapter is trained on>", "scores": ["<scores/<arm>/summary.json>", ...]}]
 
-Uses the login saved by `hf auth login`; reads no token itself. --dry-run writes the cards next to each run
+Uses the login saved by `hf auth login`, or --token-file: a file of token lines, each tried with whoami and the
+first that works set as HF_TOKEN for this process (never printed). --dry-run writes the cards next to each run
 (hf_card.md) and uploads nothing.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 FILES = ("adapter.gguf", "adapter.safetensors", "result.json", "train_log.jsonl")
@@ -65,7 +67,21 @@ def main() -> int:
     ap.add_argument("manifest")
     ap.add_argument("--public", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--token-file", default="")
     a = ap.parse_args()
+    os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+    if a.token_file and not a.dry_run:
+        from huggingface_hub import HfApi
+        for i, line in enumerate(l.strip() for l in Path(a.token_file).read_text(encoding="utf-8").splitlines() if l.strip()):
+            try:
+                HfApi(token=line).whoami()
+            except Exception as e:  # a rejected line: report its number and the error type only
+                print(f"token line {i + 1} rejected ({type(e).__name__})", flush=True)
+                continue
+            os.environ["HF_TOKEN"] = line
+            break
+        else:
+            raise SystemExit("no token line in --token-file passed whoami")
     items = json.loads(Path(a.manifest).read_text(encoding="utf-8-sig"))
     api = None
     if not a.dry_run:
