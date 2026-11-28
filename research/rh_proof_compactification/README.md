@@ -66,3 +66,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-04 / export-stream dependencies (2026-11-28)
 
 [Disk-backed export indexing and exact scheduling](GRH_C_EXPORT_INDEX.md) parses Lean's published Nat.add_succ example (434 expressions, 32 declarations); 96 independent expression walks agree and the synthetic disk-backed fixture passed hosted CI. The condensed 19-component graph has a certified proxy optimum of 301 versus 492 lexical. Full pinned GRH root-probe CI is staged separately; no GRH compiled reference results are claimed yet. [Fixture receipt](grhc_export_fixture_receipt.json), [schedule receipt](grhc_export_schedule_receipt.json).
+
+## RH-COMP-05 / actual compiled roots (2026-11-29)
+
+[Compiled root comparison](GRH_C_COMPILED_ROOTS.md) records both successful hash-pinned export jobs. The main inequality body shrinks from 25,821 to 11,747 reachable expression nodes; selected upstream work and boundaries grow. All eleven requested roots resolve. [Receipt](grhc_root_comparison_receipt.json), [hosted run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46160776232). Targeted second-hop probes are staged; kernel replay and actual verification resource savings remain open.
