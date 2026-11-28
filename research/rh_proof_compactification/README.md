@@ -70,3 +70,7 @@ Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP
 ## RH-COMP-05 / actual compiled roots (2026-11-29)
 
 [Compiled root comparison](GRH_C_COMPILED_ROOTS.md) records both successful hash-pinned export jobs. The main inequality body shrinks from 25,821 to 11,747 reachable expression nodes; selected upstream work and boundaries grow. All eleven requested roots resolve. [Receipt](grhc_root_comparison_receipt.json), [hosted run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46160776232). Targeted second-hop probes are staged; kernel replay and actual verification resource savings remain open.
+
+## RH-COMP-06 / bounded interface retention (2026-11-29)
+
+[Expanded compiled graphs and fixed-order exact retention](GRH_C_BOUNDED_RETENTION.md) analyzes both successful second-hop artifacts. All 33 roots resolve. Exact scheduling peaks at 520 readable and 1,134 compact unit handles. The readable graph reaches its local lower bound of 458 with 106 reloads at the chosen order; the retention algorithm agrees with 2,048 exhaustive interval oracles. [Summary](grhc_expanded_summary.json), [hosted export run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46168881266). These are abstract handle costs, not actual verifier memory. Native refactoring targets are Data.seesaw and Data.exists_indexDvd_Bmu_divisible.
