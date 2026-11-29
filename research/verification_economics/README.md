@@ -38,7 +38,7 @@ The abstract value with k steps remaining lies in [0,k]. Bellman comparison yiel
 
 ## 5. Open program
 
-VESC-06/08B: [dependence-sensitive certificate memory](VESC08B.md) and the paired EvalMath exact evidence-acquisition oracle. External frozen-evaluator auditing remains a separate open gate. VESC-07: competence regions rather than a scalar task-duration estimate. VESC-08: [costed certificate resets and contraction bounds](VESC08.md), exact locally executed 1019-check receipt (`resets_receipt.json`). VESC-09: endogenous grader counterexamples. VESC-10: held-out stochastic research worlds and separately verified target-scale experiments.
+VESC-06/08B: [dependence-sensitive certificate memory](VESC08B.md) and the paired EvalMath exact evidence-acquisition oracle. External frozen-evaluator auditing remains a separate open gate. VESC-07: competence regions rather than a scalar task-duration estimate. VESC-08: [costed certificate resets and contraction bounds](VESC08.md), exact locally executed 1019-check receipt (`resets_receipt.json`). VESC-09: [frozen audit continuation quotients](VESC09.md), with the paired EvalMath minimax audit allocation theorem. VESC-10: held-out stochastic research worlds and separately verified target-scale experiments.
 
 Reproduce this witness from repo root:
     python research/verification_economics/quotient.py
