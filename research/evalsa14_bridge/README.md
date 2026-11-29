@@ -1,0 +1,19 @@
+# RC/EVALSA-14: reachable demand quotients and cache frontiers
+
+Companion to [RC-01](../recurrent_circuits_v1/THEORY.md), [LoopedTransformers EVALSA-14 PR #430](https://github.com/MoralityLabAI/LoopedTransformers/pull/430), canonical implementation pinned at [0855728](https://github.com/MoralityLabAI/LoopedTransformers/tree/0855728ae1c727c7c0c2fec5521362fcb5b22504/research/evalsa14). This note imports the mathematical contract and source reference, not a second implementation. Constructed finite results, no new kernel proof or physical memory claim.
+
+## Reachability-relative compactification
+
+For a fixed binary linear time-unrolled DAG, write a raw node state as z_v=F_v x, where x ranges over the full binary input space. If the declared demand is R_v z_v, its exact reachable quotient has 2^rank(R_v F_v) classes. A fixed-length exact code for these demands needs rank(R_v F_v) bits with no decoder bypass; a basis of realized row forms attains the bound. R_v alone can overcount inaccessible differences. This is the finite linear specialization of resource-bounded compactification: admissible interventions are part of the domain. Arbitrary edits to z_v can invalidate a reachable-image relation even when every ordinary input replay is preserved. In particular, a removed path can carry a meaningful counterfactual effect despite cancelling along unperturbed executions.
+
+A reverse demand pass factors each edge on the reachable image, and a forward inductive invariant establishes compressed-node correctness. Whole-graph input/output signatures give exact semantic equivalence for fixed linear maps (test zero and standard basis inputs). Searching edge-deletion masks, with fixed original node/local/output maps and then a canonical compiler, can remove canceling paths jointly. This is exact within that restricted grammar. The 243 designed DAGs used 966 wire bits and 1279 static register bits before reachable-image projection, versus 664 and 946 afterward. An exact edge-subset search over 63 cases improved on single-edge greedy in seven. These costs describe constructed graphs, not hardware.
+
+## Scheduling region
+
+For a pure fixed DAG, let S be the resident-value subset, widths w_i and positive compute costs c_i. Compute i iff every predecessor is resident and S union {i} fits bit budget B. Evict any value for zero cost. The optimal computation cost to reach a resident set containing the required outputs is a shortest-path problem on at most 2^n states. This defines a restricted projection of RC-01's achievable resource region. For the reference, widths are indivisible, computation is sequential, operands coexist with results, and recomputation is exact. No clocks, fusion, spills, mutable-context effects, or physical memory are modeled. The reference independently compares Dijkstra, synchronous shortest-path relaxation and a no-recompute recursion. In 49 designed DAGs and 524 budget configurations, 166 were feasible with recomputation, 150 without; 16 required recomputation under their caps.
+
+## Research interface
+
+Carry forward the full RC-01 ledger: immutable descriptions, mutable live bits, arithmetic, latency, device/host residency, I/O, precision and intervention error. A combined native optimization must account for these costs and possible purity violations, not simply add a symbolic wire count to observed GPU memory. Candidate future experiments: intervention-closed reachable quotient versus ordinary reachable quotient; cost-aware cache/recompute frontier for a finite time-unrolled TRM/HRM with explicitly declared clocks and hidden-state access; proof certificates for permissible semantic rewrites and schedule validity. Compare to exact original-output and intervention oracles, then test native held-out performance and actual costs. No change to existing RC-01 results.
+
+Replay the pinned LoopedTransformers source with `node research/evalsa14/run.mjs --check`.
