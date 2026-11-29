@@ -49,3 +49,5 @@ VESC-11: [factorial-moment audit interface and parity obstruction](VESC11.md), p
 VESC-12: [labeled subset moments and asymmetric audit compactification](VESC12.md), paired with the EvalMath hard-budget inclusion LP and replayable optimal policies.
 
 VESC-13: [sparse audit certificates and pricing-relative compactification](VESC13.md), paired with the EvalMath exact knapsack column-generation solver.
+
+VESC-14: [scenario-survival compactification and nonadditive utility pricing](VESC14.md), paired with the EvalMath exact branch-and-bound column generator.
