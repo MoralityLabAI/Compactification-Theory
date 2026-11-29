@@ -47,3 +47,5 @@ Compare the emitted JSON with receipt.json. No claims are made about software-on
 VESC-11: [factorial-moment audit interface and parity obstruction](VESC11.md), paired with the EvalMath risk-constrained discovery frontier.
 
 VESC-12: [labeled subset moments and asymmetric audit compactification](VESC12.md), paired with the EvalMath hard-budget inclusion LP and replayable optimal policies.
+
+VESC-13: [sparse audit certificates and pricing-relative compactification](VESC13.md), paired with the EvalMath exact knapsack column-generation solver.
