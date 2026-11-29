@@ -43,3 +43,5 @@ VESC-06/08B: [dependence-sensitive certificate memory](VESC08B.md) and the paire
 Reproduce this witness from repo root:
     python research/verification_economics/quotient.py
 Compare the emitted JSON with receipt.json. No claims are made about software-only singularity timelines from these finite worlds.
+
+VESC-11: [factorial-moment audit interface and parity obstruction](VESC11.md), paired with the EvalMath risk-constrained discovery frontier.
