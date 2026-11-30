@@ -269,7 +269,14 @@ def load_packed_qwen35(path: str | Path, device="cuda", dtype=torch.bfloat16, n_
     ec, es, _ = packed("token_embd.weight")
     if "token_embd.weight" not in inverse:
         raise ValueError("token_embd is expected to be a Hadamard-latent table")
-    out = linear("output.weight")
+    if "output.weight" in g.tensors:
+        out = linear("output.weight")
+    else:
+        # Tied head (Ternary Bonsai 2 2B and 4B have no output.weight; llama.cpp then uses token_embd). The table
+        # stores latent rows z = rotate(e) (embed() restores e = inverse_rotate(z)), the same convention as a folded
+        # linear's rows, so logits x @ E^T = rotate(x) @ Z^T: the table's codes as a folded linear.
+        cols = g.tensors["token_embd.weight"].row_length
+        out = PackedLinear("output.weight", ec, es, cols, signs[cols], hmat, None, chunk_elems)
     out.chunk = max(1, (1 << 25) // out.in_features)
     model = PackedQwen35(cfg, layers, ec, es, signs[cfg.n_embd], out,
                          _small(g, "output_norm.weight", device), hmat, dtype)
@@ -300,6 +307,19 @@ def lora_state(model: PackedQwen35) -> dict[str, torch.Tensor]:
         if m.lora_A is not None:
             out[m.name + ".lora_a"] = m.lora_A.detach().cpu().contiguous()
             out[m.name + ".lora_b"] = m.lora_B.detach().cpu().contiguous()
+    return out
+
+
+def lora_export_state(model: PackedQwen35) -> dict[str, torch.Tensor]:
+    """The adapter as the forward applies it (quantized A, B for a quantized adapter): what a GGUF export must carry.
+    `lora_state` keeps the float latents, which training resumes from."""
+    out = {}
+    with torch.no_grad():
+        for m in model.packed_linears():
+            if m.lora_A is not None:
+                a, b = m.lora_weights()
+                out[m.name + ".lora_a"] = a.detach().float().cpu().contiguous()
+                out[m.name + ".lora_b"] = b.detach().float().cpu().contiguous()
     return out
 
 

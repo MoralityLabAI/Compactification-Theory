@@ -19,13 +19,14 @@ import time
 from pathlib import Path
 
 import torch
+import torch.utils.checkpoint
 from torch.nn import functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from bonsai_gym.adapter_io import load_adapter, save_adapter, write_gguf_lora  # noqa: E402
 from bonsai_gym.data import Sampler, collate, load_examples  # noqa: E402
-from bonsai_gym.model import attach_lora, load_packed_qwen35, lora_state  # noqa: E402
+from bonsai_gym.model import attach_lora, load_packed_qwen35, lora_export_state, lora_state  # noqa: E402
 from bonsai_gym.runinfo import run_info  # noqa: E402
 
 
@@ -55,13 +56,34 @@ class GpuSampler(threading.Thread):
                 "power_mean_w": sum(x[3] for x in s) / len(s), "power_limit_min_w": min(x[4] for x in s), "n": len(s)}
 
 
-def masked_loss(model, ids, labels):
-    """Mean NLL over target positions; logits only at those positions."""
+def enforced_power_w():
+    """Enforced GPU power limit in W from NVML via nvidia-smi (None if unreadable)."""
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=enforced.power.limit", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=20).stdout.strip().splitlines()
+        return float(out[0])
+    except Exception:
+        return None
+
+
+def masked_loss(model, ids, labels, chunk=256):
+    """Summed NLL over target positions; logits only at those positions, `chunk` rows at a time
+    under activation checkpointing, so a long target never holds a full [n, vocab] logit tensor."""
     h, _ = model.hidden(ids)
     sel = labels != -100
-    logits = model.logits(h[sel])
-    tgt = labels[sel]
-    return F.cross_entropy(logits, tgt, reduction="sum"), logits, tgt
+    hs, tgt = h[sel], labels[sel]
+
+    def part(x, t):
+        return F.cross_entropy(model.logits(x).float(), t, reduction="sum")
+
+    total = None
+    for i in range(0, hs.shape[0], chunk):
+        piece = torch.utils.checkpoint.checkpoint(part, hs[i:i + chunk], tgt[i:i + chunk], use_reentrant=False)
+        total = piece if total is None else total + piece
+    return total, None, tgt
+
+
+PAUSE = [lambda: 0.0]   # set in main: idles while the card is power-capped, returns seconds paused
 
 
 @torch.no_grad()
@@ -69,6 +91,7 @@ def evaluate(model, examples, pad_id, bs):
     nll, n_tok, n_correct, n_em = 0.0, 0, 0, 0
     per = []
     for i in range(0, len(examples), bs):
+        PAUSE[0]()
         batch = examples[i:i + bs]
         ids, lab = collate(batch, pad_id, "cuda")
         h, _ = model.hidden(ids)
@@ -102,7 +125,34 @@ def main():
         log_f.flush()
         print(json.dumps(rec), flush=True)
 
+    paused_total = [0.0]
+
+    def pause_if_capped() -> float:
+        """The laptop card drops to a 15 W cap minutes into a load and recovers after a few idle minutes. Work
+        done under the cap is ~10x slower, so idle in place (state stays on the GPU) until the cap clears.
+        Run under vramorama with a --guard-power window longer than these pauses."""
+        thr = cfg.get("cap_watch_w")
+        if not thr:
+            return 0.0
+        w = enforced_power_w()
+        if w is None or w >= thr:
+            return 0.0
+        torch.cuda.synchronize()
+        t0 = time.time()
+        log({"event": "power_capped", "enforced_w": w})
+        while w is not None and w < thr:
+            time.sleep(10)
+            w = enforced_power_w()
+        dt = time.time() - t0
+        paused_total[0] += dt
+        log({"event": "power_cap_cleared", "enforced_w": w, "paused_s": dt, "paused_total_s": paused_total[0]})
+        return dt
+
+    PAUSE[0] = pause_if_capped
     torch.manual_seed(cfg["seed"])
+    if cfg.get("cuda_memory_fraction"):
+        # Shared card: past the fraction torch raises OOM instead of WDDM spilling into system RAM.
+        torch.cuda.set_per_process_memory_fraction(float(cfg["cuda_memory_fraction"]))
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(cfg["tokenizer"])
     pad_id = tok.token_to_id("<|endoftext|>")
@@ -145,6 +195,10 @@ def main():
          "train_items": len(train), "val_items": len(val), "skipped_over_max_len": [sk_tr, sk_va],
          "allocated_after_lora_mib": torch.cuda.memory_allocated() / 2**20})
 
+    base_file = out / "eval_base.json"
+    if "base_eval" not in history and base_file.exists():   # a restart before the first checkpoint: keep the base eval
+        history["base_eval"] = json.loads(base_file.read_text(encoding="utf-8"))
+        log({"event": "eval", "step": 0, "frozen_base": True, "reused": True, **history["base_eval"]})
     if "base_eval" not in history:
         torch.cuda.reset_peak_memory_stats()
         t1 = time.time()
@@ -152,6 +206,7 @@ def main():
         ev["s"] = time.time() - t1
         ev["peak_allocated_mib"] = torch.cuda.max_memory_allocated() / 2**20
         history["base_eval"] = ev
+        base_file.write_text(json.dumps(ev), encoding="utf-8")
         (out / "eval_base_per_item.json").write_text(json.dumps(per), encoding="utf-8")
         log({"event": "eval", "step": 0, "frozen_base": True, **ev})
         if confirm:
@@ -179,9 +234,14 @@ def main():
             batch = [train[i] for i in batch_idx[a * mb:(a + 1) * mb]]
             ids, lab = collate(batch, pad_id, "cuda")
             seq_tokens += int(ids.numel())
-            lsum, _, _ = masked_loss(model, ids, lab)
+            pause_if_capped()
+            lsum, _, _ = masked_loss(model, ids, lab, cfg.get("loss_chunk", 256))
             (lsum / n_tgt).backward()
             loss_sum += float(lsum)
+            del lsum
+            # sequences vary 0.5-3.4K tokens: return fragmented cache blocks before the next one
+            if torch.cuda.memory_reserved() - torch.cuda.memory_allocated() > 1 << 30:
+                torch.cuda.empty_cache()
         grads_finite = all(bool(torch.isfinite(p_.grad).all()) for p_ in params if p_.grad is not None)
         gnorm = float(torch.nn.utils.clip_grad_norm_(params, cfg.get("clip", 1.0)))
         if not grads_finite or not math.isfinite(loss_sum):
@@ -194,7 +254,7 @@ def main():
         rec = {"event": "step", "step": step + 1, "loss": loss_sum / n_tgt, "lr": lr_at(step), "grad_norm": gnorm,
                "target_tokens": n_tgt, "step_s": dt, "seq_tok_s": seq_tokens / (time.time() - train_t0),
                "peak_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
-               "peak_reserved_mib": torch.cuda.max_memory_reserved() / 2**20}
+               "peak_reserved_mib": torch.cuda.max_memory_reserved() / 2**20, "paused_total_s": paused_total[0]}
         log(rec)
         history.setdefault("steps", []).append(rec)
         if (step + 1) % cfg.get("eval_every", 10) == 0 or step + 1 == total:
@@ -219,7 +279,14 @@ def main():
     n_loaded = load_adapter(model, out / "adapter.safetensors")
     reloaded, per = evaluate(model, val, pad_id, cfg.get("eval_batch", 4))
     (out / "eval_final_per_item.json").write_text(json.dumps(per), encoding="utf-8")
-    gg = write_gguf_lora(lora_state(model), out / "adapter.gguf", cfg["alpha"])
+    # the GGUF carries the adapter as the forward applies it (quantized A, B for a 1-bit/ternary adapter)
+    export = lora_export_state(model)
+    gg = write_gguf_lora(export, out / "adapter.gguf", cfg["alpha"])
+    quant = cfg.get("adapter_quant", "none")
+    gg["adapter_quant"] = quant
+    gg["distinct_values_per_tensor_max"] = max(int(t.unique().numel()) for t in export.values())
+    if quant == "binary_ste":   # 1 bit per weight + one fp32 scale per tensor
+        gg["packed_bits"] = int(sum(t.numel() for t in export.values()) + 32 * len(export))
     confirm_res = None
     if confirm:
         from bonsai_gym.gym import paired_gain
