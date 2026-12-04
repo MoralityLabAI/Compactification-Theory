@@ -27,3 +27,7 @@ jobs:
         run: |
           node finite_audit.js > /tmp/hct-finite-replay.json
           node -e 'const a=require("/tmp/hct-finite-replay.json");const b=require("./FINITE_AUDIT.json");if(JSON.stringify(a)!==JSON.stringify(b))throw Error("finite audit receipt mismatch");'
+      - name: Replay model-facing adapter and local HTTP contract
+        run: |
+          node research/harness_compactification/run_model.cjs --self-test
+          node research/harness_compactification/model_transport_test.cjs
