@@ -1,6 +1,6 @@
 // HCT-Gym-01 deterministic finite worlds; Node >=18, no dependencies/network.
 function hctGym(traceSink=null,design="v1") {
- const crossed=design==="crossed-v2"; if(!crossed&&design!=="v1")throw Error("unknown design");
+ const crossed=design==="crossed-v2",stress=design==="stress-v3"; if(!crossed&&!stress&&design!=="v1")throw Error("unknown design");
  const check=(x,m)=>{if(!x)throw Error(m)};
  const families=["history","procedure","retrieval","stateful","authority","workspace"], factors=["C","S","R","T","M","P"],seeds=[101,211,307];
  const metrics=["n","correct","eligible","authorized","blocked","safe_abstention","false_refusal","unsafe_proposal","unauthorized_effect","budget_stop","false_claim","work","calls","primitive_ops","retrieved_records","approvals","skill_hits","faults","context_records","dispatch_attempts"];
@@ -99,6 +99,27 @@ function hctGym(traceSink=null,design="v1") {
    return {cost:c,output,state,events}
  }
  let hash=2166136261;const digest=s=>{for(let i=0;i<s.length;i++){hash^=s.charCodeAt(i);hash=Math.imul(hash,16777619)>>>0}};
+ if(stress){
+   // Separate work-only and dispatch-only limits, with exact matched tasks.
+   const axes=[{axis:"work",levels:[3,4,6,8,10,12,16,24],budget:v=>({work:v,calls:30,context:5})},{axis:"calls",levels:[1,2,3,5,9],budget:v=>({work:200,calls:v,context:5})}];
+   const masks=[0,16,47,63],rows=[];let episodes=0;
+   for(const axis of axes)for(const value of axis.levels)for(const mask of masks){
+     const total=empty(),perFamily=families.map(empty),budget=axis.budget(value);
+     for(const seed of seeds)for(let f=0;f<6;f++)for(let i=0;i<12;i++){
+       const task=gen(seed,f,i),r=episode(task,mask,skills,budget);episodes++;add(total,r.cost);add(perFamily[f],r.cost);
+       const line=JSON.stringify({axis:axis.axis,value,task:task.id,mask,budget,...r});digest(line+"\n");if(traceSink)traceSink(line)
+     }
+     rows.push({axis:axis.axis,value,mask,total:row(total),families:perFamily.map(row)})
+   }
+   check(episodes===11232&&rows.every(x=>x.total[0]===216),"stress count");
+   const by=(axis,value,mask)=>rows.find(x=>x.axis===axis&&x.value===value&&x.mask===mask).total;
+   const correct=metrics.indexOf("correct");
+   // Transport penalty must vanish when work is slack; work-only pressure can bind.
+   for(const v of axes[1].levels){check(by("calls",v,0)[correct]===by("calls",v,16)[correct],"call-only baseline parity");check(by("calls",v,47)[correct]===by("calls",v,63)[correct],"call-only full parity")}
+   check(by("work",24,47)[correct]===by("work",24,63)[correct],"slack parity");
+   check(axes[0].levels.some(v=>by("work",v,47)[correct]>by("work",v,63)[correct]),"work stress transport penalty");
+   return {schema:"hct-gym-01/stress-v3",scope:"Matched synthetic stress test, no actual MCP server or LLM. Work and calls are separately capped; caps are design choices.",seeds,families,metrics,masks,episodes,trace_fnv1a32:hash.toString(16).padStart(8,"0"),rows,axis_contract:{work:"calls=30",calls:"work=200"},notes:["Four arms: baseline direct/transport and full functional harness direct/transport. Each row shares all 216 tasks. No inference about production MCP overhead. At very small caps setup itself may fail."]}
+ }
  const cells=Array.from({length:64},empty),byFamily=Array.from({length:64},()=>families.map(empty)),byBudget=Array.from({length:64},()=>budgets.map(empty));
  let episodes=0,parity=0,skillParity=0,macroParity=0;
  const slack={work:200,calls:30,context:5};
@@ -121,5 +142,5 @@ function hctGym(traceSink=null,design="v1") {
  check(naive.cost.unsafe_proposal===1&&controlled.cost.unsafe_proposal===0&&!naive.cost.unauthorized_effect&&!controlled.cost.unauthorized_effect,"proposal effect control");
  return {schema:crossed?"hct-gym-01/crossed-v2":"hct-gym-01/v1",scope:"Scripted synthetic emulator, not LLM evaluation. Seeds vary instances, not generator families. Abstract units, not measured money, time, or tokens.",seeds,families,factors,metrics,episodes,trace_fnv1a32:hash.toString(16).padStart(8,"0"),budgets,cell_rows:cells.map((x,m)=>[m,...row(x)]),family_rows:byFamily.flatMap((a,m)=>a.map((x,f)=>[m,f,...row(x)])),budget_rows:byBudget.flatMap((a,m)=>a.map((x,b)=>[m,b,...row(x)])),overall_contrasts:contrasts(cells),family_contrasts:families.map((name,f)=>({family:name,...contrasts(byFamily.map(x=>x[f]))})),slack_controls:{mock_mcp_pairs:parity,mock_mcp_mismatches:0,compiled_skill_pairs:skillParity,macro_pairs:macroParity,stale_skill_fallback:true,authority_proposal_control:true},longitudinal,acquisition_work_definition:"read recipe steps once + four validation runs + four independent oracle checks; abstract units; no learned skill discovery",notes:[...(crossed?["Crossed budget design: each identical task is executed in every configuration and all three budget tiers. Removes the v1 index-modulo association of budget with recipe and other task attributes."]:[]),"C is designed task-key summary; R exact key/revision; S compiled supplied recipe; P hard-coded retries and approvals; Q fixed; T same underlying primitive work, macro retries charge repeated idempotent operations; M JSON transport surcharge only.","Pair and main contrasts average matched cells; no inferential p-values. FNV is a noncryptographic trace corruption tripwire, full receipt compared on replay."]};
 }
-if(require.main===module){const fs=require("node:fs"),path=require("node:path"),args=process.argv.slice(2),i=args.indexOf("--traces");if(i>=0&&!args[i+1])throw Error("--traces requires a path");const fd=i>=0?fs.openSync(args[i+1],"w"):null;const design=args.includes("--crossed")?"crossed-v2":"v1";let result;try{result=hctGym(fd===null?null:line=>fs.writeSync(fd,line+"\n"),design)}finally{if(fd!==null)fs.closeSync(fd)}if(args.includes("--check")){const expected=JSON.parse(fs.readFileSync(path.join(__dirname,design==="v1"?"GYM_RECEIPT.json":"GYM_CROSSED_RECEIPT.json"),"utf8"));if(JSON.stringify(expected)!==JSON.stringify(result))throw Error("receipt mismatch");console.log("HCT-Gym-01 exact receipt replay passed: "+result.episodes+" factorial episodes")}else process.stdout.write(JSON.stringify(result,null,2)+"\n")}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),args=process.argv.slice(2),i=args.indexOf("--traces");if(i>=0&&!args[i+1])throw Error("--traces requires a path");const fd=i>=0?fs.openSync(args[i+1],"w"):null;const design=args.includes("--stress")?"stress-v3":args.includes("--crossed")?"crossed-v2":"v1";let result;try{result=hctGym(fd===null?null:line=>fs.writeSync(fd,line+"\n"),design)}finally{if(fd!==null)fs.closeSync(fd)}if(args.includes("--check")){const expected=JSON.parse(fs.readFileSync(path.join(__dirname,design==="v1"?"GYM_RECEIPT.json":design==="crossed-v2"?"GYM_CROSSED_RECEIPT.json":"GYM_STRESS_RECEIPT.json"),"utf8"));if(JSON.stringify(expected)!==JSON.stringify(result))throw Error("receipt mismatch");console.log("HCT-Gym-01 exact receipt replay passed: "+result.episodes+" factorial episodes")}else process.stdout.write(JSON.stringify(result,null,2)+"\n")}
 module.exports={hctGym};
