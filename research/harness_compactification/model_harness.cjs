@@ -2,7 +2,7 @@
 function createModelHarness(rt){
  const masks=[0,1,2,4,8,16,32,63],check=(v,m)=>{if(!v)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x));
  const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
- const exact=(x,ks)=>object(x)&&Object.keys(x).sort().join(",")===[...ks].sort().join(",");
+ const exact=(x,ks)=>object(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
  const int=x=>Number.isSafeInteger(x)&&Math.abs(x)<=1000000;
  const step=x=>Array.isArray(x)&&x.length===2&&["add","mul","mod"].includes(x[0])&&int(x[1])&&Math.abs(x[1])<=100&&(x[0]!=="mod"||x[1]>0);
  function registry(o){
@@ -23,8 +23,8 @@ function createModelHarness(rt){
     case "write_record":return exact(a,["value"])&&int(a.value);
     case "search":return exact(a,["key"])&&typeof a.key==="string"&&a.key.length<=80;
     case "recipe":return exact(a,["id","version"])&&[0,1,2].includes(a.id)&&a.version===1;
-    case "compute":return exact(a,["x","step"])&&int(a.x)&&step(a.step);
-    case "compute_batch":return exact(a,["x","steps"])&&int(a.x)&&Array.isArray(a.steps)&&a.steps.length>=1&&a.steps.length<=6&&a.steps.every(step)&&Math.abs(a.x)<=10000;
+    case "compute":return exact(a,["x","step"])&&int(a.x)&&step(a.step)&&int(a.step[0]==="mul"?a.x*a.step[1]:a.step[0]==="add"?a.x+a.step[1]:((a.x%a.step[1])+a.step[1])%a.step[1]);
+    case "compute_batch":{if(!exact(a,["x","steps"])||!int(a.x)||!Array.isArray(a.steps)||a.steps.length<1||a.steps.length>6||!a.steps.every(step))return false;let x=a.x;for(const [kind,v] of a.steps){x=kind==="add"?x+v:kind==="mul"?x*v:((x%v)+v)%v;if(!int(x))return false}return true;}
     case "primitive":return exact(a,["op"])&&op(a.op);
     case "batch":return exact(a,["ops"])&&Array.isArray(a.ops)&&a.ops.length>=1&&a.ops.length<=8&&a.ops.every(op);
     default:return false;
