@@ -1,0 +1,36 @@
+name: HCT model free-tier smoke
+on:
+  push:
+    branches:
+      - research/harness-compactification-hct01-20261204
+    paths:
+      - '.github/workflows/hct-model-free-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  free-smoke:
+    if: github.ref == 'refs/heads/research/harness-compactification-hct01-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bounded synthetic free-model smoke
+        env:
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+        run: |
+          if [ -z "$TINKER_API_KEY" ]; then
+            mkdir -p hct-free-smoke
+            printf '%s\n' '{"status":"skipped","reason":"repository TINKER_API_KEY is not configured"}' > hct-free-smoke/status.json
+            cat hct-free-smoke/status.json
+            exit 0
+          fi
+          node research/harness_compactification/run_model.cjs --run --backend tinker-free --max-requests 2 --max-completion 8192 --out hct-free-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hct-free-smoke
+          path: hct-free-smoke/

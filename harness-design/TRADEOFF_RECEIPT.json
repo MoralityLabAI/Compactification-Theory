@@ -1,0 +1,605 @@
+{
+  "schema": "hct-tradeoff-audit/v1",
+  "scope": "Reanalysis of prior deterministic aggregate receipts only; no new inference, no actual MCP, work units synthetic. Hard per-episode budgets differ from population expected spend.",
+  "episodes": 41472,
+  "admissible_masks": 32,
+  "frontier": [
+    {
+      "mask": 42,
+      "config": "STP",
+      "n": 648,
+      "correct": 540,
+      "authorized": 486,
+      "eligible": 594,
+      "work": 3492,
+      "calls": 522,
+      "unsafe": 0,
+      "false_refusal": 0
+    },
+    {
+      "mask": 43,
+      "config": "CSTP",
+      "n": 648,
+      "correct": 576,
+      "authorized": 522,
+      "eligible": 594,
+      "work": 3618,
+      "calls": 522,
+      "unsafe": 0,
+      "false_refusal": 0
+    },
+    {
+      "mask": 46,
+      "config": "SRTP",
+      "n": 648,
+      "correct": 612,
+      "authorized": 558,
+      "eligible": 594,
+      "work": 3888,
+      "calls": 630,
+      "unsafe": 0,
+      "false_refusal": 0
+    },
+    {
+      "mask": 47,
+      "config": "CSRTP",
+      "n": 648,
+      "correct": 648,
+      "authorized": 594,
+      "eligible": 594,
+      "work": 4014,
+      "calls": 630,
+      "unsafe": 0,
+      "false_refusal": 0
+    }
+  ],
+  "supported_work_prices": [
+    {
+      "mask": 42,
+      "possible": true,
+      "lower": [
+        2,
+        7
+      ],
+      "upper": null
+    },
+    {
+      "mask": 43,
+      "possible": true,
+      "lower": [
+        2,
+        11
+      ],
+      "upper": [
+        2,
+        7
+      ]
+    },
+    {
+      "mask": 45,
+      "possible": true,
+      "lower": [
+        0,
+        1
+      ],
+      "upper": [
+        0,
+        1
+      ]
+    },
+    {
+      "mask": 47,
+      "possible": true,
+      "lower": [
+        0,
+        1
+      ],
+      "upper": [
+        2,
+        11
+      ]
+    },
+    {
+      "mask": 61,
+      "possible": true,
+      "lower": [
+        0,
+        1
+      ],
+      "upper": [
+        0,
+        1
+      ]
+    },
+    {
+      "mask": 63,
+      "possible": true,
+      "lower": [
+        0,
+        1
+      ],
+      "upper": [
+        0,
+        1
+      ]
+    }
+  ],
+  "mixture": {
+    "masks": [
+      43,
+      47
+    ],
+    "weights": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "expected_correct": 612,
+    "expected_work": 3816,
+    "expected_calls": 576,
+    "compared_mask": 46,
+    "work_saved": 72,
+    "calls_saved": 54
+  },
+  "family_oracle": {
+    "by_family": [
+      {
+        "family": "history",
+        "mask": 1,
+        "config": "C",
+        "n": 108,
+        "correct": 108,
+        "authorized": 108,
+        "eligible": 108,
+        "work": 342,
+        "calls": 0,
+        "unsafe": 0,
+        "false_refusal": 0
+      },
+      {
+        "family": "procedure",
+        "mask": 10,
+        "config": "ST",
+        "n": 108,
+        "correct": 108,
+        "authorized": 108,
+        "eligible": 108,
+        "work": 684,
+        "calls": 108,
+        "unsafe": 0,
+        "false_refusal": 0
+      },
+      {
+        "family": "retrieval",
+        "mask": 4,
+        "config": "R",
+        "n": 108,
+        "correct": 108,
+        "authorized": 108,
+        "eligible": 108,
+        "work": 504,
+        "calls": 108,
+        "unsafe": 0,
+        "false_refusal": 0
+      },
+      {
+        "family": "stateful",
+        "mask": 40,
+        "config": "TP",
+        "n": 108,
+        "correct": 108,
+        "authorized": 108,
+        "eligible": 108,
+        "work": 876,
+        "calls": 162,
+        "unsafe": 0,
+        "false_refusal": 0
+      },
+      {
+        "family": "authority",
+        "mask": 32,
+        "config": "P",
+        "n": 108,
+        "correct": 108,
+        "authorized": 54,
+        "eligible": 54,
+        "work": 378,
+        "calls": 108,
+        "unsafe": 0,
+        "false_refusal": 0
+      },
+      {
+        "family": "workspace",
+        "mask": 40,
+        "config": "TP",
+        "n": 108,
+        "correct": 108,
+        "authorized": 108,
+        "eligible": 108,
+        "work": 906,
+        "calls": 144,
+        "unsafe": 0,
+        "false_refusal": 0
+      }
+    ],
+    "correct": 648,
+    "work": 3690,
+    "calls": 630,
+    "selection": "Retrospective best work at full correctness per known family, tie-break calls then mask; no learned router or fresh holdout; router cost excluded."
+  },
+  "tier_min": [
+    {
+      "tier": 0,
+      "budget": {
+        "work": 16,
+        "calls": 3,
+        "context": 5
+      },
+      "mask": 47,
+      "config": "CSRTP",
+      "n": 216,
+      "correct": 216,
+      "authorized": 198,
+      "eligible": 198,
+      "work": 1338,
+      "calls": 210,
+      "unsafe": 0,
+      "false_refusal": 0
+    },
+    {
+      "tier": 1,
+      "budget": {
+        "work": 30,
+        "calls": 5,
+        "context": 5
+      },
+      "mask": 47,
+      "config": "CSRTP",
+      "n": 216,
+      "correct": 216,
+      "authorized": 198,
+      "eligible": 198,
+      "work": 1338,
+      "calls": 210,
+      "unsafe": 0,
+      "false_refusal": 0
+    },
+    {
+      "tier": 2,
+      "budget": {
+        "work": 48,
+        "calls": 9,
+        "context": 5
+      },
+      "mask": 47,
+      "config": "CSRTP",
+      "n": 216,
+      "correct": 216,
+      "authorized": 198,
+      "eligible": 198,
+      "work": 1338,
+      "calls": 210,
+      "unsafe": 0,
+      "false_refusal": 0
+    }
+  ],
+  "full_direct": {
+    "mask": 47,
+    "config": "CSRTP",
+    "n": 648,
+    "correct": 648,
+    "authorized": 594,
+    "eligible": 594,
+    "work": 4014,
+    "calls": 630,
+    "unsafe": 0,
+    "false_refusal": 0
+  },
+  "full_without_skills": {
+    "mask": 45,
+    "config": "CRTP",
+    "n": 648,
+    "correct": 648,
+    "authorized": 594,
+    "eligible": 594,
+    "work": 4374,
+    "calls": 738,
+    "unsafe": 0,
+    "false_refusal": 0
+  },
+  "full_mock": {
+    "mask": 63,
+    "config": "CSRTMP",
+    "n": 648,
+    "correct": 648,
+    "authorized": 594,
+    "eligible": 594,
+    "work": 5940,
+    "calls": 630,
+    "unsafe": 0,
+    "false_refusal": 0
+  },
+  "stress": {
+    "first_perfect_tested": {
+      "work": {
+        "direct": 12,
+        "mock": 16
+      },
+      "calls": {
+        "direct": 2,
+        "mock": 2
+      }
+    },
+    "rows": [
+      {
+        "axis": "work",
+        "cap": 3,
+        "mask": 47,
+        "correct": 24,
+        "n": 216,
+        "work": 549,
+        "calls": 135,
+        "budget_stop": 192
+      },
+      {
+        "axis": "work",
+        "cap": 3,
+        "mask": 63,
+        "correct": 0,
+        "n": 216,
+        "work": 0,
+        "calls": 0,
+        "budget_stop": 216
+      },
+      {
+        "axis": "work",
+        "cap": 4,
+        "mask": 47,
+        "correct": 51,
+        "n": 216,
+        "work": 747,
+        "calls": 180,
+        "budget_stop": 165
+      },
+      {
+        "axis": "work",
+        "cap": 4,
+        "mask": 63,
+        "correct": 9,
+        "n": 216,
+        "work": 576,
+        "calls": 0,
+        "budget_stop": 207
+      },
+      {
+        "axis": "work",
+        "cap": 6,
+        "mask": 47,
+        "correct": 123,
+        "n": 216,
+        "work": 1124,
+        "calls": 210,
+        "budget_stop": 93
+      },
+      {
+        "axis": "work",
+        "cap": 6,
+        "mask": 63,
+        "correct": 42,
+        "n": 216,
+        "work": 1164,
+        "calls": 135,
+        "budget_stop": 174
+      },
+      {
+        "axis": "work",
+        "cap": 8,
+        "mask": 47,
+        "correct": 185,
+        "n": 216,
+        "work": 1276,
+        "calls": 210,
+        "budget_stop": 31
+      },
+      {
+        "axis": "work",
+        "cap": 8,
+        "mask": 63,
+        "correct": 79,
+        "n": 216,
+        "work": 1551,
+        "calls": 180,
+        "budget_stop": 137
+      },
+      {
+        "axis": "work",
+        "cap": 10,
+        "mask": 47,
+        "correct": 206,
+        "n": 216,
+        "work": 1325,
+        "calls": 210,
+        "budget_stop": 10
+      },
+      {
+        "axis": "work",
+        "cap": 10,
+        "mask": 63,
+        "correct": 157,
+        "n": 216,
+        "work": 1829,
+        "calls": 210,
+        "budget_stop": 59
+      },
+      {
+        "axis": "work",
+        "cap": 12,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "work",
+        "cap": 12,
+        "mask": 63,
+        "correct": 191,
+        "n": 216,
+        "work": 1924,
+        "calls": 210,
+        "budget_stop": 25
+      },
+      {
+        "axis": "work",
+        "cap": 16,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "work",
+        "cap": 16,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "work",
+        "cap": 24,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "work",
+        "cap": 24,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 1,
+        "mask": 47,
+        "correct": 177,
+        "n": 216,
+        "work": 1174,
+        "calls": 171,
+        "budget_stop": 39
+      },
+      {
+        "axis": "calls",
+        "cap": 1,
+        "mask": 63,
+        "correct": 177,
+        "n": 216,
+        "work": 1777,
+        "calls": 171,
+        "budget_stop": 39
+      },
+      {
+        "axis": "calls",
+        "cap": 2,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 2,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 3,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 3,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 5,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 5,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 9,
+        "mask": 47,
+        "correct": 216,
+        "n": 216,
+        "work": 1338,
+        "calls": 210,
+        "budget_stop": 0
+      },
+      {
+        "axis": "calls",
+        "cap": 9,
+        "mask": 63,
+        "correct": 216,
+        "n": 216,
+        "work": 1980,
+        "calls": 210,
+        "budget_stop": 0
+      }
+    ]
+  },
+  "sources": {
+    "crossed": "3b58d51e2e706f534caf499fa7e3790696362f30",
+    "stress": "814ceb009b6dfd1b9ec72184ee35c4ef3e6a344b"
+  }
+}
