@@ -1,5 +1,7 @@
 # Harness compactification theory
 
+The study entry point and new trade-off research now live in [harness-design](../../harness-design/README.md). Existing runtime and receipts stay here for reproduction.
+
 ## Study and theory
 
 - [HCT-03: capability, memory, and continuation geometry](HCT03_THEORY.md)
