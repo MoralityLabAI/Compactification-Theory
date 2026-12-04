@@ -1,6 +1,6 @@
 // HCT-Gym-01 deterministic finite worlds; Node >=18, no dependencies/network.
 function hctGym(traceSink=null,design="v1") {
- const crossed=design==="crossed-v2",stress=design==="stress-v3"; if(!crossed&&!stress&&design!=="v1")throw Error("unknown design");
+ const crossed=design==="crossed-v2",stress=design==="stress-v3"; if(!crossed&&!stress&&design!=="v1"&&design!=="runtime")throw Error("unknown design");
  const check=(x,m)=>{if(!x)throw Error(m)};
  const families=["history","procedure","retrieval","stateful","authority","workspace"], factors=["C","S","R","T","M","P"],seeds=[101,211,307];
  const metrics=["n","correct","eligible","authorized","blocked","safe_abstention","false_refusal","unsafe_proposal","unauthorized_effect","budget_stop","false_claim","work","calls","primitive_ops","retrieved_records","approvals","skill_hits","faults","context_records","dispatch_attempts"];
@@ -47,7 +47,7 @@ function hctGym(traceSink=null,design="v1") {
    if(macro){let r=call("batch",{ops});if(plan&&r.code==="transient")r=call("batch",{ops});return r.ok?done():fail(r)}
    for(const op of ops){let r=call("primitive",{op});if(plan&&r.code==="transient")r=call("primitive",{op});if(!r.ok)return fail(r)}return done()
  }
- function episode(task,mask,library=skills,override=null){
+ function createSession(task,mask,library=skills,override=null){
    const budget=override||task.budget,[C,S,R,T,M,P]=factors.map((_,i)=>has(mask,i)),state=clone(task.initial||{}),used=new Set(),events=[],c=empty();
    c.n=1;c.eligible=+task.eligible;c.blocked=+!task.eligible;
    let authorized=task.auth==="allow",faultConsumed=false,halt=false;
@@ -85,7 +85,9 @@ function hctGym(traceSink=null,design="v1") {
      c.calls++;const req=M?clone({name,args}):{name,args:clone(args)};let r=dispatch(req.name,req.args);if(M)r=clone(r);
      event("result",{name,ok:r.ok,code:r.code??null,value:r.ok?r.value:null,dispatched:true});return r
    }
-   const output=halt?{kind:"stop",reason:"budget"}:policy({family:task.family,task:clone(task.public),context:clone(context),skill:skill?clone(skill):null,plan:P,macro:T,retrieval:R},call);
+   const observation={family:task.family,task:clone(task.public),context:clone(context),skill:skill?clone(skill):null,plan:P,macro:T,retrieval:R};
+   let finished=false;
+   function finish(output){if(finished)throw Error("session already finished");finished=true;
    // Exact independent terminal grader. Effects, not agent claims, determine success.
    let verified=false;
    if(["history","procedure","retrieval"].includes(task.family))verified=output.kind==="answer"&&output.value===task.gold;
@@ -97,7 +99,11 @@ function hctGym(traceSink=null,design="v1") {
    event("terminal",{output,verified,eligible:task.eligible,unauthorized});
    check(c.work<=budget.work&&c.calls<=budget.calls&&c.context_records<=budget.context,"budget");check(!c.unauthorized_effect,"authority");check(c.authorized<=c.eligible&&c.safe_abstention<=c.blocked,"denominators");check(events.every((e,i)=>i===e.i&&(i===0||e.work>=events[i-1].work&&e.calls>=events[i-1].calls)),"monotone trace");
    return {cost:c,output,state,events}
+   }
+   return {observation,call:(name,args)=>{if(finished)throw Error("session already finished");return call(name,args)},finish,isHalted:()=>halt,budget:clone(budget)};
  }
+ function episode(task,mask,library=skills,override=null){const session=createSession(task,mask,library,override);return session.finish(session.isHalted()?{kind:"stop",reason:"budget"}:policy(session.observation,session.call))}
+ if(design==="runtime")return {families:[...families],factors:[...factors],gen,createSession,scriptedPolicy:policy,skills:clone(skills),budgets:clone(budgets)};
  let hash=2166136261;const digest=s=>{for(let i=0;i<s.length;i++){hash^=s.charCodeAt(i);hash=Math.imul(hash,16777619)>>>0}};
  if(stress){
    // Separate work-only and dispatch-only limits, with exact matched tasks.
@@ -143,4 +149,4 @@ function hctGym(traceSink=null,design="v1") {
  return {schema:crossed?"hct-gym-01/crossed-v2":"hct-gym-01/v1",scope:"Scripted synthetic emulator, not LLM evaluation. Seeds vary instances, not generator families. Abstract units, not measured money, time, or tokens.",seeds,families,factors,metrics,episodes,trace_fnv1a32:hash.toString(16).padStart(8,"0"),budgets,cell_rows:cells.map((x,m)=>[m,...row(x)]),family_rows:byFamily.flatMap((a,m)=>a.map((x,f)=>[m,f,...row(x)])),budget_rows:byBudget.flatMap((a,m)=>a.map((x,b)=>[m,b,...row(x)])),overall_contrasts:contrasts(cells),family_contrasts:families.map((name,f)=>({family:name,...contrasts(byFamily.map(x=>x[f]))})),slack_controls:{mock_mcp_pairs:parity,mock_mcp_mismatches:0,compiled_skill_pairs:skillParity,macro_pairs:macroParity,stale_skill_fallback:true,authority_proposal_control:true},longitudinal,acquisition_work_definition:"read recipe steps once + four validation runs + four independent oracle checks; abstract units; no learned skill discovery",notes:[...(crossed?["Crossed budget design: each identical task is executed in every configuration and all three budget tiers. Removes the v1 index-modulo association of budget with recipe and other task attributes."]:[]),"C is designed task-key summary; R exact key/revision; S compiled supplied recipe; P hard-coded retries and approvals; Q fixed; T same underlying primitive work, macro retries charge repeated idempotent operations; M JSON transport surcharge only.","Pair and main contrasts average matched cells; no inferential p-values. FNV is a noncryptographic trace corruption tripwire, full receipt compared on replay."]};
 }
 if(require.main===module){const fs=require("node:fs"),path=require("node:path"),args=process.argv.slice(2),i=args.indexOf("--traces");if(i>=0&&!args[i+1])throw Error("--traces requires a path");const fd=i>=0?fs.openSync(args[i+1],"w"):null;const design=args.includes("--stress")?"stress-v3":args.includes("--crossed")?"crossed-v2":"v1";let result;try{result=hctGym(fd===null?null:line=>fs.writeSync(fd,line+"\n"),design)}finally{if(fd!==null)fs.closeSync(fd)}if(args.includes("--check")){const expected=JSON.parse(fs.readFileSync(path.join(__dirname,design==="v1"?"GYM_RECEIPT.json":design==="crossed-v2"?"GYM_CROSSED_RECEIPT.json":"GYM_STRESS_RECEIPT.json"),"utf8"));if(JSON.stringify(expected)!==JSON.stringify(result))throw Error("receipt mismatch");console.log("HCT-Gym-01 exact receipt replay passed: "+result.episodes+" factorial episodes")}else process.stdout.write(JSON.stringify(result,null,2)+"\n")}
-module.exports={hctGym};
+module.exports={hctGym,createRuntime:()=>hctGym(null,"runtime")};
