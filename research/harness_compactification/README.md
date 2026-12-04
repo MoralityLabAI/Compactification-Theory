@@ -8,4 +8,17 @@ Run from this directory with `node finite_audit.js` (Node with BigInt support, n
 
 The finite quotient retains the fact bit, authorization bit, and budget, discards irrelevant noise, and preserves all 12 within-block pairs in 24 states. An authorization-erasing negative control violates 16 of 36 within-block pairs. All 256 one-bit encoders/decoders of two fair bits were checked; the best has 2 bit errors out of 8 and none is lossless. A conjunctive two-component toy has interaction +1. A skill amortization witness first saves cost after seven uses. The seven rounded SkillsBench launch pairs average +16.214 pp; this is arithmetic on published aggregates, not new empirical model evaluation.
 
-The registered gym is a design only. No external benchmark artifacts were downloaded, no models called, and no existing research files changed. All experiments must hold external authority fixed, verify final state independently, and count acquisition, context, retrieval and tool costs.
+## HCT-Gym-01 executed finite emulator
+
+- [Implementation](hct_gym.cjs) · [Execution report](GYM_RESULTS.md)
+- [Initial factorial receipt](GYM_RECEIPT.json): 13,824 episodes
+- [Crossed-budget receipt](GYM_CROSSED_RECEIPT.json): 41,472 episodes
+- [Orthogonal resource stress receipt](GYM_STRESS_RECEIPT.json): 11,232 episodes
+
+```sh
+node research/harness_compactification/hct_gym.cjs --check
+node research/harness_compactification/hct_gym.cjs --crossed --check
+node research/harness_compactification/hct_gym.cjs --stress --check
+```
+
+Use `--traces PATH` to regenerate raw synthetic events. The primary crossed-budget design removes v1's recipe/budget association. Results are scripted finite worlds, not LLM evaluations. External benchmark artifacts, real model adapters, actual MCP servers and Lean formalization remain outstanding. All arms preserve external authority and independently verify final state. Work units are synthetic; do not treat them as measured latency or dollars.
