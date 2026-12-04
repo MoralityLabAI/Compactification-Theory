@@ -22,3 +22,11 @@ node research/harness_compactification/hct_gym.cjs --stress --check
 ```
 
 Use `--traces PATH` to regenerate raw synthetic events. The primary crossed-budget design removes v1's recipe/budget association. Results are scripted finite worlds, not LLM evaluations. External benchmark artifacts, real model adapters, actual MCP servers and Lean formalization remain outstanding. All arms preserve external authority and independently verify final state. Work units are synthetic; do not treat them as measured latency or dollars.
+
+## HCT-02 model-facing experiment
+
+- [Model phase, run commands and limits](MODEL_PHASE.md)
+- [Shared model adapter](model_harness.cjs), [inference runner](run_model.cjs), [offline receipt](MODEL_SELFTEST.json), [local HTTP contract](model_transport_test.cjs)
+- 576/576 fixture state/outcome parity, 1,692 scripted fixture responses; no actual model inference implied.
+- Previous finite replay passed [hosted CI](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/47372603410).
+- The separate [bounded free-tier smoke](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/47428301750) checks repository credential availability and attempts at most two requests; it reports a skip if the credential is absent.
