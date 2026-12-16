@@ -69,10 +69,10 @@ All four chords were bisected with exact dyadic arithmetic to **40 bits** (brack
 
 | Chord | 40-Bit Crossing Bracket $[\lambda_L, \lambda_R]$ | Width | Min $\operatorname{dist}(\text{orbit}, s^*)$ (L / R) | Empirical Right Blowup ($2^{-16}\to 2^{-36}$) | Outer Stitch Bound outside $Z_{\text{tube}}$ ($2^{-20}$ width) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `c1_to_c2` | `[0.462396649658, 0.462396649659]` | $2^{-40}$ | `0.007135` / `0.004960` | `1.45` steps/bit | $\max(1386, 596) = 1386$ |
-| `signed_to_squared` | `[0.593214601865, 0.593214601866]` | $2^{-40}$ | `0.073472` / `0.051827` | `1.35` steps/bit | $\max(1423, 651) = 1423$ |
-| `c1_to_squared` | `[0.589048921674, 0.589048921675]` | $2^{-40}$ | `0.072148` / `0.049825` | `1.35` steps/bit | $\max(1422, 651) = 1422$ |
-| `signed_to_c2` | `[0.484676280482, 0.484676280483]` | $2^{-40}$ | `0.019425` / `0.015029` | `1.40` steps/bit | $\max(1395, 595) = 1395$ |
+| `c1_to_c2` | `[0.462396649658, 0.462396649659]` | $2^{-40}$ | `0.0071` / `0.0050` | `1.45` steps/bit | $\max(1386, 596) = 1386$ |
+| `signed_to_squared` | `[0.593214601865, 0.593214601866]` | $2^{-40}$ | `0.0735` / `0.0518` | `1.35` steps/bit | $\max(1423, 651) = 1423$ |
+| `c1_to_squared` | `[0.589048921674, 0.589048921675]` | $2^{-40}$ | `0.0721` / `0.0498` | `1.35` steps/bit | $\max(1422, 651) = 1422$ |
+| `signed_to_c2` | `[0.484676280482, 0.484676280483]` | $2^{-40}$ | `0.0194` / `0.0150` | `1.40` steps/bit | $\max(1395, 595) = 1395$ |
 
 Selected `c1_to_c2` entry-time blowup profile as $|\lambda - \lambda^*| = 2^{-k} \to 0$ (both macro-neighborhood $r = 0.1$ and certified-ball $R_1 = 10^{-11}, R_2 = 10^{-6}$):
 

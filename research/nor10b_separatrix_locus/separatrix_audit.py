@@ -221,8 +221,8 @@ def trace_orbit_fp64(
                 "t_ball": t,
                 "t_macro": t_macro if t_macro is not None else t,
                 "b_macro": b_macro if b_macro else 1,
-                "final_dist": float(f"{d1:.6e}"),
-                "min_saddle_dist": round(min_saddle, 6) if saddle_f is not None else None,
+                "entered_certified_ball": True,
+                "min_saddle_dist": round(min_saddle, 4) if saddle_f is not None else None,
                 "min_saddle_step": min_saddle_t if saddle_f is not None else None,
             }
         if d2 <= r2:
@@ -231,8 +231,8 @@ def trace_orbit_fp64(
                 "t_ball": t,
                 "t_macro": t_macro if t_macro is not None else t,
                 "b_macro": b_macro if b_macro else 2,
-                "final_dist": float(f"{d2:.6e}"),
-                "min_saddle_dist": round(min_saddle, 6) if saddle_f is not None else None,
+                "entered_certified_ball": True,
+                "min_saddle_dist": round(min_saddle, 4) if saddle_f is not None else None,
                 "min_saddle_step": min_saddle_t if saddle_f is not None else None,
             }
         cur = fp64_zero_step(cur, sys_data)
@@ -241,8 +241,8 @@ def trace_orbit_fp64(
         "t_ball": max_steps,
         "t_macro": t_macro,
         "b_macro": b_macro,
-        "final_dist": float(f"{min(dist_f(cur, c1), dist_f(cur, c2)):.6e}"),
-        "min_saddle_dist": round(min_saddle, 6) if saddle_f is not None else None,
+        "entered_certified_ball": False,
+        "min_saddle_dist": round(min_saddle, 4) if saddle_f is not None else None,
         "min_saddle_step": min_saddle_t if saddle_f is not None else None,
     }
 
