@@ -1,0 +1,34 @@
+name: FC-15 NPU LLM prover and nonlinear neural policy audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/refutation_bench/fc14/**'
+      - 'research/refutation_bench/fc15/**'
+      - '.github/workflows/fc15-npu-neural-prover.yml'
+  pull_request:
+    paths:
+      - 'research/refutation_bench/fc14/**'
+      - 'research/refutation_bench/fc15/**'
+      - '.github/workflows/fc15-npu-neural-prover.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run FC-15 unit tests, manifest check, NPU proof replay audit, and exact offline receipt diff
+        run: |
+          python3 -m unittest research.refutation_bench.fc15.test_fc15 -v
+          python3 research/refutation_bench/fc15/manifest.py
+          python3 research/refutation_bench/fc15/audit_npu_receipt.py --audit-only
+          python3 research/refutation_bench/fc15/audit_npu_receipt.py > /tmp/fc15-offline-receipt.json
+          diff -u research/refutation_bench/fc15/offline_receipt.json /tmp/fc15-offline-receipt.json

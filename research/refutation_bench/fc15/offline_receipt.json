@@ -1,0 +1,2434 @@
+{
+  "status": "FC15_OFFLINE_RECEIPT_PASS",
+  "soundness_false_certificates": 0,
+  "experiment_a": {
+    "status": "FC15_EXPERIMENT_A_PASS",
+    "soundness_false_certificates": 0,
+    "train_split_only": true,
+    "train_tasks_count": 96,
+    "budgets": [
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "training": {
+      "learned_linear": {
+        "train_tasks": 96,
+        "demo_steps": 264,
+        "epochs": 8,
+        "perceptron_updates": 175,
+        "nonzero_weights": 1653
+      },
+      "learned_mlp_by_seed": {
+        "1501": {
+          "architecture": "2-layer ReLU MLP (D_s=49, D_a=60, H=32, Q16.16 fixed-point)",
+          "seed": 1501,
+          "train_tasks": 96,
+          "demo_steps": 264,
+          "epochs": 20,
+          "parameter_count": 3553,
+          "margin_updates": 1830,
+          "final_epoch_margin_violations": 49,
+          "final_epoch_demo_top1": "92.80%"
+        },
+        "1502": {
+          "architecture": "2-layer ReLU MLP (D_s=49, D_a=60, H=32, Q16.16 fixed-point)",
+          "seed": 1502,
+          "train_tasks": 96,
+          "demo_steps": 264,
+          "epochs": 20,
+          "parameter_count": 3553,
+          "margin_updates": 1744,
+          "final_epoch_margin_violations": 41,
+          "final_epoch_demo_top1": "93.94%"
+        },
+        "1503": {
+          "architecture": "2-layer ReLU MLP (D_s=49, D_a=60, H=32, Q16.16 fixed-point)",
+          "seed": 1503,
+          "train_tasks": 96,
+          "demo_steps": 264,
+          "epochs": 20,
+          "parameter_count": 3553,
+          "margin_updates": 1784,
+          "final_epoch_margin_violations": 43,
+          "final_epoch_demo_top1": "93.56%"
+        }
+      },
+      "learned_symbolic_rel": {
+        "train_tasks": 96,
+        "demo_steps": 264,
+        "epochs": 12,
+        "seed": 1501,
+        "perceptron_updates": 185,
+        "final_epoch_updates": 0,
+        "nonzero_weights": 814
+      }
+    },
+    "k8_ood_gap_summary": {
+      "learned_linear": {
+        "overall": "79.17%",
+        "train": "83.33%",
+        "dev": "83.33%",
+        "ood_higher_rank": "63.89%",
+        "ood_higher_degree": "77.78%",
+        "ood_higher_rank_gap_vs_dev_bp": -1944,
+        "ood_higher_degree_gap_vs_dev_bp": -555
+      },
+      "learned_mlp": {
+        "overall": "93.98%",
+        "train": "95.83%",
+        "dev": "95.83%",
+        "ood_higher_rank": "94.44%",
+        "ood_higher_degree": "86.11%",
+        "ood_higher_rank_gap_vs_dev_bp": -139,
+        "ood_higher_degree_gap_vs_dev_bp": -972
+      },
+      "learned_symbolic_rel": {
+        "overall": "100.00%",
+        "train": "100.00%",
+        "dev": "100.00%",
+        "ood_higher_rank": "100.00%",
+        "ood_higher_degree": "100.00%",
+        "ood_higher_rank_gap_vs_dev_bp": 0,
+        "ood_higher_degree_gap_vs_dev_bp": 0
+      },
+      "obstruction_guided": {
+        "overall": "100.00%",
+        "train": "100.00%",
+        "dev": "100.00%",
+        "ood_higher_rank": "100.00%",
+        "ood_higher_degree": "100.00%",
+        "ood_higher_rank_gap_vs_dev_bp": 0,
+        "ood_higher_degree_gap_vs_dev_bp": 0
+      }
+    },
+    "sharp_quadratic_refutations_k8": {
+      "learned_linear": {
+        "solved_num": 12,
+        "solved_den": 12,
+        "solve_rate": "100.00%"
+      },
+      "learned_mlp": {
+        "solved_num": 0,
+        "solved_den": 12,
+        "solve_rate": "0.00%"
+      },
+      "learned_symbolic_rel": {
+        "solved_num": 12,
+        "solved_den": 12,
+        "solve_rate": "100.00%"
+      },
+      "obstruction_guided": {
+        "solved_num": 12,
+        "solved_den": 12,
+        "solve_rate": "100.00%"
+      }
+    },
+    "budget_curve": {
+      "4": {
+        "learned_linear": {
+          "solved_num": 140,
+          "solved_den": 216,
+          "solve_rate_bp": 6481,
+          "solve_rate": "64.81%",
+          "mean_steps_x100": 308,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": -347,
+          "ood_higher_degree_gap_vs_dev_bp": 764,
+          "by_split": {
+            "train": {
+              "solved_num": 61,
+              "solved_den": 96,
+              "solve_rate_bp": 6354,
+              "solve_rate": "63.54%"
+            },
+            "dev": {
+              "solved_num": 31,
+              "solved_den": 48,
+              "solve_rate_bp": 6458,
+              "solve_rate": "64.58%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 22,
+              "solved_den": 36,
+              "solve_rate_bp": 6111,
+              "solve_rate": "61.11%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 26,
+              "solved_den": 36,
+              "solve_rate_bp": 7222,
+              "solve_rate": "72.22%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 61,
+              "solved_den": 108,
+              "solve_rate_bp": 5648,
+              "solve_rate": "56.48%"
+            },
+            "tensor_222": {
+              "solved_num": 33,
+              "solved_den": 54,
+              "solve_rate_bp": 6111,
+              "solve_rate": "61.11%"
+            },
+            "binary_cubic": {
+              "solved_num": 46,
+              "solved_den": 54,
+              "solve_rate_bp": 8519,
+              "solve_rate": "85.19%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-01",
+            "fc14-train-vpos-02",
+            "fc14-train-vpos-05",
+            "fc14-train-vpos-06",
+            "fc14-train-vpos-08",
+            "fc14-train-vpos-09",
+            "fc14-train-vpos-10",
+            "fc14-train-vpos-11",
+            "fc14-train-vpos-12",
+            "fc14-train-vpos-13",
+            "fc14-train-vpos-14",
+            "fc14-train-vpos-15",
+            "fc14-train-vpos-16",
+            "fc14-train-vpos-17",
+            "fc14-train-vpos-18",
+            "fc14-train-vpos-19",
+            "fc14-train-vpos-20",
+            "fc14-train-vpos-21",
+            "fc14-train-vpos-22",
+            "fc14-train-vpos-23",
+            "fc14-train-vneg-04",
+            "fc14-train-tpos-rk2-00",
+            "fc14-train-tpos-rk2-01",
+            "fc14-train-tpos-rk2-02",
+            "fc14-train-tpos-rk2-03",
+            "fc14-train-tpos-rk2-04",
+            "fc14-train-tpos-rk2-05",
+            "fc14-train-tneg-00",
+            "fc14-train-tneg-01",
+            "fc14-train-tneg-02",
+            "fc14-train-tneg-03",
+            "fc14-train-cneg-00",
+            "fc14-train-cneg-01",
+            "fc14-train-cneg-02",
+            "fc14-train-cneg-03",
+            "fc14-dev-vpos-01",
+            "fc14-dev-vpos-03",
+            "fc14-dev-vpos-04",
+            "fc14-dev-vpos-05",
+            "fc14-dev-vpos-06",
+            "fc14-dev-vpos-07",
+            "fc14-dev-vpos-08",
+            "fc14-dev-vpos-09",
+            "fc14-dev-vpos-10",
+            "fc14-dev-vpos-11",
+            "fc14-dev-tpos-rk2-00",
+            "fc14-dev-tpos-rk2-01",
+            "fc14-dev-tpos-rk2-02",
+            "fc14-dev-tneg-00",
+            "fc14-dev-tneg-01",
+            "fc14-dev-cneg-00",
+            "fc14-dev-cneg-01",
+            "fc14-oodrank-vpos-00",
+            "fc14-oodrank-vpos-01",
+            "fc14-oodrank-vpos-02",
+            "fc14-oodrank-vpos-03",
+            "fc14-oodrank-vpos-04",
+            "fc14-oodrank-vpos-05",
+            "fc14-oodrank-vpos-06",
+            "fc14-oodrank-vpos-07",
+            "fc14-oodrank-vpos-08",
+            "fc14-oodrank-tpos-rk2-00",
+            "fc14-oodrank-tpos-rk2-01",
+            "fc14-oodrank-tneg-00",
+            "fc14-oodrank-cneg-00",
+            "fc14-oodrank-cneg-01",
+            "fc14-ooddeg-vpos-01",
+            "fc14-ooddeg-vpos-02",
+            "fc14-ooddeg-vpos-03",
+            "fc14-ooddeg-vpos-05",
+            "fc14-ooddeg-vpos-06",
+            "fc14-ooddeg-vpos-07",
+            "fc14-ooddeg-vpos-08",
+            "fc14-ooddeg-tpos-rk2-00",
+            "fc14-ooddeg-tpos-rk2-01",
+            "fc14-ooddeg-tneg-00"
+          ]
+        },
+        "learned_mlp": {
+          "solved_num": 189,
+          "solved_den": 216,
+          "solve_rate_bp": 8750,
+          "solve_rate": "87.50%",
+          "mean_steps_x100": 295,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 625,
+          "ood_higher_degree_gap_vs_dev_bp": -764,
+          "by_split": {
+            "train": {
+              "solved_num": 87,
+              "solved_den": 96,
+              "solve_rate_bp": 9063,
+              "solve_rate": "90.63%"
+            },
+            "dev": {
+              "solved_num": 41,
+              "solved_den": 48,
+              "solve_rate_bp": 8542,
+              "solve_rate": "85.42%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 33,
+              "solved_den": 36,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 28,
+              "solved_den": 36,
+              "solve_rate_bp": 7778,
+              "solve_rate": "77.78%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 88,
+              "solved_den": 108,
+              "solve_rate_bp": 8148,
+              "solve_rate": "81.48%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 47,
+              "solved_den": 54,
+              "solve_rate_bp": 8704,
+              "solve_rate": "87.04%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-02",
+            "fc14-train-vpos-05",
+            "fc14-train-vpos-06",
+            "fc14-train-vneg-10",
+            "fc14-train-vneg-11",
+            "fc14-train-vneg-12",
+            "fc14-train-vneg-13",
+            "fc14-train-cneg-10",
+            "fc14-train-cneg-11",
+            "fc14-dev-vpos-01",
+            "fc14-dev-vpos-03",
+            "fc14-dev-vneg-04",
+            "fc14-dev-vneg-05",
+            "fc14-dev-vneg-07",
+            "fc14-dev-cneg-04",
+            "fc14-dev-cneg-05",
+            "fc14-oodrank-vneg-04",
+            "fc14-oodrank-vneg-05",
+            "fc14-oodrank-cneg-04",
+            "fc14-ooddeg-vneg-00",
+            "fc14-ooddeg-vneg-01",
+            "fc14-ooddeg-vneg-02",
+            "fc14-ooddeg-vneg-03",
+            "fc14-ooddeg-vneg-04",
+            "fc14-ooddeg-vneg-05",
+            "fc14-ooddeg-cneg-02",
+            "fc14-ooddeg-cneg-03"
+          ]
+        },
+        "learned_symbolic_rel": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "obstruction_guided": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "learned_mlp_3seed_mean": {
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "solved_num": 595,
+          "solved_den": 648,
+          "solve_rate_bp": 9182,
+          "solve_rate": "91.82%",
+          "by_split": {
+            "train": {
+              "solved_num": 271,
+              "solved_den": 288,
+              "solve_rate_bp": 9410,
+              "solve_rate": "94.10%"
+            },
+            "dev": {
+              "solved_num": 133,
+              "solved_den": 144,
+              "solve_rate_bp": 9236,
+              "solve_rate": "92.36%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 101,
+              "solved_den": 108,
+              "solve_rate_bp": 9352,
+              "solve_rate": "93.52%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 90,
+              "solved_den": 108,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            }
+          },
+          "per_seed": {
+            "1501": {
+              "overall": "87.50%",
+              "train": "90.63%",
+              "dev": "85.42%",
+              "ood_higher_rank": "91.67%",
+              "ood_higher_degree": "77.78%",
+              "ood_higher_rank_gap_vs_dev_bp": 625,
+              "ood_higher_degree_gap_vs_dev_bp": -764
+            },
+            "1502": {
+              "overall": "94.44%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "88.89%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -694
+            },
+            "1503": {
+              "overall": "93.52%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "83.33%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -1250
+            }
+          }
+        }
+      },
+      "6": {
+        "learned_linear": {
+          "solved_num": 171,
+          "solved_den": 216,
+          "solve_rate_bp": 7917,
+          "solve_rate": "79.17%",
+          "mean_steps_x100": 372,
+          "max_steps": 6,
+          "ood_higher_rank_gap_vs_dev_bp": -1944,
+          "ood_higher_degree_gap_vs_dev_bp": -555,
+          "by_split": {
+            "train": {
+              "solved_num": 80,
+              "solved_den": 96,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "dev": {
+              "solved_num": 40,
+              "solved_den": 48,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 23,
+              "solved_den": 36,
+              "solve_rate_bp": 6389,
+              "solve_rate": "63.89%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 28,
+              "solved_den": 36,
+              "solve_rate_bp": 7778,
+              "solve_rate": "77.78%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 88,
+              "solved_den": 108,
+              "solve_rate_bp": 8148,
+              "solve_rate": "81.48%"
+            },
+            "tensor_222": {
+              "solved_num": 33,
+              "solved_den": 54,
+              "solve_rate_bp": 6111,
+              "solve_rate": "61.11%"
+            },
+            "binary_cubic": {
+              "solved_num": 50,
+              "solved_den": 54,
+              "solve_rate_bp": 9259,
+              "solve_rate": "92.59%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-16",
+            "fc14-train-vpos-19",
+            "fc14-train-vpos-20",
+            "fc14-train-vpos-23",
+            "fc14-train-tpos-rk2-00",
+            "fc14-train-tpos-rk2-01",
+            "fc14-train-tpos-rk2-02",
+            "fc14-train-tpos-rk2-03",
+            "fc14-train-tpos-rk2-04",
+            "fc14-train-tpos-rk2-05",
+            "fc14-train-tneg-00",
+            "fc14-train-tneg-01",
+            "fc14-train-tneg-02",
+            "fc14-train-tneg-03",
+            "fc14-train-cneg-02",
+            "fc14-train-cneg-03",
+            "fc14-dev-vpos-08",
+            "fc14-dev-vpos-10",
+            "fc14-dev-tpos-rk2-00",
+            "fc14-dev-tpos-rk2-01",
+            "fc14-dev-tpos-rk2-02",
+            "fc14-dev-tneg-00",
+            "fc14-dev-tneg-01",
+            "fc14-dev-cneg-01",
+            "fc14-oodrank-vpos-00",
+            "fc14-oodrank-vpos-01",
+            "fc14-oodrank-vpos-02",
+            "fc14-oodrank-vpos-03",
+            "fc14-oodrank-vpos-04",
+            "fc14-oodrank-vpos-05",
+            "fc14-oodrank-vpos-06",
+            "fc14-oodrank-vpos-07",
+            "fc14-oodrank-vpos-08",
+            "fc14-oodrank-tpos-rk2-00",
+            "fc14-oodrank-tpos-rk2-01",
+            "fc14-oodrank-tneg-00",
+            "fc14-oodrank-cneg-01",
+            "fc14-ooddeg-vpos-02",
+            "fc14-ooddeg-vpos-03",
+            "fc14-ooddeg-vpos-06",
+            "fc14-ooddeg-vpos-07",
+            "fc14-ooddeg-vpos-08",
+            "fc14-ooddeg-tpos-rk2-00",
+            "fc14-ooddeg-tpos-rk2-01",
+            "fc14-ooddeg-tneg-00"
+          ]
+        },
+        "learned_mlp": {
+          "solved_num": 191,
+          "solved_den": 216,
+          "solve_rate_bp": 8843,
+          "solve_rate": "88.43%",
+          "mean_steps_x100": 319,
+          "max_steps": 6,
+          "ood_higher_rank_gap_vs_dev_bp": 417,
+          "ood_higher_degree_gap_vs_dev_bp": -972,
+          "by_split": {
+            "train": {
+              "solved_num": 88,
+              "solved_den": 96,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            },
+            "dev": {
+              "solved_num": 42,
+              "solved_den": 48,
+              "solve_rate_bp": 8750,
+              "solve_rate": "87.50%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 33,
+              "solved_den": 36,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 28,
+              "solved_den": 36,
+              "solve_rate_bp": 7778,
+              "solve_rate": "77.78%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 90,
+              "solved_den": 108,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 47,
+              "solved_den": 54,
+              "solve_rate_bp": 8704,
+              "solve_rate": "87.04%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-05",
+            "fc14-train-vpos-06",
+            "fc14-train-vneg-10",
+            "fc14-train-vneg-11",
+            "fc14-train-vneg-12",
+            "fc14-train-vneg-13",
+            "fc14-train-cneg-10",
+            "fc14-train-cneg-11",
+            "fc14-dev-vpos-03",
+            "fc14-dev-vneg-04",
+            "fc14-dev-vneg-05",
+            "fc14-dev-vneg-07",
+            "fc14-dev-cneg-04",
+            "fc14-dev-cneg-05",
+            "fc14-oodrank-vneg-04",
+            "fc14-oodrank-vneg-05",
+            "fc14-oodrank-cneg-04",
+            "fc14-ooddeg-vneg-00",
+            "fc14-ooddeg-vneg-01",
+            "fc14-ooddeg-vneg-02",
+            "fc14-ooddeg-vneg-03",
+            "fc14-ooddeg-vneg-04",
+            "fc14-ooddeg-vneg-05",
+            "fc14-ooddeg-cneg-02",
+            "fc14-ooddeg-cneg-03"
+          ]
+        },
+        "learned_symbolic_rel": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "obstruction_guided": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "learned_mlp_3seed_mean": {
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "solved_num": 597,
+          "solved_den": 648,
+          "solve_rate_bp": 9213,
+          "solve_rate": "92.13%",
+          "by_split": {
+            "train": {
+              "solved_num": 272,
+              "solved_den": 288,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "dev": {
+              "solved_num": 134,
+              "solved_den": 144,
+              "solve_rate_bp": 9306,
+              "solve_rate": "93.06%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 101,
+              "solved_den": 108,
+              "solve_rate_bp": 9352,
+              "solve_rate": "93.52%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 90,
+              "solved_den": 108,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            }
+          },
+          "per_seed": {
+            "1501": {
+              "overall": "88.43%",
+              "train": "91.67%",
+              "dev": "87.50%",
+              "ood_higher_rank": "91.67%",
+              "ood_higher_degree": "77.78%",
+              "ood_higher_rank_gap_vs_dev_bp": 417,
+              "ood_higher_degree_gap_vs_dev_bp": -972
+            },
+            "1502": {
+              "overall": "94.44%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "88.89%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -694
+            },
+            "1503": {
+              "overall": "93.52%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "83.33%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -1250
+            }
+          }
+        }
+      },
+      "8": {
+        "learned_linear": {
+          "solved_num": 171,
+          "solved_den": 216,
+          "solve_rate_bp": 7917,
+          "solve_rate": "79.17%",
+          "mean_steps_x100": 414,
+          "max_steps": 8,
+          "ood_higher_rank_gap_vs_dev_bp": -1944,
+          "ood_higher_degree_gap_vs_dev_bp": -555,
+          "by_split": {
+            "train": {
+              "solved_num": 80,
+              "solved_den": 96,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "dev": {
+              "solved_num": 40,
+              "solved_den": 48,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 23,
+              "solved_den": 36,
+              "solve_rate_bp": 6389,
+              "solve_rate": "63.89%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 28,
+              "solved_den": 36,
+              "solve_rate_bp": 7778,
+              "solve_rate": "77.78%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 88,
+              "solved_den": 108,
+              "solve_rate_bp": 8148,
+              "solve_rate": "81.48%"
+            },
+            "tensor_222": {
+              "solved_num": 33,
+              "solved_den": 54,
+              "solve_rate_bp": 6111,
+              "solve_rate": "61.11%"
+            },
+            "binary_cubic": {
+              "solved_num": 50,
+              "solved_den": 54,
+              "solve_rate_bp": 9259,
+              "solve_rate": "92.59%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-16",
+            "fc14-train-vpos-19",
+            "fc14-train-vpos-20",
+            "fc14-train-vpos-23",
+            "fc14-train-tpos-rk2-00",
+            "fc14-train-tpos-rk2-01",
+            "fc14-train-tpos-rk2-02",
+            "fc14-train-tpos-rk2-03",
+            "fc14-train-tpos-rk2-04",
+            "fc14-train-tpos-rk2-05",
+            "fc14-train-tneg-00",
+            "fc14-train-tneg-01",
+            "fc14-train-tneg-02",
+            "fc14-train-tneg-03",
+            "fc14-train-cneg-02",
+            "fc14-train-cneg-03",
+            "fc14-dev-vpos-08",
+            "fc14-dev-vpos-10",
+            "fc14-dev-tpos-rk2-00",
+            "fc14-dev-tpos-rk2-01",
+            "fc14-dev-tpos-rk2-02",
+            "fc14-dev-tneg-00",
+            "fc14-dev-tneg-01",
+            "fc14-dev-cneg-01",
+            "fc14-oodrank-vpos-00",
+            "fc14-oodrank-vpos-01",
+            "fc14-oodrank-vpos-02",
+            "fc14-oodrank-vpos-03",
+            "fc14-oodrank-vpos-04",
+            "fc14-oodrank-vpos-05",
+            "fc14-oodrank-vpos-06",
+            "fc14-oodrank-vpos-07",
+            "fc14-oodrank-vpos-08",
+            "fc14-oodrank-tpos-rk2-00",
+            "fc14-oodrank-tpos-rk2-01",
+            "fc14-oodrank-tneg-00",
+            "fc14-oodrank-cneg-01",
+            "fc14-ooddeg-vpos-02",
+            "fc14-ooddeg-vpos-03",
+            "fc14-ooddeg-vpos-06",
+            "fc14-ooddeg-vpos-07",
+            "fc14-ooddeg-vpos-08",
+            "fc14-ooddeg-tpos-rk2-00",
+            "fc14-ooddeg-tpos-rk2-01",
+            "fc14-ooddeg-tneg-00"
+          ]
+        },
+        "learned_mlp": {
+          "solved_num": 203,
+          "solved_den": 216,
+          "solve_rate_bp": 9398,
+          "solve_rate": "93.98%",
+          "mean_steps_x100": 338,
+          "max_steps": 8,
+          "ood_higher_rank_gap_vs_dev_bp": -139,
+          "ood_higher_degree_gap_vs_dev_bp": -972,
+          "by_split": {
+            "train": {
+              "solved_num": 92,
+              "solved_den": 96,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "dev": {
+              "solved_num": 46,
+              "solved_den": 48,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 34,
+              "solved_den": 36,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 31,
+              "solved_den": 36,
+              "solve_rate_bp": 8611,
+              "solve_rate": "86.11%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 95,
+              "solved_den": 108,
+              "solve_rate_bp": 8796,
+              "solve_rate": "87.96%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vneg-10",
+            "fc14-train-vneg-11",
+            "fc14-train-vneg-12",
+            "fc14-train-vneg-13",
+            "fc14-dev-vneg-04",
+            "fc14-dev-vneg-05",
+            "fc14-oodrank-vneg-04",
+            "fc14-oodrank-vneg-05",
+            "fc14-ooddeg-vneg-00",
+            "fc14-ooddeg-vneg-01",
+            "fc14-ooddeg-vneg-02",
+            "fc14-ooddeg-vneg-03",
+            "fc14-ooddeg-vneg-05"
+          ]
+        },
+        "learned_symbolic_rel": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "obstruction_guided": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "learned_mlp_3seed_mean": {
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "solved_num": 609,
+          "solved_den": 648,
+          "solve_rate_bp": 9398,
+          "solve_rate": "93.98%",
+          "by_split": {
+            "train": {
+              "solved_num": 276,
+              "solved_den": 288,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "dev": {
+              "solved_num": 138,
+              "solved_den": 144,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 102,
+              "solved_den": 108,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 93,
+              "solved_den": 108,
+              "solve_rate_bp": 8611,
+              "solve_rate": "86.11%"
+            }
+          },
+          "per_seed": {
+            "1501": {
+              "overall": "93.98%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "86.11%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -972
+            },
+            "1502": {
+              "overall": "94.44%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "88.89%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -694
+            },
+            "1503": {
+              "overall": "93.52%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "83.33%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -1250
+            }
+          }
+        }
+      },
+      "12": {
+        "learned_linear": {
+          "solved_num": 183,
+          "solved_den": 216,
+          "solve_rate_bp": 8472,
+          "solve_rate": "84.72%",
+          "mean_steps_x100": 484,
+          "max_steps": 12,
+          "ood_higher_rank_gap_vs_dev_bp": -2014,
+          "ood_higher_degree_gap_vs_dev_bp": -902,
+          "by_split": {
+            "train": {
+              "solved_num": 86,
+              "solved_den": 96,
+              "solve_rate_bp": 8958,
+              "solve_rate": "89.58%"
+            },
+            "dev": {
+              "solved_num": 43,
+              "solved_den": 48,
+              "solve_rate_bp": 8958,
+              "solve_rate": "89.58%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 25,
+              "solved_den": 36,
+              "solve_rate_bp": 6944,
+              "solve_rate": "69.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 29,
+              "solved_den": 36,
+              "solve_rate_bp": 8056,
+              "solve_rate": "80.56%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 88,
+              "solved_den": 108,
+              "solve_rate_bp": 8148,
+              "solve_rate": "81.48%"
+            },
+            "tensor_222": {
+              "solved_num": 41,
+              "solved_den": 54,
+              "solve_rate_bp": 7593,
+              "solve_rate": "75.93%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vpos-16",
+            "fc14-train-vpos-19",
+            "fc14-train-vpos-20",
+            "fc14-train-vpos-23",
+            "fc14-train-tpos-rk2-00",
+            "fc14-train-tpos-rk2-01",
+            "fc14-train-tpos-rk2-02",
+            "fc14-train-tpos-rk2-03",
+            "fc14-train-tpos-rk2-04",
+            "fc14-train-tpos-rk2-05",
+            "fc14-dev-vpos-08",
+            "fc14-dev-vpos-10",
+            "fc14-dev-tpos-rk2-00",
+            "fc14-dev-tpos-rk2-01",
+            "fc14-dev-tpos-rk2-02",
+            "fc14-oodrank-vpos-00",
+            "fc14-oodrank-vpos-01",
+            "fc14-oodrank-vpos-02",
+            "fc14-oodrank-vpos-03",
+            "fc14-oodrank-vpos-04",
+            "fc14-oodrank-vpos-05",
+            "fc14-oodrank-vpos-06",
+            "fc14-oodrank-vpos-07",
+            "fc14-oodrank-vpos-08",
+            "fc14-oodrank-tpos-rk2-00",
+            "fc14-oodrank-tpos-rk2-01",
+            "fc14-ooddeg-vpos-02",
+            "fc14-ooddeg-vpos-03",
+            "fc14-ooddeg-vpos-06",
+            "fc14-ooddeg-vpos-07",
+            "fc14-ooddeg-vpos-08",
+            "fc14-ooddeg-tpos-rk2-00",
+            "fc14-ooddeg-tpos-rk2-01"
+          ]
+        },
+        "learned_mlp": {
+          "solved_num": 204,
+          "solved_den": 216,
+          "solve_rate_bp": 9444,
+          "solve_rate": "94.44%",
+          "mean_steps_x100": 362,
+          "max_steps": 12,
+          "ood_higher_rank_gap_vs_dev_bp": -139,
+          "ood_higher_degree_gap_vs_dev_bp": -694,
+          "by_split": {
+            "train": {
+              "solved_num": 92,
+              "solved_den": 96,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "dev": {
+              "solved_num": 46,
+              "solved_den": 48,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 34,
+              "solved_den": 36,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 32,
+              "solved_den": 36,
+              "solve_rate_bp": 8889,
+              "solve_rate": "88.89%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 96,
+              "solved_den": 108,
+              "solve_rate_bp": 8889,
+              "solve_rate": "88.89%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vneg-10",
+            "fc14-train-vneg-11",
+            "fc14-train-vneg-12",
+            "fc14-train-vneg-13",
+            "fc14-dev-vneg-04",
+            "fc14-dev-vneg-05",
+            "fc14-oodrank-vneg-04",
+            "fc14-oodrank-vneg-05",
+            "fc14-ooddeg-vneg-00",
+            "fc14-ooddeg-vneg-01",
+            "fc14-ooddeg-vneg-02",
+            "fc14-ooddeg-vneg-03"
+          ]
+        },
+        "learned_symbolic_rel": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "obstruction_guided": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "learned_mlp_3seed_mean": {
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "solved_num": 615,
+          "solved_den": 648,
+          "solve_rate_bp": 9491,
+          "solve_rate": "94.91%",
+          "by_split": {
+            "train": {
+              "solved_num": 278,
+              "solved_den": 288,
+              "solve_rate_bp": 9653,
+              "solve_rate": "96.53%"
+            },
+            "dev": {
+              "solved_num": 139,
+              "solved_den": 144,
+              "solve_rate_bp": 9653,
+              "solve_rate": "96.53%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 102,
+              "solved_den": 108,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 96,
+              "solved_den": 108,
+              "solve_rate_bp": 8889,
+              "solve_rate": "88.89%"
+            }
+          },
+          "per_seed": {
+            "1501": {
+              "overall": "94.44%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "88.89%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -694
+            },
+            "1502": {
+              "overall": "96.76%",
+              "train": "97.92%",
+              "dev": "97.92%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "94.44%",
+              "ood_higher_rank_gap_vs_dev_bp": -348,
+              "ood_higher_degree_gap_vs_dev_bp": -348
+            },
+            "1503": {
+              "overall": "93.52%",
+              "train": "95.83%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "83.33%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -1250
+            }
+          }
+        }
+      },
+      "16": {
+        "learned_linear": {
+          "solved_num": 207,
+          "solved_den": 216,
+          "solve_rate_bp": 9583,
+          "solve_rate": "95.83%",
+          "mean_steps_x100": 518,
+          "max_steps": 16,
+          "ood_higher_rank_gap_vs_dev_bp": -1667,
+          "ood_higher_degree_gap_vs_dev_bp": -833,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 30,
+              "solved_den": 36,
+              "solve_rate_bp": 8333,
+              "solve_rate": "83.33%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 33,
+              "solved_den": 36,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 99,
+              "solved_den": 108,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-oodrank-vpos-00",
+            "fc14-oodrank-vpos-02",
+            "fc14-oodrank-vpos-04",
+            "fc14-oodrank-vpos-05",
+            "fc14-oodrank-vpos-07",
+            "fc14-oodrank-vpos-08",
+            "fc14-ooddeg-vpos-03",
+            "fc14-ooddeg-vpos-07",
+            "fc14-ooddeg-vpos-08"
+          ]
+        },
+        "learned_mlp": {
+          "solved_num": 206,
+          "solved_den": 216,
+          "solve_rate_bp": 9537,
+          "solve_rate": "95.37%",
+          "mean_steps_x100": 382,
+          "max_steps": 16,
+          "ood_higher_rank_gap_vs_dev_bp": -139,
+          "ood_higher_degree_gap_vs_dev_bp": -416,
+          "by_split": {
+            "train": {
+              "solved_num": 93,
+              "solved_den": 96,
+              "solve_rate_bp": 9688,
+              "solve_rate": "96.88%"
+            },
+            "dev": {
+              "solved_num": 46,
+              "solved_den": 48,
+              "solve_rate_bp": 9583,
+              "solve_rate": "95.83%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 34,
+              "solved_den": 36,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 33,
+              "solved_den": 36,
+              "solve_rate_bp": 9167,
+              "solve_rate": "91.67%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 98,
+              "solved_den": 108,
+              "solve_rate_bp": 9074,
+              "solve_rate": "90.74%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": [
+            "fc14-train-vneg-10",
+            "fc14-train-vneg-12",
+            "fc14-train-vneg-13",
+            "fc14-dev-vneg-04",
+            "fc14-dev-vneg-05",
+            "fc14-oodrank-vneg-04",
+            "fc14-oodrank-vneg-05",
+            "fc14-ooddeg-vneg-00",
+            "fc14-ooddeg-vneg-02",
+            "fc14-ooddeg-vneg-03"
+          ]
+        },
+        "learned_symbolic_rel": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "obstruction_guided": {
+          "solved_num": 216,
+          "solved_den": 216,
+          "solve_rate_bp": 10000,
+          "solve_rate": "100.00%",
+          "mean_steps_x100": 275,
+          "max_steps": 4,
+          "ood_higher_rank_gap_vs_dev_bp": 0,
+          "ood_higher_degree_gap_vs_dev_bp": 0,
+          "by_split": {
+            "train": {
+              "solved_num": 96,
+              "solved_den": 96,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "dev": {
+              "solved_num": 48,
+              "solved_den": 48,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 36,
+              "solved_den": 36,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 108,
+              "solved_den": 108,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "tensor_222": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 54,
+              "solved_den": 54,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            }
+          },
+          "failed_task_ids_at_budget": []
+        },
+        "learned_mlp_3seed_mean": {
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "solved_num": 630,
+          "solved_den": 648,
+          "solve_rate_bp": 9722,
+          "solve_rate": "97.22%",
+          "by_split": {
+            "train": {
+              "solved_num": 282,
+              "solved_den": 288,
+              "solve_rate_bp": 9792,
+              "solve_rate": "97.92%"
+            },
+            "dev": {
+              "solved_num": 140,
+              "solved_den": 144,
+              "solve_rate_bp": 9722,
+              "solve_rate": "97.22%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 106,
+              "solved_den": 108,
+              "solve_rate_bp": 9815,
+              "solve_rate": "98.15%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 102,
+              "solved_den": 108,
+              "solve_rate_bp": 9444,
+              "solve_rate": "94.44%"
+            }
+          },
+          "per_seed": {
+            "1501": {
+              "overall": "95.37%",
+              "train": "96.88%",
+              "dev": "95.83%",
+              "ood_higher_rank": "94.44%",
+              "ood_higher_degree": "91.67%",
+              "ood_higher_rank_gap_vs_dev_bp": -139,
+              "ood_higher_degree_gap_vs_dev_bp": -416
+            },
+            "1502": {
+              "overall": "100.00%",
+              "train": "100.00%",
+              "dev": "100.00%",
+              "ood_higher_rank": "100.00%",
+              "ood_higher_degree": "100.00%",
+              "ood_higher_rank_gap_vs_dev_bp": 0,
+              "ood_higher_degree_gap_vs_dev_bp": 0
+            },
+            "1503": {
+              "overall": "96.30%",
+              "train": "96.88%",
+              "dev": "95.83%",
+              "ood_higher_rank": "100.00%",
+              "ood_higher_degree": "91.67%",
+              "ood_higher_rank_gap_vs_dev_bp": 417,
+              "ood_higher_degree_gap_vs_dev_bp": -416
+            }
+          }
+        }
+      }
+    }
+  },
+  "experiment_b_offline_audit": {
+    "status": "FC15_NPU_AUDIT_PASS",
+    "npu_receipt_sha256": "d155104ff0e42646f1fa44e383b4f9e81e47dcc284b7fe3e5e7fb864d28ebb78",
+    "model_id": "qwen2.5-it:3b",
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (Strix Point, aie2p, 8 columns / 32 cores)",
+    "discrete_gpu_vram_mib": 0,
+    "loops": null,
+    "mode": "turbo",
+    "npu_dispatches_delta": {},
+    "slice_per_split": 12,
+    "episodes_replayed": 36,
+    "certificates_independently_verified": 16,
+    "positive_verified": 10,
+    "negative_verified": 6,
+    "soundness_false_certificates": 0,
+    "summary": {
+      "total_tasks": 36,
+      "budget": 8,
+      "solved_at_budget": 16,
+      "positive_certificates_verified": 10,
+      "negative_certificates_verified": 6,
+      "total_llm_turns": 226,
+      "mean_turns_x100": 628,
+      "invalid_action_turns": 11,
+      "invalid_action_rate_bp": 487,
+      "invalid_action_rate": "4.87%",
+      "parse_failure_turns": 8,
+      "parse_failure_rate_bp": 354,
+      "parse_failure_rate": "3.54%",
+      "total_prompt_tokens": 243422,
+      "total_completion_tokens": 10317,
+      "total_latency_ms": 1357564,
+      "mean_turn_latency_ms": 6006,
+      "completion_tps_x100": 760,
+      "total_tokens_per_sec_x100": 18691,
+      "solve_curve": {
+        "1": {
+          "solved_num": 0,
+          "solved_den": 36,
+          "solve_rate_bp": 0,
+          "solve_rate": "0.00%",
+          "by_split": {
+            "dev": {
+              "solved_num": 0,
+              "solved_den": 12,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 0,
+              "solved_den": 12,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 0,
+              "solved_den": 12,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 0,
+              "solved_den": 18,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "tensor_222": {
+              "solved_num": 0,
+              "solved_den": 9,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 0,
+              "solved_den": 9,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            }
+          }
+        },
+        "2": {
+          "solved_num": 3,
+          "solved_den": 36,
+          "solve_rate_bp": 833,
+          "solve_rate": "8.33%",
+          "by_split": {
+            "dev": {
+              "solved_num": 0,
+              "solved_den": 12,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 2,
+              "solved_den": 12,
+              "solve_rate_bp": 1667,
+              "solve_rate": "16.67%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 1,
+              "solved_den": 12,
+              "solve_rate_bp": 833,
+              "solve_rate": "8.33%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 0,
+              "solved_den": 18,
+              "solve_rate_bp": 0,
+              "solve_rate": "0.00%"
+            },
+            "tensor_222": {
+              "solved_num": 2,
+              "solved_den": 9,
+              "solve_rate_bp": 2222,
+              "solve_rate": "22.22%"
+            },
+            "binary_cubic": {
+              "solved_num": 1,
+              "solved_den": 9,
+              "solve_rate_bp": 1111,
+              "solve_rate": "11.11%"
+            }
+          }
+        },
+        "4": {
+          "solved_num": 11,
+          "solved_den": 36,
+          "solve_rate_bp": 3056,
+          "solve_rate": "30.56%",
+          "by_split": {
+            "dev": {
+              "solved_num": 3,
+              "solved_den": 12,
+              "solve_rate_bp": 2500,
+              "solve_rate": "25.00%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 6,
+              "solved_den": 12,
+              "solve_rate_bp": 5000,
+              "solve_rate": "50.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 2,
+              "solved_den": 12,
+              "solve_rate_bp": 1667,
+              "solve_rate": "16.67%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 1,
+              "solved_den": 18,
+              "solve_rate_bp": 556,
+              "solve_rate": "5.56%"
+            },
+            "tensor_222": {
+              "solved_num": 6,
+              "solved_den": 9,
+              "solve_rate_bp": 6667,
+              "solve_rate": "66.67%"
+            },
+            "binary_cubic": {
+              "solved_num": 4,
+              "solved_den": 9,
+              "solve_rate_bp": 4444,
+              "solve_rate": "44.44%"
+            }
+          }
+        },
+        "6": {
+          "solved_num": 13,
+          "solved_den": 36,
+          "solve_rate_bp": 3611,
+          "solve_rate": "36.11%",
+          "by_split": {
+            "dev": {
+              "solved_num": 4,
+              "solved_den": 12,
+              "solve_rate_bp": 3333,
+              "solve_rate": "33.33%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 6,
+              "solved_den": 12,
+              "solve_rate_bp": 5000,
+              "solve_rate": "50.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 3,
+              "solved_den": 12,
+              "solve_rate_bp": 2500,
+              "solve_rate": "25.00%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 2,
+              "solved_den": 18,
+              "solve_rate_bp": 1111,
+              "solve_rate": "11.11%"
+            },
+            "tensor_222": {
+              "solved_num": 7,
+              "solved_den": 9,
+              "solve_rate_bp": 7778,
+              "solve_rate": "77.78%"
+            },
+            "binary_cubic": {
+              "solved_num": 4,
+              "solved_den": 9,
+              "solve_rate_bp": 4444,
+              "solve_rate": "44.44%"
+            }
+          }
+        },
+        "8": {
+          "solved_num": 16,
+          "solved_den": 36,
+          "solve_rate_bp": 4444,
+          "solve_rate": "44.44%",
+          "by_split": {
+            "dev": {
+              "solved_num": 5,
+              "solved_den": 12,
+              "solve_rate_bp": 4167,
+              "solve_rate": "41.67%"
+            },
+            "ood_higher_rank": {
+              "solved_num": 6,
+              "solved_den": 12,
+              "solve_rate_bp": 5000,
+              "solve_rate": "50.00%"
+            },
+            "ood_higher_degree": {
+              "solved_num": 5,
+              "solved_den": 12,
+              "solve_rate_bp": 4167,
+              "solve_rate": "41.67%"
+            }
+          },
+          "by_family": {
+            "vojta_s_unit": {
+              "solved_num": 2,
+              "solved_den": 18,
+              "solve_rate_bp": 1111,
+              "solve_rate": "11.11%"
+            },
+            "tensor_222": {
+              "solved_num": 9,
+              "solved_den": 9,
+              "solve_rate_bp": 10000,
+              "solve_rate": "100.00%"
+            },
+            "binary_cubic": {
+              "solved_num": 5,
+              "solved_den": 9,
+              "solve_rate_bp": 5556,
+              "solve_rate": "55.56%"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slice_matched_k8_comparison": {
+    "budget": 8,
+    "slice_total_tasks": 36,
+    "slice_per_split": 12,
+    "provers": {
+      "random_legal_5seeds": {
+        "solved_num": 18,
+        "solved_den": 180,
+        "solve_rate_bp": 1000,
+        "solve_rate": "10.00%",
+        "by_split": {
+          "dev": {
+            "solved_num": 6,
+            "solved_den": 60,
+            "solve_rate": "10.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 8,
+            "solved_den": 60,
+            "solve_rate": "13.33%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 4,
+            "solved_den": 60,
+            "solve_rate": "6.67%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 12,
+            "solved_den": 90,
+            "solve_rate": "13.33%"
+          },
+          "tensor_222": {
+            "solved_num": 4,
+            "solved_den": 45,
+            "solve_rate": "8.89%"
+          },
+          "binary_cubic": {
+            "solved_num": 2,
+            "solved_den": 45,
+            "solve_rate": "4.44%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 28,
+        "solved_den": 36,
+        "solve_rate_bp": 7778,
+        "solve_rate": "77.78%",
+        "by_split": {
+          "dev": {
+            "solved_num": 9,
+            "solved_den": 12,
+            "solve_rate": "75.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 9,
+            "solved_den": 12,
+            "solve_rate": "75.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 10,
+            "solved_den": 12,
+            "solve_rate": "83.33%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 13,
+            "solved_den": 18,
+            "solve_rate": "72.22%"
+          },
+          "tensor_222": {
+            "solved_num": 7,
+            "solved_den": 9,
+            "solve_rate": "77.78%"
+          },
+          "binary_cubic": {
+            "solved_num": 8,
+            "solved_den": 9,
+            "solve_rate": "88.89%"
+          }
+        }
+      },
+      "learned_mlp": {
+        "solved_num": 34,
+        "solved_den": 36,
+        "solve_rate_bp": 9444,
+        "solve_rate": "94.44%",
+        "by_split": {
+          "dev": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 11,
+            "solved_den": 12,
+            "solve_rate": "91.67%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 11,
+            "solved_den": 12,
+            "solve_rate": "91.67%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 16,
+            "solved_den": 18,
+            "solve_rate": "88.89%"
+          },
+          "tensor_222": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_symbolic_rel": {
+        "solved_num": 36,
+        "solved_den": 36,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "by_split": {
+          "dev": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 18,
+            "solved_den": 18,
+            "solve_rate": "100.00%"
+          },
+          "tensor_222": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "xdna2_npu_llm": {
+        "model_id": "qwen2.5-it:3b",
+        "solved_num": 16,
+        "solved_den": 36,
+        "solve_rate_bp": 4444,
+        "solve_rate": "44.44%",
+        "by_split": {
+          "dev": {
+            "solved_num": 5,
+            "solved_den": 12,
+            "solve_rate": "41.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 12,
+            "solve_rate": "50.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 5,
+            "solved_den": 12,
+            "solve_rate": "41.67%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 2,
+            "solved_den": 18,
+            "solve_rate": "11.11%"
+          },
+          "tensor_222": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 5,
+            "solved_den": 9,
+            "solve_rate": "55.56%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 36,
+        "solved_den": 36,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "by_split": {
+          "dev": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 12,
+            "solved_den": 12,
+            "solve_rate": "100.00%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 18,
+            "solved_den": 18,
+            "solve_rate": "100.00%"
+          },
+          "tensor_222": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate": "100.00%"
+          }
+        }
+      }
+    }
+  }
+}
