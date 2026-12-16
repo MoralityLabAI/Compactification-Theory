@@ -28,6 +28,53 @@ BITS_FINE: tuple[int, ...] = tuple(range(1, 25))
 ORTH_SIZES: tuple[int, ...] = (8, 16, 32, 64)
 GD_KAPPAS: tuple[int, ...] = (1, 4, 16, 64, 256)
 
+_LN2 = 0.6931471805599453
+_INV_LN2 = 1.4426950408889634
+_PI = 3.141592653589793
+
+
+def exp_ieee(x: float) -> float:
+    """Pure IEEE-754 arithmetic exp(x) avoiding OS libm 1-ULP transcendental drift."""
+    if x < -700.0:
+        return 0.0
+    if x > 700.0:
+        return math.ldexp(1.0, 1023)
+    k = int(round(x * _INV_LN2))
+    r = x - k * _LN2
+    p = 1.0 + r / 11.0
+    for denom in (10.0, 9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0, 1.0):
+        p = 1.0 + r * p / denom
+    return math.ldexp(p, k)
+
+
+def cos_decay_ieee(frac: float) -> float:
+    """Pure IEEE-754 arithmetic 0.5 * (1 + cos(pi * frac)) for frac in [0, 1]."""
+    u = _PI * frac
+    if u <= 0.5 * _PI:
+        sign = 1.0
+        a = u
+    else:
+        sign = -1.0
+        a = _PI - u
+    a2 = a * a
+    # 9-term even Taylor polynomial on [0, pi/2], max error < 1e-16
+    term = 1.0
+    total = 1.0
+    for k in range(1, 10):
+        term = -term * a2 / ((2 * k - 1) * (2 * k))
+        total += term
+    return 0.5 * (1.0 + sign * total)
+
+
+def std_normal_ieee(rng: random.Random) -> float:
+    """Zero-mean unit-variance Irwin-Hall normal surrogate using only Mersenne Twister + IEEE-754 add."""
+    return (
+        rng.random() + rng.random() + rng.random() + rng.random()
+        + rng.random() + rng.random() + rng.random() + rng.random()
+        + rng.random() + rng.random() + rng.random() + rng.random()
+        - 6.0
+    )
+
 
 def binary_entropy(p: float) -> float:
     if p <= 0.0 or p >= 1.0:
@@ -41,9 +88,9 @@ def fano_info_bits(m: int, err: float) -> float:
 
 def sigmoid(x: float) -> float:
     if x >= 0.0:
-        z = math.exp(-x)
+        z = exp_ieee(-x)
         return 1.0 / (1.0 + z)
-    z = math.exp(x)
+    z = exp_ieee(x)
     return z / (1.0 + z)
 
 
@@ -65,7 +112,7 @@ def quantize_vec(v: Sequence[float], bits: int) -> list[float]:
 def random_orthogonal(n: int, rng: random.Random) -> list[list[float]]:
     cols: list[list[float]] = []
     for _ in range(n):
-        v = [rng.gauss(0.0, 1.0) for _ in range(n)]
+        v = [std_normal_ieee(rng) for _ in range(n)]
         for u in cols:
             dot = sum(a * b for a, b in zip(v, u))
             v = [a - dot * b for a, b in zip(v, u)]
@@ -134,7 +181,7 @@ def train_linear(
     inv_m = 1.0 / m
     t = 0
     for t in range(1, steps + 1):
-        lr_t = lr * 0.5 * (1.0 + math.cos(math.pi * min(t, steps) / steps)) if optimizer == "adam" else lr
+        lr_t = lr * cos_decay_ieee(min(t, steps) / steps) if optimizer == "adam" else lr
         g = [0.0] * d
         min_z = 1e9
         for i in range(m):
@@ -229,16 +276,17 @@ def train_swiglu_lora_adam(
     d = len(x_mat[0])
     rng = random.Random(seed)
     inv_sd = 1.0 / math.sqrt(d)
-    w_gate = [[rng.gauss(0.0, inv_sd) for _ in range(d)] for _ in range(d_mid)]
-    w_up = [[rng.gauss(0.0, inv_sd) for _ in range(d)] for _ in range(d_mid)]
-    w_read = [rng.gauss(0.0, 1.0 / math.sqrt(d_mid)) for _ in range(d_mid)]
+    inv_sm = 1.0 / math.sqrt(d_mid)
+    w_gate = [[std_normal_ieee(rng) * inv_sd for _ in range(d)] for _ in range(d_mid)]
+    w_up = [[std_normal_ieee(rng) * inv_sd for _ in range(d)] for _ in range(d_mid)]
+    w_read = [std_normal_ieee(rng) * inv_sm for _ in range(d_mid)]
 
     base_gate = [[sum(w_gate[h][j] * x_mat[i][j] for j in range(d)) for h in range(d_mid)] for i in range(m)]
     up_w = [[sum(w_up[h][j] * x_mat[i][j] for j in range(d)) * w_read[h] for h in range(d_mid)] for i in range(m)]
 
     # U zero-init, V rand/sqrt(d), matching src/adapter_bits.py:LoraHead
     u_mat = [[0.0] * rank for _ in range(d_mid)]
-    v_mat = [[rng.gauss(0.0, inv_sd) for _ in range(d)] for _ in range(rank)]
+    v_mat = [[std_normal_ieee(rng) * inv_sd for _ in range(d)] for _ in range(rank)]
     mu_mat = [[0.0] * rank for _ in range(d_mid)]
     vu_mat = [[0.0] * rank for _ in range(d_mid)]
     mv_mat = [[0.0] * d for _ in range(rank)]
@@ -265,7 +313,7 @@ def train_swiglu_lora_adam(
 
     t = 0
     for t in range(1, steps + 1):
-        lr_t = lr * 0.5 * (1.0 + math.cos(math.pi * min(t, steps) / steps))
+        lr_t = lr * cos_decay_ieee(min(t, steps) / steps)
         gu = [[0.0] * rank for _ in range(d_mid)]
         gv = [[0.0] * d for _ in range(rank)]
         min_z = 1e9
@@ -387,7 +435,7 @@ def train_swiglu_lora_adam(
     theta = u_flat + v_flat
     nu = len(u_flat)
     hrng = random.Random(seed + 77)
-    vec = [hrng.gauss(0.0, 1.0) for _ in range(len(theta))]
+    vec = [std_normal_ieee(hrng) for _ in range(len(theta))]
     nrm = math.sqrt(sum(a * a for a in vec))
     vec = [a / nrm for a in vec]
     h_eps = 1e-5
