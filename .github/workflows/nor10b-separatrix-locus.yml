@@ -1,0 +1,62 @@
+name: NOR-10B multi-basin separatrix locus stitching
+
+on:
+  pull_request:
+    paths:
+      - 'research/nor10b_separatrix_locus/**'
+      - '.github/workflows/nor10b-separatrix-locus.yml'
+  push:
+    paths:
+      - 'research/nor10b_separatrix_locus/**'
+      - '.github/workflows/nor10b-separatrix-locus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nor10b-separatrix-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CI temp directory
+        run: mkdir -p "$RUNNER_TEMP/nor10b-ci"
+      - name: Run Python 3.12 unittest suite
+        run: python -m unittest research.nor10b_separatrix_locus.test_nor10b -v
+      - name: Verify deterministic receipt regeneration and diff
+        run: |
+          python research/nor10b_separatrix_locus/separatrix_audit.py \
+            --check \
+            --out "$RUNNER_TEMP/nor10b-ci/receipt.json"
+          diff -u research/nor10b_separatrix_locus/receipt.json "$RUNNER_TEMP/nor10b-ci/receipt.json"
+      - name: Install exact Lean 4.34.1 compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --retry 3 -fsSL \
+            https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst \
+            -o "$RUNNER_TEMP/nor10b-ci/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/nor10b-ci/lean.tar.zst" -C "$RUNNER_TEMP/nor10b-ci"
+          echo "NOR10B_LEAN=$RUNNER_TEMP/nor10b-ci/lean-4.34.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Run Lean 4.34.1 formal core audit and receipt diff
+        run: python research/nor10b_separatrix_locus/formal_audit.py --lean "$NOR10B_LEAN" --check
+      - name: Verify manifest, POSIX paths, LF-only, and hygiene
+        run: python research/nor10b_separatrix_locus/manifest.py --check
+      - name: Upload NOR-10B verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nor10b-separatrix-locus-receipts
+          if-no-files-found: error
+          retention-days: 21
+          path: |
+            research/nor10b_separatrix_locus/receipt.json
+            research/nor10b_separatrix_locus/formal_receipt.json
+            research/nor10b_separatrix_locus/formal_axioms.txt
+            research/nor10b_separatrix_locus/manifest.json
