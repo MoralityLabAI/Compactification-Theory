@@ -213,6 +213,11 @@ def trace_orbit_with_snapshots(
     }
 
 
+def _visible_digest(case) -> str:
+    """Exact integer-tuple digest of the public visible rows (100% cross-OS invariant)."""
+    return sha256(json.dumps(case.visible, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def collect_heldout_cohorts(sys_data: dict) -> dict[str, list[dict]]:
     """Collect the three canonical held-out public-input cohorts on the frozen RRC-25 GRU:
       - nor08c_heldout_72: 72 cases from NOR-08C (6 test families x 12)
@@ -228,7 +233,14 @@ def collect_heldout_cohorts(sys_data: dict) -> dict[str, list[dict]]:
         assert parity < 1e-11
         hdr = nor08.compound25.possible_headers(case)[0]
         dig = nor11.public_digest(case, hdr)
-        nor08_items.append({"family": case.family, "digest": dig, "h0": list(h)})
+        nor08_items.append(
+            {
+                "family": case.family,
+                "digest": dig,
+                "visible_digest": _visible_digest(case),
+                "h0": list(h),
+            }
+        )
 
     # 2. NOR-11/12 original splits -> extract test_72 AND generate NOR-12B fresh_288
     original_splits = nor11.sample_cohorts(nor11.COUNTS)
@@ -236,7 +248,14 @@ def collect_heldout_cohorts(sys_data: dict) -> dict[str, list[dict]]:
     for case, hdr, dig in original_splits["test"]:
         h, parity = nor11.model_prefix_hidden(case, hdr, ck)
         assert parity < 1e-11
-        nor11_test_items.append({"family": case.family, "digest": dig, "h0": list(h)})
+        nor11_test_items.append(
+            {
+                "family": case.family,
+                "digest": dig,
+                "visible_digest": _visible_digest(case),
+                "h0": list(h),
+            }
+        )
 
     fresh_reps = nor12b.fresh_cohorts(
         original_splits, nor12b.REPETITIONS, nor12b.CASES_PER_FAMILY
@@ -247,7 +266,13 @@ def collect_heldout_cohorts(sys_data: dict) -> dict[str, list[dict]]:
             h, parity = nor11.model_prefix_hidden(case, hdr, ck)
             assert parity < 1e-11
             nor12b_items.append(
-                {"family": case.family, "digest": dig, "replicate": rep_idx, "h0": list(h)}
+                {
+                    "family": case.family,
+                    "digest": dig,
+                    "visible_digest": _visible_digest(case),
+                    "replicate": rep_idx,
+                    "h0": list(h),
+                }
             )
 
     return {
@@ -432,7 +457,9 @@ def audit_cohort(
             uniq_seen.add(r["digest"])
             unique_rows.append(r)
 
-    manifest_sha = sha256("\n".join(r["digest"] for r in enriched).encode("utf-8")).hexdigest()
+    visible_manifest_sha = sha256(
+        "\n".join(r["visible_digest"] for r in enriched).encode("utf-8")
+    ).hexdigest()
     b1_count = sum(1 for r in enriched if r["trace"]["basin"] == 1)
     b2_count = sum(1 for r in enriched if r["trace"]["basin"] == 2)
     assert b1_count + b2_count == len(enriched)
@@ -548,7 +575,7 @@ def audit_cohort(
 
     return {
         "cohort_name": cohort_name,
-        "feature_manifest_sha256": manifest_sha,
+        "visible_manifest_sha256": visible_manifest_sha,
         "total_cases": len(enriched),
         "unique_hidden_states": len(unique_rows),
         "unresolved_count": 0,
