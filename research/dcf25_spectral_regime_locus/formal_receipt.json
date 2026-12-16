@@ -1,0 +1,211 @@
+{
+  "schema": "dcf25.formal_audit.v1",
+  "status": "PASS",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "lean_version": "4.34.1",
+  "source_file": "research/dcf25_spectral_regime_locus/SpectralRegimeLocus.lean",
+  "source_sha256": "c49f68d905f6e6e286205332828076371d84f08241162cb90c60174242b090cc",
+  "axioms_file": "research/dcf25_spectral_regime_locus/formal_axioms.txt",
+  "axioms_sha256": "0ba967a62349d52d8a56ba190f7828f2c2556c2468b50d2f40b51d694cf604c4",
+  "total_theorem_count": 37,
+  "audited_theorem_count": 20,
+  "all_theorems": [
+    "finSum_zero",
+    "finSum_le_finSum",
+    "finSum_mul_left",
+    "finSum_mul_right",
+    "finSum_add",
+    "finProd_pos",
+    "dvd_finProd",
+    "le_finMax",
+    "exists_eq_finMax",
+    "nat_pow_linear_bound",
+    "exists_pow_gap",
+    "int_natAbs_sub_triangle",
+    "iterate_fixed",
+    "weighted_one_step_contraction",
+    "unweighted_one_step_contraction",
+    "weighted_iter_contraction",
+    "fixed_point_unique",
+    "a_posteriori_fixed_point_bound",
+    "finite_step_error_bound",
+    "damped_operator_contraction",
+    "regime_patch_join_locus",
+    "regime_patch_join_comm_safe",
+    "regime_patch_join_bound_comm",
+    "regime_patch_join_assoc_safe",
+    "regime_patch_atlas_sound",
+    "safe_router_zero_false_safe",
+    "frustrated_cycle_three_step",
+    "frustrated_cycle_six_step",
+    "iterate_add",
+    "frustrated_cycle_six_mul",
+    "frustrated_cycle_oscillates",
+    "frustrated_cycle_no_contraction_cert",
+    "ferromagnetic_loop_three_fixed_points",
+    "ferromagnetic_loop_no_contraction_cert",
+    "weighted_cert_strictly_stronger_than_unweighted",
+    "acyclic_nonbacktracking_admits_contraction_cert",
+    "spectral_patch_join_sound"
+  ],
+  "audited_theorems": [
+    {
+      "name": "DCF25.SpectralRegimeLocus.weighted_one_step_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.unweighted_one_step_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.weighted_iter_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.fixed_point_unique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.a_posteriori_fixed_point_bound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.finite_step_error_bound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.damped_operator_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.regime_patch_join_locus",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.regime_patch_join_comm_safe",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.regime_patch_join_bound_comm",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.regime_patch_join_assoc_safe",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.regime_patch_atlas_sound",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.safe_router_zero_false_safe",
+      "axioms": []
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.frustrated_cycle_oscillates",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.frustrated_cycle_no_contraction_cert",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.ferromagnetic_loop_three_fixed_points",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.ferromagnetic_loop_no_contraction_cert",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.weighted_cert_strictly_stronger_than_unweighted",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.acyclic_nonbacktracking_admits_contraction_cert",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF25.SpectralRegimeLocus.spectral_patch_join_sound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_token_hits": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "unsafe": 0,
+    "partial": 0,
+    "implemented_by": 0,
+    "extern": 0,
+    "mathlib_import": 0
+  },
+  "pure_init_no_mathlib": true
+}
