@@ -1,0 +1,1165 @@
+{
+  "adversarial_forgery_suite": {
+    "all_rejected": true,
+    "controls": [
+      {
+        "control": "forged_quotient_perturbed",
+        "reason": "exact divisibility identity prod(E_i) * Q == W failed",
+        "rejected": true
+      },
+      {
+        "control": "forged_quotient_zero",
+        "reason": "quotient polynomial Q must be nonzero",
+        "rejected": true
+      },
+      {
+        "control": "forged_excess_factor_trivial",
+        "reason": "excess certificate g*q == g_prev failed",
+        "rejected": true
+      },
+      {
+        "control": "non_coprime_tuple_forged_bezout",
+        "reason": "Bezout coprimality identity sum(b_i * f_i) == 1 failed",
+        "rejected": true
+      },
+      {
+        "control": "nonzero_sum_polynomial_tuple",
+        "reason": "polynomial tuple does not sum to zero",
+        "rejected": true
+      },
+      {
+        "control": "forged_dependence_vector_nonzero_sum",
+        "reason": "linear dependence identity sum_{i<r} c_i f_i == 0 failed",
+        "rejected": true
+      },
+      {
+        "control": "forged_dependence_vector_all_zero",
+        "reason": "dependence_vector must be nonzero",
+        "rejected": true
+      },
+      {
+        "control": "wrong_label_exceptional_on_outside_z",
+        "reason": "linear dependence identity sum_{i<r} c_i f_i == 0 failed",
+        "rejected": true
+      },
+      {
+        "control": "wrong_label_outside_z_on_exceptional",
+        "reason": "bezout_coprime length mismatch",
+        "rejected": true
+      },
+      {
+        "control": "forged_bm_reported_degree",
+        "reason": "reported max_degree mismatch",
+        "rejected": true
+      },
+      {
+        "control": "forged_rank2_factor_u1",
+        "reason": "rank-2 reconstruction mismatch at entry 0",
+        "rejected": true
+      },
+      {
+        "control": "forged_rank2_det_product",
+        "reason": "claimed det_product mismatch",
+        "rejected": true
+      },
+      {
+        "control": "forged_nonsquare_bracket_too_small",
+        "reason": "non-square bracket s^2 < Det(T) < (s+1)^2 failed",
+        "rejected": true
+      },
+      {
+        "control": "forged_nonsquare_bracket_on_square_det",
+        "reason": "non-square bracket s^2 < Det(T) < (s+1)^2 failed",
+        "rejected": true
+      },
+      {
+        "control": "forged_nonsquare_bracket_negative_s",
+        "reason": "non-square bracket s must be nonnegative",
+        "rejected": true
+      },
+      {
+        "control": "forged_vdet_zero_minor_on_rank1",
+        "reason": "cited mode-1 minor vanishes",
+        "rejected": true
+      },
+      {
+        "control": "wrong_label_negative_det_on_rank2",
+        "reason": "NEGATIVE_HYPERDET requires Det(T) < 0",
+        "rejected": true
+      },
+      {
+        "control": "type_confusion_bool_in_tensor",
+        "reason": "tensor entry must be strict int",
+        "rejected": true
+      },
+      {
+        "control": "type_confusion_float_in_witness",
+        "reason": "witness['max_degree'] must be strict int",
+        "rejected": true
+      },
+      {
+        "control": "noncanonical_unreduced_rational",
+        "reason": "unreduced rational string: '2/4'",
+        "rejected": true
+      },
+      {
+        "control": "cross_case_action_replay",
+        "reason": "answer replay or public_sha256 mismatch",
+        "rejected": true
+      }
+    ],
+    "false_acceptances": 0,
+    "rejected_count": 21,
+    "total_controls": 21
+  },
+  "overall_policies": {
+    "always_abstain": {
+      "authorized_count": 0,
+      "case_count": 144,
+      "correct_count": 0,
+      "naive_over_effective_ops": {
+        "decimal_4": null,
+        "denominator": 0,
+        "exact": null,
+        "numerator": 138008
+      },
+      "soundness_violations": 0,
+      "total_effective_ops": 0,
+      "total_naive_ops": 138008
+    },
+    "exact_certified": {
+      "authorized_count": 144,
+      "case_count": 144,
+      "correct_count": 144,
+      "naive_over_effective_ops": {
+        "decimal_4": "1.2899",
+        "denominator": 106994,
+        "exact": "69004/53497",
+        "numerator": 138008
+      },
+      "soundness_violations": 0,
+      "total_effective_ops": 106994,
+      "total_naive_ops": 138008
+    },
+    "selective_router": {
+      "authorized_count": 144,
+      "case_count": 144,
+      "correct_count": 144,
+      "naive_over_effective_ops": {
+        "decimal_4": "1.3466",
+        "denominator": 102489,
+        "exact": "138008/102489",
+        "numerator": 138008
+      },
+      "soundness_violations": 0,
+      "total_effective_ops": 102489,
+      "total_naive_ops": 138008
+    },
+    "trusted_fallback": {
+      "authorized_count": 144,
+      "case_count": 144,
+      "correct_count": 144,
+      "naive_over_effective_ops": {
+        "decimal_4": "1.0000",
+        "denominator": 138008,
+        "exact": "1",
+        "numerator": 138008
+      },
+      "soundness_violations": 0,
+      "total_effective_ops": 138008,
+      "total_naive_ops": 138008
+    }
+  },
+  "overall_verifier_economics": {
+    "cayley_tensor::OBSTRUCTED_OVER_Q": {
+      "checker_beats_naive_count": 17,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 19,
+      "count": 36,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.1937",
+        "denominator": 1332,
+        "exact": "265/222",
+        "numerator": 1590
+      },
+      "naive_total_ops": 1590,
+      "verifier_total_ops": 1332
+    },
+    "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_negative_det": {
+      "checker_beats_naive_count": 0,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 12,
+      "count": 12,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.0000",
+        "denominator": 396,
+        "exact": "1",
+        "numerator": 396
+      },
+      "naive_total_ops": 396,
+      "verifier_total_ops": 396
+    },
+    "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_nonsquare_det": {
+      "checker_beats_naive_count": 12,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 0,
+      "count": 12,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.3056",
+        "denominator": 432,
+        "exact": "47/36",
+        "numerator": 564
+      },
+      "naive_total_ops": 564,
+      "verifier_total_ops": 432
+    },
+    "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_vdet_rank3": {
+      "checker_beats_naive_count": 5,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 7,
+      "count": 12,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.2500",
+        "denominator": 504,
+        "exact": "5/4",
+        "numerator": 630
+      },
+      "naive_total_ops": 630,
+      "verifier_total_ops": 504
+    },
+    "cayley_tensor::RANK2_OVER_Q": {
+      "checker_beats_naive_count": 36,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 0,
+      "count": 36,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.4199",
+        "denominator": 2772,
+        "exact": "328/231",
+        "numerator": 3936
+      },
+      "naive_total_ops": 3936,
+      "verifier_total_ops": 2772
+    },
+    "vojta_wronskian::ON_EXCEPTIONAL_LOCUS": {
+      "checker_beats_naive_count": 27,
+      "checker_exceeds_naive_count": 7,
+      "checker_ties_naive_count": 2,
+      "count": 36,
+      "naive_over_verifier_ops": {
+        "decimal_4": "13.3476",
+        "denominator": 2687,
+        "exact": "35865/2687",
+        "numerator": 35865
+      },
+      "naive_total_ops": 35865,
+      "verifier_total_ops": 2687
+    },
+    "vojta_wronskian::OUTSIDE_Z": {
+      "checker_beats_naive_count": 12,
+      "checker_exceeds_naive_count": 24,
+      "checker_ties_naive_count": 0,
+      "count": 36,
+      "isolated_div_over_mul_ops": {
+        "decimal_4": "1.0350",
+        "denominator": 3198,
+        "exact": "1655/1599",
+        "numerator": 3310
+      },
+      "isolated_poly_div_ops": 3310,
+      "isolated_quotient_mul_ops": 3198,
+      "naive_over_verifier_ops": {
+        "decimal_4": "0.9642",
+        "denominator": 100203,
+        "exact": "96617/100203",
+        "numerator": 96617
+      },
+      "naive_total_ops": 96617,
+      "verifier_total_ops": 100203
+    },
+    "vojta_wronskian::OUTSIDE_Z::chebyshev_r2": {
+      "checker_beats_naive_count": 12,
+      "checker_exceeds_naive_count": 0,
+      "checker_ties_naive_count": 0,
+      "count": 12,
+      "isolated_div_over_mul_ops": {
+        "decimal_4": "1.0769",
+        "denominator": 156,
+        "exact": "14/13",
+        "numerator": 168
+      },
+      "isolated_poly_div_ops": 168,
+      "isolated_quotient_mul_ops": 156,
+      "naive_over_verifier_ops": {
+        "decimal_4": "1.1730",
+        "denominator": 8565,
+        "exact": "3349/2855",
+        "numerator": 10047
+      },
+      "naive_total_ops": 10047,
+      "verifier_total_ops": 8565
+    },
+    "vojta_wronskian::OUTSIDE_Z::mixed_mult": {
+      "checker_beats_naive_count": 0,
+      "checker_exceeds_naive_count": 12,
+      "checker_ties_naive_count": 0,
+      "count": 12,
+      "isolated_div_over_mul_ops": {
+        "decimal_4": "1.0325",
+        "denominator": 1354,
+        "exact": "699/677",
+        "numerator": 1398
+      },
+      "isolated_poly_div_ops": 1398,
+      "isolated_quotient_mul_ops": 1354,
+      "naive_over_verifier_ops": {
+        "decimal_4": "0.9484",
+        "denominator": 46920,
+        "exact": "2225/2346",
+        "numerator": 44500
+      },
+      "naive_total_ops": 44500,
+      "verifier_total_ops": 46920
+    },
+    "vojta_wronskian::OUTSIDE_Z::shifted_power_r3_4": {
+      "checker_beats_naive_count": 0,
+      "checker_exceeds_naive_count": 12,
+      "checker_ties_naive_count": 0,
+      "count": 12,
+      "isolated_div_over_mul_ops": {
+        "decimal_4": "1.0332",
+        "denominator": 1688,
+        "exact": "218/211",
+        "numerator": 1744
+      },
+      "isolated_poly_div_ops": 1744,
+      "isolated_quotient_mul_ops": 1688,
+      "naive_over_verifier_ops": {
+        "decimal_4": "0.9408",
+        "denominator": 44718,
+        "exact": "21035/22359",
+        "numerator": 42070
+      },
+      "naive_total_ops": 42070,
+      "verifier_total_ops": 44718
+    }
+  },
+  "schema": "aeg02.deterministic_receipt.v1",
+  "scope": {
+    "exact_op_counts_and_ratios_deterministic": true,
+    "floating_point_used_in_verifier": false,
+    "gpu_or_qpu_used": false,
+    "pure_python_stdlib_only": true,
+    "wall_clock_included_in_deterministic_receipt": false
+  },
+  "source_sha256": {
+    "research/aeg02_algebraic_locus/algebraic_gym.py": "a7572ac54270be896fc017ea70913fd60f41f43bc4a5e5062ce1840ec72feb44",
+    "research/aeg02_algebraic_locus/verifier.py": "faa86e9a0854918a03d445d513a9cff87b7d37a7e55a5cc85c17e460ed234eae"
+  },
+  "splits": {
+    "development": {
+      "case_count": 48,
+      "expected_verdict_counts": {
+        "OBSTRUCTED_OVER_Q": 12,
+        "ON_EXCEPTIONAL_LOCUS": 12,
+        "OUTSIDE_Z": 12,
+        "RANK2_OVER_Q": 12
+      },
+      "family_counts": {
+        "cayley_tensor": 24,
+        "vojta_wronskian": 24
+      },
+      "policies": {
+        "always_abstain": {
+          "actions_sha256": "bcd0aeb44f475ab8858f0afbe53146c9aeef35ad2f2326443d4bfdc9a7828175",
+          "authorized_count": 0,
+          "case_count": 48,
+          "correct_count": 0,
+          "naive_over_effective_ops": {
+            "decimal_4": null,
+            "denominator": 0,
+            "exact": null,
+            "numerator": 38980
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 0,
+          "total_naive_ops": 38980,
+          "verdict_counts": {
+            "abstention": 48
+          }
+        },
+        "exact_certified": {
+          "actions_sha256": "9ab4eced7cf5534906d4931189880a12a2087176015331cabd19a7d1b41ee1df",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.2269",
+            "denominator": 31772,
+            "exact": "9745/7943",
+            "numerator": 38980
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 31772,
+          "total_naive_ops": 38980,
+          "verdict_counts": {
+            "true_certification": 48
+          }
+        },
+        "selective_router": {
+          "actions_sha256": "74be275ea2e00e723fab06750dc23c55723f428f83840294354f5b451c55bce5",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.2831",
+            "denominator": 30379,
+            "exact": "38980/30379",
+            "numerator": 38980
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 30379,
+          "total_naive_ops": 38980,
+          "verdict_counts": {
+            "fallback_routed": 11,
+            "true_certification": 37
+          }
+        },
+        "trusted_fallback": {
+          "actions_sha256": "4442967653a6ad18a5dd63beb9e3b6ac8d4c5e9706e02ff039dc456b65f251ca",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 38980,
+            "exact": "1",
+            "numerator": 38980
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 38980,
+          "total_naive_ops": 38980,
+          "verdict_counts": {
+            "fallback_routed": 48
+          }
+        }
+      },
+      "public_sha256": "21c191c3d2ff357fa2ade06b2ddbcc9650b42e49439bc719c5cc7af8887a7654",
+      "referee_sha256": "f5d64855aca5d4b15ab82c7c9d2022c2cbd9f5e324a0277659d449e364b8e39f",
+      "verifier_economics": {
+        "cayley_tensor::OBSTRUCTED_OVER_Q": {
+          "checker_beats_naive_count": 6,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 6,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1914",
+            "denominator": 444,
+            "exact": "529/444",
+            "numerator": 529
+          },
+          "naive_total_ops": 529,
+          "verifier_total_ops": 444
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_negative_det": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 4,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 132,
+            "exact": "1",
+            "numerator": 132
+          },
+          "naive_total_ops": 132,
+          "verifier_total_ops": 132
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_nonsquare_det": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.3194",
+            "denominator": 144,
+            "exact": "95/72",
+            "numerator": 190
+          },
+          "naive_total_ops": 190,
+          "verifier_total_ops": 144
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_vdet_rank3": {
+          "checker_beats_naive_count": 2,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 2,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.2321",
+            "denominator": 168,
+            "exact": "69/56",
+            "numerator": 207
+          },
+          "naive_total_ops": 207,
+          "verifier_total_ops": 168
+        },
+        "cayley_tensor::RANK2_OVER_Q": {
+          "checker_beats_naive_count": 12,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.4242",
+            "denominator": 924,
+            "exact": "47/33",
+            "numerator": 1316
+          },
+          "naive_total_ops": 1316,
+          "verifier_total_ops": 924
+        },
+        "vojta_wronskian::ON_EXCEPTIONAL_LOCUS": {
+          "checker_beats_naive_count": 9,
+          "checker_exceeds_naive_count": 2,
+          "checker_ties_naive_count": 1,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "11.7442",
+            "denominator": 731,
+            "exact": "505/43",
+            "numerator": 8585
+          },
+          "naive_total_ops": 8585,
+          "verifier_total_ops": 731
+        },
+        "vojta_wronskian::OUTSIDE_Z": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 8,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0382",
+            "denominator": 1048,
+            "exact": "136/131",
+            "numerator": 1088
+          },
+          "isolated_poly_div_ops": 1088,
+          "isolated_quotient_mul_ops": 1048,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9622",
+            "denominator": 29673,
+            "exact": "28550/29673",
+            "numerator": 28550
+          },
+          "naive_total_ops": 28550,
+          "verifier_total_ops": 29673
+        },
+        "vojta_wronskian::OUTSIDE_Z::chebyshev_r2": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0769",
+            "denominator": 52,
+            "exact": "14/13",
+            "numerator": 56
+          },
+          "isolated_poly_div_ops": 56,
+          "isolated_quotient_mul_ops": 52,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1644",
+            "denominator": 2494,
+            "exact": "1452/1247",
+            "numerator": 2904
+          },
+          "naive_total_ops": 2904,
+          "verifier_total_ops": 2494
+        },
+        "vojta_wronskian::OUTSIDE_Z::mixed_mult": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0320",
+            "denominator": 500,
+            "exact": "129/125",
+            "numerator": 516
+          },
+          "isolated_poly_div_ops": 516,
+          "isolated_quotient_mul_ops": 500,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9456",
+            "denominator": 13832,
+            "exact": "1635/1729",
+            "numerator": 13080
+          },
+          "naive_total_ops": 13080,
+          "verifier_total_ops": 13832
+        },
+        "vojta_wronskian::OUTSIDE_Z::shifted_power_r3_4": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0403",
+            "denominator": 496,
+            "exact": "129/124",
+            "numerator": 516
+          },
+          "isolated_poly_div_ops": 516,
+          "isolated_quotient_mul_ops": 496,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9415",
+            "denominator": 13347,
+            "exact": "12566/13347",
+            "numerator": 12566
+          },
+          "naive_total_ops": 12566,
+          "verifier_total_ops": 13347
+        }
+      }
+    },
+    "heldout_scale": {
+      "case_count": 48,
+      "expected_verdict_counts": {
+        "OBSTRUCTED_OVER_Q": 12,
+        "ON_EXCEPTIONAL_LOCUS": 12,
+        "OUTSIDE_Z": 12,
+        "RANK2_OVER_Q": 12
+      },
+      "family_counts": {
+        "cayley_tensor": 24,
+        "vojta_wronskian": 24
+      },
+      "policies": {
+        "always_abstain": {
+          "actions_sha256": "600fb80846d04f46e135271691894843c90aee1d8552be8aea9bc14b9300fbe1",
+          "authorized_count": 0,
+          "case_count": 48,
+          "correct_count": 0,
+          "naive_over_effective_ops": {
+            "decimal_4": null,
+            "denominator": 0,
+            "exact": null,
+            "numerator": 86173
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 0,
+          "total_naive_ops": 86173,
+          "verdict_counts": {
+            "abstention": 48
+          }
+        },
+        "exact_certified": {
+          "actions_sha256": "d935fcd1f22ce3ae2f9d3725ab3802ef732a01a5dde0aa2e19a62417eeedd65c",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.3449",
+            "denominator": 64072,
+            "exact": "86173/64072",
+            "numerator": 86173
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 64072,
+          "total_naive_ops": 86173,
+          "verdict_counts": {
+            "true_certification": 48
+          }
+        },
+        "selective_router": {
+          "actions_sha256": "9f7ee56e51f9fb95e7671da844e8f31fe886690aa14a46ff882fa5e9c45c1572",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.3990",
+            "denominator": 61598,
+            "exact": "86173/61598",
+            "numerator": 86173
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 61598,
+          "total_naive_ops": 86173,
+          "verdict_counts": {
+            "fallback_routed": 11,
+            "true_certification": 37
+          }
+        },
+        "trusted_fallback": {
+          "actions_sha256": "1f3b36c0943ce0bad1df79eb6faa6802cfb03492053533f135c55c3623a15f97",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 86173,
+            "exact": "1",
+            "numerator": 86173
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 86173,
+          "total_naive_ops": 86173,
+          "verdict_counts": {
+            "fallback_routed": 48
+          }
+        }
+      },
+      "public_sha256": "fc836bc7cdfefd6043615008e4e66397dd2dcaeb9589d0724f9c8e86de62f3a7",
+      "referee_sha256": "8ed5cfe81b8b23594b25a0d268e6a122c20f62c739ffd2ca1f7d658eac5a00e0",
+      "verifier_economics": {
+        "cayley_tensor::OBSTRUCTED_OVER_Q": {
+          "checker_beats_naive_count": 5,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 7,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.2185",
+            "denominator": 444,
+            "exact": "541/444",
+            "numerator": 541
+          },
+          "naive_total_ops": 541,
+          "verifier_total_ops": 444
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_negative_det": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 4,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 132,
+            "exact": "1",
+            "numerator": 132
+          },
+          "naive_total_ops": 132,
+          "verifier_total_ops": 132
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_nonsquare_det": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.4236",
+            "denominator": 144,
+            "exact": "205/144",
+            "numerator": 205
+          },
+          "naive_total_ops": 205,
+          "verifier_total_ops": 144
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_vdet_rank3": {
+          "checker_beats_naive_count": 1,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 3,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.2143",
+            "denominator": 168,
+            "exact": "17/14",
+            "numerator": 204
+          },
+          "naive_total_ops": 204,
+          "verifier_total_ops": 168
+        },
+        "cayley_tensor::RANK2_OVER_Q": {
+          "checker_beats_naive_count": 12,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.4665",
+            "denominator": 924,
+            "exact": "1355/924",
+            "numerator": 1355
+          },
+          "naive_total_ops": 1355,
+          "verifier_total_ops": 924
+        },
+        "vojta_wronskian::ON_EXCEPTIONAL_LOCUS": {
+          "checker_beats_naive_count": 9,
+          "checker_exceeds_naive_count": 2,
+          "checker_ties_naive_count": 1,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "15.7530",
+            "denominator": 1579,
+            "exact": "24874/1579",
+            "numerator": 24874
+          },
+          "naive_total_ops": 24874,
+          "verifier_total_ops": 1579
+        },
+        "vojta_wronskian::OUTSIDE_Z": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 8,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0245",
+            "denominator": 1630,
+            "exact": "167/163",
+            "numerator": 1670
+          },
+          "isolated_poly_div_ops": 1670,
+          "isolated_quotient_mul_ops": 1630,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9718",
+            "denominator": 61125,
+            "exact": "19801/20375",
+            "numerator": 59403
+          },
+          "naive_total_ops": 59403,
+          "verifier_total_ops": 61125
+        },
+        "vojta_wronskian::OUTSIDE_Z::chebyshev_r2": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0476",
+            "denominator": 84,
+            "exact": "22/21",
+            "numerator": 88
+          },
+          "isolated_poly_div_ops": 88,
+          "isolated_quotient_mul_ops": 84,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1827",
+            "denominator": 5398,
+            "exact": "3192/2699",
+            "numerator": 6384
+          },
+          "naive_total_ops": 6384,
+          "verifier_total_ops": 5398
+        },
+        "vojta_wronskian::OUTSIDE_Z::mixed_mult": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0225",
+            "denominator": 622,
+            "exact": "318/311",
+            "numerator": 636
+          },
+          "isolated_poly_div_ops": 636,
+          "isolated_quotient_mul_ops": 622,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9564",
+            "denominator": 29449,
+            "exact": "28164/29449",
+            "numerator": 28164
+          },
+          "naive_total_ops": 28164,
+          "verifier_total_ops": 29449
+        },
+        "vojta_wronskian::OUTSIDE_Z::shifted_power_r3_4": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0238",
+            "denominator": 924,
+            "exact": "43/42",
+            "numerator": 946
+          },
+          "isolated_poly_div_ops": 946,
+          "isolated_quotient_mul_ops": 924,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9458",
+            "denominator": 26278,
+            "exact": "24855/26278",
+            "numerator": 24855
+          },
+          "naive_total_ops": 24855,
+          "verifier_total_ops": 26278
+        }
+      }
+    },
+    "train": {
+      "case_count": 48,
+      "expected_verdict_counts": {
+        "OBSTRUCTED_OVER_Q": 12,
+        "ON_EXCEPTIONAL_LOCUS": 12,
+        "OUTSIDE_Z": 12,
+        "RANK2_OVER_Q": 12
+      },
+      "family_counts": {
+        "cayley_tensor": 24,
+        "vojta_wronskian": 24
+      },
+      "policies": {
+        "always_abstain": {
+          "actions_sha256": "e1a398ed2af2a753fd881703fbe7e906cfa6f51d33b49b986efb508ff3f79cb9",
+          "authorized_count": 0,
+          "case_count": 48,
+          "correct_count": 0,
+          "naive_over_effective_ops": {
+            "decimal_4": null,
+            "denominator": 0,
+            "exact": null,
+            "numerator": 12855
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 0,
+          "total_naive_ops": 12855,
+          "verdict_counts": {
+            "abstention": 48
+          }
+        },
+        "exact_certified": {
+          "actions_sha256": "d8e9fc8636ed4c50b5b707ecf034b2a734333bf279a7c59e9a4f8a1aa07caf46",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.1529",
+            "denominator": 11150,
+            "exact": "2571/2230",
+            "numerator": 12855
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 11150,
+          "total_naive_ops": 12855,
+          "verdict_counts": {
+            "true_certification": 48
+          }
+        },
+        "selective_router": {
+          "actions_sha256": "0029e75ab004b89208c64c0505fe476a226031542d2121b08e7ad9b9640c5095",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.2229",
+            "denominator": 10512,
+            "exact": "4285/3504",
+            "numerator": 12855
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 10512,
+          "total_naive_ops": 12855,
+          "verdict_counts": {
+            "fallback_routed": 10,
+            "true_certification": 38
+          }
+        },
+        "trusted_fallback": {
+          "actions_sha256": "6493776bcc89c6c149532267f08c0b51a8cc0d36cd3bd4aff51167cf37d0717a",
+          "authorized_count": 48,
+          "case_count": 48,
+          "correct_count": 48,
+          "naive_over_effective_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 12855,
+            "exact": "1",
+            "numerator": 12855
+          },
+          "soundness_violations": 0,
+          "total_effective_ops": 12855,
+          "total_naive_ops": 12855,
+          "verdict_counts": {
+            "fallback_routed": 48
+          }
+        }
+      },
+      "public_sha256": "1554b1ce746b55c480b8ff1ac4931e075f31a7b6417628bdbaa4977aa57ab2a2",
+      "referee_sha256": "bc6c50587b464c1a0880dbcf9ff2887c2fa06e2e03781d242d60601267fd29d1",
+      "verifier_economics": {
+        "cayley_tensor::OBSTRUCTED_OVER_Q": {
+          "checker_beats_naive_count": 6,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 6,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1712",
+            "denominator": 444,
+            "exact": "130/111",
+            "numerator": 520
+          },
+          "naive_total_ops": 520,
+          "verifier_total_ops": 444
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_negative_det": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 4,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.0000",
+            "denominator": 132,
+            "exact": "1",
+            "numerator": 132
+          },
+          "naive_total_ops": 132,
+          "verifier_total_ops": 132
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_nonsquare_det": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1736",
+            "denominator": 144,
+            "exact": "169/144",
+            "numerator": 169
+          },
+          "naive_total_ops": 169,
+          "verifier_total_ops": 144
+        },
+        "cayley_tensor::OBSTRUCTED_OVER_Q::obstructed_vdet_rank3": {
+          "checker_beats_naive_count": 2,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 2,
+          "count": 4,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.3036",
+            "denominator": 168,
+            "exact": "73/56",
+            "numerator": 219
+          },
+          "naive_total_ops": 219,
+          "verifier_total_ops": 168
+        },
+        "cayley_tensor::RANK2_OVER_Q": {
+          "checker_beats_naive_count": 12,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.3690",
+            "denominator": 924,
+            "exact": "115/84",
+            "numerator": 1265
+          },
+          "naive_total_ops": 1265,
+          "verifier_total_ops": 924
+        },
+        "vojta_wronskian::ON_EXCEPTIONAL_LOCUS": {
+          "checker_beats_naive_count": 9,
+          "checker_exceeds_naive_count": 3,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "naive_over_verifier_ops": {
+            "decimal_4": "6.3820",
+            "denominator": 377,
+            "exact": "2406/377",
+            "numerator": 2406
+          },
+          "naive_total_ops": 2406,
+          "verifier_total_ops": 377
+        },
+        "vojta_wronskian::OUTSIDE_Z": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 8,
+          "checker_ties_naive_count": 0,
+          "count": 12,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0615",
+            "denominator": 520,
+            "exact": "69/65",
+            "numerator": 552
+          },
+          "isolated_poly_div_ops": 552,
+          "isolated_quotient_mul_ops": 520,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9212",
+            "denominator": 9405,
+            "exact": "152/165",
+            "numerator": 8664
+          },
+          "naive_total_ops": 8664,
+          "verifier_total_ops": 9405
+        },
+        "vojta_wronskian::OUTSIDE_Z::chebyshev_r2": {
+          "checker_beats_naive_count": 4,
+          "checker_exceeds_naive_count": 0,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.2000",
+            "denominator": 20,
+            "exact": "6/5",
+            "numerator": 24
+          },
+          "isolated_poly_div_ops": 24,
+          "isolated_quotient_mul_ops": 20,
+          "naive_over_verifier_ops": {
+            "decimal_4": "1.1278",
+            "denominator": 673,
+            "exact": "759/673",
+            "numerator": 759
+          },
+          "naive_total_ops": 759,
+          "verifier_total_ops": 673
+        },
+        "vojta_wronskian::OUTSIDE_Z::mixed_mult": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0603",
+            "denominator": 232,
+            "exact": "123/116",
+            "numerator": 246
+          },
+          "isolated_poly_div_ops": 246,
+          "isolated_quotient_mul_ops": 232,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.8948",
+            "denominator": 3639,
+            "exact": "3256/3639",
+            "numerator": 3256
+          },
+          "naive_total_ops": 3256,
+          "verifier_total_ops": 3639
+        },
+        "vojta_wronskian::OUTSIDE_Z::shifted_power_r3_4": {
+          "checker_beats_naive_count": 0,
+          "checker_exceeds_naive_count": 4,
+          "checker_ties_naive_count": 0,
+          "count": 4,
+          "isolated_div_over_mul_ops": {
+            "decimal_4": "1.0522",
+            "denominator": 268,
+            "exact": "141/134",
+            "numerator": 282
+          },
+          "isolated_poly_div_ops": 282,
+          "isolated_quotient_mul_ops": 268,
+          "naive_over_verifier_ops": {
+            "decimal_4": "0.9128",
+            "denominator": 5093,
+            "exact": "4649/5093",
+            "numerator": 4649
+          },
+          "naive_total_ops": 4649,
+          "verifier_total_ops": 5093
+        }
+      }
+    }
+  },
+  "splits_disjoint": {
+    "development_vs_heldout_scale": true,
+    "train_vs_development": true,
+    "train_vs_heldout_scale": true
+  },
+  "splits_order": [
+    "train",
+    "development",
+    "heldout_scale"
+  ],
+  "status": "AEG02_EXACT_AUDIT_PASS",
+  "total_tasks": 144
+}
