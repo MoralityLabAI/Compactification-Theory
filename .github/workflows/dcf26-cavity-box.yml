@@ -1,0 +1,58 @@
+name: DCF-26 evidence-conditioned cavity-box spectral certificates
+
+on:
+  push:
+    branches:
+      - research/dcf26-cavity-box-spectral-cert
+    paths:
+      - 'research/dcf26_cavity_box_spectral/**'
+      - '.github/workflows/dcf26-cavity-box.yml'
+  pull_request:
+    paths:
+      - 'research/dcf26_cavity_box_spectral/**'
+      - '.github/workflows/dcf26-cavity-box.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-cavity-box-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+      - name: Byte-compile DCF-26 Python modules
+        run: python -m compileall -q research/dcf26_cavity_box_spectral
+      - name: Run DCF-26 unit, soundness, and adversarial tests
+        run: python -m unittest discover -s research/dcf26_cavity_box_spectral -p "test_*.py" -v
+      - name: Verify deterministic cavity-box receipt byte-for-byte
+        run: python research/dcf26_cavity_box_spectral/audit.py --check
+      - name: Verify deterministic POSIX/LF artifact manifest
+        run: python research/dcf26_cavity_box_spectral/manifest.py --check
+
+  lean-kernel-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.34.1 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean 4.34.1 proofs, axiom audit, and formal receipt
+        run: python research/dcf26_cavity_box_spectral/formal_audit.py --check

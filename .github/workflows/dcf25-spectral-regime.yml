@@ -1,0 +1,58 @@
+name: DCF-25 spectral-regime exceptional locus audit
+
+on:
+  push:
+    branches:
+      - research/dcf25-spectral-regime-locus
+    paths:
+      - 'research/dcf25_spectral_regime_locus/**'
+      - '.github/workflows/dcf25-spectral-regime.yml'
+  pull_request:
+    paths:
+      - 'research/dcf25_spectral_regime_locus/**'
+      - '.github/workflows/dcf25-spectral-regime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-regime-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+      - name: Byte-compile DCF-25 Python modules
+        run: python -m compileall -q research/dcf25_spectral_regime_locus
+      - name: Run DCF-25 unit and adversarial control tests
+        run: python -m unittest discover -s research/dcf25_spectral_regime_locus -p "test_*.py" -v
+      - name: Verify deterministic regime receipt byte-for-byte
+        run: python research/dcf25_spectral_regime_locus/regime_audit.py --check
+      - name: Verify deterministic POSIX/LF artifact manifest
+        run: python research/dcf25_spectral_regime_locus/manifest.py --check
+
+  lean-kernel-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.34.1 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean 4.34.1 proofs, axiom audit, and formal receipt
+        run: python research/dcf25_spectral_regime_locus/formal_audit.py --check
