@@ -54,3 +54,31 @@ For a proof representation P and checker K define C(P,K)=(source bytes, export b
 5. Primary prospective endpoint: fraction of fresh equivalent tasks accepted under the same hard memory/time cap; secondary: paired log peak RSS/time among jointly accepted roots, total cost including failed candidates and verifier calls. Seed-group by dependency neighborhood, not random proof tokens. No claim of universal savings or new mathematics. A positive result must transfer across held-out families and report a second checker separately.
 
 Related work: MathCan RH proof distillation and DataGoblin RLT external Lean/MCP verifier interfaces. Keep the already public RH editions in reference/evaluation-only custody; use independently created and frozen training roots for generalization.
+
+## RH-COMP-02 / GRH-C (2026-11-28)
+
+[Exact scheduling and observation-complete proof interfaces](GRH_C_INTERFACES.md) extends the existing RH-COMP-01 study using the same pinned upstream. On the compact 11-module induced sample, exact subset DP lowers the live source-byte proxy from 39,679 to its certified optimum 32,240. The separate finite linear continuation campaign matches explicit-state partition refinement on 288 systems, with delayed-observability controls and exact future-word certificates. See [graph receipt](grhc_interface_receipt.json) and [continuation receipt](grhc_continuation_receipt.json). These results are model-specific; compiled dependencies and native verifier measurements remain pending.
+
+## RH-COMP-03 / dual cancellation (2026-11-28)
+
+[Source role map, sharp scalar bounds and native gate](GRH_C_DUAL_CANCELLATION.md) identifies the different readable/compact cancellation arguments. The exact campaign checked 524,880 scalar cases and 154,880 sharpness witnesses across the compact and joint constructions. The capped compiled-expression probe is staged; native execution needs a prebuilt pinned Lean checkout. [Receipt](grhc_cancellation_receipt.json).
+
+## RH-COMP-04 / export-stream dependencies (2026-11-28)
+
+[Disk-backed export indexing and exact scheduling](GRH_C_EXPORT_INDEX.md) parses Lean's published Nat.add_succ example (434 expressions, 32 declarations); 96 independent expression walks agree and the synthetic disk-backed fixture passed hosted CI. The condensed 19-component graph has a certified proxy optimum of 301 versus 492 lexical. Full pinned GRH root-probe CI is staged separately; no GRH compiled reference results are claimed yet. [Fixture receipt](grhc_export_fixture_receipt.json), [schedule receipt](grhc_export_schedule_receipt.json).
+
+## RH-COMP-05 / actual compiled roots (2026-11-29)
+
+[Compiled root comparison](GRH_C_COMPILED_ROOTS.md) records both successful hash-pinned export jobs. The main inequality body shrinks from 25,821 to 11,747 reachable expression nodes; selected upstream work and boundaries grow. All eleven requested roots resolve. [Receipt](grhc_root_comparison_receipt.json), [hosted run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46160776232). Targeted second-hop probes are staged; kernel replay and actual verification resource savings remain open.
+
+## RH-COMP-06 / bounded interface retention (2026-11-29)
+
+[Expanded compiled graphs and fixed-order exact retention](GRH_C_BOUNDED_RETENTION.md) analyzes both successful second-hop artifacts. All 33 roots resolve. Exact scheduling peaks at 520 readable and 1,134 compact unit handles. The readable graph reaches its local lower bound of 458 with 106 reloads at the chosen order; the retention algorithm agrees with 2,048 exhaustive interval oracles. [Summary](grhc_expanded_summary.json), [hosted export run](https://github.com/MoralityLabAI/Compactification-Theory/actions/runs/46168881266). These are abstract handle costs, not actual verifier memory. Native refactoring targets are Data.seesaw and Data.exists_indexDvd_Bmu_divisible.
+
+## RH-COMP-07 / uniform witnesses and native factoring (2026-11-29)
+
+[Quantifier-safe auxiliary theorem campaign](GRH_C_NATIVE_FACTORING.md) prepares three independently pinned source variants for Data.seesaw and Data.exists_indexDvd_Bmu_divisible, with a hosted native Lean-only factoring benchmark and kernel replay gate. A separate exact linear uniform-subspace campaign passed 672 systems: 353 required common codimension exceeding every local codimension. [Finite receipt](grhc_uniform_subspace_receipt.json). Actual GRH recompilation and verifier resource comparison remain pending.
+
+## ProofCompactBench Fable 5.2 distillation synthesis (2026-11-29)
+
+[Fable 5.2 research synthesis](FABLE_DISTILLATION_SYNTHESIS.md) links the capped 24-task (+6 sanitized-feedback repair) `claude-fable-5-2` pilot in `EvalMath` PR #113 (`24/24` exact optimal certificates, `22/24` post-repair trace acceptance, `$3.51` total spend) to `RH-COMP-01`..`07`, documenting the single-use factoring closure penalty, sink-convention invariance, primal-dual retention bounds, linear pullback-functor duality, and four `MathCan` Lean 4 formalization targets. No raw API prose is committed.
