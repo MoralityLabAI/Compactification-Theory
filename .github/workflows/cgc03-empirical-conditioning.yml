@@ -1,0 +1,35 @@
+name: CGC-03 empirical precision-conditioning and tensor-locus audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "research/cgc03_empirical_conditioning/**"
+      - ".github/workflows/cgc03-empirical-conditioning.yml"
+  pull_request:
+    paths:
+      - "research/cgc03_empirical_conditioning/**"
+      - ".github/workflows/cgc03-empirical-conditioning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  empirical-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax with warnings as errors
+        run: python3 -W error -m compileall -q research/cgc03_empirical_conditioning
+      - name: Run CGC-03 empirical unit tests (Experiments A, B, and C receipt verification)
+        run: python3 -W error -m unittest discover -s research/cgc03_empirical_conditioning -p 'test_*.py' -v
+      - name: Reproduce deterministic receipt and diff against committed receipt
+        run: |
+          python3 -W error research/cgc03_empirical_conditioning/audit.py > /tmp/cgc03-receipt.json
+          diff -u research/cgc03_empirical_conditioning/receipt.json /tmp/cgc03-receipt.json
+      - name: Verify SHA-256 bundle manifest and LF line endings
+        run: python3 research/cgc03_empirical_conditioning/manifest.py
