@@ -1,0 +1,178 @@
+{
+  "schema": "dcf26.formal_audit.v1",
+  "status": "PASS",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "lean_version": "4.34.1",
+  "source_file": "research/dcf26_cavity_box_spectral/CavityBoxCert.lean",
+  "source_sha256": "2676e349e2550811e7f129bb8d75acf454f50383480d6c695d4b617858a1bcd9",
+  "axioms_file": "research/dcf26_cavity_box_spectral/formal_axioms.txt",
+  "axioms_sha256": "2252ae2f6202dc2aa2b1f480989a6cd9902e15c0fa166d7c02632b1c7546e40e",
+  "total_theorem_count": 33,
+  "audited_theorem_count": 16,
+  "all_theorems": [
+    "finSum_zero",
+    "finSum_le_finSum",
+    "finSum_mul_left",
+    "finProd_pos",
+    "dvd_finProd",
+    "le_finMax",
+    "exists_eq_finMax",
+    "nat_pow_linear_bound",
+    "exists_pow_gap",
+    "int_natAbs_sub_triangle",
+    "iterate_fixed",
+    "boxSubset_mem",
+    "box_orbit_invariance",
+    "global_range_iter_encloses_all_fixed_points",
+    "boxInter_subset_left",
+    "boxInter_subset_right",
+    "inBox_inter",
+    "box_weighted_one_step_contraction",
+    "box_weighted_iter_contraction",
+    "box_fixed_point_unique",
+    "global_fixed_point_unique_via_cavity_box",
+    "box_a_posteriori_fixed_point_bound",
+    "box_finite_step_error_bound",
+    "box_damped_operator_invariance_and_contraction",
+    "monotone_refinement_safe_set_inclusion",
+    "finSum_two",
+    "cavity_box_strictly_stronger_than_global",
+    "T_escape_iter_ge10",
+    "non_invariant_box_breaks_orbit_and_contraction",
+    "local_invariant_box_without_global_enclosure_nonunique",
+    "exact_enclosure_decision_invariance",
+    "bethe_unique_fp_threshold_flip_witness",
+    "cavity_box_patch_join_zero_false_safe"
+  ],
+  "audited_theorems": [
+    {
+      "name": "DCF26.CavityBoxCert.box_orbit_invariance",
+      "axioms": []
+    },
+    {
+      "name": "DCF26.CavityBoxCert.global_range_iter_encloses_all_fixed_points",
+      "axioms": []
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_weighted_one_step_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_weighted_iter_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_fixed_point_unique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.global_fixed_point_unique_via_cavity_box",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_a_posteriori_fixed_point_bound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_finite_step_error_bound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.box_damped_operator_invariance_and_contraction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.monotone_refinement_safe_set_inclusion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.cavity_box_strictly_stronger_than_global",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.non_invariant_box_breaks_orbit_and_contraction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.local_invariant_box_without_global_enclosure_nonunique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.exact_enclosure_decision_invariance",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "DCF26.CavityBoxCert.bethe_unique_fp_threshold_flip_witness",
+      "axioms": []
+    },
+    {
+      "name": "DCF26.CavityBoxCert.cavity_box_patch_join_zero_false_safe",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_token_hits": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "unsafe": 0,
+    "partial": 0,
+    "implemented_by": 0,
+    "extern": 0,
+    "mathlib_import": 0
+  },
+  "pure_init_no_mathlib": true
+}
