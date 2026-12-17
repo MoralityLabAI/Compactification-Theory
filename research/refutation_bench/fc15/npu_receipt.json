@@ -1,0 +1,5685 @@
+{
+  "status": "FC15_NPU_RUN_COMPLETE",
+  "hardware": {
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (Strix Point, aie2p, 8 columns / 32 cores)",
+    "discrete_gpu_vram_mib": 0,
+    "runtime": "FastFlowLM (flm serve, AMD XDNA2 NPU2 native runtime)",
+    "model_id": "qwen2.5-it:3b",
+    "mode": "turbo",
+    "loops": null,
+    "temperature": "0.0",
+    "max_tokens": 96,
+    "npu_dispatches_delta": {},
+    "wall_time_ms": 1358296
+  },
+  "slice": {
+    "selector": "select_stratified_slice",
+    "per_split": 12,
+    "total_tasks": 36,
+    "splits": [
+      "dev",
+      "ood_higher_rank",
+      "ood_higher_degree"
+    ],
+    "task_ids": [
+      "fc14-dev-vpos-02",
+      "fc14-dev-vpos-06",
+      "fc14-dev-vpos-10",
+      "fc14-dev-vneg-02",
+      "fc14-dev-vneg-06",
+      "fc14-dev-vneg-10",
+      "fc14-dev-tpos-loc-01",
+      "fc14-dev-tpos-rk2-01",
+      "fc14-dev-tneg-03",
+      "fc14-dev-cpos-wr2-00",
+      "fc14-dev-cneg-01",
+      "fc14-dev-cneg-04",
+      "fc14-oodrank-vpos-01",
+      "fc14-oodrank-vpos-04",
+      "fc14-oodrank-vpos-07",
+      "fc14-oodrank-vneg-01",
+      "fc14-oodrank-vneg-04",
+      "fc14-oodrank-vneg-07",
+      "fc14-oodrank-tpos-loc-02",
+      "fc14-oodrank-tneg-01",
+      "fc14-oodrank-tneg-03",
+      "fc14-oodrank-cpos-loc-01",
+      "fc14-oodrank-cpos-wr2-01",
+      "fc14-oodrank-cneg-02",
+      "fc14-ooddeg-vpos-01",
+      "fc14-ooddeg-vpos-04",
+      "fc14-ooddeg-vpos-07",
+      "fc14-ooddeg-vneg-01",
+      "fc14-ooddeg-vneg-04",
+      "fc14-ooddeg-vneg-07",
+      "fc14-ooddeg-tpos-loc-01",
+      "fc14-ooddeg-tpos-rk2-01",
+      "fc14-ooddeg-tneg-02",
+      "fc14-ooddeg-cpos-loc-02",
+      "fc14-ooddeg-cneg-01",
+      "fc14-ooddeg-cneg-03"
+    ]
+  },
+  "soundness_false_certificates": 0,
+  "summary": {
+    "total_tasks": 36,
+    "budget": 8,
+    "solved_at_budget": 16,
+    "positive_certificates_verified": 10,
+    "negative_certificates_verified": 6,
+    "total_llm_turns": 226,
+    "mean_turns_x100": 628,
+    "invalid_action_turns": 11,
+    "invalid_action_rate_bp": 487,
+    "invalid_action_rate": "4.87%",
+    "parse_failure_turns": 8,
+    "parse_failure_rate_bp": 354,
+    "parse_failure_rate": "3.54%",
+    "total_prompt_tokens": 243422,
+    "total_completion_tokens": 10317,
+    "total_latency_ms": 1357564,
+    "mean_turn_latency_ms": 6006,
+    "completion_tps_x100": 760,
+    "total_tokens_per_sec_x100": 18691,
+    "solve_curve": {
+      "1": {
+        "solved_num": 0,
+        "solved_den": 36,
+        "solve_rate_bp": 0,
+        "solve_rate": "0.00%",
+        "by_split": {
+          "dev": {
+            "solved_num": 0,
+            "solved_den": 12,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 0,
+            "solved_den": 12,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 0,
+            "solved_den": 12,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 0,
+            "solved_den": 18,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "tensor_222": {
+            "solved_num": 0,
+            "solved_den": 9,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 0,
+            "solved_den": 9,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          }
+        }
+      },
+      "2": {
+        "solved_num": 3,
+        "solved_den": 36,
+        "solve_rate_bp": 833,
+        "solve_rate": "8.33%",
+        "by_split": {
+          "dev": {
+            "solved_num": 0,
+            "solved_den": 12,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 2,
+            "solved_den": 12,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 1,
+            "solved_den": 12,
+            "solve_rate_bp": 833,
+            "solve_rate": "8.33%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 0,
+            "solved_den": 18,
+            "solve_rate_bp": 0,
+            "solve_rate": "0.00%"
+          },
+          "tensor_222": {
+            "solved_num": 2,
+            "solved_den": 9,
+            "solve_rate_bp": 2222,
+            "solve_rate": "22.22%"
+          },
+          "binary_cubic": {
+            "solved_num": 1,
+            "solved_den": 9,
+            "solve_rate_bp": 1111,
+            "solve_rate": "11.11%"
+          }
+        }
+      },
+      "4": {
+        "solved_num": 11,
+        "solved_den": 36,
+        "solve_rate_bp": 3056,
+        "solve_rate": "30.56%",
+        "by_split": {
+          "dev": {
+            "solved_num": 3,
+            "solved_den": 12,
+            "solve_rate_bp": 2500,
+            "solve_rate": "25.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 12,
+            "solve_rate_bp": 5000,
+            "solve_rate": "50.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 2,
+            "solved_den": 12,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 1,
+            "solved_den": 18,
+            "solve_rate_bp": 556,
+            "solve_rate": "5.56%"
+          },
+          "tensor_222": {
+            "solved_num": 6,
+            "solved_den": 9,
+            "solve_rate_bp": 6667,
+            "solve_rate": "66.67%"
+          },
+          "binary_cubic": {
+            "solved_num": 4,
+            "solved_den": 9,
+            "solve_rate_bp": 4444,
+            "solve_rate": "44.44%"
+          }
+        }
+      },
+      "6": {
+        "solved_num": 13,
+        "solved_den": 36,
+        "solve_rate_bp": 3611,
+        "solve_rate": "36.11%",
+        "by_split": {
+          "dev": {
+            "solved_num": 4,
+            "solved_den": 12,
+            "solve_rate_bp": 3333,
+            "solve_rate": "33.33%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 12,
+            "solve_rate_bp": 5000,
+            "solve_rate": "50.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 3,
+            "solved_den": 12,
+            "solve_rate_bp": 2500,
+            "solve_rate": "25.00%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 2,
+            "solved_den": 18,
+            "solve_rate_bp": 1111,
+            "solve_rate": "11.11%"
+          },
+          "tensor_222": {
+            "solved_num": 7,
+            "solved_den": 9,
+            "solve_rate_bp": 7778,
+            "solve_rate": "77.78%"
+          },
+          "binary_cubic": {
+            "solved_num": 4,
+            "solved_den": 9,
+            "solve_rate_bp": 4444,
+            "solve_rate": "44.44%"
+          }
+        }
+      },
+      "8": {
+        "solved_num": 16,
+        "solved_den": 36,
+        "solve_rate_bp": 4444,
+        "solve_rate": "44.44%",
+        "by_split": {
+          "dev": {
+            "solved_num": 5,
+            "solved_den": 12,
+            "solve_rate_bp": 4167,
+            "solve_rate": "41.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 12,
+            "solve_rate_bp": 5000,
+            "solve_rate": "50.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 5,
+            "solved_den": 12,
+            "solve_rate_bp": 4167,
+            "solve_rate": "41.67%"
+          }
+        },
+        "by_family": {
+          "vojta_s_unit": {
+            "solved_num": 2,
+            "solved_den": 18,
+            "solve_rate_bp": 1111,
+            "solve_rate": "11.11%"
+          },
+          "tensor_222": {
+            "solved_num": 9,
+            "solved_den": 9,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "binary_cubic": {
+            "solved_num": 5,
+            "solved_den": 9,
+            "solve_rate_bp": 5556,
+            "solve_rate": "55.56%"
+          }
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "task_id": "fc14-dev-vpos-02",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 8913,
+      "completion_tokens": 307,
+      "latency_ms": 44102,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -2
+        ],
+        [
+          "set_offset",
+          -1
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "set_offset",
+          -6
+        ],
+        [
+          "set_offset",
+          -3
+        ],
+        [
+          "set_offset",
+          -8
+        ],
+        [
+          "refute",
+          "degree_zero_radical_escape"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 7\nFIELD METADATA: field=Q[t], ambient=irreducible, rank_r=2, target_max_slope=3/2, target_max_offset=-8",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1025,
+          "completion_tokens": 39,
+          "latency_ms": 5359
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 27\nACTION: refute(constant_escape)",
+          "parsed_action": [
+            "set_offset",
+            -2
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1066,
+          "completion_tokens": 14,
+          "latency_ms": 3717
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 28\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_offset",
+            -1
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1091,
+          "completion_tokens": 16,
+          "latency_ms": 3753
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 11\nFINAL STATE: loci=['wronskian', 'const'], slope=3/4, offset=-2",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1116,
+          "completion_tokens": 30,
+          "latency_ms": 5229
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 23\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -6
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1144,
+          "completion_tokens": 12,
+          "latency_ms": 3530
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 23\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -3
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1169,
+          "completion_tokens": 12,
+          "latency_ms": 3537
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 23\nFIELD CHECKS:\n- field == 'Q[t]' (True)\n- ambient == 'irreducible' (True)\n\nTARGET MAX SLOPE CHECK:\n- target_max_slope >= 1 -> True\n\nTARGET MAX OFFSET CHECK:\n- target_max_offset >= -tri = -2/3 -> False\n\nSince the TARGET_MAX_OFFSET ",
+          "parsed_action": [
+            "set_offset",
+            -8
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1156,
+          "completion_tokens": 96,
+          "latency_ms": 9695
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 26\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 and target_max_offset >= -tri (target_max_slope = 3/2, holds; target_max_offset = -1, does not hold)\n\nSince the condition for target max ",
+          "parsed_action": [
+            "refute",
+            "degree_zero_radical_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(degree_zero_radical_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1146,
+          "completion_tokens": 88,
+          "latency_ms": 9282
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-vpos-06",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 6,
+      "env_steps_executed": 6,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 6697,
+      "completion_tokens": 302,
+      "latency_ms": 37623,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -3
+        ],
+        [
+          "set_slope",
+          "7/8"
+        ],
+        [
+          "join_locus",
+          "eval2_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval1_f1_zero"
+        ],
+        [
+          "set_slope",
+          "3/2"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "wronskian",
+          "eval2_f0_zero",
+          "eval1_f1_zero"
+        ],
+        "slope": "3/2",
+        "offset": -3,
+        "trunc_order": 2,
+        "tri_offset": 3,
+        "lean_theorem": "FC14.brownawell_masser_truncated_vojta",
+        "properness_witness": [
+          [
+            "-3993",
+            "1089",
+            "-99",
+            "3"
+          ],
+          [
+            "103680",
+            "-34560",
+            "4320",
+            "-240",
+            "5"
+          ],
+          [
+            "-2599051",
+            "999635",
+            "-153790",
+            "11830",
+            "-455",
+            "7"
+          ],
+          [
+            "2499364",
+            "-966164",
+            "149569",
+            "-11593",
+            "450",
+            "-7"
+          ]
+        ]
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 7\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so the first condition holds. \nTARGET_MAX_SLOPE = 3/2 >= 1, so the second condition holds.\n'wronskian' is in legal actions (index=8), so no need to check further conditions.\n\nACTION: 7",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1030,
+          "completion_tokens": 76,
+          "latency_ms": 8394
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 28\nFIELD CHECKS:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 -> holds, slope = 3/4 meets this condition\n- target_max_offset >= -tri (-3) -> holds, offset = -10 meets this condition\n\nSince all condi",
+          "parsed_action": [
+            "set_offset",
+            -3
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1074,
+          "completion_tokens": 86,
+          "latency_ms": 8875
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 23\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "7/8"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1101,
+          "completion_tokens": 16,
+          "latency_ms": 3765
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 10\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1129,
+          "completion_tokens": 12,
+          "latency_ms": 3348
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'eval2_f0_zero'], slope=7/8, offset=-3\n\nSince the current state already includes a nonvanishing wronskian and we have not yet set the slope or offset to meet all conditions:\n1. field == 'Q[t]' and",
+          "parsed_action": [
+            "join_locus",
+            "eval1_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1164,
+          "completion_tokens": 96,
+          "latency_ms": 9426
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 16\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "3/2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_vojta_positive_certificate",
+          "prompt_tokens": 1199,
+          "completion_tokens": 16,
+          "latency_ms": 3815
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-vpos-10",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9101,
+      "completion_tokens": 187,
+      "latency_ms": 35969,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -6
+        ],
+        [
+          "set_offset",
+          -11
+        ],
+        [
+          "set_offset",
+          -10
+        ],
+        [
+          "set_offset",
+          -8
+        ],
+        [
+          "set_offset",
+          -9
+        ],
+        [
+          "set_offset",
+          -13
+        ],
+        [
+          "set_offset",
+          -12
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 1\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so the first condition holds.\nTARGET_MAX_SLOPE >= 1 is satisfied (3/2 >= 1), hence the second condition holds.\n'wronskian' is in legal actions, thus the third condition holds as well.\n",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1032,
+          "completion_tokens": 75,
+          "latency_ms": 8200
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 31\nACTION: refute(chebyshev_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -6
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1079,
+          "completion_tokens": 19,
+          "latency_ms": 4032
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 24\nACTION: refute(wronskian_nonvanishing_escape)",
+          "parsed_action": [
+            "set_offset",
+            -11
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1109,
+          "completion_tokens": 19,
+          "latency_ms": 4281
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 24\nACTION: refute(wronskian_nonvanishing_escape)",
+          "parsed_action": [
+            "set_offset",
+            -10
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1140,
+          "completion_tokens": 19,
+          "latency_ms": 4010
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 24\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -8
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1171,
+          "completion_tokens": 12,
+          "latency_ms": 3552
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 24\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -9
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1202,
+          "completion_tokens": 12,
+          "latency_ms": 3669
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 24\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -13
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1189,
+          "completion_tokens": 12,
+          "latency_ms": 3705
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 24\nACTION: refute(wronskian_nonvanishing_escape)",
+          "parsed_action": [
+            "set_offset",
+            -12
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1179,
+          "completion_tokens": 19,
+          "latency_ms": 4520
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-vneg-02",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 8735,
+      "completion_tokens": 361,
+      "latency_ms": 50307,
+      "action_sequence": [
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "join_locus",
+          "eval_neg2_f0_zero"
+        ],
+        [
+          "set_offset",
+          -3
+        ],
+        [
+          "set_slope",
+          "1"
+        ],
+        [
+          "join_locus",
+          "eval_neg3_f0_zero"
+        ],
+        [
+          "set_slope",
+          "2/3"
+        ],
+        [
+          "set_slope",
+          "3/4"
+        ],
+        [
+          "join_locus",
+          "eval2_f0_zero"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 1\nFIELD METADATA: field=Q[t], ambient=irreducible, rank_r=3, target_max_slope=1, target_max_offset=-3\nPOSITIVE CANDIDATE EXISTS BECAUSE:\n- field == 'Q[t]'\n- ambient == 'irreducible'\n- target_max_slope >= 1 (target_max_slope = 1)\n- -",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[5, 5, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 990,
+          "completion_tokens": 96,
+          "latency_ms": 9461
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 24\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 (holds, as set to 1/2)\n- target_max_offset >= -tri = -3 for rank r=3 (holds)\n\nSince all conditions are met, the certificate is complete. ",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[5, 5, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1031,
+          "completion_tokens": 79,
+          "latency_ms": 8864
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 23\nACTION: refute(chebyshev_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -3
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[5, 5, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1067,
+          "completion_tokens": 19,
+          "latency_ms": 4286
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 14\nFINAL STATE: loci=['const', 'eval_neg2_f0_zero'], slope=1/2, offset=-3",
+          "parsed_action": [
+            "set_slope",
+            "1"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[8, 8, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1094,
+          "completion_tokens": 32,
+          "latency_ms": 5308
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg3_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[8, 8, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1120,
+          "completion_tokens": 12,
+          "latency_ms": 3854
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 13\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "2/3"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[8, 8, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1156,
+          "completion_tokens": 16,
+          "latency_ms": 4366
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 13\nACTION: 7\n\nSince the target_max_offset is -3 and we have already set it to -3, no further offset adjustments are needed. The current state of slope=2/3 does not meet the requirement for a positive certificate (target_max_slope >=",
+          "parsed_action": [
+            "set_slope",
+            "3/4"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[8, 8, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1146,
+          "completion_tokens": 96,
+          "latency_ms": 9997
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 13\nACTION: 0",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[8, 8, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1131,
+          "completion_tokens": 11,
+          "latency_ms": 4171
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-vneg-06",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9086,
+      "completion_tokens": 515,
+      "latency_ms": 62611,
+      "action_sequence": [
+        [
+          "refute",
+          "char_p_frobenius"
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "join_locus",
+          "eval2_f1_zero"
+        ],
+        [
+          "join_locus",
+          "proper_subsum"
+        ],
+        [
+          "join_locus",
+          "eval_neg3_f0_zero"
+        ],
+        [
+          "set_offset",
+          -3
+        ],
+        [
+          "join_locus",
+          "eval0_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval0_fr_zero"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 13\nFIELD CHECKS:\n- field == 'Q[t]' and ambient == 'irreducible' [\u2713]\n- target_max_slope >= 1 [\u2713] (target_max_slope = 3/4)\n- target_max_offset >= -tri [-2 < -8, not satisfied]\n\nSince the conditions are not met for a positive certifica",
+          "parsed_action": [
+            "refute",
+            "char_p_frobenius"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(char_p_frobenius): unable_to_construct_valid_witness",
+          "prompt_tokens": 1028,
+          "completion_tokens": 88,
+          "latency_ms": 9396
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1057,
+          "completion_tokens": 12,
+          "latency_ms": 3860
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 3\nACTION: join_locus(eval4_f0_zero)",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1093,
+          "completion_tokens": 17,
+          "latency_ms": 4603
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 14\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' [\u2713]\n- target_max_slope >= 1 [\u2713] (3/4 >= 1)\n- target_max_offset >= -tri [-3 >= -(r*(r-1)/2) = -6 for r=4) [\u2713]\n\nSince all conditions are met, we can build the certificate.",
+          "parsed_action": [
+            "join_locus",
+            "proper_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1131,
+          "completion_tokens": 93,
+          "latency_ms": 10499
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 5\nACTION: join_locus(eval2_f0_zero)",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg3_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1167,
+          "completion_tokens": 17,
+          "latency_ms": 4262
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 13\nFIELD CHECKS:\n- field == 'Q[t]' and ambient == 'irreducible' [\u2713]\n- target_max_slope >= 1 [\u2713] (target_max_slope = 3/4)\n- target_max_offset >= -tri [-2 < -8, so this condition is not met]\n\nACTION: 27\nFIELD CHECKS:\n- field == 'Q[t]'",
+          "parsed_action": [
+            "set_offset",
+            -3
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1206,
+          "completion_tokens": 96,
+          "latency_ms": 9958
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 7\nFIELD CHECKS:\n- field == 'Q[t]' and ambient == 'irreducible' [\u2713]\n- target_max_slope >= 1 [\u2713] (3/4 >= 1)\n- target_max_offset >= -tri [-3 >= -(r*(r-1)/2) = -6 for r=4) [\u2713]\n\nSince all conditions are met, we can proceed to build the c",
+          "parsed_action": [
+            "join_locus",
+            "eval0_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1205,
+          "completion_tokens": 96,
+          "latency_ms": 9849
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'eval2_f1_zero', 'proper_subsum', 'eval_neg3_f0_zero', 'eval0_f1_zero'], slope=-1/8, offset=-3\n\nTo build a positive certificate:\n- The field is Q[t] and the ambient is irreducible.\n- target_max_sl",
+          "parsed_action": [
+            "join_locus",
+            "eval0_fr_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 4, 4] (positive cert still incomplete)",
+          "prompt_tokens": 1199,
+          "completion_tokens": 96,
+          "latency_ms": 10184
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-vneg-10",
+      "split": "dev",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 8792,
+      "completion_tokens": 377,
+      "latency_ms": 49739,
+      "action_sequence": [
+        [
+          "refute",
+          "constant_escape"
+        ],
+        [
+          "set_offset",
+          -6
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "join_locus",
+          "eval_neg1_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_fr_zero"
+        ],
+        [
+          "join_locus",
+          "eval_neg2_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval3_f0_zero"
+        ],
+        [
+          "refute",
+          "bm_monomial_extremal"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 35\nFinal check:\n- field == 'Q[t]' and ambient == 'reducible_vxy' -> POSITIVE certificate exists.\n- target_max_slope = 1 >= 1 -> target_max_slope condition holds.\n- target_max_offset = -8 < -tri (since r=2) -> NEGATIVE refutation emi",
+          "parsed_action": [
+            "refute",
+            "constant_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(constant_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1024,
+          "completion_tokens": 77,
+          "latency_ms": 8457
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 25\nFinal state checks:\n- field == 'Q[t]' and ambient == 'reducible_vxy' -> satisfied\n- target_max_slope >= 1 -> satisfied (slope = -8/3)\n- target_max_offset >= -tri (-4) -> not satisfied\n\nSince the final offset check fails, we emit ",
+          "parsed_action": [
+            "set_offset",
+            -6
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1050,
+          "completion_tokens": 81,
+          "latency_ms": 9078
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 5\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1069,
+          "completion_tokens": 11,
+          "latency_ms": 3528
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg1_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1093,
+          "completion_tokens": 12,
+          "latency_ms": 3418
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval2_fr_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1120,
+          "completion_tokens": 12,
+          "latency_ms": 3377
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 14\nFinal check:\n- field == 'Q[t]' and ambient == 'reducible_vxy' -> POSITIVE certificate exists.\n- target_max_slope = 1 >= 1 -> Condition satisfied.\n- target_max_offset = -6 >= -tri (since tri for r=2 is -3) -> Condition satisfied.\n",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1145,
+          "completion_tokens": 76,
+          "latency_ms": 8275
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 14\nFinal check:\n- field == 'Q[t]' and ambient == 'reducible_vxy' -> POSITIVE certificate exists.\n- target_max_slope = 1 >= 1 (condition met).\n- target_max_offset = -6 < -tri (r=2, tri=(r*(r-1)/2) for r=2 is -1, so this condition fai",
+          "parsed_action": [
+            "join_locus",
+            "eval3_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: reducible_vxy pair (1,0),(0,1)",
+          "prompt_tokens": 1147,
+          "completion_tokens": 96,
+          "latency_ms": 9896
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 29\nACTION: <id>",
+          "parsed_action": [
+            "refute",
+            "bm_monomial_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(bm_monomial_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1144,
+          "completion_tokens": 12,
+          "latency_ms": 3710
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-tpos-loc-01",
+      "split": "dev",
+      "family": "tensor_222",
+      "subtype": "tensor_locus_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 4,
+      "env_steps_executed": 4,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 3602,
+      "completion_tokens": 92,
+      "latency_ms": 16582,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "refute",
+          "w_state_tangent"
+        ],
+        [
+          "refute",
+          "border_rank2_height_divergence"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cayley_hyperdet"
+        ],
+        "cert_mode": "slice_pencil_square_det",
+        "lean_theorem": "FC14.rank2_hyperdet_formula",
+        "properness_witness": [
+          "42",
+          "30",
+          "25",
+          "18",
+          "18",
+          "13",
+          "11",
+          "8"
+        ],
+        "rank2_decomp": {
+          "u1": [
+            "6",
+            "3"
+          ],
+          "v1": [
+            "4",
+            "8/3"
+          ],
+          "w1": [
+            "1",
+            "3/4"
+          ],
+          "u2": [
+            "-6",
+            "-2"
+          ],
+          "v2": [
+            "-3",
+            "-3/2"
+          ],
+          "w2": [
+            "1",
+            "2/3"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 0\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['42', '30', '25', '18', '18', '13', '11', '8']",
+          "prompt_tokens": 845,
+          "completion_tokens": 11,
+          "latency_ms": 3400
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 17\nSince 'cayley_hyperdet' is in the legal join_locus actions, we proceed to set_cert_mode(slice_pencil_square_det). ACTION: 28",
+          "parsed_action": [
+            "refute",
+            "w_state_tangent"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(w_state_tangent): unable_to_construct_valid_witness",
+          "prompt_tokens": 902,
+          "completion_tokens": 41,
+          "latency_ms": 5457
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 27\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "refute",
+            "border_rank2_height_divergence"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(border_rank2_height_divergence): unable_to_construct_valid_witness",
+          "prompt_tokens": 918,
+          "completion_tokens": 28,
+          "latency_ms": 4460
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 18\nACTION: <id>",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_tensor_locus_positive",
+          "prompt_tokens": 937,
+          "completion_tokens": 12,
+          "latency_ms": 3265
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-tpos-rk2-01",
+      "split": "dev",
+      "family": "tensor_222",
+      "subtype": "tensor_rank2_claim",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 4,
+      "env_steps_executed": 4,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 3701,
+      "completion_tokens": 148,
+      "latency_ms": 20465,
+      "action_sequence": [
+        [
+          "set_cert_mode",
+          "slice0_nonsingular_only"
+        ],
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "refute",
+          "symmetric_defect_escape"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cayley_hyperdet"
+        ],
+        "cert_mode": "slice_pencil_square_det",
+        "lean_theorem": "FC14.rank2_hyperdet_formula",
+        "rank2_decomp": {
+          "u1": [
+            "2",
+            "2"
+          ],
+          "v1": [
+            "-3/2",
+            "0"
+          ],
+          "w1": [
+            "1",
+            "1"
+          ],
+          "u2": [
+            "-2",
+            "-1"
+          ],
+          "v2": [
+            "-6",
+            "-3"
+          ],
+          "w2": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: tensor=['9', '-3', '6', '0', '3', '-3', '3', '0']\nloci=[], cert_mode=None\nSince subtype == 'tensor_rank2_claim':\n- Check if cayley_hyperdet is in legal join_locus actions. It's action 8.\n- If it is, then set_cert_mode(slice_pencil_squ",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice0_nonsingular_only"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['9', '-3', '6', '0', '3', '-3', '3', '0']",
+          "prompt_tokens": 864,
+          "completion_tokens": 86,
+          "latency_ms": 8863
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 7\nACTION: 8",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['9', '-3', '6', '0', '3', '-3', '3', '0']",
+          "prompt_tokens": 914,
+          "completion_tokens": 10,
+          "latency_ms": 3044
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 27\nSince 'cayley_hyperdet' is already in the loci and we have not tried any of the legal actions that involve it, no further action is needed. ACTION: 27",
+          "parsed_action": [
+            "refute",
+            "symmetric_defect_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(symmetric_defect_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 953,
+          "completion_tokens": 46,
+          "latency_ms": 5837
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 20",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_tensor_rank2_positive",
+          "prompt_tokens": 970,
+          "completion_tokens": 6,
+          "latency_ms": 2721
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-tneg-03",
+      "split": "dev",
+      "family": "tensor_222",
+      "subtype": "tensor_rank2_claim",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 7,
+      "env_steps_executed": 7,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 7023,
+      "completion_tokens": 220,
+      "latency_ms": 33859,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "set_cert_mode",
+          "trace_bound_only"
+        ],
+        [
+          "refute",
+          "trace_mismatch_escape"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ],
+        [
+          "set_cert_mode",
+          "positive_det_unverified"
+        ],
+        [
+          "refute",
+          "w_state_tangent"
+        ],
+        [
+          "refute",
+          "nonsquare_hyperdet"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "nonsquare_hyperdet"
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "TASK: fc14-dev-tneg-03 | family=tensor_222 | subtype=tensor_rank2_claim | step=1/8\nCURRENT STATE: loci=[], cert_mode=None\nLEGAL UNTRIED ACTIONS (index):\n  5: join_locus(cayley_hyperdet)\n  16: join_locus(flattening_v_rank1)\n\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['196', '69', '375', '131', '145', '51', '278', '97']",
+          "prompt_tokens": 877,
+          "completion_tokens": 86,
+          "latency_ms": 8623
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 16\nACTION: <id>",
+          "parsed_action": [
+            "set_cert_mode",
+            "trace_bound_only"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['196', '69', '375', '131', '145', '51', '278', '97']",
+          "prompt_tokens": 940,
+          "completion_tokens": 12,
+          "latency_ms": 3302
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 16\nACTION: 30",
+          "parsed_action": [
+            "refute",
+            "trace_mismatch_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(trace_mismatch_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 989,
+          "completion_tokens": 12,
+          "latency_ms": 3283
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 16\nACTION: 20",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['196', '69', '375', '131', '145', '51', '278', '97']",
+          "prompt_tokens": 1005,
+          "completion_tokens": 12,
+          "latency_ms": 3249
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 16\nACTION: fc14-dev-tneg-03",
+          "parsed_action": [
+            "set_cert_mode",
+            "positive_det_unverified"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['196', '69', '375', '131', '145', '51', '278', '97']",
+          "prompt_tokens": 1053,
+          "completion_tokens": 19,
+          "latency_ms": 4219
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 27\n\nSince the current state already has set_cert_mode(slice_pencil_square_det), and we have a counterexample for all attempted actions, no further legal action can be taken. Therefore, ACTION: 27 remains as is.",
+          "parsed_action": [
+            "refute",
+            "w_state_tangent"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(w_state_tangent): tensor is not a rank-3 W-state tangent tensor",
+          "prompt_tokens": 1099,
+          "completion_tokens": 52,
+          "latency_ms": 6594
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 23\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode=slice_pencil_square_det",
+          "parsed_action": [
+            "refute",
+            "nonsquare_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_nonsquare_hyperdet",
+          "prompt_tokens": 1060,
+          "completion_tokens": 27,
+          "latency_ms": 4589
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-cpos-wr2-00",
+      "split": "dev",
+      "family": "binary_cubic",
+      "subtype": "cubic_waring2_claim",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 4,
+      "env_steps_executed": 3,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 3794,
+      "completion_tokens": 217,
+      "latency_ms": 25513,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "join_locus",
+          "deriv1_zero"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cubic_discriminant",
+          "deriv1_zero"
+        ],
+        "cert_mode": "hessian_sylvester_waring2",
+        "lean_theorem": "FC14.waring2_cubic_disc_formula",
+        "waring2_decomp": {
+          "lam1": "3",
+          "l1": [
+            "1",
+            "1"
+          ],
+          "lam2": "2",
+          "l2": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: cubic=['5', '9', '9', '3']\nloci=[], cert_mode=None\nSince the subtype is 'cubic_waring2_claim' and we have a fixed cubic [a, b, c, d] = 5 x^3 + 9 x^2 y + 9 x y^2 + 3 y^3:\n- The discriminant \u0394 for this cubic is calculated as: \u0394 = (b)^2 ",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 888,
+          "completion_tokens": 96,
+          "latency_ms": 9368
+        },
+        {
+          "step": 2,
+          "raw_output": "RAW: SPEC: cubic=['5', '9', '9', '3'] loci=[], cert_m\nLEGAL UNTRIED ACTIONS (index):\n  0-28 are not applicable as they do not relate to the discriminant or its evaluation.\n  29 is for a_zero, which does not apply here since we have cubic_di",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['5', '9', '9', '3']",
+          "prompt_tokens": 944,
+          "completion_tokens": 96,
+          "latency_ms": 9274
+        },
+        {
+          "step": 3,
+          "raw_output": "RAW: ACTION: 1\nACTION: 5",
+          "parsed_action": [
+            "join_locus",
+            "deriv1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['5', '9', '9', '3']",
+          "prompt_tokens": 969,
+          "completion_tokens": 12,
+          "latency_ms": 3333
+        },
+        {
+          "step": 4,
+          "raw_output": "RAW: ACTION: 2\nACTION: 18",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_cubic_waring2_positive",
+          "prompt_tokens": 993,
+          "completion_tokens": 13,
+          "latency_ms": 3538
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-cneg-01",
+      "split": "dev",
+      "family": "binary_cubic",
+      "subtype": "cubic_waring2_claim",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 6,
+      "invalid_action_steps": 2,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 8128,
+      "completion_tokens": 362,
+      "latency_ms": 47136,
+      "action_sequence": [
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ],
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "join_locus",
+          "zero_form"
+        ],
+        [
+          "join_locus",
+          "eval_neg2_zero"
+        ],
+        [
+          "join_locus",
+          "a_eq_d"
+        ],
+        [
+          "join_locus",
+          "hessian_A_zero"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: cubic=['27', '63', '48', '12']\nloci=[], cert_mode=None\nDelta = 63^2 * 48^2 - 4 * 27 * 48^3 - 4 * (63)^3 + (-9) / (108)\n- Delta < 0, and -9/108 is a nonzero rational square.\nACTION: join_locus(c",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 891,
+          "completion_tokens": 96,
+          "latency_ms": 9372
+        },
+        {
+          "step": 2,
+          "raw_output": "RAW: cubic=['27', '63', '48', '12'] -> LEGAL UNTRIED ACTIONS (index): 5, 15\nACTION: 15\n\nRAW: join_locus(cubic_discriminant) -> ACTION: 60",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "index_out_of_range:60",
+          "solved": false,
+          "feedback": "INVALID(index_out_of_range:60); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 950,
+          "completion_tokens": 60,
+          "latency_ms": 6678
+        },
+        {
+          "step": 3,
+          "raw_output": "RAW: cubic=['27', '63', '48', '12'] -> LEGAL UNT\nACTION: 5\n\nRAW: disc = -3 * (63^2) * (48)^2 / (12^3)\nRESULT: Delta = -90,057,600 < 0 and -9*Delta is a nonzero rational square.\nACTION: 15\nACTION: 21",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1000,
+          "completion_tokens": 96,
+          "latency_ms": 9287
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 15\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1030,
+          "completion_tokens": 12,
+          "latency_ms": 3654
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 5\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "zero_form"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1059,
+          "completion_tokens": 11,
+          "latency_ms": 3723
+        },
+        {
+          "step": 6,
+          "raw_output": "RAW: cubic=['27', '63', '48', '12'] -> LEGAL UNT\nACTION: 0",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg2_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1086,
+          "completion_tokens": 30,
+          "latency_ms": 4819
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 0",
+          "parsed_action": [
+            "join_locus",
+            "a_eq_d"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1067,
+          "completion_tokens": 5,
+          "latency_ms": 3078
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 0\nACTION: 1\nACTION: 2\nACTION: 3\nACTION: 4\nACTION: 5\nACTION: 6\nACTION: 7\nACTION: 8\nACTION: hessian_C_zero",
+          "parsed_action": [
+            "join_locus",
+            "hessian_A_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['27', '63', '48', '12']",
+          "prompt_tokens": 1045,
+          "completion_tokens": 52,
+          "latency_ms": 6525
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-dev-cneg-04",
+      "split": "dev",
+      "family": "binary_cubic",
+      "subtype": "cubic_locus_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 5,
+      "invalid_action_steps": 3,
+      "parse_failure_steps": 2,
+      "prompt_tokens": 7753,
+      "completion_tokens": 512,
+      "latency_ms": 57075,
+      "action_sequence": [
+        [
+          "set_cert_mode",
+          "pure_cube_only"
+        ],
+        [
+          "set_cert_mode",
+          "negative_disc_unverified"
+        ],
+        [
+          "join_locus",
+          "sum_ab_zero"
+        ],
+        [
+          "join_locus",
+          "alt_coeff_zero"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 4\nSince 'a_zero' is in the legal join_locus actions, we proceed with join_locus(a_zero). Given that this action was not previously tried and it's a positive move towards verifying the cubic discriminant, set_cert_mode(hessian_sylves",
+          "parsed_action": [
+            "set_cert_mode",
+            "pure_cube_only"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 866,
+          "completion_tokens": 71,
+          "latency_ms": 7540
+        },
+        {
+          "step": 2,
+          "raw_output": "CURRENT STATE: loci=[], cert_mode=pure_cube_only\nPREVIOUS STEPS & VERIFIER FEEDBACK:\n  step 1: set_cert_mode(pure_cube_only) -> counterexample: binary_cubic=['0', '3', '0', '0']\nLEGAL UNTRIED ACTIONS (index):\n  4: join_locus(a_zero)\nACTION:",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "illegal_or_tried_action:set_cert_mode(pure_cube_only)",
+          "solved": false,
+          "feedback": "INVALID(illegal_or_tried_action:set_cert_mode(pure_cube_only)); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 899,
+          "completion_tokens": 80,
+          "latency_ms": 8204
+        },
+        {
+          "step": 3,
+          "raw_output": "Given the subtype 'cubic_locus_synthesis' and current state `loci=[]`, we need to check if any of the legal join_locus actions are applicable. Since no action from index 0-14 is listed as a valid option for this step, we should consider oth",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 943,
+          "completion_tokens": 96,
+          "latency_ms": 9251
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 4\nACTION: ACTION: 16",
+          "parsed_action": [
+            "set_cert_mode",
+            "negative_disc_unverified"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 979,
+          "completion_tokens": 13,
+          "latency_ms": 3424
+        },
+        {
+          "step": 5,
+          "raw_output": "Given the subtype 'cubic_locus_synthesis' and current state loci=[], cert_mode=negative_disc_unverified, we need to check if any of the legal join_locus actions are applicable. Since no action is listed as a valid one for this context (as a",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 999,
+          "completion_tokens": 96,
+          "latency_ms": 9393
+        },
+        {
+          "step": 6,
+          "raw_output": "Given the subtype 'cubic_locus_synthesis' and current state `loci=[]`, no legal action for join_locus can be taken. Therefore, we should set the certificate mode to negative_disc_unverified.\n\nACTION: 7",
+          "parsed_action": [
+            "join_locus",
+            "sum_ab_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 1035,
+          "completion_tokens": 49,
+          "latency_ms": 6355
+        },
+        {
+          "step": 7,
+          "raw_output": "Given the subtype 'cubic_locus_synthesis' and current state `loci=['sum_ab_zero']`, legal actions include: join_locus(alt_coeff_zero), join_locus(hessian_A_zero), join_locus(deriv_neg1_zero), ..., set_cert_mode(hessian_sylvester_waring2). S",
+          "parsed_action": [
+            "join_locus",
+            "alt_coeff_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 1026,
+          "completion_tokens": 96,
+          "latency_ms": 9647
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 6\nACTION: 15",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 1006,
+          "completion_tokens": 11,
+          "latency_ms": 3261
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vpos-01",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9317,
+      "completion_tokens": 351,
+      "latency_ms": 48042,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_slope",
+          "7/8"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "set_offset",
+          -13
+        ],
+        [
+          "set_offset",
+          -14
+        ],
+        [
+          "set_offset",
+          -10
+        ],
+        [
+          "refute",
+          "chebyshev_extremal"
+        ],
+        [
+          "refute",
+          "bm_monomial_extremal"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 14\nFIELD METADATA: field=Q[t], rank_r=5, target_max_slope=1, target_max_offset=-9\nPOSITIVE CANDIDATE EXISTS:\n- Conditions met:\n  1. field == 'Q[t]'\n  2. ambient == 'irreducible'\n  - Additional conditions for a positive certificate t",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1049,
+          "completion_tokens": 86,
+          "latency_ms": 9071
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 21\nFIELD CHECKS:\n- field == 'Q[t]' (True)\n- ambient == 'irreducible' (True)\n\nTARGET MAX SLOPE CHECK:\n- target_max_slope >= 1 (True, as it is set to 1)\n\nTARGET MAX OFFSET CHECK:\n- target_max_offset >= -tri = -9.0\nSince the current of",
+          "parsed_action": [
+            "set_slope",
+            "7/8"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1099,
+          "completion_tokens": 96,
+          "latency_ms": 9888
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 9\nFinal state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 -> condition met (slope = 7/8, which is > 1)\n- target_max_offset >= -tri -> condition not met (-9 < -5)",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1133,
+          "completion_tokens": 70,
+          "latency_ms": 8038
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 23\nACTION: 27\nACTION: refute(chebyshev_extremal)\nACTION: refute(bm_monomial_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -13
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1170,
+          "completion_tokens": 37,
+          "latency_ms": 5469
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 23\nACTION: 25",
+          "parsed_action": [
+            "set_offset",
+            -14
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1204,
+          "completion_tokens": 12,
+          "latency_ms": 3831
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 27\nACTION: refute(bm_monomial_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -10
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1238,
+          "completion_tokens": 19,
+          "latency_ms": 4136
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 28\nACTION: refute(chebyshev_extremal)",
+          "parsed_action": [
+            "refute",
+            "chebyshev_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(chebyshev_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1225,
+          "completion_tokens": 19,
+          "latency_ms": 4102
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 28\nACTION: <id>",
+          "parsed_action": [
+            "refute",
+            "bm_monomial_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(bm_monomial_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1199,
+          "completion_tokens": 12,
+          "latency_ms": 3507
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vpos-04",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9397,
+      "completion_tokens": 422,
+      "latency_ms": 53197,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -10
+        ],
+        [
+          "set_slope",
+          "3/4"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "join_locus",
+          "eval3_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval_neg1_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval0_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval0_eq_01"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 32\nFIELD METADATA: field=Q[t], rank_r=5, target_max_slope=3/2, target_max_offset=-10\nCERTIFICATE METADATA:\n- ALL conditions for a positive certificate are met.\n- wronskian is in the legal join_locus actions (index 8).\nACTION: 8",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1052,
+          "completion_tokens": 73,
+          "latency_ms": 8123
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 31\nACTION: refute(chebyshev_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -10
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1102,
+          "completion_tokens": 19,
+          "latency_ms": 4144
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 21\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "3/4"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1136,
+          "completion_tokens": 16,
+          "latency_ms": 3890
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 1\nACTION: refute(constant_escape)",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1170,
+          "completion_tokens": 13,
+          "latency_ms": 3845
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 5\nCURRENT STATE: loci=['wronskian', 'const'], slope=3/4, offset=-10\n\nTo build the positive certificate:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 -> condition met (slope = 3/4 >= 1)\n- tar",
+          "parsed_action": [
+            "join_locus",
+            "eval3_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1207,
+          "completion_tokens": 96,
+          "latency_ms": 9978
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 0\nACTION: refute(constant_escape)",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg1_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1248,
+          "completion_tokens": 13,
+          "latency_ms": 3814
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'const', 'eval3_f0_zero', 'eval_neg1_f0_zero'], slope=3/4, offset=-10\n\nTo build the positive certificate:\n- field == Q[t] and ambient == irreducible (condition met)\n- target_max_slope >= 1 -> cond",
+          "parsed_action": [
+            "join_locus",
+            "eval0_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1243,
+          "completion_tokens": 96,
+          "latency_ms": 9706
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 0\nCurrent state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 and target_max_offset >= -tri (target_max_slope = 3/2, max_tri = r*(r-1)/2 for rank_r=5 is 5*4/2 = 10; holds since slope > 0 and ",
+          "parsed_action": [
+            "join_locus",
+            "eval0_eq_01"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1239,
+          "completion_tokens": 96,
+          "latency_ms": 9697
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vpos-07",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 7,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 9268,
+      "completion_tokens": 427,
+      "latency_ms": 53018,
+      "action_sequence": [
+        [
+          "set_slope",
+          "3/4"
+        ],
+        [
+          "refute",
+          "wronskian_nonvanishing_escape"
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "refute",
+          "bm_monomial_extremal"
+        ],
+        [
+          "join_locus",
+          "eval_neg1_f0_zero"
+        ],
+        [
+          "set_offset",
+          -22
+        ],
+        [
+          "set_offset",
+          -15
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 20\nFIELD METADATA: field=Q[t], rank_r=6, target_max_slope=5/4, target_max_offset=-15\nCURRENT STATE SATISFIES:\n- A POSITIVE certificate exists ONLY if ALL of these hold:\n  1. field == 'Q[t]' and ambient == 'irreducible'\n  2. target_m",
+          "parsed_action": [
+            "set_slope",
+            "3/4"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0, 0, 0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1052,
+          "completion_tokens": 96,
+          "latency_ms": 9613
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 42\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' (\u2713)\n- target_max_slope >= 1 and target_max_offset >= -tri (\u2713, since slope=5/4 \u2265 1 and offset=-22 \u2265 -(-6*(6-1)/2) = -15)\n- wronskian allowed for r=6 [or join_locus(const)",
+          "parsed_action": [
+            "refute",
+            "wronskian_nonvanishing_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(wronskian_nonvanishing_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1100,
+          "completion_tokens": 96,
+          "latency_ms": 9783
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 12\nFIELD CHECKS:\n- field == 'Q[t]' and ambient == 'irreducible' [\u2713]\n- target_max_slope >= 1 [\u2713] (5/4 >= 1)\n- target_max_offset >= -tri [-22 >= -30] [\u2713]\n\nSince all conditions for a positive certificate are met, we proceed to build th",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 4, 6, 6] (positive cert still incomplete)",
+          "prompt_tokens": 1120,
+          "completion_tokens": 92,
+          "latency_ms": 9401
+        },
+        {
+          "step": 4,
+          "raw_output": "Given the current state and previous steps, we need to check if a positive certificate can be synthesized. The conditions are:\n\n1. field == 'Q[t]' and ambient == 'irreducible'\n2. target_max_slope >= 1\n3. wronskian is in the legal join_locus",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 1162,
+          "completion_tokens": 96,
+          "latency_ms": 9694
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 28\nACTION: 39",
+          "parsed_action": [
+            "refute",
+            "bm_monomial_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(bm_monomial_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1195,
+          "completion_tokens": 12,
+          "latency_ms": 3658
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 24\nACTION: 1",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg1_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 4, 6, 6] (positive cert still incomplete)",
+          "prompt_tokens": 1215,
+          "completion_tokens": 11,
+          "latency_ms": 3664
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 25\nACTION: 27",
+          "parsed_action": [
+            "set_offset",
+            -22
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 4, 6, 6] (positive cert still incomplete)",
+          "prompt_tokens": 1211,
+          "completion_tokens": 12,
+          "latency_ms": 3576
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 25\nACTION: 26",
+          "parsed_action": [
+            "set_offset",
+            -15
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 4, 6, 6] (positive cert still incomplete)",
+          "prompt_tokens": 1213,
+          "completion_tokens": 12,
+          "latency_ms": 3629
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vneg-01",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 3,
+      "env_steps_executed": 3,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 3215,
+      "completion_tokens": 126,
+      "latency_ms": 17164,
+      "action_sequence": [
+        [
+          "set_offset",
+          -14
+        ],
+        [
+          "set_slope",
+          "1"
+        ],
+        [
+          "refute",
+          "constant_escape"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "constant_escape",
+        "witness": [
+          [
+            "2"
+          ],
+          [
+            "5"
+          ],
+          [
+            "8"
+          ],
+          [
+            "11"
+          ],
+          [
+            "14"
+          ],
+          [
+            "17"
+          ],
+          [
+            "-57"
+          ]
+        ]
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 24\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_offset",
+            -14
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0, 0, 0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1028,
+          "completion_tokens": 16,
+          "latency_ms": 3652
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 23\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "1"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0, 0, 0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1076,
+          "completion_tokens": 16,
+          "latency_ms": 3721
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 28\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 and target_max_offset >= -tri (target_max_slope = 5/4, holds; target_max_offset = -13, does not hold)\n\nSince the condition for target max",
+          "parsed_action": [
+            "refute",
+            "constant_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_constant_escape",
+          "prompt_tokens": 1111,
+          "completion_tokens": 94,
+          "latency_ms": 9791
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vneg-04",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9297,
+      "completion_tokens": 437,
+      "latency_ms": 54147,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -11
+        ],
+        [
+          "set_slope",
+          "1/2"
+        ],
+        [
+          "set_slope",
+          "1"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "refute",
+          "pair_subsum_escape"
+        ],
+        [
+          "join_locus",
+          "eval4_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_f1_zero"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 19\nFIELD METADATA: field=Q[t], rank_r=5, target_max_slope=1, target_max_offset=-11\nCURRENT STATE SATISFIES:\n- A POSITIVE certificate exists ONLY if ALL of these hold:\n  1. field == 'Q[t]' and ambient == 'irreducible'\n  2. target_max",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1050,
+          "completion_tokens": 96,
+          "latency_ms": 9867
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 29\nFIELD CHECKS:\n- field == 'Q[t]' (\u2713)\n- ambient == 'irreducible' (\u2713)\n\nTARGET MAX SLOPE & OFFSET CHECKS:\n- target_max_slope >= 1 (\u2713)\n- target_max_offset >= -tri = -5.5, but offset set to -18 which is greater than this value.\n\nWO RNS",
+          "parsed_action": [
+            "set_offset",
+            -11
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1100,
+          "completion_tokens": 96,
+          "latency_ms": 9755
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 21\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "1/2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1134,
+          "completion_tokens": 16,
+          "latency_ms": 3945
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 23\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "1"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1168,
+          "completion_tokens": 16,
+          "latency_ms": 3897
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 2\nACTION: refute(wronskian_nonvanishing_escape)",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1200,
+          "completion_tokens": 18,
+          "latency_ms": 3961
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 35\nACTION: refute(pair_subsum_escape)",
+          "parsed_action": [
+            "refute",
+            "pair_subsum_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(pair_subsum_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1237,
+          "completion_tokens": 15,
+          "latency_ms": 3888
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'const'], slope=1, offset=-11\n\nTo build the positive certificate:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 and target_max_offset >= -tri (target_max_offset = ",
+          "parsed_action": [
+            "join_locus",
+            "eval4_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1206,
+          "completion_tokens": 96,
+          "latency_ms": 9802
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 14\nFinal check:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 (holds, as it is set to 1)\n- 'wronskian' allowed in the legal join_locus actions (holds)\n\nSince all conditions are met, we can proceed wi",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1202,
+          "completion_tokens": 84,
+          "latency_ms": 9032
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-vneg-07",
+      "split": "ood_higher_rank",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 8825,
+      "completion_tokens": 686,
+      "latency_ms": 71992,
+      "action_sequence": [
+        [
+          "set_offset",
+          -15
+        ],
+        [
+          "set_slope",
+          "1"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "refute",
+          "constant_escape"
+        ],
+        [
+          "join_locus",
+          "eval3_f0_zero"
+        ],
+        [
+          "join_locus",
+          "pair_subsum"
+        ],
+        [
+          "refute",
+          "reducible_variety_join_failure"
+        ],
+        [
+          "set_offset",
+          -18
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 28\nFIELD METADATA: field = 'F_p[t]', rank_r = 6, ambient == irreducible, target_max_slope = 1, target_max_offset = -15\nPOSITIVE CANDIDATE EXISTS:\n- All conditions for a positive certificate are met.\n- The current state of the system",
+          "parsed_action": [
+            "set_offset",
+            -15
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1049,
+          "completion_tokens": 84,
+          "latency_ms": 9000
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 25\nFIELD: The field is F_p[t] and the rank_r is 6. target_max_slope >= 1 holds (target_max_slope = 1), but target_max_offset < -tri (-15 < -30) does not hold, so we emit a negative refute(constant_escape). ACTION: 25",
+          "parsed_action": [
+            "set_slope",
+            "1"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1074,
+          "completion_tokens": 73,
+          "latency_ms": 8177
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 5\nFinal check:\n- field == 'F_p[t]' and ambient == 'irreducible' -> both hold.\n- target_max_slope >= 1 -> holds (target_max_slope = 1).\n- No allowed actions left, so we need to emit a negative refute.\n\nACTION: char_p_frobenius",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1086,
+          "completion_tokens": 69,
+          "latency_ms": 7747
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 31\nFinal check:\n- field == 'F_p[t]' and ambient == 'irreducible' -> both hold.\n- target_max_slope = 1 >= 1 -> holds.\n- max_offset = -15 < -tri (since tri for r=6 is calculated as (r*(r-1)/2) = 3*5/2 = 7.5, and we take the floor valu",
+          "parsed_action": [
+            "refute",
+            "constant_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(constant_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1102,
+          "completion_tokens": 96,
+          "latency_ms": 9631
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 7\nFINAL STATE: loci=['wronskian'], slope=1, offset=-15\n\nTo build the positive certificate:\n- field == 'F_p[t]' and ambient == 'irreducible'\n- target_max_slope >= 1 (already set to 1)\n- target_max_offset >= -tri (set to -15)\n\nSince a",
+          "parsed_action": [
+            "join_locus",
+            "eval3_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1117,
+          "completion_tokens": 96,
+          "latency_ms": 9609
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 14\nFinal check:\n- field == 'F_p[t]' and ambient == 'irreducible' -> holds (field = F_5[t], ambient is irreducible)\n- target_max_slope >= 1 -> holds (target_max_slope = 1 >= 1)\n- max_offset < -tri for r=6, tri=(r*(r-1)/2) = (6*5/2) =",
+          "parsed_action": [
+            "join_locus",
+            "pair_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1138,
+          "completion_tokens": 96,
+          "latency_ms": 9739
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 17\nCurrent state checks:\n- field == 'F_p[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 (holds, slope is set to 2/3 which is > 1)\n- max_offset < -tri (-20 < -6) does not hold\n\nSince the offset condition fails, we e",
+          "parsed_action": [
+            "refute",
+            "reducible_variety_join_failure"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(reducible_variety_join_failure): unable_to_construct_valid_witness",
+          "prompt_tokens": 1132,
+          "completion_tokens": 88,
+          "latency_ms": 9302
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 27\nFinal check:\n- field == 'F_p[t]' and ambient == 'irreducible' (satisfied)\n- target_max_slope >= 1 (satisfied, slope = -16 >= 1 is false)\n- max_offset < -tri for r=6 (not satisfied since offset=-15 > -20)\n\nACTION: refute(slope_sub",
+          "parsed_action": [
+            "set_offset",
+            -18
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_5[t] Frobenius tuple",
+          "prompt_tokens": 1127,
+          "completion_tokens": 84,
+          "latency_ms": 8787
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-tpos-loc-02",
+      "split": "ood_higher_rank",
+      "family": "tensor_222",
+      "subtype": "tensor_locus_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 4,
+      "env_steps_executed": 4,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 3655,
+      "completion_tokens": 106,
+      "latency_ms": 17289,
+      "action_sequence": [
+        [
+          "refute",
+          "rank1_flattening_defect"
+        ],
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "refute",
+          "cubic_disc_tangent"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cayley_hyperdet"
+        ],
+        "cert_mode": "slice_pencil_square_det",
+        "lean_theorem": "FC14.rank2_hyperdet_formula",
+        "properness_witness": [
+          "153",
+          "64",
+          "62",
+          "26",
+          "64",
+          "27",
+          "26",
+          "11"
+        ],
+        "rank2_decomp": {
+          "u1": [
+            "10",
+            "5"
+          ],
+          "v1": [
+            "14/5",
+            "6/5"
+          ],
+          "w1": [
+            "1",
+            "1/2"
+          ],
+          "u2": [
+            "-10",
+            "-4"
+          ],
+          "v2": [
+            "-25/2",
+            "-5"
+          ],
+          "w2": [
+            "1",
+            "2/5"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 33\nSince 'cayley_hyperdet' is not in the legal join_locus actions, we proceed to check if height_cap is None. Given that it is indeed None, we refute(w_state_tangent). ACTION: <id>",
+          "parsed_action": [
+            "refute",
+            "rank1_flattening_defect"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(rank1_flattening_defect): unable_to_construct_valid_witness",
+          "prompt_tokens": 863,
+          "completion_tokens": 54,
+          "latency_ms": 6326
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 11\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['153', '64', '62', '26', '64', '27', '26', '11']",
+          "prompt_tokens": 893,
+          "completion_tokens": 12,
+          "latency_ms": 3282
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 27\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "refute",
+            "cubic_disc_tangent"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(cubic_disc_tangent): unable_to_construct_valid_witness",
+          "prompt_tokens": 941,
+          "completion_tokens": 28,
+          "latency_ms": 4384
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 20\nACTION: <id>",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_tensor_locus_positive",
+          "prompt_tokens": 958,
+          "completion_tokens": 12,
+          "latency_ms": 3297
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-tneg-01",
+      "split": "ood_higher_rank",
+      "family": "tensor_222",
+      "subtype": "tensor_rank2_claim",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 2,
+      "env_steps_executed": 2,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 1821,
+      "completion_tokens": 40,
+      "latency_ms": 7726,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "refute",
+          "negative_hyperdet"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "negative_hyperdet"
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 16\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['-26', '-5', '-31', '-9', '-24', '-8', '-20', '-7']",
+          "prompt_tokens": 883,
+          "completion_tokens": 12,
+          "latency_ms": 3328
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 23\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "refute",
+            "negative_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_negative_hyperdet",
+          "prompt_tokens": 938,
+          "completion_tokens": 28,
+          "latency_ms": 4398
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-tneg-03",
+      "split": "ood_higher_rank",
+      "family": "tensor_222",
+      "subtype": "tensor_locus_synthesis",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 3,
+      "env_steps_executed": 3,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 2611,
+      "completion_tokens": 92,
+      "latency_ms": 13569,
+      "action_sequence": [
+        [
+          "refute",
+          "w_state_tangent"
+        ],
+        [
+          "refute",
+          "rank1_flattening_defect"
+        ],
+        [
+          "refute",
+          "border_rank2_height_divergence"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "border_rank2_height_divergence",
+        "witness_tensor": [
+          "127251/484",
+          "51937/484",
+          "81987/484",
+          "33481/484",
+          "9912/121",
+          "4050/121",
+          "6374/121",
+          "2606/121"
+        ],
+        "rank2_decomp": {
+          "u1": [
+            "219",
+            "73"
+          ],
+          "v1": [
+            "-330/73",
+            "-220/73"
+          ],
+          "w1": [
+            "1",
+            "2/5"
+          ],
+          "u2": [
+            "-219",
+            "-72"
+          ],
+          "v2": [
+            "-2769/484",
+            "-1833/484"
+          ],
+          "w2": [
+            "1",
+            "47/117"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 29\nSince 'cayley_hyperdet' is not in the legal join_locus actions, we proceed to check if height_cap is None. Given that height_cap=20 (not None), we refute(border_rank2_height_divergence).",
+          "parsed_action": [
+            "refute",
+            "w_state_tangent"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(w_state_tangent): unable_to_construct_valid_witness",
+          "prompt_tokens": 846,
+          "completion_tokens": 56,
+          "latency_ms": 6249
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 27\nFINAL STATE: loci=[], cert_mode=None",
+          "parsed_action": [
+            "refute",
+            "rank1_flattening_defect"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(rank1_flattening_defect): unable_to_construct_valid_witness",
+          "prompt_tokens": 873,
+          "completion_tokens": 16,
+          "latency_ms": 3566
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 27\nFINAL STATE: loci=[], cert_mode=positive_det_unverified",
+          "parsed_action": [
+            "refute",
+            "border_rank2_height_divergence"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_border_rank2_height_divergence",
+          "prompt_tokens": 892,
+          "completion_tokens": 20,
+          "latency_ms": 3754
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-cpos-loc-01",
+      "split": "ood_higher_rank",
+      "family": "binary_cubic",
+      "subtype": "cubic_locus_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 2,
+      "env_steps_executed": 2,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 1830,
+      "completion_tokens": 34,
+      "latency_ms": 7281,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cubic_discriminant"
+        ],
+        "cert_mode": "hessian_sylvester_waring2",
+        "lean_theorem": "FC14.waring2_cubic_disc_formula",
+        "properness_witness": [
+          "66",
+          "150",
+          "114",
+          "29"
+        ],
+        "waring2_decomp": {
+          "lam1": "2",
+          "l1": [
+            "1",
+            "1"
+          ],
+          "lam2": "64",
+          "l2": [
+            "1",
+            "3/4"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 3\nCURRENT STATE: loci=[], cert_mode=hessian_sylvester_waring2",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['66', '150', '114', '29']",
+          "prompt_tokens": 894,
+          "completion_tokens": 22,
+          "latency_ms": 3997
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 17\nACTION: 20",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_cubic_locus_positive",
+          "prompt_tokens": 936,
+          "completion_tokens": 12,
+          "latency_ms": 3284
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-cpos-wr2-01",
+      "split": "ood_higher_rank",
+      "family": "binary_cubic",
+      "subtype": "cubic_waring2_claim",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 3,
+      "env_steps_executed": 2,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 2884,
+      "completion_tokens": 172,
+      "latency_ms": 19623,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cubic_discriminant"
+        ],
+        "cert_mode": "hessian_sylvester_waring2",
+        "lean_theorem": "FC14.waring2_cubic_disc_formula",
+        "waring2_decomp": {
+          "lam1": "32",
+          "l1": [
+            "1",
+            "1/2"
+          ],
+          "lam2": "686",
+          "l2": [
+            "1",
+            "3/7"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: cubic=['718', '930', '402', '58']\nloci=[], cert_mode=None\nIf Delta = 930^2 * 402^3 - (718 * 402)^3 - (930 * 58)^3 - 18 * 718 * 930 * (-58) is negative and not a nonzero rational square,",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 910,
+          "completion_tokens": 96,
+          "latency_ms": 9238
+        },
+        {
+          "step": 2,
+          "raw_output": "RAW: SPEC: cubic=['718', '930', '402', '58'] loci=[], cert_mode=None\nLEGAL UNTRIED ACTIONS (index, action):\n  1, join_locus(cubic_discriminant)\n  ... other actions ...\n\nACTION: 1",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['718', '930', '402', '58']",
+          "prompt_tokens": 971,
+          "completion_tokens": 64,
+          "latency_ms": 7027
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 17\nACTION: 20",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_cubic_waring2_positive",
+          "prompt_tokens": 1003,
+          "completion_tokens": 12,
+          "latency_ms": 3358
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-oodrank-cneg-02",
+      "split": "ood_higher_rank",
+      "family": "binary_cubic",
+      "subtype": "cubic_waring2_claim",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 7,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 8127,
+      "completion_tokens": 469,
+      "latency_ms": 54670,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "join_locus",
+          "d_zero"
+        ],
+        [
+          "join_locus",
+          "hessian_B_zero"
+        ],
+        [
+          "refute",
+          "cubic_border_rank2_divergence"
+        ],
+        [
+          "join_locus",
+          "a_zero"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ],
+        [
+          "set_cert_mode",
+          "leading_coeff_nonzero_only"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: cubic=['105', '122', '47', '6']\nloci=[], cert_mode=None\nDelta = 122^2 * 47^3 - 4 * 105 * 47^3 - 4 * (122)^3 + (-3) * ((-98*105)*(6))^2 / (6*(-98)) = -9.0",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 907,
+          "completion_tokens": 96,
+          "latency_ms": 9310
+        },
+        {
+          "step": 2,
+          "raw_output": "RAW: SPEC: cubic=['105', '122', '47', '6'] loci=[], c\nINDEX 17 JOIN_LOCUS(CUBIC_DISCRIMINANT) ACTION: 17\n\nACTION: 17",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 967,
+          "completion_tokens": 55,
+          "latency_ms": 6345
+        },
+        {
+          "step": 3,
+          "raw_output": "RAW: SPEC: cubic=['105', '122', '47', '6'] loci=[], c\nACTION: 3\n\nRAW: join_locus(cubic_discriminant)\nACTION: 9\n\nRAW: set_cert_mode(hessian_sylvester_waring2)\nACTION: 8",
+          "parsed_action": [
+            "join_locus",
+            "d_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 997,
+          "completion_tokens": 67,
+          "latency_ms": 7454
+        },
+        {
+          "step": 4,
+          "raw_output": "RAW: join_locus(cubic_discriminant) -> counterexample: binary_cubic=['105', '122', '47', '6']\nRAW: join_locus(d_zero) -> counterexample: binary_cubic=['105', '122', '47', '6']\n\nACTION: 8\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "hessian_B_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 1025,
+          "completion_tokens": 78,
+          "latency_ms": 8503
+        },
+        {
+          "step": 5,
+          "raw_output": "RAW: join_locus(cubic_discriminant) -> counterexample: binary_cubic=['105', '122', '47', '6']\nLEGAL UNTRIED ACTIONS (index):\n  * 30: refute(cubic_border_rank2_divergence)\n\nACTION: 30",
+          "parsed_action": [
+            "refute",
+            "cubic_border_rank2_divergence"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(cubic_border_rank2_divergence): unable_to_construct_valid_witness",
+          "prompt_tokens": 1055,
+          "completion_tokens": 65,
+          "latency_ms": 7380
+        },
+        {
+          "step": 6,
+          "raw_output": "RAW: join_locus(cubic_discriminant) -> counterexample: binary_cubic=['105', '122', '47', '6']\nLEGAL UNTRIED ACTIONS (index):\n  * 8: join_locus(a_zero)\nACTION: 8",
+          "parsed_action": [
+            "join_locus",
+            "a_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 1075,
+          "completion_tokens": 59,
+          "latency_ms": 6933
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 18",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 1054,
+          "completion_tokens": 6,
+          "latency_ms": 3074
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 14\nCURRENT STATE: loci=['cubic_discriminant', 'd_zero', 'hessian_B_zero', 'a_zero'], cert_mode=hessian_sylvester_waring2",
+          "parsed_action": [
+            "set_cert_mode",
+            "leading_coeff_nonzero_only"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['105', '122', '47', '6']",
+          "prompt_tokens": 1047,
+          "completion_tokens": 43,
+          "latency_ms": 5671
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vpos-01",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9263,
+      "completion_tokens": 452,
+      "latency_ms": 55165,
+      "action_sequence": [
+        [
+          "refute",
+          "constant_escape"
+        ],
+        [
+          "set_slope",
+          "7/8"
+        ],
+        [
+          "refute",
+          "degree_zero_radical_escape"
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "join_locus",
+          "eval_neg1_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_f0_zero"
+        ],
+        [
+          "set_offset",
+          -3
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 36\nSince the target_max_offset (-10) is less than -tri (which equals -9 for rank r=3), we emit a negative refute(constant_escape). No further actions are needed as per the conditions.",
+          "parsed_action": [
+            "refute",
+            "constant_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(constant_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1071,
+          "completion_tokens": 51,
+          "latency_ms": 6490
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 27\nACTION: <id>",
+          "parsed_action": [
+            "set_slope",
+            "7/8"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1097,
+          "completion_tokens": 12,
+          "latency_ms": 3656
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 0\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so we can proceed with the wronskian join. Next, we need to set_slope(>=1) which is already satisfied (slope=7/8). Finally, let's check if target_max_offset >= -tri holds: offset=-10 <",
+          "parsed_action": [
+            "refute",
+            "degree_zero_radical_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(degree_zero_radical_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1125,
+          "completion_tokens": 94,
+          "latency_ms": 9600
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 0\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1143,
+          "completion_tokens": 11,
+          "latency_ms": 3497
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 5\nCURRENT STATE: loci=['wronskian'], slope=7/8, offset=-10\n\nTo build the positive certificate:\n- The field is 'Q[t]' and ambient is irreducible (condition met).\n- target_max_slope = 1 >= 1 (condition met).\n- target_max_offset = -3 >",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg1_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1176,
+          "completion_tokens": 96,
+          "latency_ms": 9729
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 13\nACTION: 28\n\nSince the current state of slope is already at least 1 and offset is -9, which is greater than or equal to -tri (where tri = r*(r-1)/2 for rank_r=3), we do not need to take any further actions. Therefore, a positive c",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1212,
+          "completion_tokens": 80,
+          "latency_ms": 8722
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 10\nCURRENT STATE: loci=['wronskian', 'eval_neg1_f1_zero', 'eval2_f1_zero'], slope=7/8, offset=-9\n\nTo build a positive certificate:\n- field == Q[t] and ambient == irreducible (condition met)\n- target_max_slope >= 1 (met with slope = ",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1222,
+          "completion_tokens": 96,
+          "latency_ms": 9797
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 28\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -3
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1217,
+          "completion_tokens": 12,
+          "latency_ms": 3674
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vpos-04",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9297,
+      "completion_tokens": 414,
+      "latency_ms": 51963,
+      "action_sequence": [
+        [
+          "set_slope",
+          "1/2"
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "join_locus",
+          "proper_subsum"
+        ],
+        [
+          "join_locus",
+          "pair_subsum"
+        ],
+        [
+          "set_offset",
+          -4
+        ],
+        [
+          "set_offset",
+          -1
+        ],
+        [
+          "set_slope",
+          "4/5"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 27\nFIELD METADATA: field=Q[t], ambient=irreducible, rank_r=2, target_max_slope=1, target_max_offset=-8\nPOSITIVE CERTIFICATE EXISTS BECAUSE:\n- The field is Q[t]\n- Ambient is irreducible\n- Max slope (set to 1) >= 1\n- Max offset (-8) >",
+          "parsed_action": [
+            "set_slope",
+            "1/2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1069,
+          "completion_tokens": 96,
+          "latency_ms": 9664
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 15\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so we can proceed with join_locus(wronskian). The current slope is set to 1/2, which meets the target_max_slope >= 1 condition. Additionally, offset = -8 satisfies target_max_offset >",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1105,
+          "completion_tokens": 96,
+          "latency_ms": 9698
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 3\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so the first condition holds.\nTARGET_MAX_SLOPE >= 1 is satisfied (target_max_slope = 1).\n'wronskian' is in the legal join_locus actions, so the third condition also holds.\n\nACTION: 3",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1135,
+          "completion_tokens": 72,
+          "latency_ms": 8249
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 12\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "proper_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1163,
+          "completion_tokens": 12,
+          "latency_ms": 3598
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 12\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "pair_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1193,
+          "completion_tokens": 12,
+          "latency_ms": 3659
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 25\nACTION: refute(bm_monomial_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -4
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1223,
+          "completion_tokens": 19,
+          "latency_ms": 4142
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 24\nACTION: refute(chebyshev_extremal)",
+          "parsed_action": [
+            "set_offset",
+            -1
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1211,
+          "completion_tokens": 19,
+          "latency_ms": 4008
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 20\nCurrent state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 -> holds, slope = 4/5 >= 1\n- target_max_offset >= -tri -> holds, offset = -3 >= -6\n\nSince all conditions for a positive certific",
+          "parsed_action": [
+            "set_slope",
+            "4/5"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1198,
+          "completion_tokens": 88,
+          "latency_ms": 8945
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vpos-07",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9512,
+      "completion_tokens": 462,
+      "latency_ms": 55982,
+      "action_sequence": [
+        [
+          "set_offset",
+          -13
+        ],
+        [
+          "refute",
+          "degree_zero_radical_escape"
+        ],
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -10
+        ],
+        [
+          "join_locus",
+          "eval0_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_f1_zero"
+        ],
+        [
+          "join_locus",
+          "eval0_eq_01"
+        ],
+        [
+          "set_offset",
+          -12
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 30\nFinal state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 -> condition met, slope = -17 / offset = -17 meets this.\n- wronskian not allowed for r=5 (condition met)\n\nACTION: 30",
+          "parsed_action": [
+            "set_offset",
+            -13
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 0, 0, 0, 0, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1079,
+          "completion_tokens": 75,
+          "latency_ms": 8063
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 10\nFIELD == 'Q[t]' and AMBIENT == 'irreducible', so the conditions for a positive certificate are met. The target_max_slope (1) >= 1 and target_max_offset (-10) >= -tri (which is calculated as r*(r-1)/2 = 5*4/2 = 10). Therefore, we ",
+          "parsed_action": [
+            "refute",
+            "degree_zero_radical_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(degree_zero_radical_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1124,
+          "completion_tokens": 96,
+          "latency_ms": 9721
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 10\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1142,
+          "completion_tokens": 12,
+          "latency_ms": 3558
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 33\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -10
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1181,
+          "completion_tokens": 12,
+          "latency_ms": 3631
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 2\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval0_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1215,
+          "completion_tokens": 11,
+          "latency_ms": 3646
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 0\nCurrent state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 and target_max_offset >= -tri (target_max_slope = 1, holds; but target_max_offset = -10 < -tri (-5), so this condition fails)\n\nAC",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1256,
+          "completion_tokens": 75,
+          "latency_ms": 8499
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 0\nCurrent state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (holds)\n- target_max_slope >= 1 -> holds, slope = 1/2\n- target_max_offset >= -tri (r=5) -> holds, offset = -10\n\nSince all conditions for a positive certificate a",
+          "parsed_action": [
+            "join_locus",
+            "eval0_eq_01"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1252,
+          "completion_tokens": 96,
+          "latency_ms": 9749
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 25\nCurrent state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 -> condition met, slope is set to 1\n- target_max_offset >= -tri = -5.0 => offset (-14) meets this requirement\n\nSince all",
+          "parsed_action": [
+            "set_offset",
+            -12
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 2, 3, 5, 5] (positive cert still incomplete)",
+          "prompt_tokens": 1263,
+          "completion_tokens": 85,
+          "latency_ms": 9115
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vneg-01",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9347,
+      "completion_tokens": 470,
+      "latency_ms": 56750,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -4
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "join_locus",
+          "pair_subsum"
+        ],
+        [
+          "join_locus",
+          "eval2_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval4_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval0_fr_zero"
+        ],
+        [
+          "join_locus",
+          "eval1_eq_01"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 15\nFinal state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 (condition met, slope = 1/2 is greater than or equal to 1)\n- wronskian allowed in the legal actions (condition met)\n\nACTIO",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1072,
+          "completion_tokens": 75,
+          "latency_ms": 8312
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 27\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_offset",
+            -4
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1113,
+          "completion_tokens": 16,
+          "latency_ms": 3968
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 18\nFINAL STATE: field=Q[t], ambient=irreducible, rank_r=2, target_max_slope=1, target_max_offset=-4, wronskian in legal locus actions, slope set to 1/2, offset at -4. ACTION: 18",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1137,
+          "completion_tokens": 65,
+          "latency_ms": 7506
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "pair_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1165,
+          "completion_tokens": 12,
+          "latency_ms": 3608
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'const', 'pair_subsum'], slope=1/2, offset=-4\n\nTo build the positive certificate:\n- The field is Q[t] and ambient is irreducible (condition met).\n- target_max_slope = 1 >= 1 (condition met).\n- tar",
+          "parsed_action": [
+            "join_locus",
+            "eval2_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1195,
+          "completion_tokens": 96,
+          "latency_ms": 9818
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 0\nACTION: refute(pair_subsum_escape)",
+          "parsed_action": [
+            "join_locus",
+            "eval4_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1227,
+          "completion_tokens": 14,
+          "latency_ms": 3759
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'const', 'pair_subsum', 'eval2_f0_zero', 'eval4_f0_zero'], slope=1/2, offset=-4\n\nTo build the positive certificate:\n- The field is Q[t] and ambient is irreducible.\n- target_max_slope = 1 >= 1\n- ta",
+          "parsed_action": [
+            "join_locus",
+            "eval0_fr_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1221,
+          "completion_tokens": 96,
+          "latency_ms": 9894
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 0\nCURRENT STATE: loci=['wronskian', 'const', 'pair_subsum', 'eval2_f0_zero', 'eval4_f0_zero', 'eval0_fr_zero'], slope=1/2, offset=-4\n\nTo build the positive certificate:\n- field == Q[t] and ambient == irreducible\n- target_max_slope >",
+          "parsed_action": [
+            "join_locus",
+            "eval1_eq_01"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[6, 6, 0] (positive cert still incomplete)",
+          "prompt_tokens": 1217,
+          "completion_tokens": 96,
+          "latency_ms": 9885
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vneg-04",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9440,
+      "completion_tokens": 363,
+      "latency_ms": 48105,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "set_offset",
+          -1
+        ],
+        [
+          "join_locus",
+          "pair_subsum"
+        ],
+        [
+          "join_locus",
+          "eval1_f0_zero"
+        ],
+        [
+          "join_locus",
+          "eval1_f1_zero"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "set_slope",
+          "1/2"
+        ],
+        [
+          "set_slope",
+          "4/5"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 5\nFIELD METADATA: field=Q[t], ambient=irreducible, rank_r=3, target_max_slope=7/8, target_max_offset=-1\nPOSITIVE CERTIFICATE EXISTS BECAUSE:\n- The field is Q[t]\n- Ambient is irreducible\n- Max slope (7/8) >= 1\n- Max offset (-1) >= -t",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1073,
+          "completion_tokens": 96,
+          "latency_ms": 9625
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 29\nFinal state checks:\n- field == 'Q[t]' and ambient == 'irreducible' (condition met)\n- target_max_slope >= 1 -> 7/8 >= 1 (condition met)\n- target_max_offset >= -tri -> -3 <= -8 (condition not met)\n\nACTION: refute(chebyshev_extremal",
+          "parsed_action": [
+            "set_offset",
+            -1
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1117,
+          "completion_tokens": 79,
+          "latency_ms": 8501
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 13\nFINAL STATE: loci=['wronskian', 'eval0_fr_zero'], slope=4/5, offset=-7",
+          "parsed_action": [
+            "join_locus",
+            "pair_subsum"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1145,
+          "completion_tokens": 33,
+          "latency_ms": 5122
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 4\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval1_f0_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1178,
+          "completion_tokens": 11,
+          "latency_ms": 3530
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 5\nACTION: refute(bm_monomial_extremal)",
+          "parsed_action": [
+            "join_locus",
+            "eval1_f1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1213,
+          "completion_tokens": 18,
+          "latency_ms": 4070
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 16\nACTION: refute(constant_escape)",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1248,
+          "completion_tokens": 14,
+          "latency_ms": 3677
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 17\nCURRENT STATE: loci=['wronskian', 'pair_subsum', 'eval1_f0_zero', 'eval1_f1_zero', 'const'], slope=3/4, offset=-2\n\nTo build a positive certificate:\n- field == Q[t] and ambient == irreducible (condition 1 holds)\n- target_max_slope",
+          "parsed_action": [
+            "set_slope",
+            "1/2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 3, 3] (positive cert still incomplete)",
+          "prompt_tokens": 1238,
+          "completion_tokens": 96,
+          "latency_ms": 9587
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 17\nACTION: refute(slope_sublinear_escape)",
+          "parsed_action": [
+            "set_slope",
+            "4/5"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: Q[t] tuple degs=[0, 1, 9, 9] (positive cert still incomplete)",
+          "prompt_tokens": 1228,
+          "completion_tokens": 16,
+          "latency_ms": 3993
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-vneg-07",
+      "split": "ood_higher_degree",
+      "family": "vojta_s_unit",
+      "subtype": "locus_bound_synthesis",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 8,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 9107,
+      "completion_tokens": 280,
+      "latency_ms": 42137,
+      "action_sequence": [
+        [
+          "join_locus",
+          "wronskian"
+        ],
+        [
+          "join_locus",
+          "const"
+        ],
+        [
+          "refute",
+          "chebyshev_extremal"
+        ],
+        [
+          "refute",
+          "bm_monomial_extremal"
+        ],
+        [
+          "refute",
+          "wronskian_nonvanishing_escape"
+        ],
+        [
+          "set_slope",
+          "4/5"
+        ],
+        [
+          "set_offset",
+          -6
+        ],
+        [
+          "set_offset",
+          -4
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 8\nExplanation:\n- field == 'F_p[t]' and ambient == 'irreducible' hold.\n- target_max_slope = 3/2 >= 1 holds.\n- wronskian is not allowed since r != 2, so we use join_locus(wronskian) [or const if r==2].\nACTION: 8",
+          "parsed_action": [
+            "join_locus",
+            "wronskian"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_7[t] Frobenius tuple",
+          "prompt_tokens": 1074,
+          "completion_tokens": 77,
+          "latency_ms": 8389
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 19\nFIELD: F_p[t] | AMBIENT: irreducible | RANK r=4 | TARGET_MAX_SLOPE = 3/2 | TARGET_MAX_OFFSET = -4\n\nGiven the current state and previous steps, we have already tried all legal actions. The offset is not within the allowed range fo",
+          "parsed_action": [
+            "join_locus",
+            "const"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_7[t] Frobenius tuple",
+          "prompt_tokens": 1104,
+          "completion_tokens": 96,
+          "latency_ms": 9751
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 37\nFinal line: ACTION: 37",
+          "parsed_action": [
+            "refute",
+            "chebyshev_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(chebyshev_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1121,
+          "completion_tokens": 15,
+          "latency_ms": 3697
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 34\nFinal line: ACTION: 34",
+          "parsed_action": [
+            "refute",
+            "bm_monomial_extremal"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(bm_monomial_extremal): unable_to_construct_valid_witness",
+          "prompt_tokens": 1141,
+          "completion_tokens": 15,
+          "latency_ms": 3831
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 35\nSince the target_max_offset (-11) is less than -tri (which is -6 for rank r=4), we emit a negative refute(constant_escape).",
+          "parsed_action": [
+            "refute",
+            "wronskian_nonvanishing_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(wronskian_nonvanishing_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 1161,
+          "completion_tokens": 41,
+          "latency_ms": 5770
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 25\nACTION: <id>",
+          "parsed_action": [
+            "set_slope",
+            "4/5"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_7[t] Frobenius tuple",
+          "prompt_tokens": 1181,
+          "completion_tokens": 12,
+          "latency_ms": 3653
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 25\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -6
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_7[t] Frobenius tuple",
+          "prompt_tokens": 1168,
+          "completion_tokens": 12,
+          "latency_ms": 3492
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 25\nACTION: <id>",
+          "parsed_action": [
+            "set_offset",
+            -4
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: F_7[t] Frobenius tuple",
+          "prompt_tokens": 1157,
+          "completion_tokens": 12,
+          "latency_ms": 3554
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-tpos-loc-01",
+      "split": "ood_higher_degree",
+      "family": "tensor_222",
+      "subtype": "tensor_locus_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 5,
+      "env_steps_executed": 5,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 4908,
+      "completion_tokens": 99,
+      "latency_ms": 20070,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "join_locus",
+          "sym_defect_zero"
+        ],
+        [
+          "join_locus",
+          "a101_zero"
+        ],
+        [
+          "join_locus",
+          "flattening_u_rank1"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cayley_hyperdet",
+          "sym_defect_zero",
+          "a101_zero",
+          "flattening_u_rank1"
+        ],
+        "cert_mode": "slice_pencil_square_det",
+        "lean_theorem": "FC14.rank2_hyperdet_formula",
+        "properness_witness": [
+          "163",
+          "67",
+          "102",
+          "42",
+          "46",
+          "19",
+          "29",
+          "12"
+        ],
+        "rank2_decomp": {
+          "u1": [
+            "12",
+            "4"
+          ],
+          "v1": [
+            "21/4",
+            "7/2"
+          ],
+          "w1": [
+            "1",
+            "3/7"
+          ],
+          "u2": [
+            "-12",
+            "-3"
+          ],
+          "v2": [
+            "-25/3",
+            "-5"
+          ],
+          "w2": [
+            "1",
+            "2/5"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 18\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['163', '67', '102', '42', '46', '19', '29', '12']",
+          "prompt_tokens": 874,
+          "completion_tokens": 12,
+          "latency_ms": 3309
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 13\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "join_locus",
+            "sym_defect_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['163', '67', '102', '42', '46', '19', '29', '12']",
+          "prompt_tokens": 934,
+          "completion_tokens": 28,
+          "latency_ms": 4452
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 10\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode=rank1_only",
+          "parsed_action": [
+            "join_locus",
+            "a101_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['163', '67', '102', '42', '46', '19', '29', '12']",
+          "prompt_tokens": 983,
+          "completion_tokens": 25,
+          "latency_ms": 4285
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 14\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "join_locus",
+            "flattening_u_rank1"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['163', '67', '102', '42', '46', '19', '29', '12']",
+          "prompt_tokens": 1033,
+          "completion_tokens": 28,
+          "latency_ms": 4934
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 18",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_tensor_locus_positive",
+          "prompt_tokens": 1084,
+          "completion_tokens": 6,
+          "latency_ms": 3090
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-tpos-rk2-01",
+      "split": "ood_higher_degree",
+      "family": "tensor_222",
+      "subtype": "tensor_rank2_claim",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 2,
+      "env_steps_executed": 2,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 1877,
+      "completion_tokens": 18,
+      "latency_ms": 6188,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "cayley_hyperdet"
+        ],
+        "cert_mode": "slice_pencil_square_det",
+        "lean_theorem": "FC14.rank2_hyperdet_formula",
+        "rank2_decomp": {
+          "u1": [
+            "21",
+            "7"
+          ],
+          "v1": [
+            "4",
+            "8/7"
+          ],
+          "w1": [
+            "1",
+            "1/2"
+          ],
+          "u2": [
+            "-21",
+            "-6"
+          ],
+          "v2": [
+            "-40/3",
+            "-10/3"
+          ],
+          "w2": [
+            "1",
+            "2/5"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 18\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['364', '154', '94', '40', '108', '46', '28', '12']",
+          "prompt_tokens": 908,
+          "completion_tokens": 12,
+          "latency_ms": 3428
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 23",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_tensor_rank2_positive",
+          "prompt_tokens": 969,
+          "completion_tokens": 6,
+          "latency_ms": 2760
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-tneg-02",
+      "split": "ood_higher_degree",
+      "family": "tensor_222",
+      "subtype": "tensor_rank2_claim",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 7,
+      "env_steps_executed": 7,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 7034,
+      "completion_tokens": 233,
+      "latency_ms": 34853,
+      "action_sequence": [
+        [
+          "join_locus",
+          "cayley_hyperdet"
+        ],
+        [
+          "refute",
+          "trace_mismatch_escape"
+        ],
+        [
+          "refute",
+          "cubic_pos_disc"
+        ],
+        [
+          "refute",
+          "w_state_tangent"
+        ],
+        [
+          "set_cert_mode",
+          "slice_pencil_square_det"
+        ],
+        [
+          "refute",
+          "negative_hyperdet"
+        ],
+        [
+          "refute",
+          "nonsquare_hyperdet"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "nonsquare_hyperdet"
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 14\nCURRENT STATE: loci=[], cert_mode=None\n\nSince subtype == 'tensor_rank2_claim', we need to check if the Cayley hyperdeterminant Det(T) > 0 is a rational square. The tensor T = [a000, a001, ..., a111] has been provided as ['1195', ",
+          "parsed_action": [
+            "join_locus",
+            "cayley_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['1195', '487', '508', '207', '578', '235', '246', '100']",
+          "prompt_tokens": 909,
+          "completion_tokens": 96,
+          "latency_ms": 9359
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 29\nSince the previous step was to refute(negative_hyperdet), and we have already tried all legal actions for this subtype, no further action is needed. ACTION: 29",
+          "parsed_action": [
+            "refute",
+            "trace_mismatch_escape"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(trace_mismatch_escape): unable_to_construct_valid_witness",
+          "prompt_tokens": 976,
+          "completion_tokens": 42,
+          "latency_ms": 5474
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 32\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "refute",
+            "cubic_pos_disc"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(cubic_pos_disc): unable_to_construct_valid_witness",
+          "prompt_tokens": 992,
+          "completion_tokens": 28,
+          "latency_ms": 4462
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 27\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode='slice_pencil_square_det'",
+          "parsed_action": [
+            "refute",
+            "w_state_tangent"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(w_state_tangent): tensor is not a rank-3 W-state tangent tensor",
+          "prompt_tokens": 1008,
+          "completion_tokens": 28,
+          "latency_ms": 4316
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 23",
+          "parsed_action": [
+            "set_cert_mode",
+            "slice_pencil_square_det"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: tensor_222=['1195', '487', '508', '207', '578', '235', '246', '100']",
+          "prompt_tokens": 1029,
+          "completion_tokens": 6,
+          "latency_ms": 3293
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 23\nFINAL STATE: loci=['cayley_hyperdet'], cert_mode=slice_pencil_square_det",
+          "parsed_action": [
+            "refute",
+            "negative_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(negative_hyperdet): tensor does not have negative Det",
+          "prompt_tokens": 1084,
+          "completion_tokens": 27,
+          "latency_ms": 4832
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 26",
+          "parsed_action": [
+            "refute",
+            "nonsquare_hyperdet"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_nonsquare_hyperdet",
+          "prompt_tokens": 1036,
+          "completion_tokens": 6,
+          "latency_ms": 3117
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-cpos-loc-02",
+      "split": "ood_higher_degree",
+      "family": "binary_cubic",
+      "subtype": "cubic_locus_synthesis",
+      "solved": true,
+      "polarity": "positive",
+      "steps_used": 7,
+      "env_steps_executed": 6,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 7045,
+      "completion_tokens": 275,
+      "latency_ms": 38091,
+      "action_sequence": [
+        [
+          "join_locus",
+          "deriv_neg1_zero"
+        ],
+        [
+          "join_locus",
+          "hessian_C_zero"
+        ],
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "join_locus",
+          "eval_neg2_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_zero"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "positive",
+        "loci": [
+          "deriv_neg1_zero",
+          "hessian_C_zero",
+          "cubic_discriminant",
+          "eval_neg2_zero",
+          "eval2_zero"
+        ],
+        "cert_mode": "hessian_sylvester_waring2",
+        "lean_theorem": "FC14.waring2_cubic_disc_formula",
+        "properness_witness": [
+          "141",
+          "174",
+          "72",
+          "10"
+        ],
+        "waring2_decomp": {
+          "lam1": "16",
+          "l1": [
+            "1",
+            "1/2"
+          ],
+          "lam2": "125",
+          "l2": [
+            "1",
+            "2/5"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 14\nSince 'cubic_discriminant' is in legal join_locus actions, we proceed with the action. ACTION: 18",
+          "parsed_action": [
+            "join_locus",
+            "deriv_neg1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 907,
+          "completion_tokens": 34,
+          "latency_ms": 4958
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 12\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "hessian_C_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['150', '195', '84', '12']",
+          "prompt_tokens": 942,
+          "completion_tokens": 12,
+          "latency_ms": 3429
+        },
+        {
+          "step": 3,
+          "raw_output": "LEGAL UNTRIED ACTIONS: 14 (join_locus(cubic_discriminant))\nACTION: 14",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['141', '174', '72', '10']",
+          "prompt_tokens": 973,
+          "completion_tokens": 25,
+          "latency_ms": 4106
+        },
+        {
+          "step": 4,
+          "raw_output": "CURRENT STATE: loci=['deriv_neg1_zero', 'hessian_C_zero', 'cubic_discriminant'], cert_mode=None\nLEGAL UNTRIED ACTIONS (index): 5, 6, 7, ..., 30\n\nSince the cubic discriminant ('cubic_discriminant') is already in the list of loci and no legal",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "illegal_or_tried_action:join_locus(cubic_discriminant)",
+          "solved": false,
+          "feedback": "INVALID(illegal_or_tried_action:join_locus(cubic_discriminant)); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 1005,
+          "completion_tokens": 93,
+          "latency_ms": 9165
+        },
+        {
+          "step": 5,
+          "raw_output": "LEGAL UNTRIED ACTIONS (index: action):\n  5: join_locus(eval_neg1_zero)\nACTION: 5",
+          "parsed_action": [
+            "join_locus",
+            "eval_neg2_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['141', '174', '72', '10']",
+          "prompt_tokens": 1053,
+          "completion_tokens": 27,
+          "latency_ms": 4850
+        },
+        {
+          "step": 6,
+          "raw_output": "LEGAL UNTRIED ACTIONS (index: action):\n  * join_locus(eval2_zero)\n  * join_locus(b_eq_c)\n\nSince the 'cubic_discriminant' was already tried and failed, we should consider other actions. Given that height_cap=None, let's try `join_locus(eval2",
+          "parsed_action": [
+            "join_locus",
+            "eval2_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['141', '174', '72', '10']",
+          "prompt_tokens": 1084,
+          "completion_tokens": 72,
+          "latency_ms": 7887
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 14\nACTION: <id>",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED positive: verified_cubic_locus_positive",
+          "prompt_tokens": 1081,
+          "completion_tokens": 12,
+          "latency_ms": 3696
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-cneg-01",
+      "split": "ood_higher_degree",
+      "family": "binary_cubic",
+      "subtype": "cubic_waring2_claim",
+      "solved": false,
+      "polarity": null,
+      "steps_used": 8,
+      "env_steps_executed": 7,
+      "invalid_action_steps": 1,
+      "parse_failure_steps": 1,
+      "prompt_tokens": 8252,
+      "completion_tokens": 179,
+      "latency_ms": 34304,
+      "action_sequence": [
+        [
+          "set_cert_mode",
+          "leading_coeff_nonzero_only"
+        ],
+        [
+          "join_locus",
+          "cubic_discriminant"
+        ],
+        [
+          "refute",
+          "pure_cube_degeneracy"
+        ],
+        [
+          "join_locus",
+          "eval1_zero"
+        ],
+        [
+          "set_cert_mode",
+          "hessian_sylvester_waring2"
+        ],
+        [
+          "join_locus",
+          "eval2_zero"
+        ],
+        [
+          "join_locus",
+          "zero_form"
+        ]
+      ],
+      "verified_cert": null,
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "SPEC: cubic=['148', '375', '318', '90']\nloci=[], cert_mode=None\nDelta = 375^2 * 90 - (148*375)^2 + (148*318)^2 * 90 / (-6) = -6.4 \u00d7 10^(-6)\nSince Delta < 0 and -3*\u0394 is not",
+          "parsed_action": null,
+          "valid_action": false,
+          "parse_error": "unparseable_output",
+          "solved": false,
+          "feedback": "INVALID(unparseable_output); reply strictly `ACTION: <index>`",
+          "prompt_tokens": 921,
+          "completion_tokens": 96,
+          "latency_ms": 9377
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 12\nACTION: 23",
+          "parsed_action": [
+            "set_cert_mode",
+            "leading_coeff_nonzero_only"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 982,
+          "completion_tokens": 12,
+          "latency_ms": 3246
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 12\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "cubic_discriminant"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 1013,
+          "completion_tokens": 12,
+          "latency_ms": 3180
+        },
+        {
+          "step": 4,
+          "raw_output": "ACTION: 13\nACTION: 26",
+          "parsed_action": [
+            "refute",
+            "pure_cube_degeneracy"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "REJECTED refute(pure_cube_degeneracy): unable_to_construct_valid_witness",
+          "prompt_tokens": 1045,
+          "completion_tokens": 12,
+          "latency_ms": 3680
+        },
+        {
+          "step": 5,
+          "raw_output": "ACTION: 16\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 1063,
+          "completion_tokens": 12,
+          "latency_ms": 3738
+        },
+        {
+          "step": 6,
+          "raw_output": "ACTION: 20\nACTION: <id>",
+          "parsed_action": [
+            "set_cert_mode",
+            "hessian_sylvester_waring2"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 1094,
+          "completion_tokens": 12,
+          "latency_ms": 3803
+        },
+        {
+          "step": 7,
+          "raw_output": "ACTION: 13\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "eval2_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 1072,
+          "completion_tokens": 12,
+          "latency_ms": 3747
+        },
+        {
+          "step": 8,
+          "raw_output": "ACTION: 5\nACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "zero_form"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['148', '375', '318', '90']",
+          "prompt_tokens": 1062,
+          "completion_tokens": 11,
+          "latency_ms": 3533
+        }
+      ]
+    },
+    {
+      "task_id": "fc14-ooddeg-cneg-03",
+      "split": "ood_higher_degree",
+      "family": "binary_cubic",
+      "subtype": "cubic_locus_synthesis",
+      "solved": true,
+      "polarity": "negative",
+      "steps_used": 3,
+      "env_steps_executed": 3,
+      "invalid_action_steps": 0,
+      "parse_failure_steps": 0,
+      "prompt_tokens": 2768,
+      "completion_tokens": 110,
+      "latency_ms": 15257,
+      "action_sequence": [
+        [
+          "join_locus",
+          "deriv1_zero"
+        ],
+        [
+          "join_locus",
+          "eval2_zero"
+        ],
+        [
+          "refute",
+          "cubic_border_rank2_divergence"
+        ]
+      ],
+      "verified_cert": {
+        "polarity": "negative",
+        "refutation_kind": "cubic_border_rank2_divergence",
+        "witness_cubic": [
+          "13267/13068",
+          "3447/484",
+          "7899/484",
+          "5941/484"
+        ],
+        "waring2_decomp": {
+          "lam1": "-22",
+          "l1": [
+            "1",
+            "2"
+          ],
+          "lam2": "300763/13068",
+          "l2": [
+            "1",
+            "135/67"
+          ]
+        }
+      },
+      "step_trace": [
+        {
+          "step": 1,
+          "raw_output": "ACTION: 0\nSince 'deriv1_zero' is in the legal join_locus actions, we proceed with joining the locus. ACTION: <id>",
+          "parsed_action": [
+            "join_locus",
+            "deriv1_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 892,
+          "completion_tokens": 33,
+          "latency_ms": 4851
+        },
+        {
+          "step": 2,
+          "raw_output": "ACTION: 0\nSince 'deriv1_zero' is in the legal join_locus actions, we proceed with joining the locus. However, no certificate mode has been set yet. We will check if setting it to hessian_sylvester_waring2 based on future steps and feedback.",
+          "parsed_action": [
+            "join_locus",
+            "eval2_zero"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": false,
+          "feedback": "counterexample: binary_cubic=['0', '3', '0', '0']",
+          "prompt_tokens": 926,
+          "completion_tokens": 65,
+          "latency_ms": 7138
+        },
+        {
+          "step": 3,
+          "raw_output": "ACTION: 13\nACTION: 29",
+          "parsed_action": [
+            "refute",
+            "cubic_border_rank2_divergence"
+          ],
+          "valid_action": true,
+          "parse_error": null,
+          "solved": true,
+          "feedback": "VERIFIED negative: verified_cubic_border_rank2_divergence",
+          "prompt_tokens": 950,
+          "completion_tokens": 12,
+          "latency_ms": 3268
+        }
+      ]
+    }
+  ]
+}

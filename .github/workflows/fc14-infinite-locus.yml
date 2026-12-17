@@ -1,0 +1,48 @@
+name: FC-14 non-saturating infinite-domain (Z, B) certificate gym
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/refutation_bench/fc14/**'
+      - '.github/workflows/fc14-infinite-locus.yml'
+  pull_request:
+    paths:
+      - 'research/refutation_bench/fc14/**'
+      - '.github/workflows/fc14-infinite-locus.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  python-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify FC-14 unit tests, bundle manifest, and deterministic receipt
+        run: |
+          python3 -m unittest research.refutation_bench.fc14.test_fc14 -v
+          python3 research/refutation_bench/fc14/manifest.py
+          python3 research/refutation_bench/fc14/benchmark.py > /tmp/fc14-receipt.json
+          diff -u research/refutation_bench/fc14/receipt.json /tmp/fc14-receipt.json
+
+  lean-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.34.1 via elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit all 52 Lean 4.34.1 theorems and axioms
+        shell: bash
+        working-directory: research/refutation_bench/fc14
+        run: |
+          lean --version
+          python3 formal_audit.py > /tmp/fc14-formal.json
+          diff -u formal_receipt.json /tmp/fc14-formal.json

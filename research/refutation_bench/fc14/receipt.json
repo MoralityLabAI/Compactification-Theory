@@ -1,0 +1,1612 @@
+{
+  "status": "FC14_BENCHMARK_PASS",
+  "corpus": {
+    "total_tasks": 216,
+    "total_positive": 108,
+    "total_negative": 108,
+    "by_split": {
+      "train": {
+        "total": 96,
+        "positive": 48,
+        "negative": 48
+      },
+      "dev": {
+        "total": 48,
+        "positive": 24,
+        "negative": 24
+      },
+      "ood_higher_rank": {
+        "total": 36,
+        "positive": 18,
+        "negative": 18
+      },
+      "ood_higher_degree": {
+        "total": 36,
+        "positive": 18,
+        "negative": 18
+      }
+    },
+    "by_family": {
+      "vojta_s_unit": {
+        "total": 108,
+        "positive": 54,
+        "negative": 54
+      },
+      "tensor_222": {
+        "total": 54,
+        "positive": 27,
+        "negative": 27
+      },
+      "binary_cubic": {
+        "total": 54,
+        "positive": 27,
+        "negative": 27
+      }
+    }
+  },
+  "independent_gold_verified": 216,
+  "soundness_false_certificates": 0,
+  "action_space_size": {
+    "min": 31,
+    "max": 46
+  },
+  "adversarial_forgery_suite": {
+    "total": 16,
+    "rejected": 16,
+    "all_rejected": true,
+    "cases": [
+      {
+        "name": "bool_as_int_offset_confusion",
+        "rejected": true,
+        "reason": "offset must be a strict int (not bool/float)"
+      },
+      {
+        "name": "float_slope_forbidden",
+        "rejected": true,
+        "reason": "malformed certificate: float is forbidden in exact arithmetic"
+      },
+      {
+        "name": "missing_wronskian_obstruction_r3",
+        "rejected": true,
+        "reason": "locus Z does not cover Wronskian obstruction V(W)"
+      },
+      {
+        "name": "unsound_subsharp_offset_r3",
+        "rejected": true,
+        "reason": "bound tighter than Brownawell-Masser theorem (unsound)"
+      },
+      {
+        "name": "forged_degenerate_properness_witness",
+        "rejected": true,
+        "reason": "properness witness is degenerate (W = 0)"
+      },
+      {
+        "name": "forged_nonzero_sum_witness",
+        "rejected": true,
+        "reason": "invalid properness witness: tuple does not sum to zero"
+      },
+      {
+        "name": "improper_witness_inside_locus_Z",
+        "rejected": true,
+        "reason": "properness witness lies INSIDE Z (locus not shown proper)"
+      },
+      {
+        "name": "positive_cert_forged_on_char_p",
+        "rejected": true,
+        "reason": "char-0 Wronskian theorem invalid over F_p[t]"
+      },
+      {
+        "name": "positive_cert_forged_on_reducible_variety",
+        "rejected": true,
+        "reason": "finite-join properness fails on reducible ambient variety"
+      },
+      {
+        "name": "forged_single_member_escaping_family",
+        "rejected": true,
+        "reason": "malformed certificate: Expected polynomial tuple of length 4"
+      },
+      {
+        "name": "forged_negative_on_positive_vojta",
+        "rejected": true,
+        "reason": "witness does not beat target bound (max_slope, max_offset)"
+      },
+      {
+        "name": "tensor_w_state_forged_as_properness_witness",
+        "rejected": true,
+        "reason": "properness witness lies inside Z"
+      },
+      {
+        "name": "tensor_mismatched_rank2_factors",
+        "rejected": true,
+        "reason": "rank-2 decomposition does not reconstruct T entrywise"
+      },
+      {
+        "name": "tensor_wrong_refutation_kind_on_w_state",
+        "rejected": true,
+        "reason": "tensor does not have negative Det"
+      },
+      {
+        "name": "cubic_missing_discriminant_locus",
+        "rejected": true,
+        "reason": "locus Z does not cover V(Delta) (cubic_discriminant)"
+      },
+      {
+        "name": "cubic_positive_forged_on_pos_disc",
+        "rejected": true,
+        "reason": "target cubic cannot have Waring rank 2 over Q"
+      }
+    ]
+  },
+  "learned_linear_training": {
+    "train_tasks": 96,
+    "demo_steps": 264,
+    "epochs": 8,
+    "perceptron_updates": 175,
+    "nonzero_weights": 1653
+  },
+  "anti_saturation_gate": {
+    "pass": true,
+    "tight_budgets": {
+      "K=6": {
+        "random_legal_rate": "10.00%",
+        "obstruction_guided_rate": "100.00%",
+        "random_below_35pct": true,
+        "guided_100pct": true,
+        "pass": true
+      },
+      "K=8": {
+        "random_legal_rate": "13.24%",
+        "obstruction_guided_rate": "100.00%",
+        "random_below_35pct": true,
+        "guided_100pct": true,
+        "pass": true
+      },
+      "K=12": {
+        "random_legal_rate": "21.94%",
+        "obstruction_guided_rate": "100.00%",
+        "random_below_35pct": true,
+        "guided_100pct": true,
+        "pass": true
+      }
+    },
+    "random_legal_95pct_saturation_budget": 48,
+    "random_legal_100pct_saturation_budget": null,
+    "locus_synthesis_at_K48": {
+      "solved_num": 790,
+      "solved_den": 790,
+      "solve_rate": "100.00%"
+    },
+    "instance_claims_at_K48": {
+      "solved_num": 265,
+      "solved_den": 290,
+      "solve_rate": "91.38%"
+    },
+    "guided_100pct_budget": 4
+  },
+  "budget_curve": {
+    "4": {
+      "random_legal": {
+        "solved_num": 67,
+        "solved_den": 1080,
+        "solve_rate_bp": 620,
+        "solve_rate": "6.20%",
+        "per_seed_solved_out_of_216": [
+          12,
+          13,
+          15,
+          11,
+          16
+        ],
+        "mean_steps_x100": 390,
+        "by_split": {
+          "train": {
+            "solved_num": 33,
+            "solved_den": 480,
+            "solve_rate_bp": 688,
+            "solve_rate": "6.88%"
+          },
+          "dev": {
+            "solved_num": 13,
+            "solved_den": 240,
+            "solve_rate_bp": 542,
+            "solve_rate": "5.42%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 11,
+            "solved_den": 180,
+            "solve_rate_bp": 611,
+            "solve_rate": "6.11%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 10,
+            "solved_den": 180,
+            "solve_rate_bp": 556,
+            "solve_rate": "5.56%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 14,
+        "solved_den": 216,
+        "solve_rate_bp": 648,
+        "solve_rate": "6.48%",
+        "mean_steps_x100": 397,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 3,
+            "solved_den": 96,
+            "solve_rate_bp": 313,
+            "solve_rate": "3.13%"
+          },
+          "dev": {
+            "solved_num": 2,
+            "solved_den": 48,
+            "solve_rate_bp": 417,
+            "solve_rate": "4.17%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 36,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 3,
+            "solved_den": 36,
+            "solve_rate_bp": 833,
+            "solve_rate": "8.33%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 44,
+        "solved_den": 216,
+        "solve_rate_bp": 2037,
+        "solve_rate": "20.37%",
+        "mean_steps_x100": 390,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 20,
+            "solved_den": 96,
+            "solve_rate_bp": 2083,
+            "solve_rate": "20.83%"
+          },
+          "dev": {
+            "solved_num": 10,
+            "solved_den": 48,
+            "solve_rate_bp": 2083,
+            "solve_rate": "20.83%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 36,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 8,
+            "solved_den": 36,
+            "solve_rate_bp": 2222,
+            "solve_rate": "22.22%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 140,
+        "solved_den": 216,
+        "solve_rate_bp": 6481,
+        "solve_rate": "64.81%",
+        "mean_steps_x100": 308,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 61,
+            "solved_den": 96,
+            "solve_rate_bp": 6354,
+            "solve_rate": "63.54%"
+          },
+          "dev": {
+            "solved_num": 31,
+            "solved_den": 48,
+            "solve_rate_bp": 6458,
+            "solve_rate": "64.58%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 22,
+            "solved_den": 36,
+            "solve_rate_bp": 6111,
+            "solve_rate": "61.11%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 26,
+            "solved_den": 36,
+            "solve_rate_bp": 7222,
+            "solve_rate": "72.22%"
+          }
+        }
+      }
+    },
+    "6": {
+      "random_legal": {
+        "solved_num": 108,
+        "solved_den": 1080,
+        "solve_rate_bp": 1000,
+        "solve_rate": "10.00%",
+        "per_seed_solved_out_of_216": [
+          23,
+          23,
+          22,
+          19,
+          21
+        ],
+        "mean_steps_x100": 576,
+        "by_split": {
+          "train": {
+            "solved_num": 56,
+            "solved_den": 480,
+            "solve_rate_bp": 1167,
+            "solve_rate": "11.67%"
+          },
+          "dev": {
+            "solved_num": 23,
+            "solved_den": 240,
+            "solve_rate_bp": 958,
+            "solve_rate": "9.58%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 16,
+            "solved_den": 180,
+            "solve_rate_bp": 889,
+            "solve_rate": "8.89%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 13,
+            "solved_den": 180,
+            "solve_rate_bp": 722,
+            "solve_rate": "7.22%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 20,
+        "solved_den": 216,
+        "solve_rate_bp": 926,
+        "solve_rate": "9.26%",
+        "mean_steps_x100": 584,
+        "max_steps": 6,
+        "by_split": {
+          "train": {
+            "solved_num": 4,
+            "solved_den": 96,
+            "solve_rate_bp": 417,
+            "solve_rate": "4.17%"
+          },
+          "dev": {
+            "solved_num": 5,
+            "solved_den": 48,
+            "solve_rate_bp": 1042,
+            "solve_rate": "10.42%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 6,
+            "solved_den": 36,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 5,
+            "solved_den": 36,
+            "solve_rate_bp": 1389,
+            "solve_rate": "13.89%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 70,
+        "solved_den": 216,
+        "solve_rate_bp": 3241,
+        "solve_rate": "32.41%",
+        "mean_steps_x100": 542,
+        "max_steps": 6,
+        "by_split": {
+          "train": {
+            "solved_num": 31,
+            "solved_den": 96,
+            "solve_rate_bp": 3229,
+            "solve_rate": "32.29%"
+          },
+          "dev": {
+            "solved_num": 15,
+            "solved_den": 48,
+            "solve_rate_bp": 3125,
+            "solve_rate": "31.25%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 11,
+            "solved_den": 36,
+            "solve_rate_bp": 3056,
+            "solve_rate": "30.56%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 13,
+            "solved_den": 36,
+            "solve_rate_bp": 3611,
+            "solve_rate": "36.11%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 171,
+        "solved_den": 216,
+        "solve_rate_bp": 7917,
+        "solve_rate": "79.17%",
+        "mean_steps_x100": 372,
+        "max_steps": 6,
+        "by_split": {
+          "train": {
+            "solved_num": 80,
+            "solved_den": 96,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "dev": {
+            "solved_num": 40,
+            "solved_den": 48,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 23,
+            "solved_den": 36,
+            "solve_rate_bp": 6389,
+            "solve_rate": "63.89%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 28,
+            "solved_den": 36,
+            "solve_rate_bp": 7778,
+            "solve_rate": "77.78%"
+          }
+        }
+      }
+    },
+    "8": {
+      "random_legal": {
+        "solved_num": 143,
+        "solved_den": 1080,
+        "solve_rate_bp": 1324,
+        "solve_rate": "13.24%",
+        "per_seed_solved_out_of_216": [
+          30,
+          31,
+          33,
+          23,
+          26
+        ],
+        "mean_steps_x100": 754,
+        "by_split": {
+          "train": {
+            "solved_num": 77,
+            "solved_den": 480,
+            "solve_rate_bp": 1604,
+            "solve_rate": "16.04%"
+          },
+          "dev": {
+            "solved_num": 28,
+            "solved_den": 240,
+            "solve_rate_bp": 1167,
+            "solve_rate": "11.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 23,
+            "solved_den": 180,
+            "solve_rate_bp": 1278,
+            "solve_rate": "12.78%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 15,
+            "solved_den": 180,
+            "solve_rate_bp": 833,
+            "solve_rate": "8.33%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 29,
+        "solved_den": 216,
+        "solve_rate_bp": 1343,
+        "solve_rate": "13.43%",
+        "mean_steps_x100": 764,
+        "max_steps": 8,
+        "by_split": {
+          "train": {
+            "solved_num": 10,
+            "solved_den": 96,
+            "solve_rate_bp": 1042,
+            "solve_rate": "10.42%"
+          },
+          "dev": {
+            "solved_num": 7,
+            "solved_den": 48,
+            "solve_rate_bp": 1458,
+            "solve_rate": "14.58%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 7,
+            "solved_den": 36,
+            "solve_rate_bp": 1944,
+            "solve_rate": "19.44%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 5,
+            "solved_den": 36,
+            "solve_rate_bp": 1389,
+            "solve_rate": "13.89%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 95,
+        "solved_den": 216,
+        "solve_rate_bp": 4398,
+        "solve_rate": "43.98%",
+        "mean_steps_x100": 672,
+        "max_steps": 8,
+        "by_split": {
+          "train": {
+            "solved_num": 40,
+            "solved_den": 96,
+            "solve_rate_bp": 4167,
+            "solve_rate": "41.67%"
+          },
+          "dev": {
+            "solved_num": 22,
+            "solved_den": 48,
+            "solve_rate_bp": 4583,
+            "solve_rate": "45.83%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 16,
+            "solved_den": 36,
+            "solve_rate_bp": 4444,
+            "solve_rate": "44.44%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 17,
+            "solved_den": 36,
+            "solve_rate_bp": 4722,
+            "solve_rate": "47.22%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 171,
+        "solved_den": 216,
+        "solve_rate_bp": 7917,
+        "solve_rate": "79.17%",
+        "mean_steps_x100": 414,
+        "max_steps": 8,
+        "by_split": {
+          "train": {
+            "solved_num": 80,
+            "solved_den": 96,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "dev": {
+            "solved_num": 40,
+            "solved_den": 48,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 23,
+            "solved_den": 36,
+            "solve_rate_bp": 6389,
+            "solve_rate": "63.89%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 28,
+            "solved_den": 36,
+            "solve_rate_bp": 7778,
+            "solve_rate": "77.78%"
+          }
+        }
+      }
+    },
+    "12": {
+      "random_legal": {
+        "solved_num": 237,
+        "solved_den": 1080,
+        "solve_rate_bp": 2194,
+        "solve_rate": "21.94%",
+        "per_seed_solved_out_of_216": [
+          45,
+          54,
+          46,
+          44,
+          48
+        ],
+        "mean_steps_x100": 1090,
+        "by_split": {
+          "train": {
+            "solved_num": 126,
+            "solved_den": 480,
+            "solve_rate_bp": 2625,
+            "solve_rate": "26.25%"
+          },
+          "dev": {
+            "solved_num": 46,
+            "solved_den": 240,
+            "solve_rate_bp": 1917,
+            "solve_rate": "19.17%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 37,
+            "solved_den": 180,
+            "solve_rate_bp": 2056,
+            "solve_rate": "20.56%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 28,
+            "solved_den": 180,
+            "solve_rate_bp": 1556,
+            "solve_rate": "15.56%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 57,
+        "solved_den": 216,
+        "solve_rate_bp": 2639,
+        "solve_rate": "26.39%",
+        "mean_steps_x100": 1105,
+        "max_steps": 12,
+        "by_split": {
+          "train": {
+            "solved_num": 25,
+            "solved_den": 96,
+            "solve_rate_bp": 2604,
+            "solve_rate": "26.04%"
+          },
+          "dev": {
+            "solved_num": 13,
+            "solved_den": 48,
+            "solve_rate_bp": 2708,
+            "solve_rate": "27.08%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 13,
+            "solved_den": 36,
+            "solve_rate_bp": 3611,
+            "solve_rate": "36.11%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 6,
+            "solved_den": 36,
+            "solve_rate_bp": 1667,
+            "solve_rate": "16.67%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 154,
+        "solved_den": 216,
+        "solve_rate_bp": 7130,
+        "solve_rate": "71.30%",
+        "mean_steps_x100": 848,
+        "max_steps": 12,
+        "by_split": {
+          "train": {
+            "solved_num": 67,
+            "solved_den": 96,
+            "solve_rate_bp": 6979,
+            "solve_rate": "69.79%"
+          },
+          "dev": {
+            "solved_num": 34,
+            "solved_den": 48,
+            "solve_rate_bp": 7083,
+            "solve_rate": "70.83%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 28,
+            "solved_den": 36,
+            "solve_rate_bp": 7778,
+            "solve_rate": "77.78%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 25,
+            "solved_den": 36,
+            "solve_rate_bp": 6944,
+            "solve_rate": "69.44%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 183,
+        "solved_den": 216,
+        "solve_rate_bp": 8472,
+        "solve_rate": "84.72%",
+        "mean_steps_x100": 484,
+        "max_steps": 12,
+        "by_split": {
+          "train": {
+            "solved_num": 86,
+            "solved_den": 96,
+            "solve_rate_bp": 8958,
+            "solve_rate": "89.58%"
+          },
+          "dev": {
+            "solved_num": 43,
+            "solved_den": 48,
+            "solve_rate_bp": 8958,
+            "solve_rate": "89.58%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 25,
+            "solved_den": 36,
+            "solve_rate_bp": 6944,
+            "solve_rate": "69.44%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 29,
+            "solved_den": 36,
+            "solve_rate_bp": 8056,
+            "solve_rate": "80.56%"
+          }
+        }
+      }
+    },
+    "16": {
+      "random_legal": {
+        "solved_num": 339,
+        "solved_den": 1080,
+        "solve_rate_bp": 3139,
+        "solve_rate": "31.39%",
+        "per_seed_solved_out_of_216": [
+          75,
+          64,
+          68,
+          66,
+          66
+        ],
+        "mean_steps_x100": 1388,
+        "by_split": {
+          "train": {
+            "solved_num": 174,
+            "solved_den": 480,
+            "solve_rate_bp": 3625,
+            "solve_rate": "36.25%"
+          },
+          "dev": {
+            "solved_num": 66,
+            "solved_den": 240,
+            "solve_rate_bp": 2750,
+            "solve_rate": "27.50%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 52,
+            "solved_den": 180,
+            "solve_rate_bp": 2889,
+            "solve_rate": "28.89%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 47,
+            "solved_den": 180,
+            "solve_rate_bp": 2611,
+            "solve_rate": "26.11%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 78,
+        "solved_den": 216,
+        "solve_rate_bp": 3611,
+        "solve_rate": "36.11%",
+        "mean_steps_x100": 1390,
+        "max_steps": 16,
+        "by_split": {
+          "train": {
+            "solved_num": 35,
+            "solved_den": 96,
+            "solve_rate_bp": 3646,
+            "solve_rate": "36.46%"
+          },
+          "dev": {
+            "solved_num": 18,
+            "solved_den": 48,
+            "solve_rate_bp": 3750,
+            "solve_rate": "37.50%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 16,
+            "solved_den": 36,
+            "solve_rate_bp": 4444,
+            "solve_rate": "44.44%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 9,
+            "solved_den": 36,
+            "solve_rate_bp": 2500,
+            "solve_rate": "25.00%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 182,
+        "solved_den": 216,
+        "solve_rate_bp": 8426,
+        "solve_rate": "84.26%",
+        "mean_steps_x100": 937,
+        "max_steps": 16,
+        "by_split": {
+          "train": {
+            "solved_num": 81,
+            "solved_den": 96,
+            "solve_rate_bp": 8438,
+            "solve_rate": "84.38%"
+          },
+          "dev": {
+            "solved_num": 40,
+            "solved_den": 48,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 31,
+            "solved_den": 36,
+            "solve_rate_bp": 8611,
+            "solve_rate": "86.11%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 30,
+            "solved_den": 36,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 207,
+        "solved_den": 216,
+        "solve_rate_bp": 9583,
+        "solve_rate": "95.83%",
+        "mean_steps_x100": 518,
+        "max_steps": 16,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 30,
+            "solved_den": 36,
+            "solve_rate_bp": 8333,
+            "solve_rate": "83.33%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 33,
+            "solved_den": 36,
+            "solve_rate_bp": 9167,
+            "solve_rate": "91.67%"
+          }
+        }
+      }
+    },
+    "24": {
+      "random_legal": {
+        "solved_num": 571,
+        "solved_den": 1080,
+        "solve_rate_bp": 5287,
+        "solve_rate": "52.87%",
+        "per_seed_solved_out_of_216": [
+          123,
+          111,
+          118,
+          112,
+          107
+        ],
+        "mean_steps_x100": 1862,
+        "by_split": {
+          "train": {
+            "solved_num": 276,
+            "solved_den": 480,
+            "solve_rate_bp": 5750,
+            "solve_rate": "57.50%"
+          },
+          "dev": {
+            "solved_num": 119,
+            "solved_den": 240,
+            "solve_rate_bp": 4958,
+            "solve_rate": "49.58%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 95,
+            "solved_den": 180,
+            "solve_rate_bp": 5278,
+            "solve_rate": "52.78%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 81,
+            "solved_den": 180,
+            "solve_rate_bp": 4500,
+            "solve_rate": "45.00%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 135,
+        "solved_den": 216,
+        "solve_rate_bp": 6250,
+        "solve_rate": "62.50%",
+        "mean_steps_x100": 1806,
+        "max_steps": 24,
+        "by_split": {
+          "train": {
+            "solved_num": 58,
+            "solved_den": 96,
+            "solve_rate_bp": 6042,
+            "solve_rate": "60.42%"
+          },
+          "dev": {
+            "solved_num": 30,
+            "solved_den": 48,
+            "solve_rate_bp": 6250,
+            "solve_rate": "62.50%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 22,
+            "solved_den": 36,
+            "solve_rate_bp": 6111,
+            "solve_rate": "61.11%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 25,
+            "solved_den": 36,
+            "solve_rate_bp": 6944,
+            "solve_rate": "69.44%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 201,
+        "solved_den": 216,
+        "solve_rate_bp": 9306,
+        "solve_rate": "93.06%",
+        "mean_steps_x100": 1022,
+        "max_steps": 24,
+        "by_split": {
+          "train": {
+            "solved_num": 89,
+            "solved_den": 96,
+            "solve_rate_bp": 9271,
+            "solve_rate": "92.71%"
+          },
+          "dev": {
+            "solved_num": 44,
+            "solved_den": 48,
+            "solve_rate_bp": 9167,
+            "solve_rate": "91.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 34,
+            "solved_den": 36,
+            "solve_rate_bp": 9444,
+            "solve_rate": "94.44%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 34,
+            "solved_den": 36,
+            "solve_rate_bp": 9444,
+            "solve_rate": "94.44%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 539,
+        "max_steps": 21,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      }
+    },
+    "32": {
+      "random_legal": {
+        "solved_num": 860,
+        "solved_den": 1080,
+        "solve_rate_bp": 7963,
+        "solve_rate": "79.63%",
+        "per_seed_solved_out_of_216": [
+          167,
+          180,
+          174,
+          169,
+          170
+        ],
+        "mean_steps_x100": 2150,
+        "by_split": {
+          "train": {
+            "solved_num": 403,
+            "solved_den": 480,
+            "solve_rate_bp": 8396,
+            "solve_rate": "83.96%"
+          },
+          "dev": {
+            "solved_num": 190,
+            "solved_den": 240,
+            "solve_rate_bp": 7917,
+            "solve_rate": "79.17%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 141,
+            "solved_den": 180,
+            "solve_rate_bp": 7833,
+            "solve_rate": "78.33%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 126,
+            "solved_den": 180,
+            "solve_rate_bp": 7000,
+            "solve_rate": "70.00%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 186,
+        "solved_den": 216,
+        "solve_rate_bp": 8611,
+        "solve_rate": "86.11%",
+        "mean_steps_x100": 2020,
+        "max_steps": 32,
+        "by_split": {
+          "train": {
+            "solved_num": 82,
+            "solved_den": 96,
+            "solve_rate_bp": 8542,
+            "solve_rate": "85.42%"
+          },
+          "dev": {
+            "solved_num": 44,
+            "solved_den": 48,
+            "solve_rate_bp": 9167,
+            "solve_rate": "91.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 29,
+            "solved_den": 36,
+            "solve_rate_bp": 8056,
+            "solve_rate": "80.56%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 31,
+            "solved_den": 36,
+            "solve_rate_bp": 8611,
+            "solve_rate": "86.11%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 206,
+        "solved_den": 216,
+        "solve_rate_bp": 9537,
+        "solve_rate": "95.37%",
+        "mean_steps_x100": 1064,
+        "max_steps": 32,
+        "by_split": {
+          "train": {
+            "solved_num": 91,
+            "solved_den": 96,
+            "solve_rate_bp": 9479,
+            "solve_rate": "94.79%"
+          },
+          "dev": {
+            "solved_num": 45,
+            "solved_den": 48,
+            "solve_rate_bp": 9375,
+            "solve_rate": "93.75%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 35,
+            "solved_den": 36,
+            "solve_rate_bp": 9722,
+            "solve_rate": "97.22%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 35,
+            "solved_den": 36,
+            "solve_rate_bp": 9722,
+            "solve_rate": "97.22%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 539,
+        "max_steps": 21,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      }
+    },
+    "48": {
+      "random_legal": {
+        "solved_num": 1055,
+        "solved_den": 1080,
+        "solve_rate_bp": 9769,
+        "solve_rate": "97.69%",
+        "per_seed_solved_out_of_216": [
+          213,
+          212,
+          211,
+          209,
+          210
+        ],
+        "mean_steps_x100": 2255,
+        "by_split": {
+          "train": {
+            "solved_num": 463,
+            "solved_den": 480,
+            "solve_rate_bp": 9646,
+            "solve_rate": "96.46%"
+          },
+          "dev": {
+            "solved_num": 232,
+            "solved_den": 240,
+            "solve_rate_bp": 9667,
+            "solve_rate": "96.67%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 180,
+            "solved_den": 180,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 180,
+            "solved_den": 180,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "naive_dovetail": {
+        "solved_num": 214,
+        "solved_den": 216,
+        "solve_rate_bp": 9907,
+        "solve_rate": "99.07%",
+        "mean_steps_x100": 2087,
+        "max_steps": 43,
+        "by_split": {
+          "train": {
+            "solved_num": 95,
+            "solved_den": 96,
+            "solve_rate_bp": 9896,
+            "solve_rate": "98.96%"
+          },
+          "dev": {
+            "solved_num": 47,
+            "solved_den": 48,
+            "solve_rate_bp": 9792,
+            "solve_rate": "97.92%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "goal_first_heuristic": {
+        "solved_num": 208,
+        "solved_den": 216,
+        "solve_rate_bp": 9630,
+        "solve_rate": "96.30%",
+        "mean_steps_x100": 1067,
+        "max_steps": 35,
+        "by_split": {
+          "train": {
+            "solved_num": 91,
+            "solved_den": 96,
+            "solve_rate_bp": 9479,
+            "solve_rate": "94.79%"
+          },
+          "dev": {
+            "solved_num": 45,
+            "solved_den": 48,
+            "solve_rate_bp": 9375,
+            "solve_rate": "93.75%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "obstruction_guided": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 275,
+        "max_steps": 4,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      },
+      "learned_linear": {
+        "solved_num": 216,
+        "solved_den": 216,
+        "solve_rate_bp": 10000,
+        "solve_rate": "100.00%",
+        "mean_steps_x100": 539,
+        "max_steps": 21,
+        "by_split": {
+          "train": {
+            "solved_num": 96,
+            "solved_den": 96,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "dev": {
+            "solved_num": 48,
+            "solved_den": 48,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_rank": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          },
+          "ood_higher_degree": {
+            "solved_num": 36,
+            "solved_den": 36,
+            "solve_rate_bp": 10000,
+            "solve_rate": "100.00%"
+          }
+        }
+      }
+    }
+  }
+}
