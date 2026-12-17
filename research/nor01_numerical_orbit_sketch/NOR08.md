@@ -156,3 +156,7 @@ It computes an exact-rational lower bound on the 12D Euclidean center distance b
 Collapsing such a pair to the same terminal code incurs at least this additive distance error. Under any smaller cross-basin error budget, a faithful late-history encoder needs at least two distinct attractor labels, requiring one fixed-width bit.
 
 This is a deterministic geometric lower bound, using [NOR-08D code](nor08_cross_basin.py) and the merged [MathCan basin-label capacity theorem](https://github.com/patrickdugan/MathCan/pull/60). Both the signed-family first-basin entry and the squared-family second-basin entry now have separate successful rational interval proofs, enabling this quantitative two-natural-source comparison. The two-attractor geometry itself was already certified in NOR-07.
+
+## Independent finer-radius sweep
+
+The [exact-rational radius sweep](nor08_expand_ball.py) on the same source checkpoint and frozen NOR-07 center also certifies a second invariant ball of radius \(3\times10^{-6}\), with a 24-step contraction bound \(K\le 0.8861552847477294\). The [frozen sweep receipt](results/nor08_second_basin_summary.json) and its [independent arithmetic audit](nor08_receipt_audit.py) record the attempted radii and the positive invariance margin. This is a separate radius result; the squared-family trajectory proof above remains pinned to entry into the \(10^{-6}\) ball after 660 steps.

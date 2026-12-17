@@ -1,0 +1,2069 @@
+{
+  "schema_version": 1,
+  "experiment": "CGC-03_EMPIRICAL_CONDITIONING_AUDIT",
+  "status": "CGC03_AUDIT_PASS",
+  "scope": {
+    "experiment_a_live_recomputed_from_committed_qwen06b_results": true,
+    "experiment_b_live_recomputed_pure_python_cpu_sweep": true,
+    "experiment_c_frozen_qwen4b_gpu_receipt_verified": true,
+    "zero_external_pip_dependencies_for_ci_audit": true
+  },
+  "experiment_a_qwen06b_64run_audit": {
+    "n_suites": 10,
+    "n_runs": 64,
+    "counting_bound_all_ok": true,
+    "total_quantized_evaluations_checked": 704,
+    "source_files": [
+      {
+        "path": "results/deep-2/results.jsonl",
+        "suite": "deep-2",
+        "bytes": 92062,
+        "sha256": "5b6dac45b6ed4d6260a300536a14a4b0482c0288259961a24022cdbd5e482e30",
+        "n_runs": 6
+      },
+      {
+        "path": "results/deep-3/results.jsonl",
+        "suite": "deep-3",
+        "bytes": 69723,
+        "sha256": "89461116bc95ea125f904c97684cec8292bb80ea5021924c2e672d1cf2233787",
+        "n_runs": 4
+      },
+      {
+        "path": "results/fu-a1-eta0.003/results.jsonl",
+        "suite": "fu-a1-eta0.003",
+        "bytes": 14447,
+        "sha256": "4decc6bec62c8dfdee4c418fef1d7a7f2be939c19bfbd49e77fcb734f1cf4fae",
+        "n_runs": 1
+      },
+      {
+        "path": "results/fu-a1-eta0.01/results.jsonl",
+        "suite": "fu-a1-eta0.01",
+        "bytes": 12776,
+        "sha256": "06ba008e4bc0027fcabc01698bae63706f24d7aa57ec3727b9cca5c6a5eddb29",
+        "n_runs": 1
+      },
+      {
+        "path": "results/fu-a1-eta0.03/results.jsonl",
+        "suite": "fu-a1-eta0.03",
+        "bytes": 11348,
+        "sha256": "78f6ac239c6022fa480ead024b8076cfe9048770561dac1febe880819d0485a4",
+        "n_runs": 1
+      },
+      {
+        "path": "results/fu-a1-eta0.1/results.jsonl",
+        "suite": "fu-a1-eta0.1",
+        "bytes": 11346,
+        "sha256": "861c2486ad688c2076351290302078f2f88072622215e448fb62518d9dad4e35",
+        "n_runs": 1
+      },
+      {
+        "path": "results/gd-calib-2/results.jsonl",
+        "suite": "gd-calib-2",
+        "bytes": 32952,
+        "sha256": "3f944ab9315e4aafc2edae6a75340f7eb4458925811b8762ddf8f6a8fdb4516c",
+        "n_runs": 3
+      },
+      {
+        "path": "results/pilot-2/results.jsonl",
+        "suite": "pilot-2",
+        "bytes": 28439,
+        "sha256": "74c40c158858c47aa27abeb3ff92842ea1546b6914091f0c203fda810e069960",
+        "n_runs": 5
+      },
+      {
+        "path": "results/pilot-3/results.jsonl",
+        "suite": "pilot-3",
+        "bytes": 32451,
+        "sha256": "686481df62645a98dd51e223430d42e6f4e5cf649126cce1e9646895eb435905",
+        "n_runs": 6
+      },
+      {
+        "path": "results/sweep-1/results.jsonl",
+        "suite": "sweep-1",
+        "bytes": 498014,
+        "sha256": "7e428078d43c214715828b4ad2908316b32531613ea2602c44eaad86549d3c50",
+        "n_runs": 36
+      }
+    ],
+    "cohorts": {
+      "all_64_runs": {
+        "n_runs": 64,
+        "knee_min": 1,
+        "knee_max": 16,
+        "info_bits_max": 3284.1,
+        "univariate": {
+          "info_bits": {
+            "n": 64,
+            "pearson_r": 0.1275,
+            "pearson_t": 1.012,
+            "spearman_rho": 0.4903,
+            "ols_slope": 0.0007,
+            "ols_intercept": 7.2412,
+            "r2": 0.0163
+          },
+          "log2_info_bits": {
+            "n": 64,
+            "pearson_r": 0.4684,
+            "pearson_t": 4.175,
+            "spearman_rho": 0.4903,
+            "ols_slope": 0.6551,
+            "ols_intercept": 2.953,
+            "r2": 0.2194
+          },
+          "bits_per_param": {
+            "n": 64,
+            "pearson_r": -0.3481,
+            "pearson_t": -2.924,
+            "spearman_rho": -0.216,
+            "ols_slope": -2.6574,
+            "ols_intercept": 8.0368,
+            "r2": 0.1212
+          },
+          "log2_bits_per_param": {
+            "n": 64,
+            "pearson_r": -0.215,
+            "pearson_t": -1.733,
+            "spearman_rho": -0.216,
+            "ols_slope": -0.219,
+            "ols_intercept": 6.4151,
+            "r2": 0.0462
+          },
+          "log2_hessian_top": {
+            "n": 64,
+            "pearson_r": 0.6714,
+            "pearson_t": 7.134,
+            "spearman_rho": 0.686,
+            "ols_slope": 0.4268,
+            "ols_intercept": 5.3884,
+            "r2": 0.4508
+          },
+          "half_log2_hessian_top": {
+            "n": 64,
+            "pearson_r": 0.6714,
+            "pearson_t": 7.134,
+            "spearman_rho": 0.686,
+            "ols_slope": 0.8536,
+            "ols_intercept": 5.3884,
+            "r2": 0.4508
+          },
+          "log2_K_inf_max": {
+            "n": 64,
+            "pearson_r": 0.557,
+            "pearson_t": 5.281,
+            "spearman_rho": 0.593,
+            "ols_slope": 0.7604,
+            "ols_intercept": 0.0968,
+            "r2": 0.3102
+          },
+          "log2_K_2_max": {
+            "n": 64,
+            "pearson_r": 0.587,
+            "pearson_t": 5.709,
+            "spearman_rho": 0.58,
+            "ols_slope": 0.9793,
+            "ols_intercept": 1.8325,
+            "r2": 0.3445
+          },
+          "wq50": {
+            "n": 64,
+            "pearson_r": 0.7619,
+            "pearson_t": 9.262,
+            "spearman_rho": 0.8049,
+            "ols_slope": 0.7957,
+            "ols_intercept": -0.9845,
+            "r2": 0.5805
+          },
+          "pred_typ_knee": {
+            "n": 63,
+            "pearson_r": 0.8303,
+            "pearson_t": 11.635,
+            "spearman_rho": 0.8248,
+            "ols_slope": 0.78,
+            "ols_intercept": 0.9939,
+            "r2": 0.6894
+          },
+          "log2_params": {
+            "n": 64,
+            "pearson_r": 0.5918,
+            "pearson_t": 5.781,
+            "spearman_rho": 0.6796,
+            "ols_slope": 0.6419,
+            "ols_intercept": 0.001,
+            "r2": 0.3503
+          },
+          "log2_pr_trained": {
+            "n": 59,
+            "pearson_r": -0.4715,
+            "pearson_t": -4.037,
+            "spearman_rho": -0.3882,
+            "ols_slope": -0.518,
+            "ols_intercept": 8.6199,
+            "r2": 0.2223
+          },
+          "log2_rank1e2_over_W": {
+            "n": 59,
+            "pearson_r": -0.5494,
+            "pearson_t": -4.964,
+            "spearman_rho": -0.5915,
+            "ols_slope": -0.4233,
+            "ols_intercept": 4.8511,
+            "r2": 0.3019
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.2194,
+          "r2_log2_info_plus_half_log2_hess": 0.6008,
+          "delta_r2_from_hess_over_info": 0.3814,
+          "beta_half_log2_hess_given_info": 0.7914,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.699,
+            "spearman_rho": 0.7267,
+            "t_stat": 7.635
+          },
+          "r2_log2_info_plus_wq50": 0.6428,
+          "beta_wq50_given_info": 0.7129,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.7365,
+            "spearman_rho": 0.7746,
+            "t_stat": 8.504
+          },
+          "r2_log2_info_plus_hess_plus_W": 0.6024,
+          "beta_half_log2_hess_given_info_W": 0.7385,
+          "partial_half_log2_hess_given_info_W": {
+            "pearson_r": 0.535,
+            "spearman_rho": 0.6031,
+            "t_stat": 4.905
+          },
+          "partial_wq50_given_info_W": {
+            "pearson_r": 0.6062,
+            "spearman_rho": 0.6288,
+            "t_stat": 5.904
+          }
+        }
+      },
+      "non_chance_info_ge_10": {
+        "n_runs": 61,
+        "knee_min": 3,
+        "knee_max": 16,
+        "info_bits_max": 3284.1,
+        "univariate": {
+          "info_bits": {
+            "n": 61,
+            "pearson_r": 0.0892,
+            "pearson_t": 0.688,
+            "spearman_rho": 0.417,
+            "ols_slope": 0.0004,
+            "ols_intercept": 7.5606,
+            "r2": 0.008
+          },
+          "log2_info_bits": {
+            "n": 61,
+            "pearson_r": 0.3365,
+            "pearson_t": 2.745,
+            "spearman_rho": 0.417,
+            "ols_slope": 0.5146,
+            "ols_intercept": 4.0389,
+            "r2": 0.1132
+          },
+          "bits_per_param": {
+            "n": 61,
+            "pearson_r": -0.4316,
+            "pearson_t": -3.675,
+            "spearman_rho": -0.3905,
+            "ols_slope": -3.0596,
+            "ols_intercept": 8.4099,
+            "r2": 0.1863
+          },
+          "log2_bits_per_param": {
+            "n": 61,
+            "pearson_r": -0.4508,
+            "pearson_t": -3.88,
+            "spearman_rho": -0.3905,
+            "ols_slope": -0.4666,
+            "ols_intercept": 5.6215,
+            "r2": 0.2033
+          },
+          "log2_hessian_top": {
+            "n": 61,
+            "pearson_r": 0.7055,
+            "pearson_t": 7.647,
+            "spearman_rho": 0.6979,
+            "ols_slope": 0.4141,
+            "ols_intercept": 5.6775,
+            "r2": 0.4978
+          },
+          "half_log2_hessian_top": {
+            "n": 61,
+            "pearson_r": 0.7055,
+            "pearson_t": 7.647,
+            "spearman_rho": 0.6979,
+            "ols_slope": 0.8282,
+            "ols_intercept": 5.6775,
+            "r2": 0.4978
+          },
+          "log2_K_inf_max": {
+            "n": 61,
+            "pearson_r": 0.5186,
+            "pearson_t": 4.659,
+            "spearman_rho": 0.5626,
+            "ols_slope": 0.6748,
+            "ols_intercept": 1.0935,
+            "r2": 0.269
+          },
+          "log2_K_2_max": {
+            "n": 61,
+            "pearson_r": 0.5281,
+            "pearson_t": 4.777,
+            "spearman_rho": 0.5346,
+            "ols_slope": 0.8613,
+            "ols_intercept": 2.6477,
+            "r2": 0.2789
+          },
+          "wq50": {
+            "n": 61,
+            "pearson_r": 0.8212,
+            "pearson_t": 11.055,
+            "spearman_rho": 0.8625,
+            "ols_slope": 0.8267,
+            "ols_intercept": -1.1388,
+            "r2": 0.6744
+          },
+          "pred_typ_knee": {
+            "n": 60,
+            "pearson_r": 0.8748,
+            "pearson_t": 13.754,
+            "spearman_rho": 0.8524,
+            "ols_slope": 0.7947,
+            "ols_intercept": 1.0115,
+            "r2": 0.7654
+          },
+          "log2_params": {
+            "n": 61,
+            "pearson_r": 0.6554,
+            "pearson_t": 6.666,
+            "spearman_rho": 0.6986,
+            "ols_slope": 0.6554,
+            "ols_intercept": 0.1091,
+            "r2": 0.4296
+          },
+          "log2_pr_trained": {
+            "n": 56,
+            "pearson_r": -0.5952,
+            "pearson_t": -5.443,
+            "spearman_rho": -0.5246,
+            "ols_slope": -0.6077,
+            "ols_intercept": 9.1523,
+            "r2": 0.3543
+          },
+          "log2_rank1e2_over_W": {
+            "n": 56,
+            "pearson_r": -0.695,
+            "pearson_t": -7.104,
+            "spearman_rho": -0.7117,
+            "ols_slope": -0.5009,
+            "ols_intercept": 4.7166,
+            "r2": 0.4831
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.1132,
+          "r2_log2_info_plus_half_log2_hess": 0.5646,
+          "delta_r2_from_hess_over_info": 0.4514,
+          "beta_half_log2_hess_given_info": 0.7937,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.7135,
+            "spearman_rho": 0.726,
+            "t_stat": 7.755
+          },
+          "r2_log2_info_plus_wq50": 0.6844,
+          "beta_wq50_given_info": 0.7958,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.8026,
+            "spearman_rho": 0.8485,
+            "t_stat": 10.246
+          },
+          "r2_log2_info_plus_hess_plus_W": 0.5766,
+          "beta_half_log2_hess_given_info_W": 0.6517,
+          "partial_half_log2_hess_given_info_W": {
+            "pearson_r": 0.4954,
+            "spearman_rho": 0.5732,
+            "t_stat": 4.305
+          },
+          "partial_wq50_given_info_W": {
+            "pearson_r": 0.6795,
+            "spearman_rho": 0.717,
+            "t_stat": 6.992
+          }
+        }
+      },
+      "well_fit_err_le_0p16": {
+        "n_runs": 26,
+        "knee_min": 3,
+        "knee_max": 16,
+        "info_bits_max": 3284.1,
+        "univariate": {
+          "info_bits": {
+            "n": 26,
+            "pearson_r": -0.0514,
+            "pearson_t": -0.252,
+            "spearman_rho": 0.1701,
+            "ols_slope": -0.0002,
+            "ols_intercept": 8.5208,
+            "r2": 0.0026
+          },
+          "log2_info_bits": {
+            "n": 26,
+            "pearson_r": 0.118,
+            "pearson_t": 0.582,
+            "spearman_rho": 0.1701,
+            "ols_slope": 0.2838,
+            "ols_intercept": 5.948,
+            "r2": 0.0139
+          },
+          "bits_per_param": {
+            "n": 26,
+            "pearson_r": -0.5851,
+            "pearson_t": -3.534,
+            "spearman_rho": -0.7263,
+            "ols_slope": -3.5627,
+            "ols_intercept": 9.7654,
+            "r2": 0.3423
+          },
+          "log2_bits_per_param": {
+            "n": 26,
+            "pearson_r": -0.7189,
+            "pearson_t": -5.067,
+            "spearman_rho": -0.7263,
+            "ols_slope": -0.9102,
+            "ols_intercept": 5.3819,
+            "r2": 0.5168
+          },
+          "log2_hessian_top": {
+            "n": 26,
+            "pearson_r": 0.7908,
+            "pearson_t": 6.329,
+            "spearman_rho": 0.8074,
+            "ols_slope": 0.4356,
+            "ols_intercept": 6.3148,
+            "r2": 0.6253
+          },
+          "half_log2_hessian_top": {
+            "n": 26,
+            "pearson_r": 0.7908,
+            "pearson_t": 6.329,
+            "spearman_rho": 0.8074,
+            "ols_slope": 0.8713,
+            "ols_intercept": 6.3148,
+            "r2": 0.6253
+          },
+          "log2_K_inf_max": {
+            "n": 26,
+            "pearson_r": 0.604,
+            "pearson_t": 3.712,
+            "spearman_rho": 0.4874,
+            "ols_slope": 0.9153,
+            "ols_intercept": -1.8166,
+            "r2": 0.3648
+          },
+          "log2_K_2_max": {
+            "n": 26,
+            "pearson_r": 0.7021,
+            "pearson_t": 4.831,
+            "spearman_rho": 0.7058,
+            "ols_slope": 1.4484,
+            "ols_intercept": -1.7512,
+            "r2": 0.493
+          },
+          "wq50": {
+            "n": 26,
+            "pearson_r": 0.8354,
+            "pearson_t": 7.446,
+            "spearman_rho": 0.8736,
+            "ols_slope": 0.8939,
+            "ols_intercept": -1.1815,
+            "r2": 0.6979
+          },
+          "pred_typ_knee": {
+            "n": 26,
+            "pearson_r": 0.8883,
+            "pearson_t": 9.475,
+            "spearman_rho": 0.8436,
+            "ols_slope": 0.7953,
+            "ols_intercept": 1.2267,
+            "r2": 0.7891
+          },
+          "log2_params": {
+            "n": 26,
+            "pearson_r": 0.6531,
+            "pearson_t": 4.226,
+            "spearman_rho": 0.6531,
+            "ols_slope": 0.6914,
+            "ols_intercept": 0.1676,
+            "r2": 0.4266
+          },
+          "log2_pr_trained": {
+            "n": 26,
+            "pearson_r": -0.6869,
+            "pearson_t": -4.63,
+            "spearman_rho": -0.6252,
+            "ols_slope": -0.7949,
+            "ols_intercept": 10.5775,
+            "r2": 0.4718
+          },
+          "log2_rank1e2_over_W": {
+            "n": 26,
+            "pearson_r": -0.7686,
+            "pearson_t": -5.886,
+            "spearman_rho": -0.7587,
+            "ols_slope": -0.5996,
+            "ols_intercept": 4.9657,
+            "r2": 0.5908
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.0139,
+          "r2_log2_info_plus_half_log2_hess": 0.6254,
+          "delta_r2_from_hess_over_info": 0.6115,
+          "beta_half_log2_hess_given_info": 0.8734,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.7875,
+            "spearman_rho": 0.7961,
+            "t_stat": 6.128
+          },
+          "r2_log2_info_plus_wq50": 0.718,
+          "beta_wq50_given_info": 0.9421,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.845,
+            "spearman_rho": 0.8671,
+            "t_stat": 7.578
+          },
+          "r2_log2_info_plus_hess_plus_W": 0.6257,
+          "beta_half_log2_hess_given_info_W": 0.8336,
+          "partial_half_log2_hess_given_info_W": {
+            "pearson_r": 0.474,
+            "spearman_rho": 0.4901,
+            "t_stat": 2.525
+          },
+          "partial_wq50_given_info_W": {
+            "pearson_r": 0.697,
+            "spearman_rho": 0.6752,
+            "t_stat": 4.559
+          }
+        }
+      },
+      "sweep1_non_chance": {
+        "n_runs": 35,
+        "knee_min": 3,
+        "knee_max": 16,
+        "info_bits_max": 557.8,
+        "univariate": {
+          "info_bits": {
+            "n": 35,
+            "pearson_r": 0.2649,
+            "pearson_t": 1.578,
+            "spearman_rho": 0.3374,
+            "ols_slope": 0.0063,
+            "ols_intercept": 7.0509,
+            "r2": 0.0702
+          },
+          "log2_info_bits": {
+            "n": 35,
+            "pearson_r": 0.3323,
+            "pearson_t": 2.024,
+            "spearman_rho": 0.3374,
+            "ols_slope": 0.8941,
+            "ols_intercept": 1.8731,
+            "r2": 0.1104
+          },
+          "bits_per_param": {
+            "n": 35,
+            "pearson_r": -0.5055,
+            "pearson_t": -3.365,
+            "spearman_rho": -0.5503,
+            "ols_slope": -3.538,
+            "ols_intercept": 9.345,
+            "r2": 0.2555
+          },
+          "log2_bits_per_param": {
+            "n": 35,
+            "pearson_r": -0.6147,
+            "pearson_t": -4.477,
+            "spearman_rho": -0.5503,
+            "ols_slope": -0.7014,
+            "ols_intercept": 5.3,
+            "r2": 0.3778
+          },
+          "log2_hessian_top": {
+            "n": 35,
+            "pearson_r": 0.7854,
+            "pearson_t": 7.288,
+            "spearman_rho": 0.7599,
+            "ols_slope": 0.4716,
+            "ols_intercept": 6.1163,
+            "r2": 0.6168
+          },
+          "half_log2_hessian_top": {
+            "n": 35,
+            "pearson_r": 0.7854,
+            "pearson_t": 7.288,
+            "spearman_rho": 0.7599,
+            "ols_slope": 0.9432,
+            "ols_intercept": 6.1163,
+            "r2": 0.6168
+          },
+          "log2_K_inf_max": {
+            "n": 35,
+            "pearson_r": 0.5285,
+            "pearson_t": 3.576,
+            "spearman_rho": 0.5723,
+            "ols_slope": 0.8264,
+            "ols_intercept": 0.1644,
+            "r2": 0.2793
+          },
+          "log2_K_2_max": {
+            "n": 35,
+            "pearson_r": 0.5127,
+            "pearson_t": 3.43,
+            "spearman_rho": 0.5518,
+            "ols_slope": 0.9614,
+            "ols_intercept": 2.485,
+            "r2": 0.2628
+          },
+          "wq50": {
+            "n": 35,
+            "pearson_r": 0.8289,
+            "pearson_t": 8.512,
+            "spearman_rho": 0.8221,
+            "ols_slope": 0.8495,
+            "ols_intercept": -1.0452,
+            "r2": 0.6871
+          },
+          "pred_typ_knee": {
+            "n": 34,
+            "pearson_r": 0.911,
+            "pearson_t": 12.492,
+            "spearman_rho": 0.868,
+            "ols_slope": 0.8646,
+            "ols_intercept": 0.4617,
+            "r2": 0.8298
+          },
+          "log2_params": {
+            "n": 35,
+            "pearson_r": 0.7252,
+            "pearson_t": 6.05,
+            "spearman_rho": 0.7083,
+            "ols_slope": 0.794,
+            "ols_intercept": -0.7887,
+            "r2": 0.5258
+          },
+          "log2_pr_trained": {
+            "n": 35,
+            "pearson_r": -0.6926,
+            "pearson_t": -5.516,
+            "spearman_rho": -0.5601,
+            "ols_slope": -0.7367,
+            "ols_intercept": 9.9904,
+            "r2": 0.4797
+          },
+          "log2_rank1e2_over_W": {
+            "n": 35,
+            "pearson_r": -0.7475,
+            "pearson_t": -6.465,
+            "spearman_rho": -0.7104,
+            "ols_slope": -0.5454,
+            "ols_intercept": 4.8888,
+            "r2": 0.5588
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.1104,
+          "r2_log2_info_plus_half_log2_hess": 0.6277,
+          "delta_r2_from_hess_over_info": 0.5173,
+          "beta_half_log2_hess_given_info": 0.9043,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.7626,
+            "spearman_rho": 0.7513,
+            "t_stat": 6.668
+          },
+          "r2_log2_info_plus_wq50": 0.7006,
+          "beta_wq50_given_info": 0.8167,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.8145,
+            "spearman_rho": 0.8113,
+            "t_stat": 7.941
+          },
+          "r2_log2_info_plus_hess_plus_W": 0.6371,
+          "beta_half_log2_hess_given_info_W": 0.7171,
+          "partial_half_log2_hess_given_info_W": {
+            "pearson_r": 0.459,
+            "spearman_rho": 0.4011,
+            "t_stat": 2.877
+          },
+          "partial_wq50_given_info_W": {
+            "pearson_r": 0.6659,
+            "spearman_rho": 0.6401,
+            "t_stat": 4.97
+          }
+        }
+      },
+      "sweep1_whitened_probes": {
+        "n_runs": 12,
+        "knee_min": 3,
+        "knee_max": 8,
+        "info_bits_max": 557.8,
+        "univariate": {
+          "info_bits": {
+            "n": 12,
+            "pearson_r": 0.5025,
+            "pearson_t": 1.838,
+            "spearman_rho": 0.7215,
+            "ols_slope": 0.0054,
+            "ols_intercept": 3.8806,
+            "r2": 0.2526
+          },
+          "log2_info_bits": {
+            "n": 12,
+            "pearson_r": 0.6019,
+            "pearson_t": 2.383,
+            "spearman_rho": 0.7215,
+            "ols_slope": 0.7551,
+            "ols_intercept": -0.3643,
+            "r2": 0.3623
+          },
+          "bits_per_param": {
+            "n": 12,
+            "pearson_r": 0.4879,
+            "pearson_t": 1.768,
+            "spearman_rho": 0.5942,
+            "ols_slope": 1.8717,
+            "ols_intercept": 3.3486,
+            "r2": 0.2381
+          },
+          "log2_bits_per_param": {
+            "n": 12,
+            "pearson_r": 0.4746,
+            "pearson_t": 1.705,
+            "spearman_rho": 0.5942,
+            "ols_slope": 0.9554,
+            "ols_intercept": 5.4007,
+            "r2": 0.2253
+          },
+          "log2_hessian_top": {
+            "n": 12,
+            "pearson_r": 0.2973,
+            "pearson_t": 0.985,
+            "spearman_rho": 0.0,
+            "ols_slope": 0.3943,
+            "ols_intercept": 5.8352,
+            "r2": 0.0884
+          },
+          "half_log2_hessian_top": {
+            "n": 12,
+            "pearson_r": 0.2973,
+            "pearson_t": 0.985,
+            "spearman_rho": 0.0,
+            "ols_slope": 0.7885,
+            "ols_intercept": 5.8352,
+            "r2": 0.0884
+          },
+          "log2_K_inf_max": {
+            "n": 12,
+            "pearson_r": 0.3605,
+            "pearson_t": 1.222,
+            "spearman_rho": 0.4073,
+            "ols_slope": 0.5038,
+            "ols_intercept": 0.6748,
+            "r2": 0.13
+          },
+          "log2_K_2_max": {
+            "n": 12,
+            "pearson_r": 0.3219,
+            "pearson_t": 1.075,
+            "spearman_rho": 0.4297,
+            "ols_slope": 0.7532,
+            "ols_intercept": 1.1345,
+            "r2": 0.1036
+          },
+          "wq50": {
+            "n": 12,
+            "pearson_r": 0.7946,
+            "pearson_t": 4.138,
+            "spearman_rho": 0.8549,
+            "ols_slope": 1.1358,
+            "ols_intercept": -2.7412,
+            "r2": 0.6313
+          },
+          "pred_typ_knee": {
+            "n": 12,
+            "pearson_r": 0.9123,
+            "pearson_t": 7.045,
+            "spearman_rho": 0.9339,
+            "ols_slope": 1.1234,
+            "ols_intercept": -0.513,
+            "r2": 0.8323
+          },
+          "log2_params": {
+            "n": 12,
+            "pearson_r": 0.3932,
+            "pearson_t": 1.352,
+            "spearman_rho": 0.4769,
+            "ols_slope": 0.6333,
+            "ols_intercept": 0.1667,
+            "r2": 0.1546
+          },
+          "log2_pr_trained": {
+            "n": 12,
+            "pearson_r": 0.3963,
+            "pearson_t": 1.365,
+            "spearman_rho": 0.4634,
+            "ols_slope": 0.7152,
+            "ols_intercept": 0.2133,
+            "r2": 0.157
+          },
+          "log2_rank1e2_over_W": {
+            "n": 12,
+            "pearson_r": 0.0906,
+            "pearson_t": 0.288,
+            "spearman_rho": 0.1213,
+            "ols_slope": 7.9714,
+            "ols_intercept": 5.078,
+            "r2": 0.0082
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.3623,
+          "r2_log2_info_plus_half_log2_hess": 0.6995,
+          "delta_r2_from_hess_over_info": 0.3372,
+          "beta_half_log2_hess_given_info": 1.6751,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.7271,
+            "spearman_rho": 0.8252,
+            "t_stat": 3.178
+          },
+          "r2_log2_info_plus_wq50": 0.6403,
+          "beta_wq50_given_info": 1.0138,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.6603,
+            "spearman_rho": 0.6434,
+            "t_stat": 2.638
+          },
+          "r2_log2_info_plus_hess_plus_W": 0.8522,
+          "beta_half_log2_hess_given_info_W": 2.1697,
+          "partial_half_log2_hess_given_info_W": {
+            "pearson_r": 0.8732,
+            "spearman_rho": 0.8531,
+            "t_stat": 5.067
+          },
+          "partial_wq50_given_info_W": {
+            "pearson_r": 0.9017,
+            "spearman_rho": 0.8951,
+            "t_stat": 5.9
+          }
+        }
+      },
+      "deep2_deep3_fixed_W_16384": {
+        "n_runs": 10,
+        "knee_min": 7,
+        "knee_max": 10,
+        "info_bits_max": 3284.1,
+        "univariate": {
+          "info_bits": {
+            "n": 10,
+            "pearson_r": -0.3141,
+            "pearson_t": -0.936,
+            "spearman_rho": -0.2773,
+            "ols_slope": -0.0003,
+            "ols_intercept": 8.5093,
+            "r2": 0.0987
+          },
+          "log2_info_bits": {
+            "n": 10,
+            "pearson_r": -0.2193,
+            "pearson_t": -0.636,
+            "spearman_rho": -0.2773,
+            "ols_slope": -0.1528,
+            "ols_intercept": 9.575,
+            "r2": 0.0481
+          },
+          "bits_per_param": {
+            "n": 10,
+            "pearson_r": -0.3143,
+            "pearson_t": -0.936,
+            "spearman_rho": -0.2773,
+            "ols_slope": -5.4069,
+            "ols_intercept": 8.5094,
+            "r2": 0.0988
+          },
+          "log2_bits_per_param": {
+            "n": 10,
+            "pearson_r": -0.2196,
+            "pearson_t": -0.637,
+            "spearman_rho": -0.2773,
+            "ols_slope": -0.153,
+            "ols_intercept": 7.435,
+            "r2": 0.0482
+          },
+          "log2_hessian_top": {
+            "n": 10,
+            "pearson_r": 0.6616,
+            "pearson_t": 2.496,
+            "spearman_rho": 0.7172,
+            "ols_slope": 0.2484,
+            "ols_intercept": 6.658,
+            "r2": 0.4377
+          },
+          "half_log2_hessian_top": {
+            "n": 10,
+            "pearson_r": 0.6616,
+            "pearson_t": 2.496,
+            "spearman_rho": 0.7172,
+            "ols_slope": 0.4968,
+            "ols_intercept": 6.658,
+            "r2": 0.4377
+          },
+          "log2_K_inf_max": {
+            "n": 10,
+            "pearson_r": -0.0563,
+            "pearson_t": -0.16,
+            "spearman_rho": -0.3553,
+            "ols_slope": -0.0478,
+            "ols_intercept": 8.6829,
+            "r2": 0.0032
+          },
+          "log2_K_2_max": {
+            "n": 10,
+            "pearson_r": 0.1416,
+            "pearson_t": 0.405,
+            "spearman_rho": -0.1579,
+            "ols_slope": 0.121,
+            "ols_intercept": 7.2318,
+            "r2": 0.02
+          },
+          "wq50": {
+            "n": 10,
+            "pearson_r": 0.6696,
+            "pearson_t": 2.55,
+            "spearman_rho": 0.829,
+            "ols_slope": 0.7128,
+            "ols_intercept": -0.2064,
+            "r2": 0.4483
+          },
+          "pred_typ_knee": {
+            "n": 10,
+            "pearson_r": 0.7229,
+            "pearson_t": 2.959,
+            "spearman_rho": 0.8108,
+            "ols_slope": 0.3956,
+            "ols_intercept": 4.6978,
+            "r2": 0.5226
+          },
+          "log2_pr_trained": {
+            "n": 10,
+            "pearson_r": -0.4109,
+            "pearson_t": -1.275,
+            "spearman_rho": -0.3224,
+            "ols_slope": -0.2801,
+            "ols_intercept": 8.7308,
+            "r2": 0.1688
+          },
+          "log2_rank1e2_over_W": {
+            "n": 10,
+            "pearson_r": -0.3988,
+            "pearson_t": -1.23,
+            "spearman_rho": -0.4752,
+            "ols_slope": -0.2052,
+            "ols_intercept": 6.718,
+            "r2": 0.1591
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.0481,
+          "r2_log2_info_plus_half_log2_hess": 0.4764,
+          "delta_r2_from_hess_over_info": 0.4283,
+          "beta_half_log2_hess_given_info": 0.6006,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": 0.6708,
+            "spearman_rho": 0.6201,
+            "t_stat": 2.393
+          },
+          "r2_log2_info_plus_wq50": 0.5032,
+          "beta_wq50_given_info": 0.9028,
+          "partial_wq50_given_info": {
+            "pearson_r": 0.6915,
+            "spearman_rho": 0.7842,
+            "t_stat": 2.533
+          }
+        }
+      },
+      "gd_edge_of_stability": {
+        "n_runs": 7,
+        "knee_min": 2,
+        "knee_max": 7,
+        "info_bits_max": 45.2,
+        "univariate": {
+          "info_bits": {
+            "n": 7,
+            "pearson_r": 0.8477,
+            "pearson_t": 3.574,
+            "spearman_rho": 0.9909,
+            "ols_slope": 0.0994,
+            "ols_intercept": 3.3863,
+            "r2": 0.7186
+          },
+          "log2_info_bits": {
+            "n": 7,
+            "pearson_r": 0.9694,
+            "pearson_t": 8.824,
+            "spearman_rho": 0.9909,
+            "ols_slope": 1.277,
+            "ols_intercept": 0.4835,
+            "r2": 0.9397
+          },
+          "bits_per_param": {
+            "n": 7,
+            "pearson_r": 0.8512,
+            "pearson_t": 3.626,
+            "spearman_rho": 0.9909,
+            "ols_slope": 409.3936,
+            "ols_intercept": 3.3708,
+            "r2": 0.7245
+          },
+          "log2_bits_per_param": {
+            "n": 7,
+            "pearson_r": 0.9696,
+            "pearson_t": 8.863,
+            "spearman_rho": 0.9909,
+            "ols_slope": 1.271,
+            "ols_intercept": 15.7531,
+            "r2": 0.9402
+          },
+          "log2_hessian_top": {
+            "n": 7,
+            "pearson_r": 0.8287,
+            "pearson_t": 3.311,
+            "spearman_rho": 0.8257,
+            "ols_slope": 0.6419,
+            "ols_intercept": 1.5794,
+            "r2": 0.6867
+          },
+          "half_log2_hessian_top": {
+            "n": 7,
+            "pearson_r": 0.8287,
+            "pearson_t": 3.311,
+            "spearman_rho": 0.8257,
+            "ols_slope": 1.2837,
+            "ols_intercept": 1.5794,
+            "r2": 0.6867
+          },
+          "log2_K_inf_max": {
+            "n": 7,
+            "pearson_r": 0.7788,
+            "pearson_t": 2.776,
+            "spearman_rho": 0.9358,
+            "ols_slope": 1.4053,
+            "ols_intercept": -5.7936,
+            "r2": 0.6065
+          },
+          "log2_K_2_max": {
+            "n": 7,
+            "pearson_r": 0.8236,
+            "pearson_t": 3.247,
+            "spearman_rho": 0.9358,
+            "ols_slope": 1.2772,
+            "ols_intercept": -0.111,
+            "r2": 0.6783
+          },
+          "wq50": {
+            "n": 7,
+            "pearson_r": 0.9545,
+            "pearson_t": 7.16,
+            "spearman_rho": 0.9909,
+            "ols_slope": 1.268,
+            "ols_intercept": -5.0518,
+            "r2": 0.9111
+          },
+          "pred_typ_knee": {
+            "n": 7,
+            "pearson_r": 0.8698,
+            "pearson_t": 3.941,
+            "spearman_rho": 0.9623,
+            "ols_slope": 0.632,
+            "ols_intercept": 1.712,
+            "r2": 0.7565
+          },
+          "log2_pr_trained": {
+            "n": 7,
+            "pearson_r": 0.7238,
+            "pearson_t": 2.346,
+            "spearman_rho": 0.6389,
+            "ols_slope": 49.5848,
+            "ols_intercept": 1.3711,
+            "r2": 0.5239
+          },
+          "log2_rank1e2_over_W": {
+            "n": 7,
+            "pearson_r": 0.7727,
+            "pearson_t": 2.722,
+            "spearman_rho": 0.7549,
+            "ols_slope": 5.0179,
+            "ols_intercept": 43.3732,
+            "r2": 0.5971
+          }
+        },
+        "multivariate": {
+          "r2_log2_info_only": 0.9397,
+          "r2_log2_info_plus_half_log2_hess": 0.9427,
+          "delta_r2_from_hess_over_info": 0.0031,
+          "beta_half_log2_hess_given_info": -0.1817,
+          "partial_half_log2_hess_given_info": {
+            "pearson_r": -0.2252,
+            "spearman_rho": -0.0909,
+            "t_stat": -0.462
+          },
+          "r2_log2_info_plus_wq50": 0.9412,
+          "beta_wq50_given_info": -0.3708,
+          "partial_wq50_given_info": {
+            "pearson_r": -0.1581,
+            "spearman_rho": -0.3455,
+            "t_stat": -0.32
+          }
+        }
+      }
+    },
+    "deep2_deep3_placement_table": [
+      {
+        "suite": "deep-2",
+        "size": "27:4",
+        "layers": 1,
+        "items": 512,
+        "err": 0.13477,
+        "info_bits": 220.0,
+        "bits_per_param": 0.0134,
+        "knee_bits": 8,
+        "hessian_top": 1297.38696,
+        "wq50": 13.46,
+        "pr_trained": 1.03,
+        "rank_rel_1e2": 16
+      },
+      {
+        "suite": "deep-2",
+        "size": "27:4",
+        "layers": 1,
+        "items": 2048,
+        "err": 0.3667,
+        "info_bits": 106.3,
+        "bits_per_param": 0.0065,
+        "knee_bits": 8,
+        "hessian_top": 139.72103,
+        "wq50": 12.15,
+        "pr_trained": 1.02,
+        "rank_rel_1e2": 16
+      },
+      {
+        "suite": "deep-2",
+        "size": "24:1,25:1,26:1,27:1",
+        "layers": 4,
+        "items": 512,
+        "err": 0.0,
+        "info_bits": 512.0,
+        "bits_per_param": 0.0312,
+        "knee_bits": 7,
+        "hessian_top": 16.63505,
+        "wq50": 10.51,
+        "pr_trained": 3.57,
+        "rank_rel_1e2": 282
+      },
+      {
+        "suite": "deep-2",
+        "size": "24:1,25:1,26:1,27:1",
+        "layers": 4,
+        "items": 2048,
+        "err": 0.0,
+        "info_bits": 2048.0,
+        "bits_per_param": 0.125,
+        "knee_bits": 7,
+        "hessian_top": 10.05135,
+        "wq50": 10.2,
+        "pr_trained": 14.2,
+        "rank_rel_1e2": 503
+      },
+      {
+        "suite": "deep-2",
+        "size": "26:2,27:2",
+        "layers": 2,
+        "items": 512,
+        "err": 0.0,
+        "info_bits": 512.0,
+        "bits_per_param": 0.0312,
+        "knee_bits": 10,
+        "hessian_top": 1535.50948,
+        "wq50": 12.56,
+        "pr_trained": 1.3,
+        "rank_rel_1e2": 26
+      },
+      {
+        "suite": "deep-2",
+        "size": "26:2,27:2",
+        "layers": 2,
+        "items": 2048,
+        "err": 0.15332,
+        "info_bits": 782.2,
+        "bits_per_param": 0.0477,
+        "knee_bits": 10,
+        "hessian_top": 141.15275,
+        "wq50": 12.33,
+        "pr_trained": 4.37,
+        "rank_rel_1e2": 207
+      },
+      {
+        "suite": "deep-3",
+        "size": "24:4",
+        "layers": 1,
+        "items": 2048,
+        "err": 0.0,
+        "info_bits": 2048.0,
+        "bits_per_param": 0.125,
+        "knee_bits": 8,
+        "hessian_top": 20.12085,
+        "wq50": 11.71,
+        "pr_trained": 15.39,
+        "rank_rel_1e2": 509
+      },
+      {
+        "suite": "deep-3",
+        "size": "24:4",
+        "layers": 1,
+        "items": 8192,
+        "err": 0.31287,
+        "info_bits": 848.2,
+        "bits_per_param": 0.0518,
+        "knee_bits": 8,
+        "hessian_top": 5.37455,
+        "wq50": 11.83,
+        "pr_trained": 7.9,
+        "rank_rel_1e2": 385
+      },
+      {
+        "suite": "deep-3",
+        "size": "24:1,25:1,26:1,27:1",
+        "layers": 4,
+        "items": 2048,
+        "err": 0.0,
+        "info_bits": 2048.0,
+        "bits_per_param": 0.125,
+        "knee_bits": 7,
+        "hessian_top": 8.30103,
+        "wq50": 10.56,
+        "pr_trained": 12.7,
+        "rank_rel_1e2": 463
+      },
+      {
+        "suite": "deep-3",
+        "size": "24:1,25:1,26:1,27:1",
+        "layers": 4,
+        "items": 8192,
+        "err": 0.14575,
+        "info_bits": 3284.1,
+        "bits_per_param": 0.2004,
+        "knee_bits": 8,
+        "hessian_top": 50.7095,
+        "wq50": 11.23,
+        "pr_trained": 12.85,
+        "rank_rel_1e2": 423
+      }
+    ],
+    "honest_discrepancies": {
+      "quadratic_hessian_exponent_note": "Raw log2(hessian_top) slope against knee_bits is +0.427 (all 64) / +0.436 (well-fit), NOT 1.0, because logistic-loss Hessian curvature scales quadratically with inverse singular value (kappa^2 ~ 1/det^2). Against 0.5*log2(hessian_top) = log2(sqrt(lambda_max)), the empirical slope is +0.854 (all 64), +0.871 (well-fit), and +0.943 (sweep-1 non-chance), attenuated to +0.497 on fixed-W deep-2/3 where the dimensional floor dominates at low sharpness.",
+      "pred_typ_systematic_overprediction_top8": [
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:down",
+          "size": "1",
+          "items": 512,
+          "err": 0.46289,
+          "info_bits": 2.0,
+          "actual_knee": 1,
+          "pred_typ_knee": 10,
+          "actual_minus_pred_typ": -9,
+          "hessian_top": 13.30729,
+          "wq50": 13.49,
+          "margin_p50": 0.0653
+        },
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 256,
+          "err": 0.0,
+          "info_bits": 256.0,
+          "actual_knee": 7,
+          "pred_typ_knee": 12,
+          "actual_minus_pred_typ": -5,
+          "hessian_top": 1402.93249,
+          "wq50": 12.43,
+          "margin_p50": 3.0867
+        },
+        {
+          "suite": "deep-2",
+          "adapter": "deep-gate",
+          "size": "27:4",
+          "items": 512,
+          "err": 0.13477,
+          "info_bits": 220.0,
+          "actual_knee": 8,
+          "pred_typ_knee": 12,
+          "actual_minus_pred_typ": -4,
+          "hessian_top": 1297.38696,
+          "wq50": 13.46,
+          "margin_p50": 1.9148
+        },
+        {
+          "suite": "pilot-2",
+          "adapter": "probe",
+          "size": "128",
+          "items": 128,
+          "err": 0.21875,
+          "info_bits": 31.0,
+          "actual_knee": 4,
+          "pred_typ_knee": 8,
+          "actual_minus_pred_typ": -4,
+          "hessian_top": 185.91745,
+          "wq50": 9.62,
+          "margin_p50": 0.6854
+        },
+        {
+          "suite": "pilot-3",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 512,
+          "err": 0.10938,
+          "info_bits": 257.0,
+          "actual_knee": 8,
+          "pred_typ_knee": 12,
+          "actual_minus_pred_typ": -4,
+          "hessian_top": 2061.17708,
+          "wq50": 12.53,
+          "margin_p50": 1.5203
+        },
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:gate",
+          "size": "4",
+          "items": 4096,
+          "err": 0.40552,
+          "info_bits": 106.1,
+          "actual_knee": 8,
+          "pred_typ_knee": 12,
+          "actual_minus_pred_typ": -4,
+          "hessian_top": 154.63249,
+          "wq50": 13.47,
+          "margin_p50": 0.0952
+        },
+        {
+          "suite": "pilot-3",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 128,
+          "err": 0.20312,
+          "info_bits": 34.8,
+          "actual_knee": 5,
+          "pred_typ_knee": 8,
+          "actual_minus_pred_typ": -3,
+          "hessian_top": 3.02215,
+          "wq50": 10.11,
+          "margin_p50": 0.8136
+        },
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 4096,
+          "err": 0.40161,
+          "info_bits": 115.2,
+          "actual_knee": 7,
+          "pred_typ_knee": 10,
+          "actual_minus_pred_typ": -3,
+          "hessian_top": 99.76563,
+          "wq50": 11.38,
+          "margin_p50": 0.096
+        }
+      ],
+      "low_hessian_margin_collapsed_high_knee_runs": [
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 512,
+          "params": 4096,
+          "err": 0.34961,
+          "info_bits": 33.9,
+          "knee_bits": 10,
+          "hessian_top": 20.14834,
+          "wq50": 11.97,
+          "margin_p50": 0.1899,
+          "pr_trained": 1.02
+        },
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:gate",
+          "size": "1",
+          "items": 1024,
+          "params": 4096,
+          "err": 0.39453,
+          "info_bits": 33.1,
+          "knee_bits": 12,
+          "hessian_top": 5.6196,
+          "wq50": 12.29,
+          "margin_p50": 0.1155,
+          "pr_trained": 1.05
+        }
+      ],
+      "near_chance_1bit_knee_artifacts": [
+        {
+          "suite": "sweep-1",
+          "adapter": "lora:down",
+          "size": "1",
+          "items": 512,
+          "err": 0.46289,
+          "info_bits": 2.0,
+          "knee_bits": 1,
+          "wq50": 13.49,
+          "pr_trained": 1.0
+        }
+      ],
+      "whitened_probe_cover_boundary_note": "Inside well-conditioned whitened probes (sweep-1, n=12, hessian_top in [0.03, 0.50]), spearman_rho(knee, hessian_top) = 0.000; knee peaks at 7-8 bits at M=2k (Cover capacity boundary margin compression) and drops back to 3-6 bits at M=4k."
+    }
+  },
+  "experiment_b_controlled_cpu_sweep": {
+    "counting_bound_all_ok": true,
+    "track_b1_bilinear_probe_adam": {
+      "dim": 8,
+      "items": 8,
+      "seeds": 5,
+      "spectrum": "rank1_dominant (s_0=1, s_{1..7}=1/kappa)",
+      "rows": [
+        {
+          "kappa": 1,
+          "log2_kappa": 0,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 1.8,
+          "seed_knees": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "mean_w_l2": 2.7659,
+          "mean_wq50": 2.2118,
+          "mean_hessian_top": 0.12804
+        },
+        {
+          "kappa": 2,
+          "log2_kappa": 1,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.0,
+          "seed_knees": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mean_w_l2": 4.8109,
+          "mean_wq50": 2.3095,
+          "mean_hessian_top": 0.08115
+        },
+        {
+          "kappa": 4,
+          "log2_kappa": 2,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 1.8,
+          "seed_knees": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mean_w_l2": 8.7899,
+          "mean_wq50": 2.4616,
+          "mean_hessian_top": 0.07872
+        },
+        {
+          "kappa": 8,
+          "log2_kappa": 3,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.4,
+          "seed_knees": [
+            3,
+            2,
+            2,
+            2,
+            3
+          ],
+          "mean_w_l2": 16.1662,
+          "mean_wq50": 2.9296,
+          "mean_hessian_top": 0.08172
+        },
+        {
+          "kappa": 16,
+          "log2_kappa": 4,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.0,
+          "seed_knees": [
+            4,
+            2,
+            3,
+            4,
+            2
+          ],
+          "mean_w_l2": 30.2941,
+          "mean_wq50": 3.8127,
+          "mean_hessian_top": 0.0867
+        },
+        {
+          "kappa": 32,
+          "log2_kappa": 5,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.8,
+          "seed_knees": [
+            4,
+            2,
+            5,
+            4,
+            4
+          ],
+          "mean_w_l2": 60.7477,
+          "mean_wq50": 4.754,
+          "mean_hessian_top": 0.08584
+        },
+        {
+          "kappa": 64,
+          "log2_kappa": 6,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 5.2,
+          "seed_knees": [
+            5,
+            5,
+            6,
+            6,
+            4
+          ],
+          "mean_w_l2": 123.6991,
+          "mean_wq50": 5.7541,
+          "mean_hessian_top": 0.08313
+        },
+        {
+          "kappa": 128,
+          "log2_kappa": 7,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 5.8,
+          "seed_knees": [
+            5,
+            5,
+            7,
+            5,
+            7
+          ],
+          "mean_w_l2": 252.0947,
+          "mean_wq50": 6.7751,
+          "mean_hessian_top": 0.08053
+        },
+        {
+          "kappa": 256,
+          "log2_kappa": 8,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 6.4,
+          "seed_knees": [
+            6,
+            7,
+            4,
+            7,
+            8
+          ],
+          "mean_w_l2": 376.1752,
+          "mean_wq50": 7.8036,
+          "mean_hessian_top": 0.11701
+        }
+      ],
+      "stored_info_constant_8_bits": true,
+      "knee_vs_log2_kappa_slope_all": 0.6333,
+      "knee_vs_log2_kappa_slope_k_ge_4": 0.8143,
+      "wq50_vs_log2_kappa_slope_k_ge_4": 0.9164,
+      "log2_w_l2_vs_log2_kappa_slope_k_ge_4": 0.9362,
+      "knee_vs_log2_kappa_pearson": 0.96
+    },
+    "track_b2a_swiglu_lora_near_singular": {
+      "dim": 8,
+      "d_mid": 8,
+      "rank": 2,
+      "params": 32,
+      "items": 8,
+      "seeds": 3,
+      "spectrum": "rank1_dominant (L27-like pr -> 1)",
+      "rows": [
+        {
+          "kappa": 1,
+          "log2_kappa": 0,
+          "mean_info_bits": 8.0,
+          "mean_err": 0.0,
+          "mean_knee_bits": 4.0,
+          "seed_knees": [
+            3,
+            7,
+            2
+          ],
+          "mean_dw_frob": 339.9917,
+          "mean_u_l2": 31.562,
+          "mean_v_l2": 9.515,
+          "mean_hessian_top": 0.19767
+        },
+        {
+          "kappa": 2,
+          "log2_kappa": 1,
+          "mean_info_bits": 8.0,
+          "mean_err": 0.0,
+          "mean_knee_bits": 3.3333,
+          "seed_knees": [
+            1,
+            6,
+            3
+          ],
+          "mean_dw_frob": 178.6928,
+          "mean_u_l2": 15.1575,
+          "mean_v_l2": 14.2645,
+          "mean_hessian_top": 0.82993
+        },
+        {
+          "kappa": 4,
+          "log2_kappa": 2,
+          "mean_info_bits": 8.0,
+          "mean_err": 0.0,
+          "mean_knee_bits": 2.3333,
+          "seed_knees": [
+            1,
+            5,
+            1
+          ],
+          "mean_dw_frob": 725.7844,
+          "mean_u_l2": 30.072,
+          "mean_v_l2": 21.476,
+          "mean_hessian_top": 0.06255
+        },
+        {
+          "kappa": 8,
+          "log2_kappa": 3,
+          "mean_info_bits": 8.0,
+          "mean_err": 0.0,
+          "mean_knee_bits": 4.3333,
+          "seed_knees": [
+            3,
+            8,
+            2
+          ],
+          "mean_dw_frob": 1285.3097,
+          "mean_u_l2": 45.0558,
+          "mean_v_l2": 30.6711,
+          "mean_hessian_top": 3.70522
+        },
+        {
+          "kappa": 16,
+          "log2_kappa": 4,
+          "mean_info_bits": 6.5505,
+          "mean_err": 0.0417,
+          "mean_knee_bits": 5.3333,
+          "seed_knees": [
+            3,
+            9,
+            4
+          ],
+          "mean_dw_frob": 2647.1373,
+          "mean_u_l2": 76.6916,
+          "mean_v_l2": 53.8833,
+          "mean_hessian_top": 2.57358
+        },
+        {
+          "kappa": 32,
+          "log2_kappa": 5,
+          "mean_info_bits": 6.5505,
+          "mean_err": 0.0417,
+          "mean_knee_bits": 6.3333,
+          "seed_knees": [
+            5,
+            9,
+            5
+          ],
+          "mean_dw_frob": 3078.2237,
+          "mean_u_l2": 92.708,
+          "mean_v_l2": 64.2641,
+          "mean_hessian_top": 5.35784
+        },
+        {
+          "kappa": 64,
+          "log2_kappa": 6,
+          "mean_info_bits": 6.5505,
+          "mean_err": 0.0417,
+          "mean_knee_bits": 7.0,
+          "seed_knees": [
+            7,
+            7,
+            7
+          ],
+          "mean_dw_frob": 3177.1158,
+          "mean_u_l2": 104.8075,
+          "mean_v_l2": 88.1183,
+          "mean_hessian_top": 8.45908
+        },
+        {
+          "kappa": 128,
+          "log2_kappa": 7,
+          "mean_info_bits": 6.5505,
+          "mean_err": 0.0417,
+          "mean_knee_bits": 6.0,
+          "seed_knees": [
+            5,
+            7,
+            6
+          ],
+          "mean_dw_frob": 4263.5273,
+          "mean_u_l2": 109.2447,
+          "mean_v_l2": 126.2934,
+          "mean_hessian_top": 6.88828
+        },
+        {
+          "kappa": 256,
+          "log2_kappa": 8,
+          "mean_info_bits": 6.5505,
+          "mean_err": 0.0417,
+          "mean_knee_bits": 8.0,
+          "seed_knees": [
+            5,
+            11,
+            8
+          ],
+          "mean_dw_frob": 5037.4622,
+          "mean_u_l2": 96.0198,
+          "mean_v_l2": 139.3805,
+          "mean_hessian_top": 14.84109
+        }
+      ],
+      "memorized_k1_to_k64_all_8_bits": false,
+      "knee_vs_log2_kappa_slope_all": 0.5889,
+      "knee_vs_log2_kappa_slope_k_ge_4": 0.7857,
+      "knee_vs_log2_kappa_slope_memorized_k8_to_k64": 0.9,
+      "log2_dw_vs_log2_kappa_slope_all": 0.5801,
+      "knee_vs_log2_kappa_pearson": 0.8793
+    },
+    "track_b2b_swiglu_lora_nonlinear_escape": {
+      "dim": 8,
+      "d_mid": 8,
+      "rank": 2,
+      "params": 32,
+      "items": 8,
+      "seeds": 3,
+      "spectrum": "half_rank_drop (L24-like sufficient well-conditioned subspace)",
+      "rows": [
+        {
+          "kappa": 1,
+          "log2_kappa": 0,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.6667,
+          "seed_knees": [
+            3,
+            3,
+            2
+          ],
+          "mean_dw_frob": 428.4004,
+          "mean_hessian_top": 0.54174
+        },
+        {
+          "kappa": 2,
+          "log2_kappa": 1,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.3333,
+          "seed_knees": [
+            2,
+            5,
+            3
+          ],
+          "mean_dw_frob": 107.8809,
+          "mean_hessian_top": 1.59391
+        },
+        {
+          "kappa": 4,
+          "log2_kappa": 2,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 4.3333,
+          "seed_knees": [
+            2,
+            7,
+            4
+          ],
+          "mean_dw_frob": 417.8474,
+          "mean_hessian_top": 3.26681
+        },
+        {
+          "kappa": 8,
+          "log2_kappa": 3,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 1.6667,
+          "seed_knees": [
+            2,
+            1,
+            2
+          ],
+          "mean_dw_frob": 185.3266,
+          "mean_hessian_top": 0.06067
+        },
+        {
+          "kappa": 16,
+          "log2_kappa": 4,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.3333,
+          "seed_knees": [
+            1,
+            3,
+            6
+          ],
+          "mean_dw_frob": 223.5736,
+          "mean_hessian_top": 2.41311
+        },
+        {
+          "kappa": 32,
+          "log2_kappa": 5,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.0,
+          "seed_knees": [
+            1,
+            3,
+            5
+          ],
+          "mean_dw_frob": 174.3319,
+          "mean_hessian_top": 2.17017
+        },
+        {
+          "kappa": 64,
+          "log2_kappa": 6,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.6667,
+          "seed_knees": [
+            1,
+            4,
+            3
+          ],
+          "mean_dw_frob": 126.6889,
+          "mean_hessian_top": 0.12521
+        },
+        {
+          "kappa": 128,
+          "log2_kappa": 7,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 3.3333,
+          "seed_knees": [
+            1,
+            6,
+            3
+          ],
+          "mean_dw_frob": 135.648,
+          "mean_hessian_top": 2.41787
+        },
+        {
+          "kappa": 256,
+          "log2_kappa": 8,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.3333,
+          "seed_knees": [
+            1,
+            3,
+            3
+          ],
+          "mean_dw_frob": 121.5042,
+          "mean_hessian_top": 0.14791
+        }
+      ],
+      "stored_info_constant_8_bits": true,
+      "knee_vs_log2_kappa_slope_all": -0.0556,
+      "knee_vs_log2_kappa_slope_k_ge_16": -0.1667
+    },
+    "track_b3_orthogonal_capacity_control": {
+      "kappa": 1,
+      "seeds": 3,
+      "rows": [
+        {
+          "dim_and_items": 8,
+          "log2_items": 3,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 1.6667,
+          "seed_knees": [
+            2,
+            1,
+            2
+          ],
+          "mean_w_l2": 2.5075
+        },
+        {
+          "dim_and_items": 16,
+          "log2_items": 4,
+          "mean_info_bits": 16.0,
+          "mean_knee_bits": 1.6667,
+          "seed_knees": [
+            2,
+            2,
+            1
+          ],
+          "mean_w_l2": 3.0411
+        },
+        {
+          "dim_and_items": 32,
+          "log2_items": 5,
+          "mean_info_bits": 32.0,
+          "mean_knee_bits": 2.6667,
+          "seed_knees": [
+            2,
+            3,
+            3
+          ],
+          "mean_w_l2": 3.5505
+        },
+        {
+          "dim_and_items": 64,
+          "log2_items": 6,
+          "mean_info_bits": 64.0,
+          "mean_knee_bits": 2.3333,
+          "seed_knees": [
+            2,
+            3,
+            2
+          ],
+          "mean_w_l2": 4.1466
+        }
+      ],
+      "info_growth_factor": 8.0,
+      "knee_vs_log2_items_slope": 0.3,
+      "max_mean_knee_bits": 2.6667
+    },
+    "track_b4_plain_gd_stall_control": {
+      "dim": 8,
+      "items": 8,
+      "seeds": 3,
+      "lr": 0.12,
+      "steps": 2000,
+      "rows": [
+        {
+          "kappa": 1,
+          "log2_kappa": 0,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 2.0,
+          "mean_w_l2": 1.5217,
+          "mean_hessian_top": 0.14709
+        },
+        {
+          "kappa": 4,
+          "log2_kappa": 2,
+          "mean_info_bits": 8.0,
+          "mean_knee_bits": 1.6667,
+          "mean_w_l2": 7.0235,
+          "mean_hessian_top": 0.09525
+        },
+        {
+          "kappa": 16,
+          "log2_kappa": 4,
+          "mean_info_bits": 5.101,
+          "mean_knee_bits": 2.3333,
+          "mean_w_l2": 6.4394,
+          "mean_hessian_top": 0.18032
+        },
+        {
+          "kappa": 64,
+          "log2_kappa": 6,
+          "mean_info_bits": 1.5098,
+          "mean_knee_bits": 2.0,
+          "mean_w_l2": 1.9274,
+          "mean_hessian_top": 0.18868
+        },
+        {
+          "kappa": 256,
+          "log2_kappa": 8,
+          "mean_info_bits": 0.6248,
+          "mean_knee_bits": 1.0,
+          "mean_w_l2": 0.8324,
+          "mean_hessian_top": 0.18881
+        }
+      ]
+    }
+  },
+  "experiment_c_qwen4b_verification": {
+    "receipt_file": "qwen4b_empirical_receipt.json",
+    "receipt_bytes": 26126,
+    "receipt_sha256": "5fec2451e6bb44acae20d9f7c7b87bfa0fa2804aa505039169707818060b9865",
+    "path_and_secret_scrub_ok": true,
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "device_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "gpu_scheduled_via_vramorama": true,
+    "layers_audited": [
+      16,
+      20,
+      25,
+      30,
+      35
+    ],
+    "gaussian_null_frac_det_pos": 0.7857,
+    "gaussian_null_median_abs_det": 0.053781,
+    "gaussian_null_strassen_median": 0.018073,
+    "exact_rank3_strassen_max": 5.623211306466158e-18,
+    "layer20_gate_proj_near_V_Det_1e3_ratio_vs_gauss": 3.333,
+    "layer20_gate_proj_strassen_ratio_vs_gauss": 0.4486,
+    "cp_rank2_checks": {
+      "swiglu_trilinear_L16_L35": {
+        "q1_vs_q5_amp_ratio_factor": 2.6192,
+        "q1_vs_q5_8bit_err_factor": 2.6013,
+        "q1_mean_knee_bits": 6.183,
+        "q5_mean_knee_bits": 4.933,
+        "knee_pf_vs_log2_amp_slope": 0.9144,
+        "knee_pf_vs_log2_amp_pearson": 0.8232,
+        "log2_amp_vs_neg_log2_det_spearman": 0.7645,
+        "det_neg_als_median_amp_ratio": 3.8306,
+        "det_neg_als_median_rel_err": 0.064098,
+        "det_neg_vs_q5_8bit_err_factor": 16.4179
+      },
+      "gate_proj_blocks_L16_L35": {
+        "q1_vs_q5_amp_ratio_factor": 1.7223,
+        "q1_vs_q5_8bit_err_factor": 1.3355,
+        "q1_mean_knee_bits": 6.033,
+        "q5_mean_knee_bits": 5.0,
+        "knee_pf_vs_log2_amp_slope": 1.0203,
+        "knee_pf_vs_log2_amp_pearson": 0.8321,
+        "log2_amp_vs_neg_log2_det_spearman": 0.7057,
+        "det_neg_als_median_amp_ratio": 3.3586,
+        "det_neg_als_median_rel_err": 0.041975,
+        "det_neg_vs_q5_8bit_err_factor": 10.7403
+      }
+    },
+    "frozen_qwen4b_lora_checks": {
+      "layer_35": {
+        "lora_params": 12288,
+        "constant_info_bits": 128.0,
+        "knee_k1": 3,
+        "knee_k256": 8,
+        "knee_vs_log2_kappa_slope": 0.65,
+        "knee_vs_log2_kappa_slope_k_ge_4": 0.85,
+        "wq50_vs_log2_kappa_slope": 0.8122,
+        "hessian_top_k1": 0.0081,
+        "hessian_top_k256": 45.0774
+      },
+      "layer_16": {
+        "lora_params": 12288,
+        "constant_info_bits": 128.0,
+        "knee_k1": 2,
+        "knee_k256": 10,
+        "knee_vs_log2_kappa_slope": 0.85,
+        "knee_vs_log2_kappa_slope_k_ge_4": 1.05,
+        "wq50_vs_log2_kappa_slope": 0.8726,
+        "hessian_top_k1": 0.0553,
+        "hessian_top_k256": 21.146
+      }
+    }
+  }
+}

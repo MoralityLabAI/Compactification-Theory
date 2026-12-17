@@ -1,0 +1,70 @@
+name: AEG-02 algebraic exceptional-locus exact verifier
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/aeg02_algebraic_locus/**'
+      - '.github/workflows/aeg02-algebraic-locus.yml'
+  pull_request:
+    paths:
+      - 'research/aeg02_algebraic_locus/**'
+      - '.github/workflows/aeg02-algebraic-locus.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  aeg01-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install AEG-01 dependencies
+        run: python -m pip install --disable-pip-version-check cryptography==46.0.4 gmpy2==2.3.2
+      - name: Verify existing AEG-01 gym suite remains intact
+        run: |
+          python -m unittest research.authorized_exact_gym.test_gym -v
+          python -O -m unittest research.authorized_exact_gym.test_gym -v
+
+  aeg02-stdlib-exact-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run AEG-02 unit tests (pure Python 3.12 stdlib, zero external deps)
+        run: |
+          python -m compileall -q research/aeg02_algebraic_locus
+          python -m unittest research.aeg02_algebraic_locus.test_aeg02 -v
+          python -O -m unittest research.aeg02_algebraic_locus.test_aeg02 -v
+      - name: Verify bundle manifest and byte-identical deterministic receipt
+        run: |
+          python research/aeg02_algebraic_locus/manifest.py
+          python -m research.aeg02_algebraic_locus.algebraic_gym audit > /tmp/aeg02-receipt.json
+          diff -u research/aeg02_algebraic_locus/receipt.json /tmp/aeg02-receipt.json
+
+  aeg02-lean-formal-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.34.1 via elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit all 45 Lean 4.34.1 theorems and axioms
+        shell: bash
+        working-directory: research/aeg02_algebraic_locus
+        run: |
+          lean --version
+          python3 formal_audit.py > /tmp/aeg02-formal.json
+          diff -u formal_receipt.json /tmp/aeg02-formal.json

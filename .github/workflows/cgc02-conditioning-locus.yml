@@ -1,0 +1,54 @@
+name: CGC-02 precision-conditioning separation near algebraic exceptional loci
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "research/cgc02_conditioning_locus/**"
+      - ".github/workflows/cgc02-conditioning-locus.yml"
+  pull_request:
+    paths:
+      - "research/cgc02_conditioning_locus/**"
+      - ".github/workflows/cgc02-conditioning-locus.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax with warnings as errors
+        run: python3 -W error -m compileall -q research/cgc02_conditioning_locus
+      - name: Run CGC-02 exact-rational unit tests
+        run: python3 -W error -m unittest discover -s research/cgc02_conditioning_locus -p 'test_*.py' -v
+      - name: Reproduce exact-rational receipt and diff against committed receipt
+        run: |
+          python3 -W error research/cgc02_conditioning_locus/audit.py > /tmp/cgc02-receipt.json
+          diff -u research/cgc02_conditioning_locus/receipt.json /tmp/cgc02-receipt.json
+      - name: Verify SHA-256 bundle manifest and LF line endings
+        run: python3 research/cgc02_conditioning_locus/manifest.py
+
+  lean-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean 4.34.1 via elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit all 47 Lean 4.34.1 theorems and axioms
+        shell: bash
+        run: |
+          lean --version
+          python3 research/cgc02_conditioning_locus/formal_audit.py > /tmp/cgc02-formal-receipt.json
+          diff -u research/cgc02_conditioning_locus/formal_receipt.json /tmp/cgc02-formal-receipt.json
