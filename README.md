@@ -26,6 +26,14 @@
 
 # Compactification Theory
 
+## Budgeted polynomial observations
+
+[ISP-06](research/isp06/README.md) gives exact rational support signatures for
+finite polynomial reach under a total coefficient budget. Its finite quotient
+includes explicit observer, degree and budget semantics. A separate audit checks
+whether the classes support dynamics through the existing commuting-square
+interface.
+
 **RefutationBench v0.1:** [evidence-grounded proof audits and compact certificates](research/refutation_bench/README.md), with a pinned Riemann-submission case study, paired valid/invalid controls, exact finite certificate checks, and train-only distillation export. This public seed runs offline; learned reasoning gains remain an experimental target.
 
 **RRC-06:** [raw-coefficient Euler-trace benchmark](research/rrc_compactification/RRC06_REPORT.md): CPU-trained recurrent/feedforward students, exact first-fault certificates, held-out grammar tests and negative complete-program result.
