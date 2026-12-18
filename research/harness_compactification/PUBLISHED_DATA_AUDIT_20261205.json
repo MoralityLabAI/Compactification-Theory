@@ -1,0 +1,68 @@
+{
+  "schema": "hct-published-data-audit/v1",
+  "review_date": "2026-12-05",
+  "scope": "Arithmetic on an authors' deposited decision table; no new model calls and no regression refit.",
+  "source": {
+    "repository": "ybkim95/agent-scaling",
+    "release": "v2.2.3",
+    "path": "data/architecture_selection_decisions.csv",
+    "blob_sha": "9f6aacaf3aa585353583b2500ced28294454191d",
+    "url": "https://github.com/ybkim95/agent-scaling/blob/v2.2.3/data/architecture_selection_decisions.csv"
+  },
+  "protocol_source": {
+    "path": "scripts/architecture_selection_eval.py",
+    "blob_sha": "62c7237c8b00a86595ae3ddf65b24fd87bdefceb",
+    "holdout_unit": "All five architecture alternatives for each benchmark-model choice set",
+    "conditional_inputs": "Published architecture-level trace summaries remain fixed. Some protocols supply the measured target-pair single-agent score."
+  },
+  "calculation": "Read 52 data rows; sum each *_attained column; arithmetic mean of each *_regret column. Regret uses rounded source-table values on a 0-1 scale.",
+  "results": [
+    {
+      "rule": "eq1_measured_sa",
+      "n": 52,
+      "correct": 23,
+      "mean_regret": 0.05351786538461538,
+      "percentage": 44.23076923076923
+    },
+    {
+      "rule": "eq1_all_predicted",
+      "n": 52,
+      "correct": 22,
+      "mean_regret": 0.07174630769230769,
+      "percentage": 42.30769230769231
+    },
+    {
+      "rule": "eq1_benchmark_mean_baseline",
+      "n": 52,
+      "correct": 22,
+      "mean_regret": 0.056161615384615386,
+      "percentage": 42.30769230769231
+    },
+    {
+      "rule": "benchmark_mean_rule",
+      "n": 52,
+      "correct": 27,
+      "mean_regret": 0.0488636346153846,
+      "percentage": 51.92307692307692
+    },
+    {
+      "rule": "always_single_agent",
+      "n": 52,
+      "correct": 22,
+      "mean_regret": 0.09601786538461538,
+      "percentage": 42.30769230769231
+    }
+  ],
+  "inspected_code_expectations": {
+    "aci_measured_single_agent_correct": 31,
+    "total_choice_sets": 52,
+    "regression_rerun": false,
+    "source": "The released --check assertions; distinct from the directly summed CSV columns."
+  },
+  "limitations": [
+    "Choices share models and benchmarks; the 52 rows are not independent identically distributed trials.",
+    "Observed optima inherit noise in the upstream experiments.",
+    "The original paper's 87% architecture-selection claim uses another holdout unit; the difference does not establish an arithmetic error.",
+    "Source CSV arithmetic does not validate the experimental runs, feature provenance, or regression fit."
+  ]
+}

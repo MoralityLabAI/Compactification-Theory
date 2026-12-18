@@ -1,0 +1,229 @@
+{
+  "scope": "Deterministic toy examples and arithmetic on reported aggregate percentages; no LLM inference or raw-data ingestion",
+  "quotient": {
+    "states": 24,
+    "blocks": 12,
+    "within_block_pairs": 12,
+    "violations": 0,
+    "authority_erased_pairs": 36,
+    "authority_erased_violations": 16
+  },
+  "coupling": [
+    {
+      "n": 1,
+      "numerator": "1",
+      "denominator": "8"
+    },
+    {
+      "n": 2,
+      "numerator": "15",
+      "denominator": "64"
+    },
+    {
+      "n": 3,
+      "numerator": "169",
+      "denominator": "512"
+    },
+    {
+      "n": 4,
+      "numerator": "1695",
+      "denominator": "4096"
+    },
+    {
+      "n": 5,
+      "numerator": "15961",
+      "denominator": "32768"
+    },
+    {
+      "n": 6,
+      "numerator": "144495",
+      "denominator": "262144"
+    },
+    {
+      "n": 7,
+      "numerator": "1273609",
+      "denominator": "2097152"
+    },
+    {
+      "n": 8,
+      "numerator": "11012415",
+      "denominator": "16777216"
+    },
+    {
+      "n": 9,
+      "numerator": "93864121",
+      "denominator": "134217728"
+    },
+    {
+      "n": 10,
+      "numerator": "791266575",
+      "denominator": "1073741824"
+    },
+    {
+      "n": 11,
+      "numerator": "6612607849",
+      "denominator": "8589934592"
+    },
+    {
+      "n": 12,
+      "numerator": "54878189535",
+      "denominator": "68719476736"
+    },
+    {
+      "n": 13,
+      "numerator": "452866803481",
+      "denominator": "549755813888"
+    },
+    {
+      "n": 14,
+      "numerator": "3719823438255",
+      "denominator": "4398046511104"
+    },
+    {
+      "n": 15,
+      "numerator": "30436810578889",
+      "denominator": "35184372088832"
+    },
+    {
+      "n": 16,
+      "numerator": "248242046141055",
+      "denominator": "281474976710656"
+    }
+  ],
+  "compression": {
+    "encoder_decoder_pairs": 256,
+    "min_bit_errors_out_of_8": 2,
+    "zero_error_pairs": 0,
+    "fano_lower_bits": 0.37744375108173434
+  },
+  "amortization": [
+    {
+      "n": 1,
+      "cold": 7,
+      "skill": 27,
+      "savings": -20
+    },
+    {
+      "n": 2,
+      "cold": 14,
+      "skill": 30,
+      "savings": -16
+    },
+    {
+      "n": 3,
+      "cold": 21,
+      "skill": 33,
+      "savings": -12
+    },
+    {
+      "n": 4,
+      "cold": 28,
+      "skill": 36,
+      "savings": -8
+    },
+    {
+      "n": 5,
+      "cold": 35,
+      "skill": 39,
+      "savings": -4
+    },
+    {
+      "n": 6,
+      "cold": 42,
+      "skill": 42,
+      "savings": 0
+    },
+    {
+      "n": 7,
+      "cold": 49,
+      "skill": 45,
+      "savings": 4
+    },
+    {
+      "n": 8,
+      "cold": 56,
+      "skill": 48,
+      "savings": 8
+    },
+    {
+      "n": 9,
+      "cold": 63,
+      "skill": 51,
+      "savings": 12
+    },
+    {
+      "n": 10,
+      "cold": 70,
+      "skill": 54,
+      "savings": 16
+    }
+  ],
+  "interaction": {
+    "cells": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "interaction": 1,
+    "walsh_coefficients": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  },
+  "skillsbench": {
+    "source": "https://www.skillsbench.ai/blogs/introducing-skillsbench",
+    "snapshot": "February 10, 2026 launch; rounded percentages",
+    "rows": [
+      {
+        "name": "Gemini CLI / Gemini 3 Flash",
+        "baseline_tenths_pp": 313,
+        "curated_tenths_pp": 487,
+        "delta_tenths_pp": 174
+      },
+      {
+        "name": "Claude Code / Opus 4.5",
+        "baseline_tenths_pp": 220,
+        "curated_tenths_pp": 453,
+        "delta_tenths_pp": 233
+      },
+      {
+        "name": "Codex / GPT-5.2",
+        "baseline_tenths_pp": 306,
+        "curated_tenths_pp": 447,
+        "delta_tenths_pp": 141
+      },
+      {
+        "name": "Claude Code / Opus 4.6",
+        "baseline_tenths_pp": 306,
+        "curated_tenths_pp": 445,
+        "delta_tenths_pp": 139
+      },
+      {
+        "name": "Gemini CLI / Gemini 3 Pro",
+        "baseline_tenths_pp": 276,
+        "curated_tenths_pp": 412,
+        "delta_tenths_pp": 136
+      },
+      {
+        "name": "Claude Code / Sonnet 4.5",
+        "baseline_tenths_pp": 173,
+        "curated_tenths_pp": 318,
+        "delta_tenths_pp": 145
+      },
+      {
+        "name": "Claude Code / Haiku 4.5",
+        "baseline_tenths_pp": 110,
+        "curated_tenths_pp": 277,
+        "delta_tenths_pp": 167
+      }
+    ],
+    "mean_baseline_pp": 24.34285714285714,
+    "mean_curated_pp": 40.55714285714286,
+    "mean_delta_pp": 16.214285714285715,
+    "baseline_uplift_pearson": -0.23962688569786586,
+    "warning": "n=7, shared baseline in delta, configuration confounds, rounded aggregates; descriptive only"
+  }
+}
