@@ -1,0 +1,1230 @@
+{
+  "evidence": "exact finite constructed domain",
+  "fixtures": [
+    {
+      "class_counts": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "closure_checks": 16,
+      "direct_word_checks": 8,
+      "minimum_bits": 3,
+      "name": "timer8",
+      "outputs": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "partitions_tested": 4140,
+      "stable_partition": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "transitions": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "valid_partitions": 1
+    },
+    {
+      "class_counts": [
+        4,
+        6,
+        8
+      ],
+      "closure_checks": 16,
+      "direct_word_checks": 4,
+      "minimum_bits": 3,
+      "name": "two_timers",
+      "outputs": [
+        0,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3
+      ],
+      "partitions_tested": 4140,
+      "stable_partition": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "transitions": [
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "valid_partitions": 1
+    },
+    {
+      "class_counts": [
+        2,
+        3,
+        4
+      ],
+      "closure_checks": 8,
+      "direct_word_checks": 4,
+      "minimum_bits": 2,
+      "name": "irrelevant_flag",
+      "outputs": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "partitions_tested": 4140,
+      "stable_partition": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "transitions": [
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          5,
+          4,
+          7,
+          6
+        ]
+      ],
+      "valid_partitions": 5
+    }
+  ],
+  "frontiers": {
+    "timer8": [
+      {
+        "events": 8,
+        "horizon": 0,
+        "legal": 7,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 8
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 0,
+            "free_legal": 7,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 0,
+            "free_legal": 7,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 0,
+            "free_legal": 7,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 16,
+        "horizon": 1,
+        "legal": 13,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 16
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 7,
+            "free_legal": 12,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 2
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 7,
+            "free_legal": 13,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 7,
+            "free_legal": 13,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 24,
+        "horizon": 2,
+        "legal": 18,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 24
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 14,
+            "free_legal": 15,
+            "witness": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 6
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 14,
+            "free_legal": 18,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 14,
+            "free_legal": 18,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 32,
+        "horizon": 3,
+        "legal": 22,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 32
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 21,
+            "free_legal": 15,
+            "witness": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 11
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 21,
+            "free_legal": 21,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 2
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 21,
+            "free_legal": 22,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 40,
+        "horizon": 4,
+        "legal": 25,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 40
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 28,
+            "free_legal": 16,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 16
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 28,
+            "free_legal": 23,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 4
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 28,
+            "free_legal": 25,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 48,
+        "horizon": 5,
+        "legal": 27,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 48
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 35,
+            "free_legal": 16,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 20
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 35,
+            "free_legal": 24,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "work": 6
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 35,
+            "free_legal": 27,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 56,
+        "horizon": 6,
+        "legal": 28,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 56
+          },
+          {
+            "bits": 1,
+            "current_mask_work": 42,
+            "free_legal": 16,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 24
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 42,
+            "free_legal": 24,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "work": 8
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 42,
+            "free_legal": 28,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      }
+    ],
+    "two_timers": [
+      {
+        "events": 16,
+        "horizon": 0,
+        "legal": 10,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 16
+          },
+          {
+            "bits": 1,
+            "current_mask_work": null,
+            "free_legal": 6,
+            "witness": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 8
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 0,
+            "free_legal": 10,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 0,
+            "free_legal": 10,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 32,
+        "horizon": 1,
+        "legal": 14,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 24
+          },
+          {
+            "bits": 1,
+            "current_mask_work": null,
+            "free_legal": 8,
+            "witness": [
+              [
+                0,
+                1,
+                4,
+                5
+              ],
+              [
+                2,
+                3,
+                6,
+                7
+              ]
+            ],
+            "work": 12
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 6,
+            "free_legal": 12,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "work": 4
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 6,
+            "free_legal": 14,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      },
+      {
+        "events": 48,
+        "horizon": 2,
+        "legal": 16,
+        "rows": [
+          {
+            "bits": 0,
+            "current_mask_work": null,
+            "free_legal": 0,
+            "witness": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "work": 32
+          },
+          {
+            "bits": 1,
+            "current_mask_work": null,
+            "free_legal": 8,
+            "witness": [
+              [
+                0,
+                1,
+                4,
+                5
+              ],
+              [
+                2,
+                3,
+                6,
+                7
+              ]
+            ],
+            "work": 16
+          },
+          {
+            "bits": 2,
+            "current_mask_work": 12,
+            "free_legal": 12,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "work": 8
+          },
+          {
+            "bits": 3,
+            "current_mask_work": 12,
+            "free_legal": 16,
+            "witness": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "work": 0
+          }
+        ]
+      }
+    ]
+  }
+}
