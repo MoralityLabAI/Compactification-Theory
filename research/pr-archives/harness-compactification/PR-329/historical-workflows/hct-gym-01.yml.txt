@@ -1,0 +1,36 @@
+name: HCT-Gym-01 finite replay
+on:
+  pull_request:
+    paths:
+      - 'research/harness_compactification/**'
+      - 'harness-design/**'
+      - '.github/workflows/hct-gym-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay initial and crossed-budget factorials
+        run: |
+          node research/harness_compactification/hct_gym.cjs --check
+          node research/harness_compactification/hct_gym.cjs --crossed --check
+      - name: Replay resource stress
+        run: node research/harness_compactification/hct_gym.cjs --stress --check
+      - name: Replay finite theorem witnesses
+        working-directory: research/harness_compactification
+        run: |
+          node finite_audit.js > /tmp/hct-finite-replay.json
+          node -e 'const a=require("/tmp/hct-finite-replay.json");const b=require("./FINITE_AUDIT.json");if(JSON.stringify(a)!==JSON.stringify(b))throw Error("finite audit receipt mismatch");'
+      - name: Replay model-facing adapter and local HTTP contract
+        run: |
+          node research/harness_compactification/run_model.cjs --self-test
+          node research/harness_compactification/model_transport_test.cjs
+      - name: Replay harness-design trade-off receipt
+        run: node harness-design/tradeoff_audit.cjs --check
