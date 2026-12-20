@@ -64,3 +64,7 @@ python3 -B -S check_bpd.py "$BPD_ROOT"
 The [comparison](check_bpd.py) pins the SHA-256 digests of the four source files it uses. The fixture and clock table in [audit.py](audit.py) are the complete inputs to the standalone exercise. [Tests](test_audit.py) enumerate candidate reports for A and independently intersect all four-worker subsets for B. The machine-readable results use null for an unreachable time. No probability law is assigned to the schedules.
 
 Local replay used CPython 3.12.16 on Linux. All 11 exercise tests and 11 BPD source tests passed. The BPD comparison matched all 13 partitions and 65 state readouts through horizon twelve. The JSON replay matched byte for byte. The scope is exact finite mathematics and synthetic timestamps. No neural training, GPU workloads, deployment traces or protected evaluation data entered the checks.
+
+## Formal proof
+
+[ContinuationAudit.lean](ContinuationAudit.lean) proves the general injection bound and the exact widths in exercise A. It also proves that the horizon-two classes suffice at every later visit in this fixture. Replay with `lean -DwarningAsError=true ContinuationAudit.lean` using Lean 4.35.0. The source only imports Init.
