@@ -2,6 +2,8 @@
 
 Two exercises in compactification theory · 20 December 2026
 
+[CPU follow-up and the eight-bit autonomous bound](PILOT.md)
+
 When two runs look identical to a monitor, how far into their future can the monitor still predict what each will do? The second exercise takes the resulting memory bound across several concurrent tasks. A small log with uncertain timestamps lets you put bounds on when four tasks could have run together.
 
 [Worked solutions](SOLUTIONS.md) · [Exact checks](audit.py) · [Results](receipt.json) · [Replay](#replay)
