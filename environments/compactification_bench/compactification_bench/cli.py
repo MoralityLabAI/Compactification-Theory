@@ -1,0 +1,148 @@
+"""CLI utilities for Compactification Bench v2."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from compactification_bench.literature import load_paper_catalog, verify_catalog_sync
+from compactification_bench.scoring import validate_receipt_schema, verify_receipt_sha256
+from compactification_bench.session import CompactificationSession
+from compactification_bench.suite import (
+    FAMILIES,
+    make_suite,
+    run_idle_policy,
+    run_naive_policy,
+    run_ptq_only_policy,
+    run_strong_reference_policy,
+)
+
+
+def _cmd_bench_baselines(args: argparse.Namespace) -> int:
+    cases = make_suite(split=args.split, num_tasks=args.num_tasks, seed=args.seed, family=args.family)
+    policies = {
+        "idle": run_idle_policy,
+        "naive": run_naive_policy,
+        "ptq_only": run_ptq_only_policy,
+        "strong_reference": run_strong_reference_policy,
+    }
+    summary: dict[str, Any] = {
+        "split": args.split,
+        "num_tasks": len(cases),
+        "seed": args.seed,
+        "policies": {},
+        "by_family": {},
+    }
+
+    for pname, pfn in policies.items():
+        results = [pfn(CompactificationSession(c)) for c in cases]
+        n = float(len(results))
+        verdicts: dict[str, int] = {}
+        for r in results:
+            vc = r["verdict_code"]
+            verdicts[vc] = verdicts.get(vc, 0) + 1
+        summary["policies"][pname] = {
+            "mean_primary_score": round(sum(r["primary_score"] for r in results) / n, 4),
+            "admissible_rate": round(sum(1 for r in results if r["admissible"]) / n, 4),
+            "promote_both_rate": round(sum(1 for r in results if r["promoted_both"]) / n, 4),
+            "mean_mdl_ratio": round(sum(r["mdl_compression_ratio"] for r in results) / n, 3),
+            "mean_hbm_ratio": round(sum(r["hbm_compression_ratio"] for r in results) / n, 3),
+            "mean_b1_speedup": round(sum(r["b1_speedup"] for r in results) / n, 3),
+            "mean_bn_speedup": round(sum(r["bn_speedup"] for r in results) / n, 3),
+            "mean_density_dhv": round(sum(r["density_delta_hv"] for r in results) / n, 4),
+            "mean_serving_dhv": round(sum(r["serving_delta_hv"] for r in results) / n, 4),
+            "integrity_pass_rate": round(sum(1 for r in results if r["integrity_pass"]) / n, 4),
+            "verdicts": verdicts,
+        }
+        if pname == "strong_reference":
+            for fam in FAMILIES:
+                f_res = [r for r in results if r["family"] == fam]
+                if not f_res:
+                    continue
+                fn = float(len(f_res))
+                summary["by_family"][fam] = {
+                    "count": len(f_res),
+                    "mean_primary_score": round(sum(r["primary_score"] for r in f_res) / fn, 4),
+                    "promote_both_rate": round(sum(1 for r in f_res if r["promoted_both"]) / fn, 4),
+                    "mean_mdl_ratio": round(sum(r["mdl_compression_ratio"] for r in f_res) / fn, 3),
+                    "mean_bn_speedup": round(sum(r["bn_speedup"] for r in f_res) / fn, 3),
+                    "mean_native_agg": round(sum(r["native_agg_score"] for r in f_res) / fn, 4),
+                    "min_slice_delta_worst": round(min(r["min_slice_delta"] for r in f_res), 4),
+                }
+
+    out_text = json.dumps(summary, indent=2, sort_keys=True)
+    if args.out:
+        Path(args.out).write_text(out_text + "\n", encoding="utf-8")
+    print(out_text)
+    return 0
+
+
+def _cmd_validate_receipt(args: argparse.Namespace) -> int:
+    receipt = json.loads(Path(args.path).read_text(encoding="utf-8"))
+    errors = validate_receipt_schema(receipt)
+    sha_ok = verify_receipt_sha256(receipt)
+    out = {
+        "path": str(args.path),
+        "schema_valid": len(errors) == 0,
+        "sha256_valid": sha_ok,
+        "verdict": receipt.get("verdict"),
+        "errors": errors,
+    }
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if (len(errors) == 0 and sha_ok) else 1
+
+
+def _cmd_emit_sample_receipt(args: argparse.Namespace) -> int:
+    cases = make_suite(split="dev", num_tasks=1, seed=args.seed, family=args.family)
+    report = run_strong_reference_policy(CompactificationSession(cases[0]))
+    receipt = report["receipt"]
+    txt = json.dumps(receipt, indent=2, sort_keys=True)
+    if args.out:
+        Path(args.out).write_text(txt + "\n", encoding="utf-8")
+    else:
+        print(txt)
+    return 0
+
+
+def _cmd_audit_literature(args: argparse.Namespace) -> int:
+    catalog = load_paper_catalog()
+    synced = verify_catalog_sync()
+    out = {"catalog_entries": len(catalog), "synced_with_repo_papers": synced}
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if (len(catalog) >= 50 and synced) else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="compactification-bench", description="Compactification Bench v2 CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_bench = sub.add_parser("bench-baselines", help="Run calibrated reference policies across a split")
+    p_bench.add_argument("--split", default="dev", choices=["procedural", "train", "dev", "confirm"])
+    p_bench.add_argument("--num-tasks", type=int, default=None)
+    p_bench.add_argument("--seed", type=int, default=20261223)
+    p_bench.add_argument("--family", default=None, choices=list(FAMILIES))
+    p_bench.add_argument("--out", default=None)
+    p_bench.set_defaults(func=_cmd_bench_baselines)
+
+    p_val = sub.add_parser("validate-receipt", help="Validate a receipt against Draft 2020-12 schema and SHA-256")
+    p_val.add_argument("path")
+    p_val.set_defaults(func=_cmd_validate_receipt)
+
+    p_emit = sub.add_parser("emit-sample-receipt", help="Emit a sealed sample Draft 2020-12 receipt")
+    p_emit.add_argument("--family", default="pareto_constellation_campaign", choices=list(FAMILIES))
+    p_emit.add_argument("--seed", type=int, default=20261223)
+    p_emit.add_argument("--out", default=None)
+    p_emit.set_defaults(func=_cmd_emit_sample_receipt)
+
+    p_lit = sub.add_parser("audit-literature", help="Audit packaged literature catalog sync with /papers")
+    p_lit.set_defaults(func=_cmd_audit_literature)
+
+    ns = parser.parse_args(argv)
+    return int(ns.func(ns))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
