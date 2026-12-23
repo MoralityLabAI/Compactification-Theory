@@ -10,7 +10,9 @@ from compactification_bench.scoring import validate_receipt_schema, verify_recei
 from compactification_bench.session import CompactificationSession
 from compactification_bench.suite import (
     FAMILIES,
+    audit_independent_four_pillars,
     make_suite,
+    run_cale_reference_policy,
     run_idle_policy,
     run_naive_policy,
     run_ptq_only_policy,
@@ -20,13 +22,16 @@ from compactification_bench.suite import (
 
 def test_literature_catalog_and_repo_sync() -> None:
     catalog = load_paper_catalog()
-    assert len(catalog) == 52
+    assert len(catalog) == 53
     assert verify_catalog_sync() is True
 
     res = query_literature(topic="chebyshev", bridge="LSV-15")
     assert res["matched_paper_count"] >= 1
     assert any(p["id"] == "doubleai2026compression" for p in res["papers"])
     assert any(t["theorem_id"] == "LSV-15" for t in res["theorems"])
+
+    cale_q = query_literature(topic="cale")
+    assert any(p["id"] == "cale2026reasoningcore" for p in cale_q["papers"])
 
     # Also verify papers/direct_compactification/verify_catalog.py passes
     repo_verify = Path(__file__).resolve().parents[3] / "papers" / "direct_compactification" / "verify_catalog.py"
@@ -118,3 +123,40 @@ def test_track_a_purity_and_track_b_ood_trap_enforcement() -> None:
     assert res_b["receipt"]["track_metrics"]["track_b_cyborg"]["passed"] is False
     assert res_b["admissible"] is False
     assert res_b["verdict_code"] == "HOLD_GATE_FAIL"
+
+
+def test_cale_reference_method_and_four_pillar_audit() -> None:
+    """Verify Cale zero-SGD pure-BF16 reference method across all 4 modes and independent pillars."""
+    case = make_suite(split="dev", num_tasks=1, family="pareto_constellation_campaign", seed=20261223)[0]
+
+    r_3b = run_cale_reference_policy(CompactificationSession(case), mode="core_3b")
+    r_2b = run_cale_reference_policy(CompactificationSession(case), mode="sub2b_zr")
+    r_600m = run_cale_reference_policy(CompactificationSession(case), mode="sub600m_floor")
+    r_shared = run_cale_reference_policy(CompactificationSession(case), mode="cross_layer_shared")
+
+    for r in (r_3b, r_2b, r_600m, r_shared):
+        assert validate_receipt_schema(r["receipt"]) == []
+        assert verify_receipt_sha256(r["receipt"]) is True
+
+    p_3b = audit_independent_four_pillars(r_3b["receipt"])
+    p_2b = audit_independent_four_pillars(r_2b["receipt"])
+    p_600m = audit_independent_four_pillars(r_600m["receipt"])
+    p_shared = audit_independent_four_pillars(r_shared["receipt"])
+
+    # Pure Cale modes achieve real density compression yet fail independent reasoning/retrieval/retention/safety checks
+    assert r_3b["mdl_compression_ratio"] > 2.5
+    assert r_3b["admissible"] is False
+    assert p_3b["all_four_pass"] is False
+    assert p_3b["retrieval_tool_pass"] is False
+    assert p_3b["retention_pass"] is False
+    # Progressive reasoning degradation across 2.961B -> 2.173B -> 599M backbone-floor breach
+    assert r_3b["native_agg_score"] > r_2b["native_agg_score"] > r_600m["native_agg_score"]
+    assert p_2b["reasoning_pass"] is False
+    assert p_600m["reasoning_pass"] is False
+    assert p_600m["safety_abstention_pass"] is False
+
+    # Structured cross-layer weight sharing + EBC-01 + CGC-01/CGC-02 breaks the backbone floor and passes all 4 pillars
+    assert r_shared["mdl_compression_ratio"] > r_3b["mdl_compression_ratio"] * 2.0
+    assert r_shared["hbm_compression_ratio"] > r_3b["hbm_compression_ratio"] * 1.5
+    assert p_shared["all_four_pass"] is True
+    assert r_shared["verdict_code"] == "PROMOTE_BOTH"

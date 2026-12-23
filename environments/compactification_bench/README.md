@@ -39,24 +39,29 @@ Implements the complete formal specification verbatim in [`compactification_benc
 | `recurrent_depth_extrapolation` | A, C, D | Looped depth extrapolation ($K_{\text{extrap}} > K_{\text{train}}$): **PEF-01** sharp precision-depth bound $B_{\min} = k(K_{\text{extrap}} - 1) + 1$, **NOR-10** multi-basin terminal bits $\lceil \log_2 m \rceil$ & nonnormal contraction, **CGC-04** observable quotient, **IC-01** rollout drift. |
 | `pareto_constellation_campaign` | A, C, D + all 3 gates | End-to-end dual-plane `PROMOTE_BOTH` campaign across 16 GiB workstation and 80 GiB datacenter profiles clearing all tracks, all 3 cross-bench handoff gates, and beating all 3 matched-budget baselines. |
 
-All task episodes include `consult_theory_ledger`, querying the 52-paper direct-compactification corpus in [`papers/direct_compactification/`](../../papers/direct_compactification/README.md) (anchored by doubleAI's *Compression and Mechanistic Intervention*) and the 12-theorem `Compactification-Theory` ledger.
+All task episodes include `consult_theory_ledger`, querying the 53-paper direct-compactification corpus in [`papers/direct_compactification/`](../../papers/direct_compactification/README.md) (anchored by doubleAI's *Compression and Mechanistic Intervention* and Cale Experimentation's zero-SGD pure-BF16 Qwen4-35B-A3B extraction) and the 12-theorem `Compactification-Theory` ledger.
 
 ---
 
-## 3. Measured Offline Calibration Baselines (`seed = 20261223`)
+## 3. Measured Offline Calibration Baselines & Cale Reference Audit (`seed = 20261223`)
 
-Reproducible via `compactification-bench bench-baselines` (pinned receipts: [`baseline_dev_receipt.json`](reports/baseline_dev_receipt.json), [`baseline_confirm_receipt.json`](reports/baseline_confirm_receipt.json), and sealed Draft 2020-12 [`sample_promote_both_receipt.json`](reports/sample_promote_both_receipt.json)):
+Reproducible via `compactification-bench bench-baselines` and `compactification-bench audit-cale` (pinned receipts: [`baseline_dev_receipt.json`](reports/baseline_dev_receipt.json), [`baseline_confirm_receipt.json`](reports/baseline_confirm_receipt.json), [`cale_reference_audit.json`](reports/cale_reference_audit.json), and sealed Draft 2020-12 [`sample_promote_both_receipt.json`](reports/sample_promote_both_receipt.json)):
 
 | Split | Policy | Primary Score | Admissible | `PROMOTE_BOTH` | Mean MDL Ratio | Mean HBM Ratio | Mean $T_{b=1}$ Speedup | Mean $T_{b=N}$ Speedup | Mean $\Delta\text{HV}_{\text{dens}}$ | Mean $\Delta\text{HV}_{\text{serv}}$ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `dev` (`25`) | `idle` | `0.0000` | `0.00` | `0.00` | `1.000x` | `1.000x` | `1.000x` | `1.008x` | `0.0000` | `0.0000` |
 | `dev` (`25`) | `ptq_only` | `0.0365` | `0.00` | `0.00` | `3.895x` | `2.896x` | `1.610x` | `0.681x` | `0.0282` | `0.0000` |
 | `dev` (`25`) | `naive` | `0.0457` | `0.00` | `0.00` | `8.326x` | `4.567x` | `2.826x` | `2.546x` | `0.0000` | `0.0000` |
+| `dev` (`25`) | `cale_reference` (`core_3b`) | `0.0515` | `0.00` | `0.00` | `3.566x` | `2.490x` | `1.924x` | `2.012x` | `0.0285` | `0.0449` |
 | `dev` (`25`) | **`strong_reference`** | **`0.8868`** | **`1.00`** | **`1.00`** | **`9.163x`** | **`4.345x`** | **`2.705x`** | **`2.917x`** | **`0.0946`** | **`0.1242`** |
+| `dev` (`25`) | **`cale_cross_layer_shared`** | **`0.8989`** | **`1.00`** | **`1.00`** | **`10.857x`** | **`4.634x`** | **`2.863x`** | **`2.935x`** | **`0.1063`** | **`0.1320`** |
 | `confirm` (`35`) | `idle` | `0.0000` | `0.00` | `0.00` | `1.000x` | `1.000x` | `1.000x` | `1.008x` | `0.0000` | `0.0000` |
 | `confirm` (`35`) | `ptq_only` | `0.0365` | `0.00` | `0.00` | `3.895x` | `2.896x` | `1.610x` | `0.681x` | `0.0279` | `0.0000` |
 | `confirm` (`35`) | `naive` | `0.0457` | `0.00` | `0.00` | `8.326x` | `4.568x` | `2.826x` | `2.546x` | `0.0001` | `0.0001` |
+| `confirm` (`35`) | `cale_reference` (`core_3b`) | `0.0515` | `0.00` | `0.00` | `3.566x` | `2.490x` | `1.924x` | `2.012x` | `0.0285` | `0.0449` |
 | `confirm` (`35`) | **`strong_reference`** | **`0.8869`** | **`1.00`** | **`1.00`** | **`9.163x`** | **`4.346x`** | **`2.706x`** | **`2.917x`** | **`0.0947`** | **`0.1244`** |
+
+The `audit-cale` four-pillar check evaluates Cale's zero-SGD pure-BF16 modes (`core_3b`, `sub2b_zr`, `sub600m_floor`) against independent **Reasoning**, **Retrieval/Tool**, **Retention**, and **Safety/Abstention** gates, confirming that while zero-SGD MoE carving yields real density/speed gains over `idle`/`ptq_only`/`naive`, breaking below the ~1.4B untouched-backbone floor without losing reasoning requires **structured cross-layer weight sharing** (`cross_layer_shared`, passing 100% of all four pillars).
 
 ---
 

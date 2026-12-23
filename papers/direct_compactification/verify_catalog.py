@@ -75,6 +75,7 @@ def verify(base_dir: Path | None = None) -> int:
     # Key flagship anchors must appear in the crosswalk
     for anchor in (
         "doubleai2026compression",
+        "cale2026reasoningcore",
         "vakde2026",
         "frankle2019lth",
         "tseng2024quipsharp",

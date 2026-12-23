@@ -21,6 +21,7 @@ from compactification_bench.operators import (
     evaluate_candidate_artifact,
     make_initial_candidate,
     op_activation_patch,
+    op_cale_moe_backbone_carve,
     op_compact_expert_bank,
     op_compile_cyborg_primitive,
     op_encode_attention_codes,
@@ -301,6 +302,15 @@ class CompactificationSession:
                 self.candidate,
                 capacity_k=int(args["capacity_k"]) if args.get("capacity_k") is not None else None,
                 method=str(args.get("method", "ebc01_hypergraph")),
+            )
+
+        if act == "cale_moe_backbone_carve":
+            return op_cale_moe_backbone_carve(
+                self.bundle,
+                self.candidate,
+                mode=str(args.get("mode", "core_3b")),
+                ridge_frac=float(args.get("ridge_frac", 0.05)),
+                enable_cross_layer_sharing=bool(args.get("enable_cross_layer_sharing", False)),
             )
 
         if act == "smt_compile_switch":

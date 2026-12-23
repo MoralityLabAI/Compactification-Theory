@@ -22,6 +22,16 @@ Authors: doubleAI Research. [Original reference](https://www.doubleai.com/resear
 
 **Verification gate:** Does the extracted subcircuit or compiled rule preserve exact downstream decisions under held-out OOD shifts and stay strictly within the zstd-19 MDL budget?
 
+### cale2026reasoningcore · Unified Zero-SGD Pure-BF16 Reasoning Core Extraction on Qwen4-35B-A3B (2026)
+
+Authors: Cale Experimentation. [Pinned reference (commit 896370a3)](https://github.com/ParkingSoman/Cale_Experimentation/blob/896370a30bb4111aea0c57e3449b20917deccc0e/CURRENT_FOCUS.md).
+
+**Compactification application:** Extracts pure-BF16 models from Qwen4-35B-A3B with zero SGD via MoE neuron carving, 5%-ridge on-policy Cholesky covariance refit, zero-router DenseSwiGLU absorption below 1.4B, and strict attention/DeltaNet purity. Reported results show substantial nuance: 2.961B (`U17D_1_Raw32K`) achieves `2/8` arithmetic, `3/6` Socratic, `1/7` tool tasks, `26.2 tok/s` on M5 (with hallucinations and tool recovery explicitly listed as open problems); 2.173B drops to `0/8` arithmetic and `1/6` Socratic; 599M preserves grammar while reasoning largely disappears. Crucially identifies the compression floor (~1.4B) inside the retained attention/recurrent backbone rather than expert neurons, proposing structured cross-layer weight sharing to break below it — directly intersecting Compactification-Theory's looped-model research.
+
+**Tracks & repo mathematics:** `A_WEIGHT_OPERATOR`, `C_TRAJECTORY_DEPTH`, `D_SLICE_RETENTION` | `EBC-01`, `CGC-01`, `CGC-04`, `RC-01`
+
+**Verification gate:** Under independent reasoning, retrieval/tool fidelity, 8-slice retention, and safety/hallucination-abstention checks, does zero-SGD MoE carving clear all blocking gates, or does breaking the ~1.4B backbone floor require cross-layer weight sharing (looped quotient) plus EBC-01/CGC-02 controls?
+
 ### shalevshwartz2026 · Alignment via Generalization (2026)
 
 Authors: Shai Shalev-Shwartz and Amnon Shashua. [Original reference](https://arxiv.org/abs/2610.34242).

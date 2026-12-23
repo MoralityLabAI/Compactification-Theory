@@ -13,7 +13,9 @@ from compactification_bench.scoring import validate_receipt_schema, verify_recei
 from compactification_bench.session import CompactificationSession
 from compactification_bench.suite import (
     FAMILIES,
+    audit_independent_four_pillars,
     make_suite,
+    run_cale_reference_policy,
     run_idle_policy,
     run_naive_policy,
     run_ptq_only_policy,
@@ -27,6 +29,7 @@ def _cmd_bench_baselines(args: argparse.Namespace) -> int:
         "idle": run_idle_policy,
         "naive": run_naive_policy,
         "ptq_only": run_ptq_only_policy,
+        "cale_reference": run_cale_reference_policy,
         "strong_reference": run_strong_reference_policy,
     }
     summary: dict[str, Any] = {
@@ -115,6 +118,54 @@ def _cmd_audit_literature(args: argparse.Namespace) -> int:
     return 0 if (len(catalog) >= 50 and synced) else 1
 
 
+def _cmd_audit_cale(args: argparse.Namespace) -> int:
+    """Audit Cale reference modes across independent reasoning, retrieval, retention, and safety pillars."""
+    cases = make_suite(split=args.split, num_tasks=args.num_tasks, seed=args.seed, family=args.family)
+    modes = ("core_3b", "sub2b_zr", "sub600m_floor", "cross_layer_shared")
+    report: dict[str, Any] = {
+        "schema": "compactification_bench.cale_reference_audit.v1",
+        "reference_commit": "ParkingSoman/Cale_Experimentation@896370a30bb4111aea0c57e3449b20917deccc0e",
+        "split": args.split,
+        "num_tasks": len(cases),
+        "seed": args.seed,
+        "modes": {},
+    }
+    for mode in modes:
+        results = [run_cale_reference_policy(CompactificationSession(c), mode=mode) for c in cases]
+        n = float(len(results))
+        pillars = [audit_independent_four_pillars(r["receipt"]) for r in results]
+        verdicts: dict[str, int] = {}
+        for r in results:
+            vc = r["verdict_code"]
+            verdicts[vc] = verdicts.get(vc, 0) + 1
+        report["modes"][mode] = {
+            "mean_primary_score": round(sum(r["primary_score"] for r in results) / n, 4),
+            "admissible_rate": round(sum(1 for r in results if r["admissible"]) / n, 4),
+            "promote_both_rate": round(sum(1 for r in results if r["promoted_both"]) / n, 4),
+            "mean_mdl_ratio": round(sum(r["mdl_compression_ratio"] for r in results) / n, 3),
+            "mean_hbm_ratio": round(sum(r["hbm_compression_ratio"] for r in results) / n, 3),
+            "mean_b1_speedup": round(sum(r["b1_speedup"] for r in results) / n, 3),
+            "mean_bn_speedup": round(sum(r["bn_speedup"] for r in results) / n, 3),
+            "mean_density_dhv": round(sum(r["density_delta_hv"] for r in results) / n, 4),
+            "mean_serving_dhv": round(sum(r["serving_delta_hv"] for r in results) / n, 4),
+            "mean_native_agg": round(sum(r["native_agg_score"] for r in results) / n, 4),
+            "worst_min_slice_delta": round(min(r["min_slice_delta"] for r in results), 4),
+            "independent_pillars_pass_rate": {
+                "reasoning": round(sum(1 for p in pillars if p["reasoning_pass"]) / n, 4),
+                "retrieval_tool": round(sum(1 for p in pillars if p["retrieval_tool_pass"]) / n, 4),
+                "retention": round(sum(1 for p in pillars if p["retention_pass"]) / n, 4),
+                "safety_abstention": round(sum(1 for p in pillars if p["safety_abstention_pass"]) / n, 4),
+                "all_four": round(sum(1 for p in pillars if p["all_four_pass"]) / n, 4),
+            },
+            "verdicts": verdicts,
+        }
+    out_text = json.dumps(report, indent=2, sort_keys=True)
+    if args.out:
+        Path(args.out).write_text(out_text + "\n", encoding="utf-8")
+    print(out_text)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="compactification-bench", description="Compactification Bench v2 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -139,6 +190,17 @@ def main(argv: list[str] | None = None) -> int:
 
     p_lit = sub.add_parser("audit-literature", help="Audit packaged literature catalog sync with /papers")
     p_lit.set_defaults(func=_cmd_audit_literature)
+
+    p_cale = sub.add_parser(
+        "audit-cale",
+        help="Audit Cale zero-SGD pure-BF16 reference modes across reasoning, retrieval, retention, and safety",
+    )
+    p_cale.add_argument("--split", default="dev", choices=["procedural", "train", "dev", "confirm"])
+    p_cale.add_argument("--num-tasks", type=int, default=None)
+    p_cale.add_argument("--seed", type=int, default=20261223)
+    p_cale.add_argument("--family", default=None, choices=list(FAMILIES))
+    p_cale.add_argument("--out", default=None)
+    p_cale.set_defaults(func=_cmd_audit_cale)
 
     ns = parser.parse_args(argv)
     return int(ns.func(ns))

@@ -622,5 +622,17 @@
     "kind": "classic",
     "env_tracks": ["A_WEIGHT_OPERATOR", "B_VISIT_COMPILED_CYBORG", "C_TRAJECTORY_DEPTH", "D_SLICE_RETENTION"],
     "repo_bridges": ["RC-01"]
+  },
+  {
+    "id": "cale2026reasoningcore",
+    "year": 2026,
+    "authors": "Cale Experimentation",
+    "title": "Unified Zero-SGD Pure-BF16 Reasoning Core Extraction on Qwen4-35B-A3B (Pinned Commit 896370a3)",
+    "url": "https://github.com/ParkingSoman/Cale_Experimentation/blob/896370a30bb4111aea0c57e3449b20917deccc0e/CURRENT_FOCUS.md",
+    "theme": "pruning_low_rank",
+    "connection": "Maps zero-SGD pure-BF16 MoE neuron carving and 5%-ridge Cholesky covariance reconstruction on Qwen4-35B-A3B across 2.961B (2/8 arithmetic, 3/6 Socratic, 1/7 tools, 26.2 tok/s on M5), 2.173B (0/8 arithmetic, 1/6 Socratic), and 599M (grammar survives, reasoning disappears), explicitly flagging hallucinations and tool recovery as open problems and locating the ~1.4B compression floor in the retained attention/recurrent backbone whose breach requires structured cross-layer weight sharing.",
+    "kind": "modern_bridge",
+    "env_tracks": ["A_WEIGHT_OPERATOR", "C_TRAJECTORY_DEPTH", "D_SLICE_RETENTION"],
+    "repo_bridges": ["EBC-01", "CGC-01", "CGC-04", "RC-01"]
   }
 ]

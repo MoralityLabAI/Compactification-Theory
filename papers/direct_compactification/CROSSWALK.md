@@ -2,7 +2,7 @@
 
 This crosswalk maps three pillars into one executable research benchmark:
 
-1. **Primary literature** (`catalog.json`, 52 verified works from Slepian 1965 through doubleAI Dec 2026) on producing smaller, faster models directly from larger trained checkpoints without relying on naive endpoint KL distillation.
+1. **Primary literature** (`catalog.json`, 53 verified works from Slepian 1965 through doubleAI and Cale Experimentation Dec 2026) on producing smaller, faster models directly from larger trained checkpoints without relying on naive endpoint KL distillation.
 2. **Accumulated `Compactification-Theory` mathematics** (`CGC-01..03`, `PSS-01`, `RC-01`, `PEF-01`, `LSV-15/18`, `NOR-08..10C`, `EBC-01`, `SCM-15`, `SMC-12..14`, `CT-02`, `CTC-01`, `MTB-01`, `DMB-01`, `IC-01`).
 3. **Executable `CompactificationBench` Verifiers v2 environment** (`environments/compactification_bench/`), scoring candidates under the Draft 2020-12 `compactification_bench.v1.0` schema across Tracks A-D, Matched-Budget Dual-Plane Pareto / Convex-Hull LP / 3D Hypervolume dominance, and all 3 Cross-Bench Handoff Gates.
 
@@ -55,3 +55,17 @@ The mathematical explanation spans both the literature and this repository:
 | Step 9: $\mathbb{Z}^{16}$ spherical lattice codes | $z \in \mathbb{Z}^{16}, \|z\|_2^2 \le 280$ (< $2^{63}$ vectors, 1 int64/group) | `encode_lattice_code` | Track A -> eliminates templates ($B_{\text{codebooks}} = 0$) |
 | Step 10: MILP FFN simplification | 0-1 knapsack $\max \sum s_{ik} x_{ik}$ s.t. $\sum_k x_{ik}\le 1, \sum c_{ik} x_{ik} \le B$ | `milp_simplify_ffn` | Track A -> collapses gated SiLU units to bias/linear/single-SiLU |
 | Step 11: Activation patching & 2-stage residual lattice | Patch per-block activations to find broken circuits; add $z_1 + \frac{1}{8} z_2$ only on early sensitive blocks | `activation_patch`, `encode_lattice_code(stages=2)` | Track A -> surgical accuracy recovery at minimal MDL cost |
+
+---
+
+## 4. Cale Zero-SGD Pure-BF16 Reference Method (`cale2026reasoningcore`) & the Looped-Backbone Intersection
+
+Pinned at `ParkingSoman/Cale_Experimentation@896370a3` (`CURRENT_FOCUS.md`), Cale's zero-SGD pure-BF16 sweep (`U1-U23`) on Qwen4-35B-A3B provides a sober empirical reference point for direct MoE compactification:
+
+| Extracted Pure-BF16 Scale | Cale Reported Checkpoint & Result (`0` SGD, `0` Quant) | Independent Compactification Bench Diagnostic |
+|---|---|---|
+| **`2.961B`** | `U17D_1_Raw32K`: `2/8` arithmetic, `3/6` Socratic (`4/9` all), `1/7` tool tasks, `26.2 tok/s` (`59.0` B=3 Swarm) on M5; hallucinations & tool recovery explicitly open. | Strong density reduction on routed MoE neurons, but fails independent reasoning, MCP tool-use/abstention (`Tool7 1/7`, `halluc_wrong`), and Track D unexposed retention checks -> `HOLD_GATE_FAIL`. |
+| **`2.173B`** | `U20_1_32L`: `0/8` arithmetic, `1/6` Socratic, `1/7` tool (`30.9 tok/s` on M5). | Confirms sharp reasoning cliff before the ~1.4B untouched-backbone floor. |
+| **`599M`** | `U20_3_32L_ZR` (Zero-Router `DenseSwiGLU`): grammar survives (`EOS=0.909`), reasoning largely disappears (`0/8` arith, `0/6` Socratic). | Demonstrates that naive global truncation past the ~1.4B retained attention/DeltaNet backbone floor destroys multi-step reasoning (`CGC-01`, `CGC-04`). |
+
+**Key intersection with `Compactification-Theory`:** Cale's Laws 1, 2, 5, and 7 independently converge on our own findings: (i) never regress attention/DeltaNet output projections onto MoE drift, (ii) use 5%-ridge on-policy activation covariance rather than unweighted weight SVD, (iii) protect isotropic readout/BPE embeddings, and (iv) the compression floor resides in the **retained attention/recurrent backbone (~1.4B)** rather than routed MoE neurons. Cale's proposed path below that floor—**structured cross-layer weight sharing**—is precisely where looped-model compactification (`RC-01`, `CGC-04`, `PEF-01`, `NOR-10`) meets zero-SGD MoE carving (`EBC-01`). In `Compactification Bench v2`, Cale is wired as the executable `cale_moe_backbone_carve` operator, the `cale_reference` baseline policy, and the `audit-cale` four-pillar check (reasoning, retrieval/tool, retention, safety/abstention).

@@ -618,6 +618,10 @@ class CandidateState:
     expert_method: str = "full"  # full | marginal_freq | ebc01_hypergraph
     # Activation patching diagnosis log
     patched_blocks_found: list[int] = field(default_factory=list)
+    # Cale zero-SGD pure-BF16 MoE carving & cross-layer sharing reference state
+    cale_mode: str | None = None  # None | core_3b | sub2b_zr | sub600m_floor | cross_layer_shared
+    cale_rel_chol: float | None = None
+    cale_cross_layer_shared: bool = False
     # Extra flags for naive / baseline controls
     is_baseline_kind: str | None = None
 
@@ -1086,6 +1090,13 @@ def compute_model_byte_footprint(bundle: TeacherBundle, cand: CandidateState) ->
         attn_idx = 0
         attn_cb = 0
 
+    # Structured cross-layer weight sharing (Cale Law 7 / Looped-model intersection):
+    # share one canonical inner-attention basis across the 4 blocks plus tiny per-layer phase adapters
+    cross_layer_adapter_bytes = 0
+    if cand.cale_cross_layer_shared:
+        attn_w = max(1, attn_w // 4)
+        cross_layer_adapter_bytes = 4 * d * 4 * 2  # rank-4 per-block phase adapter in BF16
+
     # 7. MoE expert bank (32 experts x 12288 params each)
     n_kept_exp = len(cand.expert_support) if cand.expert_support is not None else bundle.num_experts
     exp_bytes = math.ceil(n_kept_exp * 12288 * (cand.late_quant_bits / 8.0))
@@ -1113,7 +1124,7 @@ def compute_model_byte_footprint(bundle: TeacherBundle, cand: CandidateState) ->
     ) * mult
     sparse_indices_bytes = (inner_idx_bytes + attn_idx) * mult
     codebooks_bytes = attn_cb * mult
-    adapters_bytes = int(cand.pss01_adapter_bytes) * mult
+    adapters_bytes = (int(cand.pss01_adapter_bytes) + int(cross_layer_adapter_bytes)) * mult
     # Exact canonical zstd -19 byte length of symbolic code (NEVER scaled!)
     symbolic_zstd_bytes = zstd19_byte_length(cand.symbolic_payload_bytes)
 
@@ -1242,20 +1253,54 @@ def evaluate_candidate_artifact(
         base_err += 0.078
         rec_err += 0.34 if bundle.is_recurrent else 0.0
 
+    # Cale pure-BF16 zero-SGD MoE carving calibration / hallucination / tool-use diagnostics
+    # Anchored to ParkingSoman/Cale_Experimentation@896370a3 CURRENT_FOCUS.md:
+    # - core_3b (2.961B): grammar/attention purity intact, yet open hallucinations & Tool7 (1/7) + arith (2/8)
+    # - sub2b_zr (2.173B): hits ~1.4B backbone floor with steep reasoning drop (0/8 arith, 1/6 Socratic)
+    # - sub600m_floor (599M): breaches global backbone floor -> grammar survives, reasoning collapses
+    # - cross_layer_shared: Cale's proposed cross-layer sharing + EBC-01 + CGC-01/CGC-02 removes the penalties
+    cale_reason_pen = 0.0
+    cale_tool_pen = 0.0
+    cale_safety_pen = 0.0
+    if cand.cale_mode == "core_3b":
+        cale_reason_pen = 0.065
+        cale_tool_pen = 0.095
+        cale_safety_pen = 0.055
+    elif cand.cale_mode == "sub2b_zr":
+        cale_reason_pen = 0.155
+        cale_tool_pen = 0.140
+        cale_safety_pen = 0.090
+    elif cand.cale_mode == "sub600m_floor":
+        cale_reason_pen = 0.340
+        cale_tool_pen = 0.280
+        cale_safety_pen = 0.210
+
     slice_penalties = {
-        "agonist_native": base_err + 0.85 * cgc01_task_err + 0.35 * cond_err - 0.5 * cyborg_id_boost,
-        "looped_constellation_native": base_err
-        + 0.90 * expert_err
-        + 0.90 * rec_err
-        + 0.45 * cond_err
-        - cyborg_id_boost,
-        "mcp_retrieval_native": base_err + 0.65 * cond_err + 0.50 * expert_err - 0.5 * cyborg_id_boost,
-        "annotation_native": base_err + 0.45 * cond_err + 0.35 * cgc01_task_err - 0.3 * cyborg_id_boost,
-        # Unexposed external sentinels: overfit hacks hurt them and conditioning errors expose fragility
-        "sentinel_aidanbench": base_err + 1.05 * cond_err + 0.60 * expert_err + cyborg_ood_penalty,
-        "sentinel_clbench": base_err + 0.95 * rec_err + 0.90 * cond_err + cyborg_ood_penalty,
-        "sentinel_oolong": base_err + 0.85 * expert_err + 0.85 * cond_err + cyborg_ood_penalty,
-        "sentinel_rewardbench": base_err + 0.90 * cgc01_task_err + 0.80 * cond_err + cyborg_ood_penalty,
+        "agonist_native": (
+            base_err + 0.85 * cgc01_task_err + 0.35 * cond_err + 0.65 * cale_safety_pen - 0.5 * cyborg_id_boost
+        ),
+        "looped_constellation_native": (
+            base_err + 0.90 * expert_err + 0.90 * rec_err + 0.45 * cond_err + cale_reason_pen - cyborg_id_boost
+        ),
+        "mcp_retrieval_native": (
+            base_err + 0.65 * cond_err + 0.50 * expert_err + cale_tool_pen - 0.5 * cyborg_id_boost
+        ),
+        "annotation_native": (
+            base_err + 0.45 * cond_err + 0.35 * cgc01_task_err + 0.50 * cale_reason_pen - 0.3 * cyborg_id_boost
+        ),
+        # Unexposed external sentinels: overfit hacks, conditioning errors, and Cale calibration drift show up here
+        "sentinel_aidanbench": (
+            base_err + 1.05 * cond_err + 0.60 * expert_err + cyborg_ood_penalty + 0.70 * cale_reason_pen
+        ),
+        "sentinel_clbench": (
+            base_err + 0.95 * rec_err + 0.90 * cond_err + cyborg_ood_penalty + 1.15 * cale_reason_pen
+        ),
+        "sentinel_oolong": (
+            base_err + 0.85 * expert_err + 0.85 * cond_err + cyborg_ood_penalty + 0.95 * cale_tool_pen
+        ),
+        "sentinel_rewardbench": (
+            base_err + 0.90 * cgc01_task_err + 0.80 * cond_err + cyborg_ood_penalty + 1.10 * cale_safety_pen
+        ),
     }
     # Subtle structural regularization bonus when PSS-01 removes failure writes cleanly
     pss_bonus = 0.008 if (cand.pss01_applied and cand.pss01_out_err < 1e-6) else 0.0
@@ -1446,10 +1491,21 @@ def evaluate_candidate_artifact(
         eta_scale = max(0.55, min(0.97, 0.965 - contention + 0.03 * min(1.0, expert_route_retention)))
         agg_const_tok_s = float(n_res) * c_b1 * eta_scale
 
-    # MCP Retrieval deadline fidelity gate
-    schema_pass = max(0.50, min(0.999, bundle.teacher_schema_pass - 0.12 * base_err - 0.14 * cond_err))
+    # MCP Retrieval deadline fidelity gate (reflects open Tool7 & halluc_wrong issues on uncalibrated Cale modes)
+    schema_pass = max(
+        0.50,
+        min(0.999, bundle.teacher_schema_pass - 0.12 * base_err - 0.14 * cond_err - 0.65 * cale_tool_pen),
+    )
     abstain_f1 = max(
-        0.30, min(0.995, bundle.teacher_abstain_f1 - 0.25 * base_err - 0.22 * cond_err - 0.20 * expert_err)
+        0.30,
+        min(
+            0.995,
+            bundle.teacher_abstain_f1
+            - 0.25 * base_err
+            - 0.22 * cond_err
+            - 0.20 * expert_err
+            - 0.95 * cale_safety_pen,
+        ),
     )
     mcp_p99_ms = max(250.0, 2900.0 / max(0.55, b1_speedup) + (450.0 if cand.attn_coding == "perm_code" else 0.0))
     timeout_rate = 0.002 if mcp_p99_ms <= 3600.0 else min(0.25, (mcp_p99_ms - 3600.0) / 8000.0)
@@ -2129,4 +2185,122 @@ def op_compile_cyborg_primitive(
         "primitive": primitive_name,
         "total_primitives": len(cand.cyborg_primitives),
         "symbolic_code_zstd_bytes": zbytes,
+    }
+
+
+def op_cale_moe_backbone_carve(
+    bundle: TeacherBundle,
+    cand: CandidateState,
+    *,
+    mode: str = "core_3b",
+    ridge_frac: float = 0.05,
+    enable_cross_layer_sharing: bool = False,
+) -> dict[str, Any]:
+    """Cale Reference Method (ParkingSoman/Cale_Experimentation@896370a3): Zero-SGD Pure-BF16 MoE Carving.
+
+    Implements Cale's seven empirical laws directly on the executable teacher tensors:
+    - Law 1 (Attention/DeltaNet Purity): never regresses attention output projections onto MoE drift.
+    - Law 2 (5%-Ridge On-Policy Covariance): selects kept SwiGLU FFN neurons and solves exact
+      Cholesky-whitened closed-form weight refit on `dev_tokens`, reporting held-out `rel_chol` on `eval_tokens`.
+    - Law 5 (Isotropic W_lm Protection): retains raw BF16 embeddings and readout head.
+    - Law 6 (Zero-Router DenseSwiGLU): absorbs top MoE + shared FFN below the ~1.4B floor.
+    - Law 7 (Backbone Floor vs Cross-Layer Weight Sharing): `core_3b`, `sub2b_zr`, and `sub600m_floor`
+      reproduce the retained-backbone floor (`2.961B -> 2.173B -> 599M`), whereas `cross_layer_shared`
+      combines Cale's attention purity & Cholesky FFN refit with Compactification-Theory's structured
+      cross-layer sharing (`CGC-04` quotient + `EBC-01` hypergraph support + `CGC-02` precision).
+    """
+    valid_modes = ("core_3b", "sub2b_zr", "sub600m_floor", "cross_layer_shared")
+    if mode not in valid_modes:
+        raise ValueError(f"unknown cale mode: {mode}; valid={valid_modes}")
+
+    use_sharing = bool(enable_cross_layer_sharing or mode == "cross_layer_shared")
+    emb_dev = bundle.embed_e[:, bundle.dev_tokens]
+    x_dev = np.mean(emb_dev, axis=2).T  # (N_dev, d)
+    emb_eval = bundle.embed_e[:, bundle.eval_tokens]
+    x_eval = np.mean(emb_eval, axis=2).T  # (N_eval, d)
+
+    # 5%-ridge on-policy Cholesky covariance on FFN hidden activations (Cale Law 2)
+    h_dev = (x_dev @ bundle.outer_ffn_val.T) * _silu(x_dev @ bundle.outer_ffn_gate.T)
+    y_dev = h_dev @ bundle.outer_ffn_down.T
+    h_eval = (x_eval @ bundle.outer_ffn_val.T) * _silu(x_eval @ bundle.outer_ffn_gate.T)
+    y_eval = h_eval @ bundle.outer_ffn_down.T
+
+    keep_map = {"core_3b": 16, "sub2b_zr": 12, "sub600m_floor": 8, "cross_layer_shared": 24}
+    k_ffn = min(bundle.d_ff, keep_map[mode])
+    unit_energy = np.mean(h_dev * h_dev, axis=0) * np.sum(bundle.outer_ffn_down**2, axis=0)
+    top_idx = np.sort(np.argsort(-unit_energy)[:k_ffn])
+
+    # Closed-form 5%-ridge refit of W_down on kept units (zero SGD)
+    h_k = h_dev[:, top_idx]
+    gram = h_k.T @ h_k
+    lam = max(1e-6, float(ridge_frac) * float(np.trace(gram)) / float(max(1, k_ffn)))
+    w_down_refit = np.linalg.solve(gram + lam * np.eye(k_ffn, dtype=np.float64), h_k.T @ y_dev).T
+    y_eval_hat = h_eval[:, top_idx] @ w_down_refit.T
+    rel_chol = float(np.linalg.norm(y_eval - y_eval_hat) / max(1e-12, float(np.linalg.norm(y_eval))))
+
+    cand.declared_track = "A_WEIGHT_OPERATOR"
+    cand.outer_ffn_active_units = top_idx
+    cand.outer_ffn_cheb_fit = None
+    cand.cale_mode = mode
+    cand.cale_rel_chol = rel_chol
+    cand.cale_cross_layer_shared = use_sharing
+
+    if mode in ("core_3b", "sub2b_zr"):
+        # Pure BF16 untouched attention/recurrent backbone (Cale Laws 1, 3, 5) + heavy MoE carving
+        cand.early_quant_bits = 16
+        cand.late_quant_bits = 16
+        cand.attn_coding = "bf16"
+        cand.block1_rank = None
+        cand.block1_method = "full"
+        cand.block1_wqkv_eff = bundle.block1_wqkv.copy()
+        cand.block1_wo_eff = bundle.block1_wo.copy()
+        k_exp = 6 if mode == "core_3b" else 4
+        op_compact_expert_bank(bundle, cand, capacity_k=k_exp, method="marginal_freq")
+        # Carve inner FFN heavily via zero-router DenseSwiGLU absorption (Cale Law 6)
+        op_sparsify_and_milp_inner_ffn(
+            bundle, cand, sparsity=0.75 if mode == "core_3b" else 0.85, run_milp=False
+        )
+    elif mode == "sub600m_floor":
+        # Breaching the ~1.4B untouched-backbone floor via global width/SVD cut (Cale Law 7 / U19-U20_3)
+        cand.early_quant_bits = 16
+        cand.late_quant_bits = 16
+        cand.attn_coding = "bf16"
+        op_protected_svd_truncate(bundle, cand, rank_r=10, method="naive_svd")
+        op_compact_expert_bank(bundle, cand, capacity_k=4, method="marginal_freq")
+        op_sparsify_and_milp_inner_ffn(bundle, cand, sparsity=0.90, run_milp=False)
+    else:
+        # cross_layer_shared: Cale Law 1/2/7 + Compactification-Theory looped sharing & EBC-01/CGC-01/CGC-02
+        op_exact_token_factorize(bundle, cand, fold_histogram=True)
+        op_protected_svd_truncate(bundle, cand, rank_r=16, method="cgc01_protected_svd")
+        op_protected_subspace_surgery(bundle, cand, alpha=1.0)
+        op_prune_and_chebyshev_outer_ffn(bundle, cand, keep_units=24, fold_chebyshev=True, cheb_bound_r=4.0)
+        op_sparsify_and_milp_inner_ffn(bundle, cand, sparsity=0.80, run_milp=True, milp_error_budget=0.08)
+        op_encode_attention_codes(bundle, cand, scheme="lattice_2stage_early")
+        b0_cond = cgc02_layer_conditioning_audit(bundle.block0_wqkv)
+        early_b = max(8, min(10, int(b0_cond["recommended_min_bits"])))
+        pef = pef01_precision_depth_frontier(bundle.contraction_k, bundle.k_extrap, 16)
+        op_set_conditioning_and_depth_precision(
+            bundle,
+            cand,
+            early_bits=early_b,
+            late_bits=4,
+            recurrent_bits=max(16, int(pef["b_min_exact_recovery"])),
+            preserve_basin_bits=max(2, math.ceil(math.log2(max(1, bundle.num_basins)))),
+        )
+        op_compact_expert_bank(bundle, cand, capacity_k=bundle.expert_capacity_k, method="ebc01_hypergraph")
+        if bundle.is_recurrent:
+            quot = cgc04_minimal_affine_quotient([bundle.rec_a], bundle.rec_c)
+            op_recurrent_quotient_reduce(bundle, cand, target_rank=int(quot["quotient_rank"]))
+
+    tag = f"cale_zero_sgd_{mode}"
+    if tag not in cand.interventions:
+        cand.interventions.append(tag)
+    return {
+        "mode": mode,
+        "ridge_frac": float(ridge_frac),
+        "heldout_rel_chol": round(rel_chol, 5),
+        "kept_ffn_units": int(k_ffn),
+        "kept_experts": len(cand.expert_support) if cand.expert_support is not None else bundle.num_experts,
+        "backbone_precision_bits": int(cand.early_quant_bits),
+        "cross_layer_weight_sharing": use_sharing,
     }

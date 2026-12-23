@@ -1,6 +1,6 @@
 """Literature and Compactification-Theory theorem registry for Compactification Bench v2.
 
-Loads the verified 52-paper direct-compactification bibliography synced from
+Loads the verified 53-paper direct-compactification bibliography synced from
 `papers/direct_compactification/catalog.json` alongside the accumulated repository
 mathematical theorem ledger (`CGC-01..03`, `PSS-01`, `RC-01`, `PEF-01`, `LSV-15`,
 `NOR-08..10`, `EBC-01`, `SCM-15`, `SMC-12..14`, `IC-01`, `CTC-01`, `CT-02`).
@@ -149,7 +149,7 @@ THEOREM_LEDGER: dict[str, dict[str, Any]] = {
 
 
 def load_paper_catalog() -> list[dict[str, Any]]:
-    """Load the verified 52-entry direct-compactification paper catalog."""
+    """Load the verified 53-entry direct-compactification paper catalog."""
     path = _PACKAGED_CATALOG if _PACKAGED_CATALOG.exists() else _REPO_CATALOG
     return json.loads(path.read_text(encoding="utf-8"))
 
