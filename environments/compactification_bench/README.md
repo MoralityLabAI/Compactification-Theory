@@ -82,3 +82,9 @@ vf-run @ configs/eval_dev.toml
 vf-run @ configs/eval_confirm.toml
 vf-run @ configs/rl_procedural_train.toml
 ```
+
+---
+
+## 5. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
+
+See [`experiments/sudoku_trm/REPORT.md`](experiments/sudoku_trm/REPORT.md) and its Draft 2020-12 SHA-256-sealed receipts (`receipt_stage2_structural_compact.json`, `receipt_track_a_direct_compact.json`, `receipt_track_b_cyborg_compact.json`) for a full CUDA/RTX 5080 validation directly compacting a **4.86M-parameter (`9.73 MB` BF16) Looped Sudoku TRM** into a **496K-parameter executable TRM** (`9.81x` fewer params, `22.08x` smaller MDL byte ledger, `2.73x` lower HBM, `1.78x` `b=1` / `3.14x` `b=32` CUDA Graph speedup) with **zero gradient steps**, head-to-head against matched-budget `scratch_small`, `kl_distilled`, and `native_ptq`.

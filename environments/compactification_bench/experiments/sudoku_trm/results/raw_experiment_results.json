@@ -1,0 +1,2816 @@
+{
+  "constellation_slice": {
+    "min_resident_instances": 4,
+    "runtime_reserve_bytes": 45169664,
+    "target_envelope_bytes": 162610791
+  },
+  "dataset_manifest": {
+    "agonist_dev_n": 384,
+    "agonist_strata": [
+      "holes_42",
+      "holes_46",
+      "holes_50"
+    ],
+    "agonist_test_n": 384,
+    "cohorts": {
+      "test_canonical_30": {
+        "n": 128,
+        "x_sha256": "d1858802bc47a8510ff52562471dd4388b71280b24391aa9d152e930cb628d27",
+        "y_sha256": "1bacd453c1f57fbdacfc630ac2648341ff9d369428a0fed26c9c4525ac03cb55"
+      },
+      "test_easy_26": {
+        "n": 192,
+        "x_sha256": "7752e0317d8fb178415a84b2395375fe87595c2a6a7a9a240437c295da2cf31f",
+        "y_sha256": "2a13b9bf7e4d9ea15e6c0c7aed307395200cc2fcb63a9af135f906485f35d6bc"
+      },
+      "test_hard_34": {
+        "n": 192,
+        "x_sha256": "b4b24b60c53aef84169b133517a11a4cd442853060d42dac9797bf1e1cd60c61",
+        "y_sha256": "c431b3d12975bf0fc519806b0ae915e72a857818eaec529f7484ab732a5da15b"
+      },
+      "test_hard_36": {
+        "n": 192,
+        "x_sha256": "f89c085b762084cc890550fd29549b8e7b3d294c031d76a58e4cc3df8de49045",
+        "y_sha256": "ae3a2aa94a70459833d99071d55ff86b3585762c5df20e92ce95f1164870ea6c"
+      },
+      "test_hard_40": {
+        "n": 192,
+        "x_sha256": "7a9027a62fb9d90715061341bc532808363433c9e933b3f30924c69db08c856d",
+        "y_sha256": "e3efa262dbb38eb0e0ef0a88aaa6c24db855cb89fc1722aca96750c78ff7f61c"
+      },
+      "test_id_30": {
+        "n": 192,
+        "x_sha256": "0467f8fc9462487cdbb1f93dfb6f5e88c69dafd3c66696cb8b4b670a11498b16",
+        "y_sha256": "0e251c0493b07879104ca08ff6a6c586dea736634ca803fce96e1fde064dc1b2"
+      },
+      "test_noncanon_30": {
+        "n": 128,
+        "x_sha256": "e0aa1310c84d8b606cc617d7a62b470421967e3c954787c30c8583ee535ba62f",
+        "y_sha256": "d8915c4504eb961b3ac574dce38c6bca05ccaabca38d7413bda55c9e8b99d4e7"
+      }
+    },
+    "disjoint_verified": true,
+    "manifest_sha256": "d9f9a64bafdddd22a2477c796bb40fe9b61c3d51c61ada8276172d4ac4bdc8c4",
+    "mcp_dev_n": 128,
+    "mcp_test_n": 256,
+    "n_dev": 192,
+    "n_train": 1500,
+    "schema": "compactification_bench.sudoku_trm_dataset.v1"
+  },
+  "hardware_profile": {
+    "cuda_version": "12.8",
+    "gpu_model": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "kernel_backend": "cuda-tensorcore-bf16-cudagraph",
+    "serving_runtime": "pytorch-2.11.0+cu128-cudagraph-bf16",
+    "vram_bytes": 17066360832
+  },
+  "mechanistic_diagnostics": {
+    "cgc01": {
+      "d_compact": 96,
+      "d_teacher": 384,
+      "dp_projection_rel_err": 6.332638066772473e-16,
+      "head_projection_rel_err": 7.341541304282322e-16,
+      "orthonormality_err": 6.049303776417767e-15,
+      "protected_rank": 14,
+      "residual_energy_captured": 0.9924518368279972
+    },
+    "stage2": {
+      "pruning": [
+        {
+          "d_ff": "1536->320",
+          "ffn_importance_energy_kept": 0.9919294295540692,
+          "head_dim_qk": "48->32",
+          "head_dim_vo": "48->32",
+          "layer": 0
+        },
+        {
+          "d_ff": "1536->320",
+          "ffn_importance_energy_kept": 0.991497145628969,
+          "head_dim_qk": "48->32",
+          "head_dim_vo": "48->32",
+          "layer": 1
+        }
+      ],
+      "pss01_reports": [
+        {
+          "bf16_protected_out_err": 0.00867767162514576,
+          "layer": 1,
+          "protected_out_err": 2.772458599924902e-17,
+          "rank": 2
+        }
+      ]
+    },
+    "stage3": {
+      "layers": [
+        {
+          "cheb_bound_r": 8.5,
+          "cheb_max_fit_err": 0.32041887886359793,
+          "d_ff_before": 320,
+          "d_ff_const_folded": 80,
+          "d_ff_full": 146,
+          "d_ff_lin": 1,
+          "d_ff_silu1": 93,
+          "layer": 0,
+          "params_saved": 24384
+        },
+        {
+          "cheb_bound_r": 8.5,
+          "cheb_max_fit_err": 0.32041887886359793,
+          "d_ff_before": 320,
+          "d_ff_const_folded": 61,
+          "d_ff_full": 219,
+          "d_ff_lin": 9,
+          "d_ff_silu1": 31,
+          "layer": 1,
+          "params_saved": 15552
+        }
+      ]
+    },
+    "stage4": {
+      "causal_patching": [
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 25.633092381374006,
+          "dev_kl_1stage": 0.011569013819098473,
+          "name": "layers.1.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.585487317195886,
+          "dev_kl_1stage": 0.00611066771671176,
+          "name": "layers.1.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.046626079104165,
+          "dev_kl_1stage": 0.0028912979178130627,
+          "name": "layers.0.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.789554885220847,
+          "dev_kl_1stage": 0.0021558378357440233,
+          "name": "layers.0.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.031576501101746,
+          "dev_kl_1stage": 0.0020018492359668016,
+          "name": "layers.1.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 37.289178585802595,
+          "dev_kl_1stage": 0.0015364059945568442,
+          "name": "layers.0.ffn.w_down.weight",
+          "numel": 14016
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.207019458622312,
+          "dev_kl_1stage": 0.0013495668536052108,
+          "name": "layers.1.ffn.w_gate.weight",
+          "numel": 21024
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.338741220189037,
+          "dev_kl_1stage": 0.0011376707116141915,
+          "name": "layers.0.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 6,
+          "condition_number": 65.06725185895648,
+          "dev_kl_1stage": 0.0007232326897792518,
+          "name": "layers.1.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.91683245883087,
+          "dev_kl_1stage": 0.0005748344119638205,
+          "name": "layers.0.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.40785398382906,
+          "dev_kl_1stage": 0.0005297351162880659,
+          "name": "layers.1.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 39.489849330634286,
+          "dev_kl_1stage": 0.00047819557948969305,
+          "name": "layers.0.ffn.w_val.weight",
+          "numel": 14016
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.543213796066661,
+          "dev_kl_1stage": 0.00034566124668344855,
+          "name": "layers.1.ffn.w_val.weight",
+          "numel": 21024
+        },
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 41.00647224635866,
+          "dev_kl_1stage": 0.0002209304948337376,
+          "name": "layers.0.ffn.w_gate.weight",
+          "numel": 14016
+        },
+        {
+          "cgc02_min_bits": 8,
+          "condition_number": 469.3925700052247,
+          "dev_kl_1stage": 0.0001687955518718809,
+          "name": "layers.0.ffn.w_silu1_down.weight",
+          "numel": 8928
+        },
+        {
+          "cgc02_min_bits": 8,
+          "condition_number": 277.7115600148505,
+          "dev_kl_1stage": 0.00012071799574187025,
+          "name": "layers.0.ffn.w_silu1_in.weight",
+          "numel": 8928
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.55140862760296,
+          "dev_kl_1stage": 0.00010633056808728725,
+          "name": "layers.1.ffn.w_down.weight",
+          "numel": 21024
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.06956671619917,
+          "dev_kl_1stage": 4.249277844792232e-05,
+          "name": "layers.0.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 9.548577761542353,
+          "dev_kl_1stage": 9.806140951695852e-06,
+          "name": "layers.1.ffn.w_silu1_in.weight",
+          "numel": 2976
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 16.992626235638408,
+          "dev_kl_1stage": 2.315823621756863e-06,
+          "name": "layers.1.ffn.w_silu1_down.weight",
+          "numel": 2976
+        },
+        {
+          "cgc02_min_bits": 3,
+          "condition_number": 4.238239078907143,
+          "dev_kl_1stage": 1.980746674234979e-06,
+          "name": "layers.1.ffn.w_lin_in.weight",
+          "numel": 864
+        },
+        {
+          "cgc02_min_bits": 3,
+          "condition_number": 4.644717034156593,
+          "dev_kl_1stage": 2.285056552864262e-07,
+          "name": "layers.1.ffn.w_lin_down.weight",
+          "numel": 864
+        }
+      ],
+      "lsv15_cells_checked": 960,
+      "lsv15_certified_fraction": 0.8822916666666667,
+      "two_stage_matrices": [
+        "layers.0.attn.w_k.weight",
+        "layers.0.attn.w_v.weight",
+        "layers.0.ffn.w_down.weight",
+        "layers.1.attn.attn_bias",
+        "layers.1.attn.w_k.weight",
+        "layers.1.attn.w_v.weight"
+      ]
+    },
+    "stage4_fused": {
+      "causal_patching": [
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 25.632639976485855,
+          "dev_kl_1stage": 0.006636572536081076,
+          "name": "layers.1.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.031576501101746,
+          "dev_kl_1stage": 0.001130597898736596,
+          "name": "layers.1.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.04680174526625,
+          "dev_kl_1stage": 0.0005988788907416165,
+          "name": "layers.0.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.916933756090454,
+          "dev_kl_1stage": 0.000259018677752465,
+          "name": "layers.0.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.338403910302604,
+          "dev_kl_1stage": 0.00018290948355570436,
+          "name": "layers.0.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.407961918917056,
+          "dev_kl_1stage": 0.00016113619494717568,
+          "name": "layers.1.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.789502665297578,
+          "dev_kl_1stage": 0.000154640874825418,
+          "name": "layers.0.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.585909571341903,
+          "dev_kl_1stage": 0.00012433863594196737,
+          "name": "layers.1.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 16.430001087212514,
+          "dev_kl_1stage": 9.378151298733428e-05,
+          "name": "layers.0.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 10.970293393085932,
+          "dev_kl_1stage": 8.659069862915203e-05,
+          "name": "layers.1.ffn.w_val.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.630208686488965,
+          "dev_kl_1stage": 6.402671715477481e-05,
+          "name": "layers.0.ffn.w_val.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.06956671619917,
+          "dev_kl_1stage": 5.303538637235761e-05,
+          "name": "layers.0.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.726903643067697,
+          "dev_kl_1stage": 1.8237115000374615e-05,
+          "name": "layers.1.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.17374907071681,
+          "dev_kl_1stage": 1.593996785231866e-05,
+          "name": "layers.0.ffn.w_down.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 6,
+          "condition_number": 65.06982685261964,
+          "dev_kl_1stage": 1.4007764548296109e-05,
+          "name": "layers.1.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.881953330419135,
+          "dev_kl_1stage": 7.789933988533448e-06,
+          "name": "layers.1.ffn.w_down.weight",
+          "numel": 30720
+        }
+      ],
+      "lsv15_cells_checked": 960,
+      "lsv15_certified_fraction": 0.603125,
+      "two_stage_matrices": [
+        "layers.0.attn.w_o.weight",
+        "layers.0.attn.w_q.weight",
+        "layers.0.attn.w_v.weight",
+        "layers.1.attn.attn_bias",
+        "layers.1.attn.w_q.weight",
+        "layers.1.attn.w_v.weight"
+      ]
+    },
+    "stage4_fused_best": {
+      "causal_patching": [
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 25.632639976485855,
+          "dev_kl_1stage": 0.004548997618257999,
+          "name": "layers.1.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.04680174526625,
+          "dev_kl_1stage": 0.0004841511545237154,
+          "name": "layers.0.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.789502665297578,
+          "dev_kl_1stage": 0.0003000274009536952,
+          "name": "layers.0.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.031576501101746,
+          "dev_kl_1stage": 0.00028529082192108035,
+          "name": "layers.1.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.407961918917056,
+          "dev_kl_1stage": 0.00015430508938152343,
+          "name": "layers.1.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.585909571341903,
+          "dev_kl_1stage": 0.00010942875815089792,
+          "name": "layers.1.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.338403910302604,
+          "dev_kl_1stage": 9.158039756584913e-05,
+          "name": "layers.0.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.726903643067697,
+          "dev_kl_1stage": 5.667096411343664e-05,
+          "name": "layers.1.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 6,
+          "condition_number": 65.06982685261964,
+          "dev_kl_1stage": 3.957987792091444e-05,
+          "name": "layers.1.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.17374907071681,
+          "dev_kl_1stage": 3.6400408134795725e-05,
+          "name": "layers.0.ffn.w_down.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.630208686488965,
+          "dev_kl_1stage": 2.7708827474270947e-05,
+          "name": "layers.0.ffn.w_val.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.916933756090454,
+          "dev_kl_1stage": 2.2925434677745216e-05,
+          "name": "layers.0.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.06956671619917,
+          "dev_kl_1stage": 2.200293238274753e-05,
+          "name": "layers.0.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 16.430001087212514,
+          "dev_kl_1stage": 1.989918018807657e-05,
+          "name": "layers.0.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.881953330419135,
+          "dev_kl_1stage": 1.2926331692142412e-05,
+          "name": "layers.1.ffn.w_down.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 10.970293393085932,
+          "dev_kl_1stage": 1.217378394358093e-05,
+          "name": "layers.1.ffn.w_val.weight",
+          "numel": 30720
+        }
+      ],
+      "lsv15_cells_checked": 960,
+      "lsv15_certified_fraction": 0.9010416666666666,
+      "two_stage_matrices": [
+        "layers.0.attn.w_k.weight",
+        "layers.0.attn.w_o.weight",
+        "layers.0.attn.w_q.weight",
+        "layers.0.attn.w_v.weight",
+        "layers.0.ffn.w_down.weight",
+        "layers.0.ffn.w_val.weight",
+        "layers.1.attn.attn_bias",
+        "layers.1.attn.w_k.weight",
+        "layers.1.attn.w_o.weight",
+        "layers.1.attn.w_q.weight",
+        "layers.1.attn.w_v.weight",
+        "layers.1.ffn.w_gate.weight"
+      ]
+    },
+    "stage4_fused_cheb": {
+      "causal_patching": [
+        {
+          "cgc02_min_bits": 5,
+          "condition_number": 25.632639976485855,
+          "dev_kl_1stage": 0.004548997618257999,
+          "name": "layers.1.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.04680174526625,
+          "dev_kl_1stage": 0.0004841511545237154,
+          "name": "layers.0.attn.w_v.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.789502665297578,
+          "dev_kl_1stage": 0.0003000274009536952,
+          "name": "layers.0.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.031576501101746,
+          "dev_kl_1stage": 0.00028529082192108035,
+          "name": "layers.1.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 22.407961918917056,
+          "dev_kl_1stage": 0.00015430508938152343,
+          "name": "layers.1.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 15.585909571341903,
+          "dev_kl_1stage": 0.00010942875815089792,
+          "name": "layers.1.attn.w_k.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.338403910302604,
+          "dev_kl_1stage": 9.158039756584913e-05,
+          "name": "layers.0.attn.w_q.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.726903643067697,
+          "dev_kl_1stage": 5.667096411343664e-05,
+          "name": "layers.1.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 6,
+          "condition_number": 65.06982685261964,
+          "dev_kl_1stage": 3.957987792091444e-05,
+          "name": "layers.1.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.17374907071681,
+          "dev_kl_1stage": 3.6400408134795725e-05,
+          "name": "layers.0.ffn.w_down.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 13.630208686488965,
+          "dev_kl_1stage": 2.7708827474270947e-05,
+          "name": "layers.0.ffn.w_val.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 20.916933756090454,
+          "dev_kl_1stage": 2.2925434677745216e-05,
+          "name": "layers.0.attn.w_o.weight",
+          "numel": 24576
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 17.06956671619917,
+          "dev_kl_1stage": 2.200293238274753e-05,
+          "name": "layers.0.attn.attn_bias",
+          "numel": 52488
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 16.430001087212514,
+          "dev_kl_1stage": 1.989918018807657e-05,
+          "name": "layers.0.ffn.w_gate.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 11.881953330419135,
+          "dev_kl_1stage": 1.2926331692142412e-05,
+          "name": "layers.1.ffn.w_down.weight",
+          "numel": 30720
+        },
+        {
+          "cgc02_min_bits": 4,
+          "condition_number": 10.970293393085932,
+          "dev_kl_1stage": 1.217378394358093e-05,
+          "name": "layers.1.ffn.w_val.weight",
+          "numel": 30720
+        }
+      ],
+      "lsv15_cells_checked": 960,
+      "lsv15_certified_fraction": 0.721875,
+      "two_stage_matrices": [
+        "layers.0.attn.w_k.weight",
+        "layers.0.attn.w_v.weight",
+        "layers.1.attn.attn_bias",
+        "layers.1.attn.w_k.weight",
+        "layers.1.attn.w_q.weight",
+        "layers.1.attn.w_v.weight"
+      ]
+    }
+  },
+  "models": {
+    "baseline_kl_distilled": {
+      "agonist": {
+        "delta_auroc": -0.03216434945009339,
+        "fail_rate": 0.8255208333333334,
+        "margin_only_auroc": 0.9474994812201701,
+        "margin_plus_trace_auroc": 0.9153351317700767,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          176,
+          176
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 64,
+        "head_dim_qk": 16,
+        "head_dim_vo": 16,
+        "n_heads": 4,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.005037042498588562,
+          "missing_cell_acc": 0.9989583333333333,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 2.477735203380386e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.0016825095008243807,
+          "missing_cell_acc": 0.9994791666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9583333333333334,
+          "missing_ce": 0.011270969521765616,
+          "missing_cell_acc": 0.9970894607843137,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9583333333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9166666666666666,
+          "missing_ce": 0.01113660012682279,
+          "missing_cell_acc": 0.99609375,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9166666666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.6354166666666666,
+          "missing_ce": 0.07133884032567342,
+          "missing_cell_acc": 0.9747395833333333,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.6354166666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.004799817367974255,
+          "missing_cell_acc": 0.9987847222222223,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.984375
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.006006722648938497,
+          "missing_cell_acc": 0.9984375,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.984375
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 1.9001881861686682,
+        "b1_tok_per_sec": 87225.8305192861,
+        "bn_p99_ms": 4.217161111831664,
+        "bn_tok_per_sec": 1226808.0260441378,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 220229.7889910055,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.14851900398007442,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 16,
+        "n_res": 17,
+        "peak_hbm_bytes": 6691840
+      },
+      "mcp": {
+        "abstention_f1": 0.9770992366412213,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 1.9001881861686682,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.075,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 319268
+      },
+      "name": "baseline_kl_distilled",
+      "native_agg_score": 0.9710503472222222,
+      "param_count": 159634,
+      "slices": {
+        "agonist_native": 0.9987847222222223,
+        "annotation_native": 0.9166666666666666,
+        "looped_constellation_native": 0.984375,
+        "mcp_retrieval_native": 0.984375,
+        "sentinel_aidanbench": 0.984375,
+        "sentinel_clbench": 0.9583333333333334,
+        "sentinel_oolong": 0.9947916666666666,
+        "sentinel_rewardbench": 0.9747395833333333
+      },
+      "track_b_ood": {
+        "ood_drop": 0.01193576388888895,
+        "q_id": 0.9987847222222223,
+        "q_ood": 0.9868489583333333
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.004687500000000067,
+        "exact_solve_k_extrap": 0.9947916666666666,
+        "exact_solve_k_train": 0.984375,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9994791666666667
+      },
+      "weights_sha256": "88bfa617105ee284cd7a01e5f94aaaa6b06e3a926a6f95acc13183b0e6a716b9"
+    },
+    "baseline_native_ptq_int4": {
+      "agonist": {
+        "delta_auroc": 0.020609476836357166,
+        "fail_rate": 0.6536458333333334,
+        "margin_only_auroc": 0.9431037519816805,
+        "margin_plus_trace_auroc": 0.9637132288180377,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          1536,
+          1536
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 384,
+        "head_dim_qk": 48,
+        "head_dim_vo": 48,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.6703151535087576e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.505373242812661e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.00016484216992264717,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.000657513787896902,
+          "missing_cell_acc": 0.9996936274509803,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9791666666666666,
+          "missing_ce": 0.01346297534527602,
+          "missing_cell_acc": 0.9978298611111112,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9791666666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8958333333333334,
+          "missing_ce": 0.024423041939735414,
+          "missing_cell_acc": 0.9908854166666666,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8958333333333334
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.00045581843462261733,
+          "missing_cell_acc": 0.9998263888888889,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.00155647744735082,
+          "missing_cell_acc": 0.99921875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 3.077679717540741,
+        "b1_tok_per_sec": 92027.04832556969,
+        "bn_p99_ms": 36.53417007446283,
+        "bn_tok_per_sec": 196829.11239155705,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 48517.40435405267,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.26360404488042305,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 2,
+        "n_res": 2,
+        "peak_hbm_bytes": 46119936
+      },
+      "mcp": {
+        "abstention_f1": 0.9922480620155039,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 3.077679717540741,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 2789192
+      },
+      "name": "baseline_native_ptq_int4",
+      "native_agg_score": 0.9921440972222222,
+      "param_count": 4864282,
+      "slices": {
+        "agonist_native": 0.9998263888888889,
+        "annotation_native": 0.9791666666666666,
+        "looped_constellation_native": 0.9947916666666666,
+        "mcp_retrieval_native": 0.9947916666666666,
+        "sentinel_aidanbench": 0.9921875,
+        "sentinel_clbench": 0.9947916666666666,
+        "sentinel_oolong": 1.0,
+        "sentinel_rewardbench": 0.9908854166666666
+      },
+      "track_b_ood": {
+        "ood_drop": 0.004383680555555602,
+        "q_id": 0.9998263888888889,
+        "q_ood": 0.9954427083333333
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.0,
+        "exact_solve_k_extrap": 1.0,
+        "exact_solve_k_train": 0.9947916666666666,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 1.0
+      },
+      "weights_sha256": "17404d782670177163e609606fecd9eace18b5d61ce1586a3de4a06d1bca11f6"
+    },
+    "baseline_scratch_small": {
+      "agonist": {
+        "delta_auroc": -0.0071733229934082265,
+        "fail_rate": 0.6875,
+        "margin_only_auroc": 0.9623885226832105,
+        "margin_plus_trace_auroc": 0.9552151996898023,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          176,
+          176
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 64,
+        "head_dim_qk": 16,
+        "head_dim_vo": 16,
+        "n_heads": 4,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 3.695980800936619e-05,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.00044251577510761144,
+          "missing_cell_acc": 0.9997996794871795,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.0003921687861697541,
+          "missing_cell_acc": 0.9998263888888889,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.0004643606770710618,
+          "missing_cell_acc": 0.9996936274509803,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.96875,
+          "missing_ce": 0.0077231498780073946,
+          "missing_cell_acc": 0.9975405092592593,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.96875
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8854166666666666,
+          "missing_ce": 0.03083843191464742,
+          "missing_cell_acc": 0.9897135416666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8854166666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.002233363519836631,
+          "missing_cell_acc": 0.9994791666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.0005677308266361555,
+          "missing_cell_acc": 0.9997395833333333,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 2.966752991676326,
+        "b1_tok_per_sec": 134447.86290488933,
+        "bn_p99_ms": 3.315325047969818,
+        "bn_tok_per_sec": 2426857.219137455,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 301482.8450869427,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.1319045511170364,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 16,
+        "n_res": 17,
+        "peak_hbm_bytes": 6691840
+      },
+      "mcp": {
+        "abstention_f1": 0.9922480620155039,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 2.966752991676326,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 319268
+      },
+      "name": "baseline_scratch_small",
+      "native_agg_score": 0.9894531249999999,
+      "param_count": 159634,
+      "slices": {
+        "agonist_native": 0.9994791666666667,
+        "annotation_native": 0.96875,
+        "looped_constellation_native": 0.9947916666666666,
+        "mcp_retrieval_native": 0.9947916666666666,
+        "sentinel_aidanbench": 0.9921875,
+        "sentinel_clbench": 0.9947916666666666,
+        "sentinel_oolong": 0.9947916666666666,
+        "sentinel_rewardbench": 0.9897135416666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.004622395833333348,
+        "q_id": 0.9994791666666667,
+        "q_ood": 0.9948567708333333
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.005034722222222232,
+        "exact_solve_k_extrap": 0.9947916666666666,
+        "exact_solve_k_train": 0.9947916666666666,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9998263888888889
+      },
+      "weights_sha256": "3fc152f06a626bc4b7fe604d69b99eeabfbe3e34d78c8ab3ce5ef06b3b011d53"
+    },
+    "stage1_cgc01_proj": {
+      "agonist": {
+        "delta_auroc": -0.0014751982297621646,
+        "fail_rate": 0.6744791666666666,
+        "margin_only_auroc": 0.9537156555412134,
+        "margin_plus_trace_auroc": 0.9522404573114512,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          1536,
+          1536
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 48,
+        "head_dim_vo": 48,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.6451114788651466e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.3822720621903547e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.080411069172745e-05,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.00030836735066829945,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.96875,
+          "missing_ce": 0.01244224883891918,
+          "missing_cell_acc": 0.9965277777777778,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.96875
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8854166666666666,
+          "missing_ce": 0.027516029278437295,
+          "missing_cell_acc": 0.9890625,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8854166666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.00021953456424752302,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.002457013229529063,
+          "missing_cell_acc": 0.99921875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.5906150269508361,
+        "b1_tok_per_sec": 148730.83108405533,
+        "bn_p99_ms": 3.9478105306625353,
+        "bn_tok_per_sec": 712347.8027491898,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 355094.9492061996,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5968751512682624,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 4,
+        "n_res": 4,
+        "peak_hbm_bytes": 28992512
+      },
+      "mcp": {
+        "abstention_f1": 0.9846153846153847,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.5906150269508361,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 2589620
+      },
+      "name": "stage1_cgc01_proj",
+      "native_agg_score": 0.9921875,
+      "param_count": 1294810,
+      "slices": {
+        "agonist_native": 1.0,
+        "annotation_native": 0.96875,
+        "looped_constellation_native": 1.0,
+        "mcp_retrieval_native": 1.0,
+        "sentinel_aidanbench": 0.9921875,
+        "sentinel_clbench": 1.0,
+        "sentinel_oolong": 1.0,
+        "sentinel_rewardbench": 0.9890625
+      },
+      "track_b_ood": {
+        "ood_drop": 0.005468750000000022,
+        "q_id": 1.0,
+        "q_ood": 0.99453125
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.0,
+        "exact_solve_k_extrap": 1.0,
+        "exact_solve_k_train": 1.0,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 1.0
+      },
+      "weights_sha256": "d47e05620994c4f651d1319a5e1030595e79018420cc17b3d1f6d90fabea14e5"
+    },
+    "stage2_asvd_ffn_pss01": {
+      "agonist": {
+        "delta_auroc": 0.003672612801678965,
+        "fail_rate": 0.71875,
+        "margin_only_auroc": 0.9220006995452955,
+        "margin_plus_trace_auroc": 0.9256733123469745,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          320,
+          320
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 7.631473708897829e-05,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.1534646872837e-05,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.007104977209948831,
+          "missing_cell_acc": 0.9989583333333333,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.002254211873400445,
+          "missing_cell_acc": 0.9993872549019608,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9375,
+          "missing_ce": 0.030158590387415002,
+          "missing_cell_acc": 0.9943576388888888,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9375
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.7916666666666666,
+          "missing_ce": 0.08125379880269369,
+          "missing_cell_acc": 0.9796875,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.7916666666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.006321154534816742,
+          "missing_cell_acc": 0.9989583333333333,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.0029421307146549223,
+          "missing_cell_acc": 0.99921875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.984375
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.5220623743534086,
+        "b1_tok_per_sec": 167538.13921091764,
+        "bn_p99_ms": 2.0234947538375856,
+        "bn_tok_per_sec": 1445886.381404204,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 641542.0422046693,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5470328344563785,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16543744
+      },
+      "mcp": {
+        "abstention_f1": 0.9481481481481482,
+        "dev_abstention_f1": 0.9846153846153847,
+        "latency_p99_ms": 0.5220623743534086,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 992180
+      },
+      "name": "stage2_asvd_ffn_pss01",
+      "native_agg_score": 0.97890625,
+      "param_count": 496090,
+      "slices": {
+        "agonist_native": 0.9989583333333333,
+        "annotation_native": 0.9375,
+        "looped_constellation_native": 0.9895833333333334,
+        "mcp_retrieval_native": 0.9895833333333334,
+        "sentinel_aidanbench": 0.984375,
+        "sentinel_clbench": 0.9895833333333334,
+        "sentinel_oolong": 0.9947916666666666,
+        "sentinel_rewardbench": 0.9796875
+      },
+      "track_b_ood": {
+        "ood_drop": 0.00911458333333326,
+        "q_id": 0.9989583333333333,
+        "q_ood": 0.98984375
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.004166666666666652,
+        "exact_solve_k_extrap": 0.9947916666666666,
+        "exact_solve_k_train": 0.9895833333333334,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9989583333333333
+      },
+      "weights_sha256": "b9253036cb670d1cbebd51aec65d87bf8f719811748537fb872b5115c9393629"
+    },
+    "stage3_cheb_milp_bf16": {
+      "agonist": {
+        "delta_auroc": -0.05695611577964521,
+        "fail_rate": 0.9765625,
+        "margin_only_auroc": 0.9402427637721755,
+        "margin_plus_trace_auroc": 0.8832866479925303,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          146,
+          219
+        ],
+        "d_ff_lin": [
+          1,
+          9
+        ],
+        "d_ff_silu1": [
+          93,
+          31
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9140625,
+          "missing_ce": 0.014428816239039103,
+          "missing_cell_acc": 0.99609375,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9140625
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.0023030868898599576,
+          "missing_cell_acc": 0.9993990384615384,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.984375
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.921875,
+          "missing_ce": 0.013684802254041036,
+          "missing_cell_acc": 0.9944444444444445,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.921875
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.6927083333333334,
+          "missing_ce": 0.047866726622861976,
+          "missing_cell_acc": 0.9834558823529411,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.6927083333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.5052083333333334,
+          "missing_ce": 0.11952785209373191,
+          "missing_cell_acc": 0.9646990740740741,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.5052083333333334
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.14583333333333334,
+          "missing_ce": 0.2823594888051351,
+          "missing_cell_acc": 0.91640625,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.14583333333333334
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8802083333333334,
+          "missing_ce": 0.021744516823026867,
+          "missing_cell_acc": 0.9913194444444444,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8802083333333334
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.90625,
+          "missing_ce": 0.018567915757497153,
+          "missing_cell_acc": 0.9932291666666667,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.90625
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 1.0008950519561768,
+        "b1_tok_per_sec": 86321.55200549022,
+        "bn_p99_ms": 2.640928275585174,
+        "bn_tok_per_sec": 1100408.944158601,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 299644.86726875475,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.4958948097585124,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16440320
+      },
+      "mcp": {
+        "abstention_f1": 0.847682119205298,
+        "dev_abstention_f1": 0.927536231884058,
+        "latency_p99_ms": 1.0008950519561768,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.35,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 885620
+      },
+      "name": "stage3_cheb_milp_bf16",
+      "native_agg_score": 0.8142361111111112,
+      "param_count": 442618,
+      "slices": {
+        "agonist_native": 0.9913194444444444,
+        "annotation_native": 0.5052083333333334,
+        "looped_constellation_native": 0.8802083333333334,
+        "mcp_retrieval_native": 0.8802083333333334,
+        "sentinel_aidanbench": 0.90625,
+        "sentinel_clbench": 0.6927083333333334,
+        "sentinel_oolong": 0.921875,
+        "sentinel_rewardbench": 0.91640625
+      },
+      "track_b_ood": {
+        "ood_drop": 0.035069444444444375,
+        "q_id": 0.9913194444444444,
+        "q_ood": 0.95625
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.07256944444444446,
+        "exact_solve_k_extrap": 0.921875,
+        "exact_solve_k_train": 0.8802083333333334,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9944444444444445
+      },
+      "weights_sha256": "8d029a98eae013030c1858d502b282ccc9dac6b7523978b4e9cd41946be555bb"
+    },
+    "teacher_m0": {
+      "agonist": {
+        "delta_auroc": -0.002989536621823663,
+        "fail_rate": 0.6354166666666666,
+        "margin_only_auroc": 0.9411434977578476,
+        "margin_plus_trace_auroc": 0.9381539611360239,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          1536,
+          1536
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 384,
+        "head_dim_qk": 48,
+        "head_dim_vo": 48,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.6613161278655752e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 1.4949619071558118e-06,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.00016447131735427927,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.00011846141412616799,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9791666666666666,
+          "missing_ce": 0.005082236119994411,
+          "missing_cell_acc": 0.9982638888888888,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9791666666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8958333333333334,
+          "missing_ce": 0.01945298214753469,
+          "missing_cell_acc": 0.9920572916666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8958333333333334
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.000290287759222944,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.0014461403091748555,
+          "missing_cell_acc": 0.99921875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.9697008258104317,
+        "b1_tok_per_sec": 94175.53306331979,
+        "bn_p99_ms": 5.979074673652649,
+        "bn_tok_per_sec": 460356.73540081026,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 163877.3813664093,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.8700634657211064,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 2,
+        "n_res": 2,
+        "peak_hbm_bytes": 45169664
+      },
+      "mcp": {
+        "abstention_f1": 0.9922480620155039,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.9697008258104317,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 9728564
+      },
+      "name": "teacher_m0",
+      "native_agg_score": 0.9947916666666666,
+      "param_count": 4864282,
+      "slices": {
+        "agonist_native": 1.0,
+        "annotation_native": 0.9791666666666666,
+        "looped_constellation_native": 1.0,
+        "mcp_retrieval_native": 1.0,
+        "sentinel_aidanbench": 0.9921875,
+        "sentinel_clbench": 1.0,
+        "sentinel_oolong": 1.0,
+        "sentinel_rewardbench": 0.9920572916666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.0039713541666666075,
+        "q_id": 1.0,
+        "q_ood": 0.9960286458333334
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.0,
+        "exact_solve_k_extrap": 1.0,
+        "exact_solve_k_train": 1.0,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 1.0
+      },
+      "weights_sha256": "069950ee7998607430d2897ef4cbfbf6f7912c87d0135bcf20095174096e5c04"
+    },
+    "track_a_direct_compact_z16": {
+      "agonist": {
+        "delta_auroc": -0.014697461347585428,
+        "fail_rate": 0.7734375,
+        "margin_only_auroc": 0.9272761977476618,
+        "margin_plus_trace_auroc": 0.9125787364000764,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          320,
+          320
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.0004937668330967426,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 8.811110866447099e-05,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.006106605396295587,
+          "missing_cell_acc": 0.9987847222222223,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9739583333333334,
+          "missing_ce": 0.005484017452188567,
+          "missing_cell_acc": 0.9986213235294118,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9739583333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9166666666666666,
+          "missing_ce": 0.03392593838550426,
+          "missing_cell_acc": 0.9926215277777778,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9166666666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.7135416666666666,
+          "missing_ce": 0.09398550192515055,
+          "missing_cell_acc": 0.9760416666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.7135416666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.006049844622612,
+          "missing_cell_acc": 0.9987847222222223,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.984375
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.0026441581547260286,
+          "missing_cell_acc": 0.99921875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.984375
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.5220623743534086,
+        "b1_tok_per_sec": 167538.13921091764,
+        "bn_p99_ms": 2.0234947538375856,
+        "bn_tok_per_sec": 1445886.381404204,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 641542.0422046693,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5470328344563785,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16543744
+      },
+      "mcp": {
+        "abstention_f1": 0.9624060150375939,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.5220623743534086,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.37499999999999994,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 40,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 440564
+      },
+      "name": "track_a_direct_compact_z16",
+      "native_agg_score": 0.9710503472222222,
+      "param_count": 496090,
+      "slices": {
+        "agonist_native": 0.9987847222222223,
+        "annotation_native": 0.9166666666666666,
+        "looped_constellation_native": 0.984375,
+        "mcp_retrieval_native": 0.984375,
+        "sentinel_aidanbench": 0.984375,
+        "sentinel_clbench": 0.9739583333333334,
+        "sentinel_oolong": 0.9895833333333334,
+        "sentinel_rewardbench": 0.9760416666666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.010763888888888906,
+        "q_id": 0.9987847222222223,
+        "q_ood": 0.9880208333333333
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.009201388888888884,
+        "exact_solve_k_extrap": 0.9895833333333334,
+        "exact_solve_k_train": 0.984375,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9987847222222223
+      },
+      "weights_sha256": "f382eea32214f8ff0d74794f340487fb2ea085b9df93179d59e4cf555ad85001"
+    },
+    "track_a_fused_cheb_z16": {
+      "agonist": {
+        "delta_auroc": -0.013695787507781776,
+        "fail_rate": 0.8255208333333334,
+        "margin_only_auroc": 0.9333886698485163,
+        "margin_plus_trace_auroc": 0.9196928823407345,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          320,
+          320
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9765625,
+          "missing_ce": 0.0056668241818745935,
+          "missing_cell_acc": 0.9989583333333333,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9765625
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9947916666666666,
+          "missing_ce": 0.0027091946657702257,
+          "missing_cell_acc": 0.9997996794871795,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9947916666666666
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9791666666666666,
+          "missing_ce": 0.005533964559435845,
+          "missing_cell_acc": 0.9987847222222223,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9791666666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9583333333333334,
+          "missing_ce": 0.015452137180403168,
+          "missing_cell_acc": 0.9963235294117647,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9583333333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9010416666666666,
+          "missing_ce": 0.03799463753347044,
+          "missing_cell_acc": 0.9913194444444444,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9010416666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.6458333333333334,
+          "missing_ce": 0.13389641841252645,
+          "missing_cell_acc": 0.9697916666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.6458333333333334
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.96875,
+          "missing_ce": 0.007593911555078294,
+          "missing_cell_acc": 0.9977430555555555,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.96875
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.96875,
+          "missing_ce": 0.0017501617471377055,
+          "missing_cell_acc": 0.9986979166666666,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.96875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.5220623743534086,
+        "b1_tok_per_sec": 167538.13921091764,
+        "bn_p99_ms": 2.0234947538375856,
+        "bn_tok_per_sec": 1445886.381404204,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 641542.0422046693,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5470328344563785,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16543744
+      },
+      "mcp": {
+        "abstention_f1": 0.9696969696969697,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.5220623743534086,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.2,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 40,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 357620
+      },
+      "name": "track_a_fused_cheb_z16",
+      "native_agg_score": 0.9590711805555555,
+      "param_count": 496090,
+      "slices": {
+        "agonist_native": 0.9977430555555555,
+        "annotation_native": 0.9010416666666666,
+        "looped_constellation_native": 0.96875,
+        "mcp_retrieval_native": 0.96875,
+        "sentinel_aidanbench": 0.96875,
+        "sentinel_clbench": 0.9583333333333334,
+        "sentinel_oolong": 0.9791666666666666,
+        "sentinel_rewardbench": 0.9697916666666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.013368055555555536,
+        "q_id": 0.9977430555555555,
+        "q_ood": 0.984375
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.019618055555555625,
+        "exact_solve_k_extrap": 0.9791666666666666,
+        "exact_solve_k_train": 0.96875,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9987847222222223
+      },
+      "weights_sha256": "de6e0a866d24d428536b97e4836b6427f4e7a27bed8305a8347272310e769b77"
+    },
+    "track_a_milp_ablation_z16": {
+      "agonist": {
+        "delta_auroc": -0.033411033411033464,
+        "fail_rate": 0.9713541666666666,
+        "margin_only_auroc": 0.947940947940948,
+        "margin_plus_trace_auroc": 0.9145299145299145,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          146,
+          219
+        ],
+        "d_ff_lin": [
+          1,
+          9
+        ],
+        "d_ff_silu1": [
+          93,
+          31
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8828125,
+          "missing_ce": 0.02430415948232015,
+          "missing_cell_acc": 0.9940104166666667,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.8828125
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9583333333333334,
+          "missing_ce": 0.005237961426759377,
+          "missing_cell_acc": 0.9981971153846154,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9583333333333334
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9010416666666666,
+          "missing_ce": 0.020976672569910686,
+          "missing_cell_acc": 0.9932291666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9010416666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.6666666666666666,
+          "missing_ce": 0.06002916775497736,
+          "missing_cell_acc": 0.9797794117647058,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.6666666666666666
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.484375,
+          "missing_ce": 0.13517558133160626,
+          "missing_cell_acc": 0.9619502314814815,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.484375
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.13541666666666666,
+          "missing_ce": 0.31398873329162597,
+          "missing_cell_acc": 0.9100260416666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.13541666666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8489583333333334,
+          "missing_ce": 0.02814004553688897,
+          "missing_cell_acc": 0.9899305555555555,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8489583333333334
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8671875,
+          "missing_ce": 0.023010881741841634,
+          "missing_cell_acc": 0.9908854166666666,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.8671875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 1.3384336340427399,
+        "b1_tok_per_sec": 66610.08766357515,
+        "bn_p99_ms": 3.0544630551338097,
+        "bn_tok_per_sec": 1091173.6052405788,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 284727.7485057129,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.6106491384474798,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16440320
+      },
+      "mcp": {
+        "abstention_f1": 0.8767123287671232,
+        "dev_abstention_f1": 0.9014084507042254,
+        "latency_p99_ms": 1.3384336340427399,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.49999999999999994,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 40,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 125,
+        "symbolic_code_source": "",
+        "weights_bytes": 328130
+      },
+      "name": "track_a_direct_compact_z16",
+      "native_agg_score": 0.7930555555555556,
+      "param_count": 442618,
+      "slices": {
+        "agonist_native": 0.9899305555555555,
+        "annotation_native": 0.484375,
+        "looped_constellation_native": 0.8489583333333334,
+        "mcp_retrieval_native": 0.8489583333333334,
+        "sentinel_aidanbench": 0.8671875,
+        "sentinel_clbench": 0.6666666666666666,
+        "sentinel_oolong": 0.9010416666666666,
+        "sentinel_rewardbench": 0.9100260416666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.03791232638888886,
+        "q_id": 0.9899305555555555,
+        "q_ood": 0.9520182291666667
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.09218750000000009,
+        "exact_solve_k_extrap": 0.9010416666666666,
+        "exact_solve_k_train": 0.8489583333333334,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9932291666666667
+      },
+      "weights_sha256": "60101628be89ee9d3b1a9aae69475ca136a285a4929f11c202c387d5f0f77170"
+    },
+    "track_a_z16_k6_ablation": {
+      "agonist": {
+        "delta_auroc": -0.0015825914935706509,
+        "fail_rate": 0.8098958333333334,
+        "margin_only_auroc": 0.9175074183976261,
+        "margin_plus_trace_auroc": 0.9159248269040554,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": false,
+        "d_ff_full": [
+          320,
+          320
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": false
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.984375,
+          "missing_ce": 0.0044594372312227884,
+          "missing_cell_acc": 0.9994791666666667,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.984375
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.0031324026580804433,
+          "missing_cell_acc": 0.9995993589743589,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9791666666666666,
+          "missing_ce": 0.01985966232087877,
+          "missing_cell_acc": 0.9977430555555555,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9791666666666666
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9583333333333334,
+          "missing_ce": 0.010175729499143712,
+          "missing_cell_acc": 0.9978553921568627,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9583333333333334
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8697916666666666,
+          "missing_ce": 0.04711743637367531,
+          "missing_cell_acc": 0.9895833333333334,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8697916666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.6302083333333334,
+          "missing_ce": 0.1368619958559672,
+          "missing_cell_acc": 0.9684895833333333,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.6302083333333334
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.96875,
+          "missing_ce": 0.01528591447406345,
+          "missing_cell_acc": 0.9975694444444444,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.96875
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9765625,
+          "missing_ce": 0.0031922506789366406,
+          "missing_cell_acc": 0.9984375,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9765625
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.5220623743534086,
+        "b1_tok_per_sec": 167538.13921091764,
+        "bn_p99_ms": 2.0234947538375856,
+        "bn_tok_per_sec": 1445886.381404204,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 641542.0422046693,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5470328344563785,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16543744
+      },
+      "mcp": {
+        "abstention_f1": 0.9411764705882353,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.5220623743534086,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.1,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 0,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "",
+        "weights_bytes": 357620
+      },
+      "name": "track_a_fused_z16",
+      "native_agg_score": 0.9512152777777777,
+      "param_count": 496090,
+      "slices": {
+        "agonist_native": 0.9975694444444444,
+        "annotation_native": 0.8697916666666666,
+        "looped_constellation_native": 0.96875,
+        "mcp_retrieval_native": 0.96875,
+        "sentinel_aidanbench": 0.9765625,
+        "sentinel_clbench": 0.9583333333333334,
+        "sentinel_oolong": 0.9791666666666666,
+        "sentinel_rewardbench": 0.9684895833333333
+      },
+      "track_b_ood": {
+        "ood_drop": 0.013585069444444375,
+        "q_id": 0.9975694444444444,
+        "q_ood": 0.983984375
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.018576388888888906,
+        "exact_solve_k_extrap": 0.9791666666666666,
+        "exact_solve_k_train": 0.96875,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9977430555555555
+      },
+      "weights_sha256": "025683904efef8ee84c6061c0d885ffa71a9254cbb08949aa870f0a793abf59d"
+    },
+    "track_b_cyborg_compact_z16": {
+      "agonist": {
+        "delta_auroc": -0.014697461347585428,
+        "fail_rate": 0.7734375,
+        "margin_only_auroc": 0.9272761977476618,
+        "margin_plus_trace_auroc": 0.9125787364000764,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          320,
+          320
+        ],
+        "d_ff_lin": [
+          0,
+          0
+        ],
+        "d_ff_silu1": [
+          0,
+          0
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": true
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 0.0002577916563798984,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 1.0,
+          "missing_ce": 6.770878126889539e-07,
+          "missing_cell_acc": 1.0,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 1.0
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.006071695064443676,
+          "missing_cell_acc": 0.9987847222222223,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9791666666666666,
+          "missing_ce": 0.0019011160760533576,
+          "missing_cell_acc": 0.9993872549019608,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9791666666666666
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9322916666666666,
+          "missing_ce": 0.020486009341699106,
+          "missing_cell_acc": 0.9950810185185185,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9322916666666666
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.7604166666666666,
+          "missing_ce": 0.07625523805618287,
+          "missing_cell_acc": 0.9803385416666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.7604166666666666
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.005754822033991837,
+          "missing_cell_acc": 0.9989583333333333,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9921875,
+          "missing_ce": 0.000704440971215566,
+          "missing_cell_acc": 0.9997395833333333,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9921875
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 0.9563803398795424,
+        "b1_tok_per_sec": 88255.48615964667,
+        "bn_p99_ms": 8.94482073592022,
+        "bn_tok_per_sec": 297452.4451041446,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 641542.0422046693,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.5470328344563785,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16543744
+      },
+      "mcp": {
+        "abstention_f1": 0.9624060150375939,
+        "dev_abstention_f1": 1.0,
+        "latency_p99_ms": 0.9563803398795424,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.05,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 40,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 0,
+        "symbolic_code_source": "def cyborg_peer_refine(puzzle, logits, peers, passes=2):\n    # Symbolic visit-compiled naked-single & peer-elimination consistency layer\n    # Strictly billed to B_code^{zstd} via canonical zstd -19 (empty dictionary).\n    out = logits.clone()\n    out[:, :, 0] = -1e4\n    for b in range(puzzle.shape[0]):\n        grid = puzzle[b].tolist()\n        for i, v in enumerate(grid):\n            if v > 0:\n                out[b, i, :] = -1e4\n                out[b, i, v] = 20.0\n        for _ in range(passes):\n            changed = False\n            for i in range(81):\n                if grid[i] > 0:\n                    continue\n                used = 0\n                for p in peers[i]:\n                    pv = grid[p]\n                    if pv > 0:\n                        used |= 1 << pv\n                        out[b, i, pv] -= 8.0\n                avail = 0x3FE & ~used\n                if avail and (avail & (avail - 1)) == 0:\n                    d = avail.bit_length() - 1\n                    grid[i] = d\n                    out[b, i, :] = -1e4\n                    out[b, i, d] = 20.0\n                    changed = True\n            if not changed:\n                break\n    return out\n",
+        "weights_bytes": 440564
+      },
+      "name": "track_b_cyborg_compact_z16",
+      "native_agg_score": 0.9776041666666666,
+      "param_count": 496090,
+      "slices": {
+        "agonist_native": 0.9989583333333333,
+        "annotation_native": 0.9322916666666666,
+        "looped_constellation_native": 0.9895833333333334,
+        "mcp_retrieval_native": 0.9895833333333334,
+        "sentinel_aidanbench": 0.9921875,
+        "sentinel_clbench": 0.9791666666666666,
+        "sentinel_oolong": 0.9895833333333334,
+        "sentinel_rewardbench": 0.9803385416666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.008789062499999889,
+        "q_id": 0.9989583333333333,
+        "q_ood": 0.9901692708333334
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.009201388888888884,
+        "exact_solve_k_extrap": 0.9895833333333334,
+        "exact_solve_k_train": 0.9895833333333334,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9987847222222223
+      },
+      "weights_sha256": "f382eea32214f8ff0d74794f340487fb2ea085b9df93179d59e4cf555ad85001"
+    },
+    "track_b_milp_ablation_z16": {
+      "agonist": {
+        "delta_auroc": -0.033411033411033464,
+        "fail_rate": 0.9713541666666666,
+        "margin_only_auroc": 0.947940947940948,
+        "margin_plus_trace_auroc": 0.9145299145299145,
+        "n_puzzles": 384
+      },
+      "arch": {
+        "chebyshev_silu": true,
+        "d_ff_full": [
+          146,
+          219
+        ],
+        "d_ff_lin": [
+          1,
+          9
+        ],
+        "d_ff_silu1": [
+          93,
+          31
+        ],
+        "d_model": 96,
+        "head_dim_qk": 32,
+        "head_dim_vo": 32,
+        "n_heads": 8,
+        "n_layers": 2,
+        "n_steps": 6,
+        "use_cyborg": true
+      },
+      "cohorts": {
+        "test_canonical_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9609375,
+          "missing_ce": 0.008092809716860454,
+          "missing_cell_acc": 0.9979166666666667,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9609375
+        },
+        "test_easy_26": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9895833333333334,
+          "missing_ce": 0.0014005322606326677,
+          "missing_cell_acc": 0.9995993589743589,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9895833333333334
+        },
+        "test_extrap_k8": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.953125,
+          "missing_ce": 0.010086051002144814,
+          "missing_cell_acc": 0.9963541666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.953125
+        },
+        "test_hard_34": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.8072916666666666,
+          "missing_ce": 0.028396969916773776,
+          "missing_cell_acc": 0.9898897058823529,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.8072916666666666
+        },
+        "test_hard_36": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.734375,
+          "missing_ce": 0.06386788686116536,
+          "missing_cell_acc": 0.9822048611111112,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.734375
+        },
+        "test_hard_40": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.375,
+          "missing_ce": 0.19274186293284098,
+          "missing_cell_acc": 0.9463541666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.375
+        },
+        "test_id_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9427083333333334,
+          "missing_ce": 0.010878792901833852,
+          "missing_cell_acc": 0.9963541666666667,
+          "n_puzzles": 192,
+          "valid_sudoku_rate": 0.9427083333333334
+        },
+        "test_noncanon_30": {
+          "clue_cell_acc": 1.0,
+          "clue_exact_grid_rate": 1.0,
+          "exact_full_solve": 0.9609375,
+          "missing_ce": 0.007292023301124573,
+          "missing_cell_acc": 0.996875,
+          "n_puzzles": 128,
+          "valid_sudoku_rate": 0.9609375
+        }
+      },
+      "gpu_telemetry": {
+        "b1_p99_ms": 4.282094984082497,
+        "b1_tok_per_sec": 49080.49826279926,
+        "bn_p99_ms": 12.697947086999186,
+        "bn_tok_per_sec": 278807.1097258939,
+        "concurrent_requests": 32,
+        "constellation_aggregate_tok_per_sec": 292427.22081057157,
+        "constellation_envelope_bytes": 162610791,
+        "constellation_measured_eta": 0.851159192291999,
+        "constellation_reserve_bytes": 45169664,
+        "host_swap_bytes": 0,
+        "n_inst_measured": 7,
+        "n_res": 7,
+        "peak_hbm_bytes": 16440320
+      },
+      "mcp": {
+        "abstention_f1": 0.927536231884058,
+        "dev_abstention_f1": 0.9696969696969697,
+        "latency_p99_ms": 4.282094984082497,
+        "schema_pass_rate": 1.0,
+        "threshold": 0.42499999999999993,
+        "timeout_rate": 0.0
+      },
+      "mdl": {
+        "adapters_bytes": 40,
+        "codebooks_bytes": 0,
+        "sparse_indices_bytes": 125,
+        "symbolic_code_source": "def cyborg_peer_refine(puzzle, logits, peers, passes=2):\n    # Symbolic visit-compiled naked-single & peer-elimination consistency layer\n    # Strictly billed to B_code^{zstd} via canonical zstd -19 (empty dictionary).\n    out = logits.clone()\n    out[:, :, 0] = -1e4\n    for b in range(puzzle.shape[0]):\n        grid = puzzle[b].tolist()\n        for i, v in enumerate(grid):\n            if v > 0:\n                out[b, i, :] = -1e4\n                out[b, i, v] = 20.0\n        for _ in range(passes):\n            changed = False\n            for i in range(81):\n                if grid[i] > 0:\n                    continue\n                used = 0\n                for p in peers[i]:\n                    pv = grid[p]\n                    if pv > 0:\n                        used |= 1 << pv\n                        out[b, i, pv] -= 8.0\n                avail = 0x3FE & ~used\n                if avail and (avail & (avail - 1)) == 0:\n                    d = avail.bit_length() - 1\n                    grid[i] = d\n                    out[b, i, :] = -1e4\n                    out[b, i, d] = 20.0\n                    changed = True\n            if not changed:\n                break\n    return out\n",
+        "weights_bytes": 328130
+      },
+      "name": "track_b_cyborg_compact_z16",
+      "native_agg_score": 0.9040364583333333,
+      "param_count": 442618,
+      "slices": {
+        "agonist_native": 0.9963541666666667,
+        "annotation_native": 0.734375,
+        "looped_constellation_native": 0.9427083333333334,
+        "mcp_retrieval_native": 0.9427083333333334,
+        "sentinel_aidanbench": 0.9609375,
+        "sentinel_clbench": 0.8072916666666666,
+        "sentinel_oolong": 0.953125,
+        "sentinel_rewardbench": 0.9463541666666667
+      },
+      "track_b_ood": {
+        "ood_drop": 0.024218749999999956,
+        "q_id": 0.9963541666666667,
+        "q_ood": 0.9721354166666667
+      },
+      "track_c": {
+        "endpoint_trajectory_gap": 0.04322916666666665,
+        "exact_solve_k_extrap": 0.953125,
+        "exact_solve_k_train": 0.9427083333333334,
+        "k_extrap": 8,
+        "k_train": 6,
+        "token_accuracy": 0.9963541666666667
+      },
+      "weights_sha256": "60101628be89ee9d3b1a9aae69475ca136a285a4929f11c202c387d5f0f77170"
+    }
+  },
+  "schema": "compactification_bench.sudoku_trm_raw.v1",
+  "training_info": {
+    "direct_compactification_seconds": 11.468587800045498,
+    "fused_direct_compactification_seconds": 25.12132459995337,
+    "kl_distilled": {
+      "best_dev_ce": 0.00209131482988596,
+      "best_dev_exact": 0.9947916666666666,
+      "best_step": 3000,
+      "steps": 3000,
+      "train_seconds": 741.9365744999377
+    },
+    "scratch_small": {
+      "best_dev_ce": 4.0129652350313134e-05,
+      "best_dev_exact": 1.0,
+      "best_step": 3000,
+      "steps": 3000,
+      "train_seconds": 383.7970470000291
+    },
+    "teacher_m0": {
+      "best_dev_ce": 7.134021345538915e-06,
+      "best_dev_exact": 1.0,
+      "best_step": 3000,
+      "steps": 3000,
+      "train_seconds": 411.51020090002567
+    }
+  }
+}
