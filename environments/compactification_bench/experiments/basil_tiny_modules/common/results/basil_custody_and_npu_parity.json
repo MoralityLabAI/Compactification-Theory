@@ -1,0 +1,762 @@
+{
+  "custody": {
+    "bf16_checkpoint": {
+      "adapter_identity": "none (frozen base post-trained checkpoint)",
+      "config_sha256": "5092b9e905c428d40bd3decf76ee5f214ee2fab266b2e9613ec82405ad40dacc",
+      "matches_expected_sha256": true,
+      "repo_id": "Rhine-AI/basil-1b",
+      "safetensors_bytes": 2000519952,
+      "safetensors_sha256": "6de4d8a5f77c4c9dcd3ea210d21dc51c39626ec64b863f559763ff7ec31f0b92"
+    },
+    "native_execution_spec": {
+      "block_size": 32,
+      "dim": 2048,
+      "executed_blocks_per_pass_4loop": 29,
+      "loop_inference_loops": 4,
+      "loop_input_injection": "prelude",
+      "loop_iter_conditioning": false,
+      "loop_layers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "loop_seed": 42,
+      "loop_state_init": "noise",
+      "loop_train_max_loops": 4,
+      "loophole": true,
+      "mlp_ratio": 4,
+      "model_type": "basil_duodit",
+      "n_heads": 32,
+      "n_layers": 14,
+      "noise_eps": 0.001,
+      "noise_schedule": "log-linear",
+      "vocab_size": 65536
+    },
+    "npu_quantization": {
+      "embed_q8_0": {
+        "group_size": 32,
+        "q_bytes": 134217728,
+        "rel_l2": 0.005386,
+        "s_bytes": 8388608,
+        "shape": [
+          65536,
+          2048
+        ]
+      },
+      "format": "xdna2_deli_q4_1_v1",
+      "manifest_sha256": "f7f4a4eadd42e00dfad3b7512581a03bcc2438d13cb692061e29c63c8d28b193",
+      "quant_stats": {
+        "conversion_seconds": 94.96,
+        "max_rel_l2": 0.081589,
+        "mean_rel_l2": 0.078916,
+        "num_q4_matrices": 58,
+        "streamed_bf16_bytes": 2000503424,
+        "total_disk_bytes": 716273158,
+        "weights_q4_1_bytes": 526909440
+      },
+      "scalars_pt_sha256": "627881100225160126a975cd0c82cf9872909d3758755faedbdcbf747653d29a",
+      "weights_q4_1_sha256": "a954f09a28cddd91687a59fbd358d408259bb15bee478cda749a7fadb0be4980"
+    },
+    "pinned_refs": {
+      "basil_adapter_identity": "none_base_post_trained_rhine_ai_basil_1b",
+      "basil_hf_cached_rev": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+      "basil_hf_pinned_rev": "8a17397b914f21682336467a327fc48f6f001c56",
+      "basil_upstream_repo": "https://github.com/Rhine-AI-Lab/basil",
+      "basil_weights_identical_between_revs": true,
+      "bpd_matched_control_commit": "cb874ea9da0f17cc0a5caeb40c6b437e38710d3b",
+      "cale_crosswalk_commit": "ac8b9a91be0ab88bdbc28941a1e8d99c87f9132e",
+      "compactification_bench_v2_commit": "2246fb233c28a27b44bc3fa17be4600abbe1cb4e",
+      "dexy_basil_runner_commit": "78d76835aff7d357a2640a87bd9b264780913ec8",
+      "intellect_3_rl_logic_snapshot": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+      "pocket_goblin_commit": "5761b1f5879f16bae50208cb511e8f24014a71a2",
+      "sudoku_trm_commit": "cd40f50006362efd2272168256b7d111f2543bb3",
+      "tracefixer_commit": "65e48984806d06a31a84fe334aaeaf221f214091"
+    },
+    "recorded_at_utc": "2026-12-23T05:06:46Z"
+  },
+  "experiment": "basil_tiny_modules_phase0_custody_and_parity",
+  "npu_parity": {
+    "full_forward_parity": {
+      "bf16_cpu_4loop_prefill_ms": 3234.18,
+      "cos_npu_q4_vs_official_bf16_logits_4loop": 0.983613,
+      "cos_npu_vs_cpu_q4_latent_1loop": 0.999854,
+      "cos_npu_vs_cpu_q4_logits_1loop": 0.999768,
+      "cpu_q4_1loop_prefill_ms": 5037.35,
+      "hook_captures": 30,
+      "npu_1loop_prefill_ms": 313.55,
+      "npu_4loop_1blk_dispatches": 119,
+      "npu_4loop_1blk_ms": 350.02,
+      "npu_4loop_prefill_ms": 472.35,
+      "npu_speedup_vs_bf16_cpu_4loop": 6.85,
+      "npu_speedup_vs_cpu_q4": 16.07,
+      "prompt_tokens_aligned": 64,
+      "rel_l2_npu_q4_vs_official_bf16_logits_4loop": 0.18405,
+      "top1_agree_npu_q4_vs_official_bf16_4loop": "61/64",
+      "top1_agree_npu_q4_vs_official_bf16_frac": 0.9531,
+      "top1_agree_npu_vs_cpu_q4_1loop": "31/32"
+    },
+    "generation_smoke": {
+      "elapsed_s": 10.655,
+      "forward_passes": 26,
+      "max_new_tokens": 32,
+      "mode": "res",
+      "n_loops": 4,
+      "output_preview": "To find 17 + 25, simply add the numbers together:\n\\[ 17 + 25 = 42 \\]\n\nThus",
+      "tpf": 1.23,
+      "tps": 3.01
+    },
+    "gpu_vram_after_mib": 0,
+    "gpu_vram_before_mib": 0,
+    "gpu_vram_delta_mib": 0,
+    "hardware": "AMD Ryzen AI XDNA2 (Strix Point, aie2p, 32 cores)",
+    "has_rtm2": true,
+    "hook_visit_rms": [
+      {
+        "layer_idx": 0,
+        "loop_idx": -1,
+        "rms_max": 0.4395,
+        "rms_mean": 0.37567,
+        "rms_std": 0.03232,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "prelude",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 1,
+        "loop_idx": -1,
+        "rms_max": 0.1854,
+        "rms_mean": 0.14844,
+        "rms_std": 0.0095,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "prelude",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 2,
+        "loop_idx": 0,
+        "rms_max": 0.31712,
+        "rms_mean": 0.27281,
+        "rms_std": 0.01721,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 3,
+        "loop_idx": 0,
+        "rms_max": 0.41225,
+        "rms_mean": 0.35354,
+        "rms_std": 0.0186,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 4,
+        "loop_idx": 0,
+        "rms_max": 0.6269,
+        "rms_mean": 0.55544,
+        "rms_std": 0.02072,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 5,
+        "loop_idx": 0,
+        "rms_max": 0.92944,
+        "rms_mean": 0.84993,
+        "rms_std": 0.04517,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 6,
+        "loop_idx": 0,
+        "rms_max": 1.0795,
+        "rms_mean": 0.84353,
+        "rms_std": 0.06555,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 2,
+        "loop_idx": 1,
+        "rms_max": 0.43438,
+        "rms_mean": 0.35553,
+        "rms_std": 0.03539,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 3,
+        "loop_idx": 1,
+        "rms_max": 0.57917,
+        "rms_mean": 0.47452,
+        "rms_std": 0.0398,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 4,
+        "loop_idx": 1,
+        "rms_max": 0.89633,
+        "rms_mean": 0.70366,
+        "rms_std": 0.0512,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 5,
+        "loop_idx": 1,
+        "rms_max": 1.2021,
+        "rms_mean": 0.97125,
+        "rms_std": 0.07018,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 6,
+        "loop_idx": 1,
+        "rms_max": 1.31735,
+        "rms_mean": 1.00079,
+        "rms_std": 0.09343,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 2,
+        "loop_idx": 2,
+        "rms_max": 0.57331,
+        "rms_mean": 0.38218,
+        "rms_std": 0.05237,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 3,
+        "loop_idx": 2,
+        "rms_max": 0.70065,
+        "rms_mean": 0.49717,
+        "rms_std": 0.06296,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 4,
+        "loop_idx": 2,
+        "rms_max": 0.95301,
+        "rms_mean": 0.71175,
+        "rms_std": 0.07383,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 5,
+        "loop_idx": 2,
+        "rms_max": 1.27673,
+        "rms_mean": 0.96572,
+        "rms_std": 0.08366,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 6,
+        "loop_idx": 2,
+        "rms_max": 1.31809,
+        "rms_mean": 0.98496,
+        "rms_std": 0.0977,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 2,
+        "loop_idx": 3,
+        "rms_max": 0.56246,
+        "rms_mean": 0.38641,
+        "rms_std": 0.04928,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 3,
+        "loop_idx": 3,
+        "rms_max": 0.70714,
+        "rms_mean": 0.5123,
+        "rms_std": 0.06356,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 4,
+        "loop_idx": 3,
+        "rms_max": 0.99177,
+        "rms_mean": 0.74038,
+        "rms_std": 0.06986,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 5,
+        "loop_idx": 3,
+        "rms_max": 1.32349,
+        "rms_mean": 0.99785,
+        "rms_std": 0.08626,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 6,
+        "loop_idx": 3,
+        "rms_max": 1.34764,
+        "rms_mean": 1.01963,
+        "rms_std": 0.09516,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "core",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 7,
+        "loop_idx": -1,
+        "rms_max": 1.61787,
+        "rms_mean": 1.33458,
+        "rms_std": 0.09158,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 8,
+        "loop_idx": -1,
+        "rms_max": 2.44317,
+        "rms_mean": 2.03829,
+        "rms_std": 0.12417,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 9,
+        "loop_idx": -1,
+        "rms_max": 3.24229,
+        "rms_mean": 2.7308,
+        "rms_std": 0.15636,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 10,
+        "loop_idx": -1,
+        "rms_max": 4.67711,
+        "rms_mean": 4.12804,
+        "rms_std": 0.1573,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 11,
+        "loop_idx": -1,
+        "rms_max": 6.15717,
+        "rms_mean": 5.55492,
+        "rms_std": 0.20024,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 12,
+        "loop_idx": -1,
+        "rms_max": 7.55001,
+        "rms_mean": 6.82646,
+        "rms_std": 0.20334,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": 13,
+        "loop_idx": -1,
+        "rms_max": 10.02502,
+        "rms_mean": 9.28943,
+        "rms_std": 0.22148,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "coda",
+        "sublayer": "resid_post"
+      },
+      {
+        "layer_idx": -1,
+        "loop_idx": -1,
+        "rms_max": 4.61914,
+        "rms_mean": 1.66779,
+        "rms_std": 0.54312,
+        "shape": [
+          1,
+          32,
+          2048
+        ],
+        "stage": "final_norm",
+        "sublayer": "final_norm"
+      }
+    ],
+    "load_s": 1.271,
+    "rss_after_load_gb": 1.8233,
+    "rss_after_run_gb": 4.4004,
+    "shape_parity": [
+      {
+        "cos_npu_vs_cpu_q4": 0.999916,
+        "latency_ms": 5.245,
+        "layer": "attn_qkv",
+        "rel_l2_npu_vs_cpu_q4": 0.010294,
+        "shape": [
+          64,
+          2048,
+          6144
+        ]
+      },
+      {
+        "cos_npu_vs_cpu_q4": 0.999945,
+        "latency_ms": 0.863,
+        "layer": "attn_out",
+        "rel_l2_npu_vs_cpu_q4": 0.010178,
+        "shape": [
+          64,
+          2048,
+          2048
+        ]
+      },
+      {
+        "cos_npu_vs_cpu_q4": 0.99991,
+        "latency_ms": 1.925,
+        "layer": "mlp.0",
+        "rel_l2_npu_vs_cpu_q4": 0.010234,
+        "shape": [
+          64,
+          2048,
+          8192
+        ]
+      },
+      {
+        "cos_npu_vs_cpu_q4": 0.999945,
+        "latency_ms": 1.736,
+        "layer": "mlp.2",
+        "rel_l2_npu_vs_cpu_q4": 0.010256,
+        "shape": [
+          64,
+          8192,
+          2048
+        ]
+      },
+      {
+        "cos_npu_vs_cpu_q4": 0.999937,
+        "latency_ms": 1.356,
+        "layer": "loop_write.proj",
+        "rel_l2_npu_vs_cpu_q4": 0.010695,
+        "shape": [
+          64,
+          2048,
+          2048
+        ]
+      },
+      {
+        "cos_npu_vs_cpu_q4": 0.999909,
+        "latency_ms": 27.663,
+        "layer": "lm_head (chunked)",
+        "rel_l2_npu_vs_cpu_q4": 0.011248,
+        "shape": [
+          32,
+          2048,
+          65536
+        ]
+      }
+    ]
+  },
+  "receipt_sha256": "dff9c608811f0f288fae521e1b83b51ea6c754471a1d4b18df2432219ac1b18f",
+  "visit_covariance_audit": {
+    "bal_total_var_captured": {
+      "128": 0.97457,
+      "256": 0.98607,
+      "512": 0.99393,
+      "64": 0.96033
+    },
+    "dim": 2048,
+    "effective_rank_raw": 1.45,
+    "effective_rank_step_balanced_rms": 3.67,
+    "n_loops": 4,
+    "n_prompts": 12,
+    "raw_total_var_captured": {
+      "128": 0.99571,
+      "256": 0.9978,
+      "512": 0.99911,
+      "64": 0.99295
+    },
+    "raw_vs_bal_subspace_mean_cos2": {
+      "128": 0.90238,
+      "256": 0.90581,
+      "512": 0.91324,
+      "64": 0.88604
+    },
+    "stage_rms_mean": {
+      "coda_L10_v-1_resid_post": 9.1852,
+      "coda_L11_v-1_resid_post": 9.8112,
+      "coda_L12_v-1_resid_post": 9.5968,
+      "coda_L13_v-1_resid_post": 7.2512,
+      "coda_L7_v-1_resid_post": 3.6662,
+      "coda_L8_v-1_resid_post": 7.9561,
+      "coda_L9_v-1_resid_post": 8.3779,
+      "core_L2_v0_resid_post": 0.6512,
+      "core_L2_v1_resid_post": 0.9984,
+      "core_L2_v2_resid_post": 1.0792,
+      "core_L2_v3_resid_post": 1.0994,
+      "core_L3_v0_resid_post": 1.492,
+      "core_L3_v1_resid_post": 1.8341,
+      "core_L3_v2_resid_post": 1.9254,
+      "core_L3_v3_resid_post": 1.9484,
+      "core_L4_v0_resid_post": 1.8193,
+      "core_L4_v1_resid_post": 2.1508,
+      "core_L4_v2_resid_post": 2.2431,
+      "core_L4_v3_resid_post": 2.2686,
+      "core_L5_v0_resid_post": 2.0656,
+      "core_L5_v1_resid_post": 2.4173,
+      "core_L5_v2_resid_post": 2.5099,
+      "core_L5_v3_resid_post": 2.5394,
+      "core_L6_v0_resid_post": 2.0834,
+      "core_L6_v1_resid_post": 2.4166,
+      "core_L6_v2_resid_post": 2.4914,
+      "core_L6_v3_resid_post": 2.512,
+      "final_norm_L-1_v-1_final_norm": 2.0895,
+      "prelude_L0_v-1_resid_post": 0.4978,
+      "prelude_L1_v-1_resid_post": 0.301
+    },
+    "top_singular_values_bal_top16": [
+      1656.666372,
+      70.473474,
+      51.887767,
+      31.67705,
+      22.2214,
+      10.683076,
+      8.472607,
+      7.538288,
+      6.649343,
+      5.636904,
+      5.410988,
+      4.736642,
+      4.527544,
+      3.892156,
+      3.661092,
+      3.346702
+    ],
+    "top_singular_values_raw_top16": [
+      16319.9578,
+      303.8428,
+      88.5619,
+      63.3214,
+      39.5587,
+      23.4676,
+      15.019,
+      11.7257,
+      11.347,
+      10.4727,
+      9.7702,
+      8.4331,
+      7.5732,
+      7.4078,
+      6.5439,
+      5.9807
+    ],
+    "visit_energy_captured_raw_basis": {
+      "128": {
+        "visit_0": 0.99417,
+        "visit_1": 0.99572,
+        "visit_2": 0.99616,
+        "visit_3": 0.99626
+      },
+      "256": {
+        "visit_0": 0.99646,
+        "visit_1": 0.99787,
+        "visit_2": 0.99821,
+        "visit_3": 0.9982
+      },
+      "512": {
+        "visit_0": 0.99836,
+        "visit_1": 0.99914,
+        "visit_2": 0.99935,
+        "visit_3": 0.99932
+      },
+      "64": {
+        "visit_0": 0.99127,
+        "visit_1": 0.9929,
+        "visit_2": 0.99343,
+        "visit_3": 0.99364
+      }
+    },
+    "visit_energy_captured_step_balanced_basis": {
+      "128": {
+        "visit_0": 0.96608,
+        "visit_1": 0.97542,
+        "visit_2": 0.97821,
+        "visit_3": 0.97857
+      },
+      "256": {
+        "visit_0": 0.97939,
+        "visit_1": 0.9869,
+        "visit_2": 0.98903,
+        "visit_3": 0.98898
+      },
+      "512": {
+        "visit_0": 0.99033,
+        "visit_1": 0.9943,
+        "visit_2": 0.99564,
+        "visit_3": 0.99545
+      },
+      "64": {
+        "visit_0": 0.9509,
+        "visit_1": 0.96088,
+        "visit_2": 0.96432,
+        "visit_3": 0.96521
+      }
+    },
+    "visit_rms_max_over_min": 1.2782,
+    "visit_rms_mean": {
+      "visit_0": 1.6223,
+      "visit_1": 1.9634,
+      "visit_2": 2.0498,
+      "visit_3": 2.0736
+    }
+  }
+}
