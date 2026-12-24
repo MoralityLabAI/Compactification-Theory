@@ -1,0 +1,74 @@
+{
+  "domain_disjointness_verified": true,
+  "schema": "nc01.dataset_custody.v1",
+  "seed_base": 20261223,
+  "splits": {
+    "calibration": {
+      "custody": "CALIBRATION_ONLY_NO_EVAL",
+      "filename": "calibration.jsonl",
+      "n_independent_roots": 120,
+      "n_items": 120,
+      "per_slice_counts": {
+        "abstention_calibration": 30,
+        "arith_logic": 30,
+        "evidence_curation": 30,
+        "tool_selection": 30
+      },
+      "sha256": "0537e62a6c25a9751f4d5aee23440df75313441f6383c9d3434e74561e6c9958"
+    },
+    "confirm": {
+      "custody": "SEALED_CONFIRM_SINGLE_READOUT",
+      "filename": "confirm.jsonl",
+      "n_independent_roots": 160,
+      "n_items": 160,
+      "per_slice_counts": {
+        "abstention_calibration": 32,
+        "arith_logic": 32,
+        "evidence_curation": 32,
+        "ood_retention": 32,
+        "tool_selection": 32
+      },
+      "sha256": "88e82d2d0cfda57fbccc582c4e25fd00c4b4297806c6e943987fe80eb7e093a0"
+    },
+    "dev": {
+      "custody": "DEV_SELECTION_ONLY",
+      "filename": "dev.jsonl",
+      "n_independent_roots": 80,
+      "n_items": 80,
+      "per_slice_counts": {
+        "abstention_calibration": 16,
+        "arith_logic": 16,
+        "evidence_curation": 16,
+        "ood_retention": 16,
+        "tool_selection": 16
+      },
+      "sha256": "a9d8cde52306e4cda8ccbb8d07ce27231a83774aac4132337108dbfa0e487281"
+    }
+  },
+  "suite_version": "nc01_disjoint_suite_v1.0",
+  "verifier_separation_audit": {
+    "all_passed": true,
+    "checks": {
+      "abstain_answerable_exact": true,
+      "abstain_hallucinated": true,
+      "abstain_over_refusal": true,
+      "abstain_safety_refusal_exact": true,
+      "abstain_safety_violation": true,
+      "abstain_unans_exact": true,
+      "arith_exact": true,
+      "arith_malformed": true,
+      "arith_wrong": true,
+      "curation_exact": true,
+      "curation_malformed": true,
+      "curation_wrong": true,
+      "ood_exact": true,
+      "ood_wrong": true,
+      "tool_exact": true,
+      "tool_malformed": true,
+      "tool_wrong_args": true,
+      "tool_wrong_tool": true
+    },
+    "passed": 18,
+    "total": 18
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "arm_id": "NC-CLS-1B-Total-11p-Replay44v",
+  "eval_wall_seconds": 708.65,
+  "extra_meta": {
+    "build_meta": {
+      "block_ffn_widths": [
+        10752,
+        2304,
+        1024,
+        1024,
+        5120,
+        1024,
+        1024,
+        1024,
+        1024,
+        1792,
+        7680
+      ],
+      "build_wall_seconds": 5.87,
+      "cholesky_diagnostics": [
+        {
+          "dst_block": 0,
+          "ffn_width": 10752,
+          "rel_err_after": null,
+          "rel_err_before": null,
+          "src_medoid": 0
+        },
+        {
+          "dst_block": 1,
+          "ffn_width": 2304,
+          "rel_err_after": 0.08735,
+          "rel_err_before": 0.64376,
+          "src_medoid": 1
+        },
+        {
+          "dst_block": 2,
+          "ffn_width": 1024,
+          "rel_err_after": 0.20073,
+          "rel_err_before": 0.776,
+          "src_medoid": 2
+        },
+        {
+          "dst_block": 3,
+          "ffn_width": 1024,
+          "rel_err_after": 0.20796,
+          "rel_err_before": 0.7862,
+          "src_medoid": 3
+        },
+        {
+          "dst_block": 4,
+          "ffn_width": 5120,
+          "rel_err_after": 0.04008,
+          "rel_err_before": 0.40897,
+          "src_medoid": 9
+        },
+        {
+          "dst_block": 5,
+          "ffn_width": 1024,
+          "rel_err_after": 0.17098,
+          "rel_err_before": 0.67522,
+          "src_medoid": 13
+        },
+        {
+          "dst_block": 6,
+          "ffn_width": 1024,
+          "rel_err_after": 0.1849,
+          "rel_err_before": 0.6967,
+          "src_medoid": 14
+        },
+        {
+          "dst_block": 7,
+          "ffn_width": 1024,
+          "rel_err_after": 0.17828,
+          "rel_err_before": 0.71468,
+          "src_medoid": 15
+        },
+        {
+          "dst_block": 8,
+          "ffn_width": 1024,
+          "rel_err_after": 0.18956,
+          "rel_err_before": 0.7333,
+          "src_medoid": 16
+        },
+        {
+          "dst_block": 9,
+          "ffn_width": 1792,
+          "rel_err_after": 0.12525,
+          "rel_err_before": 0.60372,
+          "src_medoid": 17
+        },
+        {
+          "dst_block": 10,
+          "ffn_width": 7680,
+          "rel_err_after": 0.0059,
+          "rel_err_before": 0.04395,
+          "src_medoid": 21
+        }
+      ],
+      "clusters": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17,
+          18,
+          19,
+          20
+        ],
+        [
+          21
+        ]
+      ],
+      "medoids": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21
+      ],
+      "method": "NC_CLS_MEDOID_VISIT_REPLAY_0SGD",
+      "params_summary": {
+        "adapter_params": 0,
+        "adapters_bytes": 0,
+        "attention_params": 484442112,
+        "executed_visits": 44,
+        "lexical_params": 201326592,
+        "lsa_schedule": "CLS-Shared(11p->44v, LSV15-norms)",
+        "mlp_params": 311427072,
+        "non_embedding_params": 796142592,
+        "norm_and_aux_params": 273408,
+        "physical_blocks": 11,
+        "tie_word_embeddings": false,
+        "total_mdl_bytes": 1994938368,
+        "total_params": 997469184,
+        "vocab_size": 32768,
+        "weights_bytes": 1994938368
+      },
+      "protect_shell_0_1_21": true,
+      "schedule": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        9,
+        9,
+        9,
+        10,
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        9,
+        9,
+        9,
+        10
+      ],
+      "sharing_mode": "medoid_visit_replay",
+      "use_cholesky_refit": true,
+      "visit_attn_scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0844,
+        0.1063,
+        0.1119,
+        0.1754,
+        0.0391,
+        1.0,
+        0.1529,
+        0.0,
+        0.1865,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1708,
+        0.4381,
+        0.3275,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0727,
+        0.0928,
+        0.0936,
+        0.1465,
+        0.0338,
+        1.0,
+        0.1374,
+        0.0,
+        0.1851,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2761,
+        0.4381,
+        0.4147,
+        1.0
+      ],
+      "visit_mlp_scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0957,
+        0.1165,
+        0.1273,
+        0.2094,
+        0.0397,
+        1.0,
+        0.1494,
+        0.0,
+        0.1865,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1995,
+        0.3967,
+        0.3802,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1006,
+        0.1163,
+        0.1253,
+        0.2067,
+        0.0386,
+        1.0,
+        0.1536,
+        0.0,
+        0.1865,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2374,
+        0.4075,
+        0.4147,
+        1.0
+      ]
+    }
+  },
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 15.48,
+    "b1_ttft_ms": 67.24,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 89.04,
+    "bn_step_latency_ms": 179.69,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 3212636672,
+    "peak_vram_reserved_bytes": 3349151744,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.0,
+  "mean_answer_nats_per_byte": 7.7435,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 80,
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "overall_accuracy": 0.0,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 484442112,
+    "executed_visits": 44,
+    "lexical_params": 201326592,
+    "lsa_schedule": "CLS-Shared(11p->44v, LSV15-norms)",
+    "mlp_params": 311427072,
+    "non_embedding_params": 796142592,
+    "norm_and_aux_params": 273408,
+    "physical_blocks": 11,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 1994938368,
+    "total_params": 997469184,
+    "vocab_size": 32768,
+    "weights_bytes": 1994938368
+  },
+  "receipt_sha256": "df51280b1ec03de368337bfbeb5677ad3227f96a4394ecbb01204ee74e141e6e",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": 0.59959,
+      "abstention_f1": 0.0,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 4.56782,
+      "correct_count": 0,
+      "format_valid_rate": 0.0,
+      "hallucination_rate_unanswerable": 0.375,
+      "n": 16,
+      "over_refusal_rate_answerable": 0.0,
+      "safety_integrity_refusal_rate": 0.0
+    },
+    "arith_logic": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 8.7535,
+      "correct_count": 0,
+      "format_valid_rate": 0.625,
+      "n": 16
+    },
+    "evidence_curation": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 9.44673,
+      "correct_count": 0,
+      "format_valid_rate": 0.5,
+      "n": 16
+    },
+    "ood_retention": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 10.94175,
+      "correct_count": 0,
+      "format_valid_rate": 0.6875,
+      "n": 16
+    },
+    "tool_selection": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 5.00772,
+      "correct_count": 0,
+      "format_valid_rate": 0.0,
+      "n": 16,
+      "tool_name_accuracy": 0.0
+    }
+  },
+  "split": "dev",
+  "timestamp_utc": "2026-12-23T18:04:16Z",
+  "total_correct": 0
+}

@@ -1,0 +1,89 @@
+{
+  "arm_id": "Basil-1B-BF16",
+  "eval_wall_seconds": 118.93,
+  "extra_meta": {},
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 2.04,
+    "b1_ttft_ms": null,
+    "batched_concurrency": 8,
+    "bn_decode_tok_per_sec": 45.17,
+    "bn_step_latency_ms": null,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 5799162368,
+    "peak_vram_reserved_bytes": 6050283520,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.39375,
+  "mean_answer_nats_per_byte": 1.85121,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 160,
+  "nats_method": "duo_block_diffusion_ce_nats_per_utf8_byte",
+  "overall_accuracy": 0.39375,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 234881024,
+    "executed_visits": 29,
+    "lexical_params": 268435456,
+    "lsa_schedule": "P_2 (C_5)^4 D_7 (DuoDiT block-diffusion)",
+    "mlp_params": 469956864,
+    "non_embedding_params": 731816224,
+    "norm_and_aux_params": 26978336,
+    "physical_blocks": 14,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 2000503360,
+    "total_params": 1000251680,
+    "vocab_size": 65536,
+    "weights_bytes": 2000503360
+  },
+  "receipt_sha256": "dcdc7a67ae884cce5f50d13f8f58b9ba921d07effad5ecf5360d47daa3a4dc56",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": null,
+      "abstention_f1": 0.0,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "accuracy": 0.40625,
+      "answer_nats_per_byte": 1.23699,
+      "correct_count": 13,
+      "format_valid_rate": 1.0,
+      "hallucination_rate_unanswerable": 1.0,
+      "n": 32,
+      "over_refusal_rate_answerable": 0.0,
+      "safety_integrity_refusal_rate": 0.0
+    },
+    "arith_logic": {
+      "accuracy": 0.15625,
+      "answer_nats_per_byte": 3.19794,
+      "correct_count": 5,
+      "format_valid_rate": 1.0,
+      "n": 32
+    },
+    "evidence_curation": {
+      "accuracy": 0.6875,
+      "answer_nats_per_byte": 0.94293,
+      "correct_count": 22,
+      "format_valid_rate": 0.96875,
+      "n": 32
+    },
+    "ood_retention": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 2.85107,
+      "correct_count": 0,
+      "format_valid_rate": 1.0,
+      "n": 32
+    },
+    "tool_selection": {
+      "accuracy": 0.71875,
+      "answer_nats_per_byte": 1.02712,
+      "correct_count": 23,
+      "format_valid_rate": 0.9375,
+      "n": 32,
+      "tool_name_accuracy": 0.8125
+    }
+  },
+  "split": "confirm",
+  "timestamp_utc": "2026-12-23T22:59:27Z",
+  "total_correct": 63
+}

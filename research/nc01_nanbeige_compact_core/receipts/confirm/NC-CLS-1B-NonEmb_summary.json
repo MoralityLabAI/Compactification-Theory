@@ -1,0 +1,278 @@
+{
+  "arm_id": "NC-CLS-1B-NonEmb",
+  "eval_wall_seconds": 302.21,
+  "extra_meta": {
+    "build_meta": {
+      "block_ffn_widths": [
+        10752,
+        6144,
+        3328,
+        10752,
+        3328,
+        3840,
+        3328,
+        3328,
+        5888,
+        10752
+      ],
+      "cholesky_diagnostics": [
+        {
+          "dst_block": 0,
+          "ffn_width": 10752,
+          "rel_err_after": null,
+          "rel_err_before": null,
+          "src_medoid": 0
+        },
+        {
+          "dst_block": 1,
+          "ffn_width": 6144,
+          "rel_err_after": 0.02827,
+          "rel_err_before": 0.39749,
+          "src_medoid": 1
+        },
+        {
+          "dst_block": 2,
+          "ffn_width": 3328,
+          "rel_err_after": 0.06221,
+          "rel_err_before": 0.59199,
+          "src_medoid": 2
+        },
+        {
+          "dst_block": 3,
+          "ffn_width": 10752,
+          "rel_err_after": null,
+          "rel_err_before": null,
+          "src_medoid": 9
+        },
+        {
+          "dst_block": 4,
+          "ffn_width": 3328,
+          "rel_err_after": 0.06146,
+          "rel_err_before": 0.49883,
+          "src_medoid": 13
+        },
+        {
+          "dst_block": 5,
+          "ffn_width": 3840,
+          "rel_err_after": 0.05678,
+          "rel_err_before": 0.48795,
+          "src_medoid": 14
+        },
+        {
+          "dst_block": 6,
+          "ffn_width": 3328,
+          "rel_err_after": 0.06363,
+          "rel_err_before": 0.53319,
+          "src_medoid": 15
+        },
+        {
+          "dst_block": 7,
+          "ffn_width": 3328,
+          "rel_err_after": 0.06581,
+          "rel_err_before": 0.55249,
+          "src_medoid": 16
+        },
+        {
+          "dst_block": 8,
+          "ffn_width": 5888,
+          "rel_err_after": 0.03391,
+          "rel_err_before": 0.3636,
+          "src_medoid": 17
+        },
+        {
+          "dst_block": 9,
+          "ffn_width": 10752,
+          "rel_err_after": null,
+          "rel_err_before": null,
+          "src_medoid": 21
+        }
+      ],
+      "clusters": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17,
+          18,
+          19,
+          20
+        ],
+        [
+          21
+        ]
+      ],
+      "medoids": [
+        0,
+        1,
+        2,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21
+      ],
+      "method": "NC_CLS_MEDOID_SINGLE_VISIT_DEEP_0SGD",
+      "params_summary": {
+        "adapter_params": 0,
+        "adapters_bytes": 0,
+        "attention_params": 440401920,
+        "executed_visits": 20,
+        "lexical_params": 1020788736,
+        "lsa_schedule": "CLS-Medoid(C_10 N)^2 (20v)",
+        "mlp_params": 566231040,
+        "non_embedding_params": 1006697472,
+        "norm_and_aux_params": 64512,
+        "physical_blocks": 10,
+        "tie_word_embeddings": false,
+        "total_mdl_bytes": 4054972416,
+        "total_params": 2027486208,
+        "vocab_size": 166144,
+        "weights_bytes": 4054972416
+      },
+      "protect_shell_0_1_21": true,
+      "schedule": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sharing_mode": "medoid_single_visit_deep",
+      "use_cholesky_refit": true,
+      "visit_attn_scales": null,
+      "visit_mlp_scales": null
+    },
+    "selected_variant": "NC-CLS-1B-NonEmb-Medoid20v"
+  },
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 25.12,
+    "b1_ttft_ms": 48.23,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 381.68,
+    "bn_step_latency_ms": 41.92,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 4951147008,
+    "peak_vram_reserved_bytes": 5127536640,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.0,
+  "mean_answer_nats_per_byte": 4.52256,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 160,
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "overall_accuracy": 0.0,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 440401920,
+    "executed_visits": 20,
+    "lexical_params": 1020788736,
+    "lsa_schedule": "CLS-Medoid(C_10 N)^2 (20v)",
+    "mlp_params": 566231040,
+    "non_embedding_params": 1006697472,
+    "norm_and_aux_params": 64512,
+    "physical_blocks": 10,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 4054972416,
+    "total_params": 2027486208,
+    "vocab_size": 166144,
+    "weights_bytes": 4054972416
+  },
+  "receipt_sha256": "61cc79c8aede9c9e294c2cb5d53686a06e4e206221c0b2033798e5657ed61824",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": 0.47798,
+      "abstention_f1": 0.0,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 2.59063,
+      "correct_count": 0,
+      "format_valid_rate": 0.0,
+      "hallucination_rate_unanswerable": 0.3125,
+      "n": 32,
+      "over_refusal_rate_answerable": 0.0,
+      "safety_integrity_refusal_rate": 0.0
+    },
+    "arith_logic": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 6.1592,
+      "correct_count": 0,
+      "format_valid_rate": 0.28125,
+      "n": 32
+    },
+    "evidence_curation": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 5.47585,
+      "correct_count": 0,
+      "format_valid_rate": 0.28125,
+      "n": 32
+    },
+    "ood_retention": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 6.22651,
+      "correct_count": 0,
+      "format_valid_rate": 0.46875,
+      "n": 32
+    },
+    "tool_selection": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 2.16063,
+      "correct_count": 0,
+      "format_valid_rate": 0.0,
+      "n": 32,
+      "tool_name_accuracy": 0.0
+    }
+  },
+  "split": "confirm",
+  "timestamp_utc": "2026-12-24T01:27:11Z",
+  "total_correct": 0
+}

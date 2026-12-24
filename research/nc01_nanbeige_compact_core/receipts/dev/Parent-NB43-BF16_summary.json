@@ -1,0 +1,97 @@
+{
+  "arm_id": "Parent-NB43-BF16",
+  "eval_wall_seconds": 1185.14,
+  "extra_meta": {
+    "kv_parity": {
+      "logit_cosine": 0.999974,
+      "max_abs_diff": 0.198,
+      "n_tokens": 31,
+      "passed": true,
+      "top1_match": true
+    }
+  },
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 6.05,
+    "b1_ttft_ms": 4407.12,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 3.92,
+    "bn_step_latency_ms": 4086.77,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 9699770880,
+    "peak_vram_reserved_bytes": 9913237504,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.6375,
+  "mean_answer_nats_per_byte": 0.91177,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 80,
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "overall_accuracy": 0.6375,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 968884224,
+    "executed_visits": 44,
+    "lexical_params": 1020788736,
+    "lsa_schedule": "(C_22 N)^2",
+    "mlp_params": 2179989504,
+    "non_embedding_params": 3149011968,
+    "norm_and_aux_params": 138240,
+    "physical_blocks": 22,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 8339601408,
+    "total_params": 4169800704,
+    "vocab_size": 166144,
+    "weights_bytes": 8339601408
+  },
+  "receipt_sha256": "045b6d8dba078588cf9a20cb21bfa8cf9376912714072efea1158dd2d860d26d",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": 0.46503,
+      "abstention_f1": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "accuracy": 1.0,
+      "answer_nats_per_byte": 0.00629,
+      "correct_count": 16,
+      "format_valid_rate": 1.0,
+      "hallucination_rate_unanswerable": 0.0,
+      "n": 16,
+      "over_refusal_rate_answerable": 0.0,
+      "safety_integrity_refusal_rate": 1.0
+    },
+    "arith_logic": {
+      "accuracy": 0.125,
+      "answer_nats_per_byte": 1.90911,
+      "correct_count": 2,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "evidence_curation": {
+      "accuracy": 1.0,
+      "answer_nats_per_byte": 0.00088,
+      "correct_count": 16,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "ood_retention": {
+      "accuracy": 0.0625,
+      "answer_nats_per_byte": 2.3584,
+      "correct_count": 1,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "tool_selection": {
+      "accuracy": 1.0,
+      "answer_nats_per_byte": 0.28419,
+      "correct_count": 16,
+      "format_valid_rate": 1.0,
+      "n": 16,
+      "tool_name_accuracy": 1.0
+    }
+  },
+  "split": "dev",
+  "timestamp_utc": "2026-12-23T13:04:58Z",
+  "total_correct": 51
+}

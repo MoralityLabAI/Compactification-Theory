@@ -1,0 +1,53 @@
+{
+  "schema": "nc01.repair_sft_receipt.v1",
+  "custody": "CALIBRATION_JSONL_ONLY_ZERO_DEV_ZERO_CONFIRM",
+  "lora_rank": 16,
+  "lora_alpha": 32.0,
+  "trainable_params": 8000512,
+  "adapter_file_bytes": 16017088,
+  "epochs": 4,
+  "grad_accum": 4,
+  "lr": 0.00015,
+  "opt_steps": 108,
+  "n_cal_train": 108,
+  "n_cal_internal_val": 12,
+  "cum_loss_bearing_tokens": 5732,
+  "cum_total_tokens": 107740,
+  "cal_val_ce_before": 8.13527,
+  "cal_val_ce_after": 0.65191,
+  "wall_seconds": 1147.66,
+  "peak_vram_allocated_bytes": 2255531520,
+  "peak_vram_reserved_bytes": 2361393152,
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_ce": 4.2465,
+      "cal_internal_val_ce": 1.49193,
+      "opt_step": 27,
+      "cum_loss_tokens": 1433
+    },
+    {
+      "epoch": 2,
+      "train_ce": 0.96361,
+      "cal_internal_val_ce": 0.81292,
+      "opt_step": 54,
+      "cum_loss_tokens": 2866
+    },
+    {
+      "epoch": 3,
+      "train_ce": 0.48,
+      "cal_internal_val_ce": 0.68613,
+      "opt_step": 81,
+      "cum_loss_tokens": 4299
+    },
+    {
+      "epoch": 4,
+      "train_ce": 0.30694,
+      "cal_internal_val_ce": 0.65191,
+      "opt_step": 108,
+      "cum_loss_tokens": 5732
+    }
+  ],
+  "init_arm": "NC-CLS-1B-Total-11p-Loop3",
+  "output_arm": "NC-CLS-1B-Total-SFT"
+}

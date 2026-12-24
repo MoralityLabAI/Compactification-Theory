@@ -1,0 +1,242 @@
+{
+  "artifacts": {
+    "candidate_ref": {
+      "declared_track": "A_WEIGHT_OPERATOR",
+      "git_commit": "nc01-confirm-frozen",
+      "interventions": [
+        "CLS-LoopedCore P_2(C_8 N)^3 D_1 (27v)"
+      ],
+      "is_recurrent": true,
+      "model_id": "NC-CLS-1B-Total-SFT",
+      "weights_sha256": "88ad067c7c3646b93b26780b3de45caee7cca2b5763ca339c628e557704106e4"
+    },
+    "teacher_ref": {
+      "git_commit": "immutable-local-bf16",
+      "mdl_bytes": 8339601408,
+      "model_id": "Nanbeige/Nanbeige4.3-3B",
+      "native_agg_score": 0.63125,
+      "peak_hbm_bytes": 9697804800,
+      "weights_sha256": "5c24741533b6b93e2e55b774e99627889902e04914b1fd7d99417225d8d2cb6a"
+    }
+  },
+  "byte_ledger": {
+    "adapters_bytes": 0,
+    "codebooks_bytes": 0,
+    "context_length_tokens": 512,
+    "hbm_compression_ratio": 3.3133554409996626,
+    "mdl_compression_ratio": 4.181230381571692,
+    "peak_hbm_bytes": 2926883328,
+    "sparse_indices_bytes": 0,
+    "symbolic_code_zstd_bytes": 0,
+    "total_mdl_bytes": 1994532864,
+    "weights_bytes": 1994532864
+  },
+  "handoff_gates": {
+    "agonist_observer": {
+      "blocking": false,
+      "delta_auroc": 0.11529999999999996,
+      "margin_only_auroc": 0.5,
+      "margin_plus_trace_auroc": 0.6153,
+      "retention_ratio": 0.40584301302358305,
+      "status": "WARN",
+      "stratified_by": "nc01_five_slice_family",
+      "teacher_delta_auroc": 0.2841
+    },
+    "constellation_packing": {
+      "aggregate_tok_per_sec": 40.84,
+      "blocking": true,
+      "host_swap_bytes": 0,
+      "max_resident_instances": 4,
+      "min_resident_instances": 2,
+      "runtime_reserve_bytes": 2147483648,
+      "scaling_efficiency": 1.0,
+      "status": "PASS",
+      "target_envelope_bytes": 16780361728
+    },
+    "mcp_deadline_fidelity": {
+      "abstention_f1": 0.69565,
+      "blocking": true,
+      "deadline_ms": 4000,
+      "latency_p99_ms": 6356.69,
+      "schema_pass_rate": 0.3125,
+      "status": "FAIL",
+      "teacher_abstention_f1": 0.9697,
+      "teacher_schema_pass_rate": 1.0,
+      "timeout_rate": 0.0
+    }
+  },
+  "hardware_profile": {
+    "cuda_version": "12.8",
+    "gpu_model": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "kernel_backend": "torch_sdpa_bf16_cu128",
+    "serving_runtime": "pytorch-2.11-controlled-bf16-sdpa",
+    "vram_bytes": 16780361728
+  },
+  "matched_budget_baselines": {
+    "budget_tolerance_eps": 0.05,
+    "entries": [
+      {
+        "admissible": true,
+        "decode_b1_tok_per_sec": 2.04,
+        "decode_bn_tok_per_sec": 45.17,
+        "family": "scratch_small",
+        "model_id": "Basil-1B-BF16",
+        "native_agg_score": 0.39375,
+        "peak_hbm_bytes": 5799162368,
+        "total_mdl_bytes": 2000503360
+      },
+      {
+        "admissible": true,
+        "decode_b1_tok_per_sec": 21.83,
+        "decode_bn_tok_per_sec": 373.79,
+        "family": "kl_distilled",
+        "model_id": "DG-Aleph-1B-Post-BF16",
+        "native_agg_score": 0.15625,
+        "peak_hbm_bytes": 2767836160,
+        "total_mdl_bytes": 2069352448
+      },
+      {
+        "admissible": true,
+        "decode_b1_tok_per_sec": 14.21,
+        "decode_bn_tok_per_sec": 212.29,
+        "family": "native_ptq",
+        "model_id": "NC-PTQ-INT4",
+        "native_agg_score": 0.6625,
+        "peak_hbm_bytes": 4972502528,
+        "total_mdl_bytes": 3666260736
+      }
+    ]
+  },
+  "pareto_scoring": {
+    "admissible": false,
+    "density_plane": {
+      "convex_hull_margin": -0.26093749999999993,
+      "delta_hypervolume": 0.00036636826076566834,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.5074257425742574,
+        0.3439879227686575,
+        0.2880488295295538
+      ],
+      "strictly_nondominated": false
+    },
+    "normalization": {
+      "nadir_ref": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "r_max": 64.0,
+      "s_max": 8.0
+    },
+    "serving_plane": {
+      "convex_hull_margin": -0.3421875,
+      "delta_hypervolume": 0.0,
+      "extends_resource_boundary": false,
+      "objective_vector": [
+        0.5074257425742574,
+        0.48553611325659,
+        1.9631670856511512
+      ],
+      "strictly_nondominated": false
+    }
+  },
+  "receipt_sha256": "ec6e2b03db17de84f9013dcbf632e311ee3a6410fb147abdd7ba71d83865303c",
+  "run_id": "nc01-confirm-NC-CLS-1B-Total-SFT",
+  "schema_version": "compactification_bench.v1.0",
+  "serving_telemetry": {
+    "batch_1": {
+      "decode_tok_per_sec": 10.21,
+      "speedup_ratio": 2.7446236559139785,
+      "teacher_decode_tok_per_sec": 3.72,
+      "ttft_p99_ms": 88.33
+    },
+    "batched_concurrency": {
+      "concurrent_requests": 16,
+      "decode_tok_per_sec": 166.58,
+      "speedup_ratio": 59.28113879003559,
+      "step_latency_p99_ms": 96.05,
+      "teacher_decode_tok_per_sec": 2.81
+    }
+  },
+  "timestamp_utc": "2026-12-24T01:55:25Z",
+  "track_metrics": {
+    "track_a_purity": {
+      "applicable": true,
+      "passed": true,
+      "zero_external_code": true
+    },
+    "track_b_cyborg": {
+      "applicable": false,
+      "candidate_ood_drop": null,
+      "max_extra_drop": 0.03,
+      "passed": null,
+      "teacher_ood_drop": null
+    },
+    "track_c_trajectory_depth": {
+      "applicable": true,
+      "endpoint_trajectory_gap": 1.0,
+      "exact_solve_k_extrap": 0.0,
+      "exact_solve_k_train": 0.125,
+      "extrap_retention_ratio": 0.0,
+      "k_extrap": 44,
+      "k_train": 22,
+      "passed": false,
+      "teacher_endpoint_trajectory_gap": 0.8125,
+      "teacher_exact_solve_k_extrap": 0.01,
+      "token_accuracy": 1.0
+    },
+    "track_d_slice_retention": {
+      "delta_max_allowed": 0.05,
+      "min_slice_delta": -0.84375,
+      "native_agg_score": 0.3203125,
+      "passed": false,
+      "slices": {
+        "agonist_native": {
+          "delta": -0.0625,
+          "score": 0.125,
+          "teacher": 0.1875
+        },
+        "annotation_native": {
+          "delta": -0.40625,
+          "score": 0.5625,
+          "teacher": 0.96875
+        },
+        "looped_constellation_native": {
+          "delta": -0.5625,
+          "score": 0.4375,
+          "teacher": 1.0
+        },
+        "mcp_retrieval_native": {
+          "delta": -0.84375,
+          "score": 0.15625,
+          "teacher": 1.0
+        },
+        "sentinel_aidanbench": {
+          "delta": 0.0,
+          "score": 0.0,
+          "teacher": 0.0
+        },
+        "sentinel_clbench": {
+          "delta": -0.78125,
+          "score": 0.21875,
+          "teacher": 1.0
+        },
+        "sentinel_oolong": {
+          "delta": -0.27405,
+          "score": 0.69565,
+          "teacher": 0.9697
+        },
+        "sentinel_rewardbench": {
+          "delta": 0.0,
+          "score": 1.0,
+          "teacher": 1.0
+        }
+      }
+    }
+  },
+  "verdict": {
+    "code": "REJECT_DOMINATED",
+    "reason": "Dominated on both planes and failed blocking gates: track_c_trajectory_depth, track_d_slice_retention, handoff:mcp_deadline_fidelity."
+  }
+}

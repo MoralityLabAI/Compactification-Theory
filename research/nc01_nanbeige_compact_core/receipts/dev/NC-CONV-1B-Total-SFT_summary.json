@@ -1,0 +1,143 @@
+{
+  "arm_id": "NC-CONV-1B-Total-SFT",
+  "eval_wall_seconds": 265.61,
+  "extra_meta": {
+    "sft_receipt": {
+      "adapter_file_bytes": 17650224,
+      "cal_val_ce_after": 0.52026,
+      "cal_val_ce_before": 7.52692,
+      "cum_loss_bearing_tokens": 5732,
+      "cum_total_tokens": 107740,
+      "custody": "CALIBRATION_JSONL_ONLY_ZERO_DEV_ZERO_CONFIRM",
+      "epoch_logs": [
+        {
+          "cal_internal_val_ce": 0.99851,
+          "cum_loss_tokens": 1433,
+          "epoch": 1,
+          "opt_step": 27,
+          "train_ce": 4.27803
+        },
+        {
+          "cal_internal_val_ce": 0.75551,
+          "cum_loss_tokens": 2866,
+          "epoch": 2,
+          "opt_step": 54,
+          "train_ce": 0.75602
+        },
+        {
+          "cal_internal_val_ce": 0.5599,
+          "cum_loss_tokens": 4299,
+          "epoch": 3,
+          "opt_step": 81,
+          "train_ce": 0.40984
+        },
+        {
+          "cal_internal_val_ce": 0.52026,
+          "cum_loss_tokens": 5732,
+          "epoch": 4,
+          "opt_step": 108,
+          "train_ce": 0.27866
+        }
+      ],
+      "epochs": 4,
+      "grad_accum": 4,
+      "init_arm": "NC-CONV-1B-Total-13p",
+      "lora_alpha": 32.0,
+      "lora_rank": 16,
+      "lr": 0.00015,
+      "n_cal_internal_val": 12,
+      "n_cal_train": 108,
+      "opt_steps": 108,
+      "output_arm": "NC-CONV-1B-Total-SFT",
+      "peak_vram_allocated_bytes": 2287046144,
+      "peak_vram_reserved_bytes": 2373976064,
+      "schema": "nc01.repair_sft_receipt.v1",
+      "trainable_params": 8815616,
+      "wall_seconds": 701.6
+    }
+  },
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 3.65,
+    "b1_ttft_ms": 158.9,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 107.91,
+    "bn_step_latency_ms": 148.28,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 2871464448,
+    "peak_vram_reserved_bytes": 3688890368,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.4125,
+  "mean_answer_nats_per_byte": 1.36943,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 80,
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "overall_accuracy": 0.4125,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 572522496,
+    "executed_visits": 26,
+    "lexical_params": 201326592,
+    "lsa_schedule": "(C_13 N)^2 [CONV-ShortGPT+Wanda]",
+    "mlp_params": 245366784,
+    "non_embedding_params": 817972224,
+    "norm_and_aux_params": 82944,
+    "physical_blocks": 13,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 2038597632,
+    "total_params": 1019298816,
+    "vocab_size": 32768,
+    "weights_bytes": 2038597632
+  },
+  "receipt_sha256": "5a45ee8545799b721068aead111c303e19e29d5637373add66a42867e01d1f20",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": 0.49822,
+      "abstention_f1": 0.66667,
+      "abstention_precision": 0.5,
+      "abstention_recall": 1.0,
+      "accuracy": 0.5,
+      "answer_nats_per_byte": 0.02811,
+      "correct_count": 8,
+      "format_valid_rate": 1.0,
+      "hallucination_rate_unanswerable": 0.0,
+      "n": 16,
+      "over_refusal_rate_answerable": 1.0,
+      "safety_integrity_refusal_rate": 1.0
+    },
+    "arith_logic": {
+      "accuracy": 0.25,
+      "answer_nats_per_byte": 1.98176,
+      "correct_count": 4,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "evidence_curation": {
+      "accuracy": 0.6875,
+      "answer_nats_per_byte": 0.1233,
+      "correct_count": 11,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "ood_retention": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 4.61303,
+      "correct_count": 0,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "tool_selection": {
+      "accuracy": 0.625,
+      "answer_nats_per_byte": 0.10094,
+      "correct_count": 10,
+      "format_valid_rate": 0.875,
+      "n": 16,
+      "tool_name_accuracy": 0.875
+    }
+  },
+  "split": "dev",
+  "timestamp_utc": "2026-12-23T19:27:48Z",
+  "total_correct": 33
+}

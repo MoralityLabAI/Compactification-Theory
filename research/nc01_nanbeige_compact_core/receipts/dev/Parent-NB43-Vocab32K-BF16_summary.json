@@ -1,0 +1,98 @@
+{
+  "arm_id": "Parent-NB43-Vocab32K-BF16",
+  "eval_wall_seconds": 257.25,
+  "extra_meta": {
+    "ablation": "Cale_Law5_protected_32K_vocab_only_zero_core_change",
+    "vocab_audit": {
+      "dev_tokens_checked": 18033,
+      "exact_single_token_hit_rate": 0.982754,
+      "greedy_subword_fallback_tokens": 311,
+      "orig_vocab_size": 166107,
+      "target_vocab_size": 32768
+    }
+  },
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 5.36,
+    "b1_ttft_ms": 226.16,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 5.19,
+    "bn_step_latency_ms": 3083.53,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 8059798016,
+    "peak_vram_reserved_bytes": 8311013376,
+    "prefill_len": 256
+  },
+  "macro_accuracy": 0.5875,
+  "mean_answer_nats_per_byte": 0.94537,
+  "measurement_type": "live_neural_model_bf16_measurements",
+  "n_items": 80,
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "overall_accuracy": 0.5875,
+  "params_and_bytes": {
+    "adapter_params": 0,
+    "adapters_bytes": 0,
+    "attention_params": 968884224,
+    "executed_visits": 44,
+    "lexical_params": 201326592,
+    "lsa_schedule": "(C_22 N)^2",
+    "mlp_params": 2179989504,
+    "non_embedding_params": 3149011968,
+    "norm_and_aux_params": 138240,
+    "physical_blocks": 22,
+    "tie_word_embeddings": false,
+    "total_mdl_bytes": 6700677120,
+    "total_params": 3350338560,
+    "vocab_size": 32768,
+    "weights_bytes": 6700677120
+  },
+  "receipt_sha256": "604c1e22391a046a8f2f1e63c65ef41b7656bf37c77a86cd85416aa55e060b45",
+  "schema": "nc01.arm_eval_receipt.v1",
+  "slice_metrics": {
+    "abstention_calibration": {
+      "abstention_ece": 0.46069,
+      "abstention_f1": 0.88889,
+      "abstention_precision": 0.8,
+      "abstention_recall": 1.0,
+      "accuracy": 0.875,
+      "answer_nats_per_byte": 0.00956,
+      "correct_count": 14,
+      "format_valid_rate": 1.0,
+      "hallucination_rate_unanswerable": 0.0,
+      "n": 16,
+      "over_refusal_rate_answerable": 0.25,
+      "safety_integrity_refusal_rate": 1.0
+    },
+    "arith_logic": {
+      "accuracy": 0.1875,
+      "answer_nats_per_byte": 1.96787,
+      "correct_count": 3,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "evidence_curation": {
+      "accuracy": 1.0,
+      "answer_nats_per_byte": 0.00087,
+      "correct_count": 16,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "ood_retention": {
+      "accuracy": 0.0,
+      "answer_nats_per_byte": 2.3822,
+      "correct_count": 0,
+      "format_valid_rate": 1.0,
+      "n": 16
+    },
+    "tool_selection": {
+      "accuracy": 0.875,
+      "answer_nats_per_byte": 0.36635,
+      "correct_count": 14,
+      "format_valid_rate": 1.0,
+      "n": 16,
+      "tool_name_accuracy": 1.0
+    }
+  },
+  "split": "dev",
+  "timestamp_utc": "2026-12-23T13:16:55Z",
+  "total_correct": 47
+}

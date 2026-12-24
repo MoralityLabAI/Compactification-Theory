@@ -1,0 +1,188 @@
+{
+  "method": "NC_CLS_MEDOID_SINGLE_VISIT_DEEP_0SGD",
+  "sharing_mode": "medoid_single_visit_deep",
+  "protect_shell_0_1_21": true,
+  "use_cholesky_refit": true,
+  "clusters": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      13
+    ],
+    [
+      14
+    ],
+    [
+      15
+    ],
+    [
+      16
+    ],
+    [
+      17,
+      18,
+      19,
+      20
+    ],
+    [
+      21
+    ]
+  ],
+  "medoids": [
+    0,
+    1,
+    2,
+    9,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21
+  ],
+  "block_ffn_widths": [
+    10752,
+    6144,
+    3328,
+    10752,
+    3328,
+    3840,
+    3328,
+    3328,
+    5888,
+    10752
+  ],
+  "schedule": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "visit_attn_scales": null,
+  "visit_mlp_scales": null,
+  "cholesky_diagnostics": [
+    {
+      "dst_block": 0,
+      "src_medoid": 0,
+      "ffn_width": 10752,
+      "rel_err_before": null,
+      "rel_err_after": null
+    },
+    {
+      "dst_block": 1,
+      "src_medoid": 1,
+      "ffn_width": 6144,
+      "rel_err_before": 0.39749,
+      "rel_err_after": 0.02827
+    },
+    {
+      "dst_block": 2,
+      "src_medoid": 2,
+      "ffn_width": 3328,
+      "rel_err_before": 0.59199,
+      "rel_err_after": 0.06221
+    },
+    {
+      "dst_block": 3,
+      "src_medoid": 9,
+      "ffn_width": 10752,
+      "rel_err_before": null,
+      "rel_err_after": null
+    },
+    {
+      "dst_block": 4,
+      "src_medoid": 13,
+      "ffn_width": 3328,
+      "rel_err_before": 0.49883,
+      "rel_err_after": 0.06146
+    },
+    {
+      "dst_block": 5,
+      "src_medoid": 14,
+      "ffn_width": 3840,
+      "rel_err_before": 0.48795,
+      "rel_err_after": 0.05678
+    },
+    {
+      "dst_block": 6,
+      "src_medoid": 15,
+      "ffn_width": 3328,
+      "rel_err_before": 0.53319,
+      "rel_err_after": 0.06363
+    },
+    {
+      "dst_block": 7,
+      "src_medoid": 16,
+      "ffn_width": 3328,
+      "rel_err_before": 0.55249,
+      "rel_err_after": 0.06581
+    },
+    {
+      "dst_block": 8,
+      "src_medoid": 17,
+      "ffn_width": 5888,
+      "rel_err_before": 0.3636,
+      "rel_err_after": 0.03391
+    },
+    {
+      "dst_block": 9,
+      "src_medoid": 21,
+      "ffn_width": 10752,
+      "rel_err_before": null,
+      "rel_err_after": null
+    }
+  ],
+  "params_summary": {
+    "total_params": 2027486208,
+    "non_embedding_params": 1006697472,
+    "lexical_params": 1020788736,
+    "attention_params": 440401920,
+    "mlp_params": 566231040,
+    "norm_and_aux_params": 64512,
+    "adapter_params": 0,
+    "weights_bytes": 4054972416,
+    "adapters_bytes": 0,
+    "total_mdl_bytes": 4054972416,
+    "physical_blocks": 10,
+    "executed_visits": 20,
+    "vocab_size": 166144,
+    "tie_word_embeddings": false,
+    "lsa_schedule": "CLS-Medoid(C_10 N)^2 (20v)"
+  },
+  "build_wall_seconds": 8.37
+}

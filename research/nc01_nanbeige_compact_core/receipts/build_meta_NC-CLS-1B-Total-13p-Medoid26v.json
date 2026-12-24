@@ -1,0 +1,227 @@
+{
+  "method": "NC_CLS_MEDOID_SINGLE_VISIT_DEEP_0SGD",
+  "sharing_mode": "medoid_single_visit_deep",
+  "protect_shell_0_1_21": true,
+  "use_cholesky_refit": true,
+  "clusters": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    [
+      11
+    ],
+    [
+      12
+    ],
+    [
+      13
+    ],
+    [
+      14
+    ],
+    [
+      15
+    ],
+    [
+      16
+    ],
+    [
+      17,
+      18,
+      19,
+      20
+    ],
+    [
+      21
+    ]
+  ],
+  "medoids": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21
+  ],
+  "block_ffn_widths": [
+    8704,
+    1024,
+    1024,
+    1024,
+    2304,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    5376
+  ],
+  "schedule": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "visit_attn_scales": null,
+  "visit_mlp_scales": null,
+  "cholesky_diagnostics": [
+    {
+      "dst_block": 0,
+      "src_medoid": 0,
+      "ffn_width": 8704,
+      "rel_err_before": 0.19687,
+      "rel_err_after": 0.01231
+    },
+    {
+      "dst_block": 1,
+      "src_medoid": 1,
+      "ffn_width": 1024,
+      "rel_err_before": 0.75277,
+      "rel_err_after": 0.19634
+    },
+    {
+      "dst_block": 2,
+      "src_medoid": 2,
+      "ffn_width": 1024,
+      "rel_err_before": 0.776,
+      "rel_err_after": 0.20073
+    },
+    {
+      "dst_block": 3,
+      "src_medoid": 3,
+      "ffn_width": 1024,
+      "rel_err_before": 0.7862,
+      "rel_err_after": 0.20796
+    },
+    {
+      "dst_block": 4,
+      "src_medoid": 9,
+      "ffn_width": 2304,
+      "rel_err_before": 0.55848,
+      "rel_err_after": 0.09303
+    },
+    {
+      "dst_block": 5,
+      "src_medoid": 11,
+      "ffn_width": 1024,
+      "rel_err_before": 0.7902,
+      "rel_err_after": 0.19839
+    },
+    {
+      "dst_block": 6,
+      "src_medoid": 12,
+      "ffn_width": 1024,
+      "rel_err_before": 0.70701,
+      "rel_err_after": 0.18381
+    },
+    {
+      "dst_block": 7,
+      "src_medoid": 13,
+      "ffn_width": 1024,
+      "rel_err_before": 0.67522,
+      "rel_err_after": 0.17098
+    },
+    {
+      "dst_block": 8,
+      "src_medoid": 14,
+      "ffn_width": 1024,
+      "rel_err_before": 0.6967,
+      "rel_err_after": 0.1849
+    },
+    {
+      "dst_block": 9,
+      "src_medoid": 15,
+      "ffn_width": 1024,
+      "rel_err_before": 0.71468,
+      "rel_err_after": 0.17828
+    },
+    {
+      "dst_block": 10,
+      "src_medoid": 16,
+      "ffn_width": 1024,
+      "rel_err_before": 0.7333,
+      "rel_err_after": 0.18956
+    },
+    {
+      "dst_block": 11,
+      "src_medoid": 17,
+      "ffn_width": 1024,
+      "rel_err_before": 0.67069,
+      "rel_err_after": 0.20167
+    },
+    {
+      "dst_block": 12,
+      "src_medoid": 21,
+      "ffn_width": 5376,
+      "rel_err_before": 0.06339,
+      "rel_err_after": 0.01041
+    }
+  ],
+  "params_summary": {
+    "total_params": 1019298816,
+    "non_embedding_params": 817972224,
+    "lexical_params": 201326592,
+    "attention_params": 572522496,
+    "mlp_params": 245366784,
+    "norm_and_aux_params": 82944,
+    "adapter_params": 0,
+    "weights_bytes": 2038597632,
+    "adapters_bytes": 0,
+    "total_mdl_bytes": 2038597632,
+    "physical_blocks": 13,
+    "executed_visits": 26,
+    "vocab_size": 32768,
+    "tie_word_embeddings": false,
+    "lsa_schedule": "CLS-Medoid(C_13 N)^2 (26v)"
+  },
+  "build_wall_seconds": 6.76
+}
