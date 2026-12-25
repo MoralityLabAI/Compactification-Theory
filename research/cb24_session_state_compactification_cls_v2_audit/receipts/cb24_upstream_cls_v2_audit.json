@@ -1,0 +1,356 @@
+{
+  "audit_sha256": "7e79f96a91e3bec7f43632e3912d4356abfca6a2aeb578e8ceb6cb11e0c012f4",
+  "cb24_counterexample_records": [
+    {
+      "abstention": {
+        "abstention_f1": null,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "false_abstention_on_answerable_rate": 0.0,
+        "hallucination_on_unanswerable_rate": null,
+        "silent_false_pass_rate": 0.0
+      },
+      "candidate_id": "hybrid_cls_v2_code_qa_16k_uncharged_claim",
+      "compactification_boundary": "center_east_session_state",
+      "compactifies_model_weights": false,
+      "compactifies_session_state": true,
+      "evidence_tier": "CB24_UPSTREAM_L40S_RECEIPT_AUDIT",
+      "fallback_cost": {
+        "effective_query_ms_charged": 890.044,
+        "effective_session_ms_charged": 13258.072,
+        "fallback_cost_charged": false,
+        "fallback_enabled": true,
+        "fallback_rate": 1.0,
+        "false_escalation_rate": 0.75,
+        "mean_fallback_latency_ms": 0.0,
+        "mean_fallback_working_bytes": 0,
+        "mean_fast_query_ms": 890.044,
+        "true_rescue_rate": 0.25
+      },
+      "n_independent_roots": 2,
+      "non_compensatory_gates": {
+        "abstention_calibrated": true,
+        "admissibility_label": "INADMISSIBLE_UNCHARGED_FALLBACK",
+        "all_hard_gates_passed": false,
+        "failed_hard_gates": [
+          "fallback_cost_charged"
+        ],
+        "fallback_cost_charged": false,
+        "semantic_fidelity_floor": true,
+        "zero_silent_false_pass": true
+      },
+      "notes": "CE-CB24-1: Upstream Suite B claims 100% E2E (3/3 flips) via 8/8 Full-KV fallback without billing O(L) fallback latency/memory; CB24 rejects as INADMISSIBLE_UNCHARGED_FALLBACK.",
+      "prefill_cost": {
+        "adaptation_retraining_steps": 0,
+        "mean_context_tokens": 16384.0,
+        "mean_materialize_ms": 281.31,
+        "mean_prefill_ms": 9416.586,
+        "measurement_class": "measured",
+        "prefill_peak_bytes": 36997117952,
+        "total_cold_setup_ms": 9697.896,
+        "ttt_steps": 1
+      },
+      "record_id": "cb24_ce1_code_qa_16k_uncharged_fallback",
+      "retained_state": {
+        "active_query_context_cap_tokens": 1536,
+        "active_session_kv_bytes": 93878000,
+        "auxiliary_source_store_bytes": 0,
+        "cold_register_bytes": 28515492,
+        "effective_total_retained_bytes": 122393492,
+        "hippocampus_episodic_bytes": 6148,
+        "measurement_class": "measured",
+        "neocortex_fast_weight_bytes": 28509200,
+        "spill_boundary_bytes": 144,
+        "total_live_session_bytes": 122393492
+      },
+      "schema_version": "cb24.session_state_compactification.v1",
+      "semantic_fidelity": {
+        "evidence_grounding_rate": 1.0,
+        "exact_answer_acc": 1.0,
+        "exact_answer_ci_95": [
+          1.0,
+          1.0
+        ],
+        "false_consistency_rate": 0.0,
+        "joint_flip_and_invariance": null,
+        "paired_counterfactual_flip_acc": 1.0,
+        "raw_pre_fallback_acc": 0.75,
+        "rewrite_invariance_rate": null
+      },
+      "source_pin": {
+        "artifact_path": "benchmarks/results/l40s_generative_parity_results.json",
+        "artifact_sha256": "5975364e3b623c01e5c55fd0a4764c6cd369a54b7f7a6617bc56beaf956caab3",
+        "commit": "787f30969e7eaf6cddecbc3ec7710160b126ec58",
+        "repo": "Symbolia-Assurance/hybrid-cls-v2"
+      },
+      "task_suite": "upstream_l40s_suite_b_code_qa_16k"
+    },
+    {
+      "abstention": {
+        "abstention_f1": null,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "false_abstention_on_answerable_rate": 0.0,
+        "hallucination_on_unanswerable_rate": null,
+        "silent_false_pass_rate": 0.0
+      },
+      "candidate_id": "hybrid_cls_v2_code_qa_16k_charged_reality",
+      "compactification_boundary": "center_east_session_state",
+      "compactifies_model_weights": false,
+      "compactifies_session_state": true,
+      "evidence_tier": "CB24_UPSTREAM_L40S_RECEIPT_AUDIT",
+      "fallback_cost": {
+        "effective_query_ms_charged": 2562.421,
+        "effective_session_ms_charged": 19947.581,
+        "fallback_cost_charged": true,
+        "fallback_enabled": true,
+        "fallback_rate": 1.0,
+        "false_escalation_rate": 0.75,
+        "mean_fallback_latency_ms": 1672.377,
+        "mean_fallback_working_bytes": 410931440,
+        "mean_fast_query_ms": 890.044,
+        "true_rescue_rate": 0.25
+      },
+      "n_independent_roots": 2,
+      "non_compensatory_gates": {
+        "abstention_calibrated": true,
+        "admissibility_label": "ADMISSIBLE",
+        "all_hard_gates_passed": true,
+        "failed_hard_gates": [],
+        "fallback_cost_charged": true,
+        "semantic_fidelity_floor": true,
+        "zero_silent_false_pass": true
+      },
+      "notes": "Charged Suite B reality: 4-query session takes 19,990 ms (2.94x Full KV's 6,791 ms) and still materializes 410.9 MB Full KV on fallback!",
+      "prefill_cost": {
+        "adaptation_retraining_steps": 0,
+        "mean_context_tokens": 16384.0,
+        "mean_materialize_ms": 281.31,
+        "mean_prefill_ms": 9416.586,
+        "measurement_class": "measured",
+        "prefill_peak_bytes": 36997117952,
+        "total_cold_setup_ms": 9697.896,
+        "ttt_steps": 1
+      },
+      "record_id": "cb24_ce1_code_qa_16k_charged_fallback",
+      "retained_state": {
+        "active_query_context_cap_tokens": 1536,
+        "active_session_kv_bytes": 93878000,
+        "auxiliary_source_store_bytes": 65536,
+        "cold_register_bytes": 28515492,
+        "effective_total_retained_bytes": 122459028,
+        "hippocampus_episodic_bytes": 6148,
+        "measurement_class": "measured",
+        "neocortex_fast_weight_bytes": 28509200,
+        "spill_boundary_bytes": 144,
+        "total_live_session_bytes": 122393492
+      },
+      "schema_version": "cb24.session_state_compactification.v1",
+      "semantic_fidelity": {
+        "evidence_grounding_rate": 1.0,
+        "exact_answer_acc": 1.0,
+        "exact_answer_ci_95": [
+          1.0,
+          1.0
+        ],
+        "false_consistency_rate": 0.0,
+        "joint_flip_and_invariance": null,
+        "paired_counterfactual_flip_acc": 1.0,
+        "raw_pre_fallback_acc": 0.75,
+        "rewrite_invariance_rate": null
+      },
+      "source_pin": {
+        "artifact_path": "benchmarks/results/l40s_generative_parity_results.json",
+        "artifact_sha256": "5975364e3b623c01e5c55fd0a4764c6cd369a54b7f7a6617bc56beaf956caab3",
+        "commit": "787f30969e7eaf6cddecbc3ec7710160b126ec58",
+        "repo": "Symbolia-Assurance/hybrid-cls-v2"
+      },
+      "task_suite": "upstream_l40s_suite_b_code_qa_16k"
+    }
+  ],
+  "fallback_rebilling_audit": {
+    "by_suite": {
+      "suite_a_ruler_4k_to_64k": {
+        "escalations": 16,
+        "false_escalations": 16,
+        "n_probes": 16,
+        "per_length": [
+          {
+            "charged_vs_full_ratio_cached_fb": 2.212,
+            "charged_vs_full_ratio_router_stateless": 4.382,
+            "cls_charged_session_cached_fallback_4q_ms": 58029.5,
+            "cls_charged_session_router_stateless_4q_ms": 114975.5,
+            "cls_prefill_plus_mat_ms": 23791.39,
+            "context_tokens": 4096,
+            "escalation_rate": 1.0,
+            "escalations": 4,
+            "false_escalations_where_raw_already_correct": 4,
+            "full_kv_bytes_needed_on_fallback": 151408880,
+            "full_kv_prefill_ms": 18982.0,
+            "full_kv_session_4q_ms": 26236.55,
+            "mean_cls_query_ms": 2000.39,
+            "mean_full_query_ms": 1813.64,
+            "n_probes": 4,
+            "prefill_slowdown_cls_over_full": 1.253,
+            "query_slowdown_cls_over_full": 1.103,
+            "raw_exact": 4,
+            "zero_context_exact": 0
+          },
+          {
+            "charged_vs_full_ratio_cached_fb": 2.901,
+            "charged_vs_full_ratio_router_stateless": 3.792,
+            "cls_charged_session_cached_fallback_4q_ms": 32039.92,
+            "cls_charged_session_router_stateless_4q_ms": 41873.29,
+            "cls_prefill_plus_mat_ms": 12400.96,
+            "context_tokens": 16384,
+            "escalation_rate": 1.0,
+            "escalations": 4,
+            "false_escalations_where_raw_already_correct": 4,
+            "full_kv_bytes_needed_on_fallback": 410931440,
+            "full_kv_prefill_ms": 3277.79,
+            "full_kv_session_4q_ms": 11043.13,
+            "mean_cls_query_ms": 2148.96,
+            "mean_full_query_ms": 1941.34,
+            "n_probes": 4,
+            "prefill_slowdown_cls_over_full": 3.783,
+            "query_slowdown_cls_over_full": 1.107,
+            "raw_exact": 4,
+            "zero_context_exact": 0
+          },
+          {
+            "charged_vs_full_ratio_cached_fb": 3.156,
+            "charged_vs_full_ratio_router_stateless": 4.6,
+            "cls_charged_session_cached_fallback_4q_ms": 46972.64,
+            "cls_charged_session_router_stateless_4q_ms": 68459.23,
+            "cls_prefill_plus_mat_ms": 23599.58,
+            "context_tokens": 32768,
+            "escalation_rate": 1.0,
+            "escalations": 4,
+            "false_escalations_where_raw_already_correct": 4,
+            "full_kv_bytes_needed_on_fallback": 756961520,
+            "full_kv_prefill_ms": 7162.19,
+            "full_kv_session_4q_ms": 14883.25,
+            "mean_cls_query_ms": 2122.45,
+            "mean_full_query_ms": 1930.26,
+            "n_probes": 4,
+            "prefill_slowdown_cls_over_full": 3.295,
+            "query_slowdown_cls_over_full": 1.1,
+            "raw_exact": 4,
+            "zero_context_exact": 0
+          },
+          {
+            "charged_vs_full_ratio_cached_fb": 3.15,
+            "charged_vs_full_ratio_router_stateless": 5.25,
+            "cls_charged_session_cached_fallback_4q_ms": 82089.44,
+            "cls_charged_session_router_stateless_4q_ms": 136825.62,
+            "cls_prefill_plus_mat_ms": 47600.04,
+            "context_tokens": 65536,
+            "escalation_rate": 1.0,
+            "escalations": 4,
+            "false_escalations_where_raw_already_correct": 4,
+            "full_kv_bytes_needed_on_fallback": 1449021680,
+            "full_kv_prefill_ms": 18245.39,
+            "full_kv_session_4q_ms": 26061.79,
+            "mean_cls_query_ms": 2106.9,
+            "mean_full_query_ms": 1954.1,
+            "n_probes": 4,
+            "prefill_slowdown_cls_over_full": 2.609,
+            "query_slowdown_cls_over_full": 1.078,
+            "raw_exact": 4,
+            "zero_context_exact": 0
+          }
+        ],
+        "raw_exact": 16,
+        "zero_context_exact": 0
+      },
+      "suite_b_code_qa_16k": {
+        "e2e_exact_with_fallback": 8,
+        "e2e_logic_flips_with_fallback": "3/3",
+        "escalations": 8,
+        "false_escalations": 6,
+        "mean_next_token_kl_nats": 0.632683,
+        "n_probes": 8,
+        "raw_exact": 6,
+        "raw_logic_flips_detected": "1/3",
+        "true_rescues": 2,
+        "zero_context_exact": 3
+      },
+      "suite_c_legal_contracts_16k_32k": {
+        "escalations": 0,
+        "n_probes": 16,
+        "note": "0 escalations; update_diff speedup (4.27x-16.16x) is vs full CLS-v2 TTT re-prefill, NOT vs Full KV extend_full_kv_chunked.",
+        "raw_exact": 16,
+        "zero_context_exact": 2
+      },
+      "suite_e_intrinsic_french_sql_16k": {
+        "escalations": 0,
+        "n_probes": 3,
+        "note": "2/3 probes already solved at zero_context (66.7%); only 1 probe (FR-7721-88B) strictly required context.",
+        "raw_exact": 3,
+        "zero_context_exact": 2
+      }
+    },
+    "overall_e2e_acc_with_fallback": 1.0,
+    "overall_escalation_rate": 0.5581,
+    "overall_false_escalation_rate": 0.5116,
+    "overall_raw_acc": 0.9535,
+    "overall_true_rescue_rate": 0.0465,
+    "overall_zero_context_acc": 0.1628,
+    "total_escalations_capacity_exceeded": 24,
+    "total_generative_probes": 43
+  },
+  "memory_and_capacity_audit": {
+    "active_session_kv_bytes_unquantized_hybrid_cache": 93878000,
+    "active_session_kv_mib": 89.529,
+    "cold_register_bytes": 28515492,
+    "cold_register_mib": 27.1945,
+    "compactifies_model_weights": false,
+    "compactifies_session_state": true,
+    "compression_ratio_cold_vs_evaluated_model_fp8_kv_128k": 47.07,
+    "compression_ratio_headline_vs_hypothetical_35b_bf16_128k": 1204.95,
+    "compression_ratio_live_session_vs_evaluated_model_fp8_kv_128k": 10.97,
+    "hippocampus_share_pct": 0.0221,
+    "hippocampus_tokens_and_meta_bytes": 6148,
+    "hippocampus_total_bytes": 6292,
+    "live_vs_cold_multiplier": 4.292,
+    "neocortex_fast_weight_bytes": 28509200,
+    "neocortex_share_pct": 99.9779,
+    "note": "quantize_kv_cache (hippocampus.py:224-231) cannot INT4/INT8-quantize HuggingFace HybridCache (Qwen4MoeDynamicCache) and deep-clones the raw cache (89.53 MiB), making active serving state 116.72 MiB (4.29x headline 27.19 MiB), while TTT prefill adds +13.92 GB peak VRAM over Full KV at 16k.",
+    "peak_vram_128k_structural_gib": 35.534,
+    "peak_vram_16k_cls_gb": 36.997,
+    "peak_vram_16k_full_kv_gb": 23.078,
+    "prefill_peak_vram_overhead_16k_gb": 13.919,
+    "spill_boundary_bytes": 144,
+    "total_live_serving_session_bytes": 122393492,
+    "total_live_serving_session_mib": 116.7235
+  },
+  "missing_controls_audit": {
+    "narrative_constraint_chain_eval_included_upstream": false,
+    "standard_retrieval_bm25_rag_included_upstream": false,
+    "unanswerable_abstention_eval_included_upstream": false
+  },
+  "schema": "CompactificationBench/cb24-upstream-hybrid-cls-v2-audit/v1",
+  "single_session_latency_breakeven_16k": {
+    "cls_cold_setup_ms_exact": "1212237/125",
+    "cls_warm_query_p50_ms_exact": "341263/1000",
+    "conclusion": "Because CLS-v2 is slower on BOTH cold prefill (9,697.9 ms vs 3,360.3 ms = 2.89x) AND warm query (341.3 ms vs 324.5 ms = 1.052x), there is NO finite query horizon Q* where CLS-v2 beats non-OOMing Full KV on single-session latency. Its genuine niche is O(1) multi-session retained memory or OOM avoidance.",
+    "exact_breakeven_Q_star": null,
+    "full_kv_prefill_ms_exact": "1680141/500",
+    "full_kv_warm_query_p50_ms_exact": "324493/1000",
+    "latency_breakeven_exists_vs_non_oom_full_kv": false
+  },
+  "structural_128k_scope_audit": {
+    "broad_generative_parity_tested_at_128k": false,
+    "evaluated_metric": "register.contains_text_span(...) substring membership (reproduce_o1_kvcache.py:780-795)",
+    "generative_max_new_tokens": 24,
+    "max_generative_parity_length_tested": 65536,
+    "model_query_logits_used_for_recall": false,
+    "total_generative_probes_across_all_suites": 43
+  },
+  "upstream_pin": {
+    "commit": "787f30969e7eaf6cddecbc3ec7710160b126ec58",
+    "l40s_generative_receipt_sha256": "5975364e3b623c01e5c55fd0a4764c6cd369a54b7f7a6617bc56beaf956caab3",
+    "l40s_structural_receipt_sha256": "0432594c7946cf7e0074b0e3e7b37bf20b1f0b85503830e0093253c66e2b58ed",
+    "repo": "Symbolia-Assurance/hybrid-cls-v2"
+  }
+}

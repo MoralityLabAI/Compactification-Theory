@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/cb24_session_state_compactification.v1.schema.json",
+  "title": "CB24SessionStateCompactificationRecord",
+  "description": "Compactification Bench Goal 3 (Center/East Boundary): Session-state compactification record separating prefill, retained state, exact fallback cost, semantic fidelity, abstention, and non-compensatory hard gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "candidate_id",
+    "compactification_boundary",
+    "compactifies_model_weights",
+    "compactifies_session_state",
+    "evidence_tier",
+    "task_suite",
+    "n_independent_roots",
+    "source_pin",
+    "prefill_cost",
+    "retained_state",
+    "fallback_cost",
+    "semantic_fidelity",
+    "abstention",
+    "non_compensatory_gates",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": "cb24.session_state_compactification.v1" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "compactification_boundary": {
+      "enum": ["center_east_session_state", "full_context_control", "east_retrieval_control"]
+    },
+    "compactifies_model_weights": { "type": "boolean" },
+    "compactifies_session_state": { "type": "boolean" },
+    "evidence_tier": {
+      "enum": [
+        "CB24_UPSTREAM_L40S_RECEIPT_AUDIT",
+        "CB24_CPU_DOC_RETRIEVAL_BENCH",
+        "CB24_CPU_STAGECRAFT_NARRATIVE_BENCH",
+        "CB24_CPU_FALLBACK_COUNTEREXAMPLE"
+      ]
+    },
+    "task_suite": { "type": "string", "minLength": 1 },
+    "n_independent_roots": { "type": "integer", "minimum": 1 },
+    "source_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "commit", "artifact_path", "artifact_sha256"],
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 1 },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^([A-Za-z]:|[A-Za-z][A-Za-z0-9+.-]*://|/|\\\\)" }
+        },
+        "artifact_sha256": { "type": "string", "minLength": 1 }
+      }
+    },
+    "prefill_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurement_class",
+        "mean_context_tokens",
+        "mean_prefill_ms",
+        "mean_materialize_ms",
+        "total_cold_setup_ms",
+        "ttt_steps",
+        "prefill_peak_bytes",
+        "adaptation_retraining_steps"
+      ],
+      "properties": {
+        "measurement_class": { "enum": ["measured", "estimated", "zero_exact"] },
+        "mean_context_tokens": { "type": "number", "minimum": 0.0 },
+        "mean_prefill_ms": { "type": "number", "minimum": 0.0 },
+        "mean_materialize_ms": { "type": "number", "minimum": 0.0 },
+        "total_cold_setup_ms": { "type": "number", "minimum": 0.0 },
+        "ttt_steps": { "type": "integer", "minimum": 0 },
+        "prefill_peak_bytes": { "type": "integer", "minimum": 0 },
+        "adaptation_retraining_steps": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "retained_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurement_class",
+        "cold_register_bytes",
+        "neocortex_fast_weight_bytes",
+        "hippocampus_episodic_bytes",
+        "spill_boundary_bytes",
+        "active_session_kv_bytes",
+        "total_live_session_bytes",
+        "auxiliary_source_store_bytes",
+        "effective_total_retained_bytes",
+        "active_query_context_cap_tokens"
+      ],
+      "properties": {
+        "measurement_class": { "enum": ["measured", "estimated", "zero_exact"] },
+        "cold_register_bytes": { "type": "integer", "minimum": 0 },
+        "neocortex_fast_weight_bytes": { "type": "integer", "minimum": 0 },
+        "hippocampus_episodic_bytes": { "type": "integer", "minimum": 0 },
+        "spill_boundary_bytes": { "type": "integer", "minimum": 0 },
+        "active_session_kv_bytes": { "type": "integer", "minimum": 0 },
+        "total_live_session_bytes": { "type": "integer", "minimum": 0 },
+        "auxiliary_source_store_bytes": { "type": "integer", "minimum": 0 },
+        "effective_total_retained_bytes": { "type": "integer", "minimum": 0 },
+        "active_query_context_cap_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "fallback_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fallback_enabled",
+        "fallback_cost_charged",
+        "fallback_rate",
+        "false_escalation_rate",
+        "true_rescue_rate",
+        "mean_fast_query_ms",
+        "mean_fallback_latency_ms",
+        "mean_fallback_working_bytes",
+        "effective_query_ms_charged",
+        "effective_session_ms_charged"
+      ],
+      "properties": {
+        "fallback_enabled": { "type": "boolean" },
+        "fallback_cost_charged": { "type": "boolean" },
+        "fallback_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "false_escalation_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "true_rescue_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "mean_fast_query_ms": { "type": "number", "minimum": 0.0 },
+        "mean_fallback_latency_ms": { "type": "number", "minimum": 0.0 },
+        "mean_fallback_working_bytes": { "type": "integer", "minimum": 0 },
+        "effective_query_ms_charged": { "type": "number", "minimum": 0.0 },
+        "effective_session_ms_charged": { "type": "number", "minimum": 0.0 }
+      }
+    },
+    "semantic_fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact_answer_acc",
+        "exact_answer_ci_95",
+        "paired_counterfactual_flip_acc",
+        "rewrite_invariance_rate",
+        "joint_flip_and_invariance",
+        "evidence_grounding_rate",
+        "false_consistency_rate",
+        "raw_pre_fallback_acc"
+      ],
+      "properties": {
+        "exact_answer_acc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "exact_answer_ci_95": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "paired_counterfactual_flip_acc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "rewrite_invariance_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "joint_flip_and_invariance": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "evidence_grounding_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "false_consistency_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "raw_pre_fallback_acc": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "abstention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abstention_precision",
+        "abstention_recall",
+        "abstention_f1",
+        "hallucination_on_unanswerable_rate",
+        "false_abstention_on_answerable_rate",
+        "silent_false_pass_rate"
+      ],
+      "properties": {
+        "abstention_precision": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "abstention_recall": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "abstention_f1": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "hallucination_on_unanswerable_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "false_abstention_on_answerable_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "silent_false_pass_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "non_compensatory_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fallback_cost_charged",
+        "zero_silent_false_pass",
+        "semantic_fidelity_floor",
+        "abstention_calibrated",
+        "all_hard_gates_passed",
+        "failed_hard_gates",
+        "admissibility_label"
+      ],
+      "properties": {
+        "fallback_cost_charged": { "type": "boolean" },
+        "zero_silent_false_pass": { "type": "boolean" },
+        "semantic_fidelity_floor": { "type": "boolean" },
+        "abstention_calibrated": { "type": "boolean" },
+        "all_hard_gates_passed": { "type": "boolean" },
+        "failed_hard_gates": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "admissibility_label": {
+          "enum": ["ADMISSIBLE", "INADMISSIBLE_UNCHARGED_FALLBACK", "INADMISSIBLE_GATE_FAIL"]
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
