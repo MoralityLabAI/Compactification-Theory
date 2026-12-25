@@ -6,8 +6,14 @@ import json
 import math
 import re
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
+
+STUDY_ROOT = Path(__file__).resolve().parent.parent
+WORKTREE_ROOT = STUDY_ROOT.parent.parent
+if str(WORKTREE_ROOT) not in sys.path:
+    sys.path.insert(0, str(WORKTREE_ROOT))
 
 from research.inky_cb_teacher_01.src.independent_reviewer import (
     EVALUATION_RUBRIC,
@@ -34,9 +40,6 @@ from research.inky_cb_teacher_01.src.menu import (
     compute_menu_sha256,
     sha256_canonical,
 )
-
-STUDY_ROOT = Path(__file__).resolve().parent.parent
-WORKTREE_ROOT = STUDY_ROOT.parent.parent
 
 
 def _clean_dev_examples() -> list[dict[str, Any]]:
@@ -209,6 +212,16 @@ def test_leakage_audit_passes_clean_examples_and_verifies_sealed_custody() -> No
     assert "mech02_confirm_S3_corroborated_or_prose_00" in verified["mech02_confirm"][
         "extracted_confirm_root_ids"
     ]
+
+    m03_ver = verified["mech03_prospective_blc21_quads"]
+    assert m03_ver["evalmath_commit"] == "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c"
+    assert m03_ver["all_pinned_sha256_match"] is True
+    assert m03_ver["disjoint_and_reserve_unopened"] is True
+    assert m03_ver["hold_and_empty_admissible_frontier"] is True
+    assert m03_ver["review_time_modeled_proxy_audit_ok"] is True
+    assert m03_ver["npu_hardware_receipt_ok"] is True
+    assert len(m03_ver["pinned_files"]) == 4
+    assert all(entry["sha256_match"] is True for entry in m03_ver["pinned_files"].values())
 
 
 def test_leakage_audit_catches_injected_cb21_confirm_leaks() -> None:
@@ -391,6 +404,10 @@ def test_leakage_audit_fails_closed_when_blc17_reserve_opened_in_temp_worktree(t
         "blc21_cb22_evalmath_handoff_v2.json",
         "mech02_live_nanbeige_summary.json",
         "mech02_reconciled_manifest.json",
+        "mech03_summary.json",
+        "mech03_manifest.json",
+        "mech03_npu_hardware_receipt.json",
+        "mech03_preregistration_manifest.json",
     ):
         shutil.copy2(STUDY_ROOT / "pinned_inputs" / fname, pinned_dst / fname)
 
@@ -402,6 +419,47 @@ def test_leakage_audit_fails_closed_when_blc17_reserve_opened_in_temp_worktree(t
     res = run_leakage_audit(tmp_path, [])
     assert res["audit_passed"] is False
     assert res["checks"]["blc17_reserve_sealed_and_unopened"] is False
+
+
+def test_leakage_audit_fails_closed_on_mech03_tamper_or_overlap(tmp_path: Path) -> None:
+    cb21_dst = tmp_path / "research/cb21_native_behavioral_retention/manifests/splits/confirm.jsonl"
+    cb22_dst = tmp_path / "research/cb22_blc_constraint_compactification/receipts/agent_b_blc_confirm.json"
+    pinned_dst = tmp_path / "research/inky_cb_teacher_01/pinned_inputs"
+    cb21_dst.parent.mkdir(parents=True)
+    cb22_dst.parent.mkdir(parents=True)
+    pinned_dst.mkdir(parents=True)
+
+    shutil.copy2(
+        WORKTREE_ROOT / "research/cb21_native_behavioral_retention/manifests/splits/confirm.jsonl",
+        cb21_dst,
+    )
+    shutil.copy2(
+        WORKTREE_ROOT / "research/cb22_blc_constraint_compactification/receipts/agent_b_blc_confirm.json",
+        cb22_dst,
+    )
+    for fname in (
+        "blc21_cb22_evalmath_handoff_v2.json",
+        "mech02_live_nanbeige_summary.json",
+        "mech02_reconciled_manifest.json",
+        "mech03_summary.json",
+        "mech03_manifest.json",
+        "mech03_npu_hardware_receipt.json",
+        "mech03_preregistration_manifest.json",
+    ):
+        shutil.copy2(STUDY_ROOT / "pinned_inputs" / fname, pinned_dst / fname)
+
+    # Tamper mech03_summary.json release_decision -> PROMOTE and overlap -> 1
+    m03_path = pinned_dst / "mech03_summary.json"
+    m03 = json.loads(m03_path.read_text(encoding="utf-8-sig"))
+    m03["mam02_canonical_with_modeled_review_time"]["release_decision"] = "PROMOTE"
+    m03["benchmark_pins"]["blc17_sealed_reserve_overlap_count"] = 1
+    m03_path.write_text(json.dumps(m03), encoding="utf-8")
+
+    res = run_leakage_audit(tmp_path, [])
+    assert res["audit_passed"] is False
+    assert res["checks"]["mech03_pinned_custody_and_hold_verified"] is False
+    assert res["sealed_splits_verified"]["mech03_prospective_blc21_quads"]["all_pinned_sha256_match"] is False
+    assert res["sealed_splits_verified"]["mech03_prospective_blc21_quads"]["hold_and_empty_admissible_frontier"] is False
 
 
 # ---------------------------------------------------------------------------

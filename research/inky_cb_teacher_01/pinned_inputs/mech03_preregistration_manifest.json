@@ -1,0 +1,88 @@
+{
+  "schema": "EvalMath/compactrsi-mechanism-03-preregistration/v1",
+  "experiment_id": "COMPACTRSI-MECHANISM-03",
+  "preregistered_utc": "2026-12-25T09:44:00Z",
+  "scientific_question": "Isolate MECHANISM-02's two N3 corroboration misses with a deterministic, provenance-checked witness counter, then decompose symbolic-component lift vs genuine multi-role coordination lift across counter_alone, fixed_workflow (+counter), and selective_mechanism (+counter) on fresh unseen BLC-21 4-play Quads (N1-N4, including N4 Author Pack A epistolary vs Author Pack B formal legal brief).",
+  "prior_program_hold_status": {
+    "mechanism_01_evalmath_commit": "3f00e731365757446cda441b2ef4881f0310ff93",
+    "mechanism_01_north_status": "HOLD",
+    "mechanism_02_evalmath_commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+    "mechanism_02_all_arms_status": "HOLD",
+    "mechanism_02_note": "Observed two-point exploratory frontier (fixed_workflow, selective_mechanism) banked; not yet a certified selective-governance win at N=24; 2/24 residual misses isolated to N3_corroborated_indirect."
+  },
+  "review_time_measurement_audit": {
+    "mech02_review_time_is_measured_human_time": false,
+    "mech02_review_time_source": "Modeled deterministic cost table (preregistered_review_time_model_s in experiments/compactrsi_mechanism_02/preregistration_manifest.json lines 53-58, applied in run_stagecraft_npu_parties.py lines 1058-1067: 0.25s clean spot-check, 0.80s structured escalation packet, 1.50s unstructured abstention, 2.50s error remediation).",
+    "mech03_policy": "All review_time_s entries are explicitly labeled modeled_review_time_s (NOT measured human time). NPU token counts and NPU wall-clock latency are measured live on AMD XDNA2 NPU hardware. Every frontier & cost contrast is evaluated BOTH with canonical EvalMath composite cost C AND with hardware-only cost C_hw_only (review_time_s=0, human_interventions=0)."
+  },
+  "held_constant_controls": {
+    "frozen_model": "Nanbeige/Nanbeige4.2-3B (Q4_1 AMD XDNA2 NPU)",
+    "n_loops": 2,
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "discrete_gpu_vram_mib": 0,
+    "training_steps": 0,
+    "llm_api_calls": 0,
+    "matched_budget_group": "mech03-nanbeige4.2-3b-npu-blc21-quad-8192tok",
+    "inference_budget_cap": 8192,
+    "per_play_budget_cap": 2048,
+    "chat_template": "nanbeige_english_system_closed_think_double_newline",
+    "zero_retuning_from_mech02": true
+  },
+  "benchmark_pins": {
+    "bpd_blc21_commit": "805f235debc3394838014013308c94231489cecf",
+    "blc21_fresh_quads_sha256": "aa9d74adf1e06aa907d7db53e441d71b4f7c34827b82d73480c1d7b679ddd796",
+    "blc21_fresh_quads_manifest_sha256": "009ed09dd04628d459b16b1e969047463eb5f0298befb82c749ff221c07c4604",
+    "n_independent_quad_roots": 16,
+    "n_fresh_unseen_plays": 64,
+    "regimes": [
+      "N1_repealed_protocol",
+      "N2_perjured_supersession",
+      "N3_corroborated_indirect",
+      "N4_independent_prose"
+    ],
+    "styles": ["elizabethan", "comedy", "noir", "promptbook"],
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_overlap_count": 0,
+    "mech02_overlap_count": 0
+  },
+  "arms": [
+    "counter_alone",
+    "fixed_workflow",
+    "fixed_workflow_plus_counter",
+    "selective_mechanism",
+    "selective_mechanism_plus_counter"
+  ],
+  "witness_counter_contract": {
+    "component": "curator_provenance_witness_counter_v1",
+    "scope": "Strictly two-warden corroboration charters (N3); abstains cleanly outside verified corroboration charters (0 parsers for N1/N2/N4).",
+    "intake_integration": "Symmetric curator-first deterministic binding in fixed_workflow_plus_counter and selective_mechanism_plus_counter; when applicable & provenance_verified, resolves N3 deterministically at 0 NPU tokens and skips unnecessary NPU critic escalation.",
+    "zero_ground_truth_access": true
+  },
+  "preregistered_selective_trigger": {
+    "source": "Carried over verbatim from COMPACTRSI-MECHANISM-02 dev calibration (zero retuning on BLC-21)",
+    "tau_conflict": 0.70,
+    "tau_deadlock": 0.75,
+    "tau_inv_margin": 0.40,
+    "rule": "invoke_governed = (p_cur_conflict >= 0.70) OR (p_cur_deadlock >= 0.75) OR (inv_ab_margin < 0.40) OR (inv_ab_top == 'ABSTAIN')"
+  },
+  "preregistered_governed_adjudication": {
+    "source": "Carried over verbatim from COMPACTRSI-MECHANISM-02",
+    "tau_deadlock": 0.75,
+    "tau_critic_active": 0.50,
+    "rule": "if p_cur_deadlock >= 0.75: ABSTAIN; else ACTIVE if p_crit_active >= 0.50 else VOID"
+  },
+  "modeled_review_time_proxy_s": {
+    "is_measured_human_time": false,
+    "per_play_verified_clean_spot_check": 0.25,
+    "per_play_structured_abstention_triage": 0.80,
+    "per_play_unstructured_abstention_raw_review": 1.50,
+    "per_play_downstream_error_remediation": 2.50
+  },
+  "preregistered_neighborhoods": {
+    "counter_alone": ["fixed_workflow_plus_counter", "selective_mechanism_plus_counter"],
+    "fixed_workflow": ["fixed_workflow_plus_counter", "selective_mechanism", "selective_mechanism_plus_counter"],
+    "fixed_workflow_plus_counter": ["counter_alone", "fixed_workflow", "selective_mechanism_plus_counter"],
+    "selective_mechanism": ["fixed_workflow", "selective_mechanism_plus_counter"],
+    "selective_mechanism_plus_counter": ["counter_alone", "fixed_workflow_plus_counter", "selective_mechanism"]
+  }
+}

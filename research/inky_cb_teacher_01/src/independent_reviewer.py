@@ -65,6 +65,14 @@ MECH02_RECONCILED_RELATIVE_PATH = f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech02_re
 MECH02_ABLATION_RELATIVE_PATH = (
     f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech02_corroboration_ablation_summary.json"
 )
+MECH03_SUMMARY_RELATIVE_PATH = f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech03_summary.json"
+MECH03_MANIFEST_RELATIVE_PATH = f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech03_manifest.json"
+MECH03_NPU_RECEIPT_RELATIVE_PATH = (
+    f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech03_npu_hardware_receipt.json"
+)
+MECH03_PREREG_RELATIVE_PATH = (
+    f"{STUDY_RELATIVE_DIR}/pinned_inputs/mech03_preregistration_manifest.json"
+)
 
 EVALUATION_RUBRIC: dict[str, Any] = {
     "study_id": STUDY_ID,
@@ -538,6 +546,176 @@ def _load_sealed_custody_registry(repo_root: Path, study_root: Path) -> dict[str
             }
         )
 
+    # 5. Mech-03 pinned prospective live NPU files, SHA-256 verification, disjointness, and HOLD
+    mech03_ref = PINNED_FOUNDATION_REFS["mech03_prospective_npu_quads"]
+    mech03_file_specs = (
+        (
+            "mech03_summary.json",
+            study_root / "pinned_inputs" / "mech03_summary.json",
+            MECH03_SUMMARY_RELATIVE_PATH,
+            mech03_ref["summary_file_sha256"],
+        ),
+        (
+            "mech03_manifest.json",
+            study_root / "pinned_inputs" / "mech03_manifest.json",
+            MECH03_MANIFEST_RELATIVE_PATH,
+            mech03_ref["manifest_file_sha256"],
+        ),
+        (
+            "mech03_npu_hardware_receipt.json",
+            study_root / "pinned_inputs" / "mech03_npu_hardware_receipt.json",
+            MECH03_NPU_RECEIPT_RELATIVE_PATH,
+            mech03_ref["npu_hardware_receipt_sha256"],
+        ),
+        (
+            "mech03_preregistration_manifest.json",
+            study_root / "pinned_inputs" / "mech03_preregistration_manifest.json",
+            MECH03_PREREG_RELATIVE_PATH,
+            mech03_ref["preregistration_manifest_sha256"],
+        ),
+    )
+    mech03_file_hashes: dict[str, dict[str, Any]] = {}
+    mech03_loaded: dict[str, dict[str, Any]] = {}
+    mech03_all_sha_match = True
+    for key_name, fpath, rel_path, expected_sha in mech03_file_specs:
+        if fpath.is_file():
+            actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+            sha_ok = actual_sha == expected_sha
+            mech03_file_hashes[key_name] = {
+                "relative_path": rel_path,
+                "expected_sha256": expected_sha,
+                "actual_sha256": actual_sha,
+                "sha256_match": sha_ok,
+            }
+            if not sha_ok:
+                mech03_all_sha_match = False
+                custody_violations.append(
+                    {
+                        "check": "mech03_pinned_custody_and_hold_verified",
+                        "example_id": "__custody_registry__",
+                        "reason": (
+                            f"Mechanism-03 pinned file SHA-256 mismatch for {rel_path}: "
+                            f"expected {expected_sha}, got {actual_sha}"
+                        ),
+                        "matched_tokens": [actual_sha],
+                    }
+                )
+            mech03_loaded[key_name] = _load_json_readonly(fpath)
+        else:
+            mech03_all_sha_match = False
+            mech03_file_hashes[key_name] = {
+                "relative_path": rel_path,
+                "expected_sha256": expected_sha,
+                "actual_sha256": None,
+                "sha256_match": False,
+            }
+            custody_violations.append(
+                {
+                    "check": "mech03_pinned_custody_and_hold_verified",
+                    "example_id": "__custody_registry__",
+                    "reason": f"Missing required Mechanism-03 pinned file: {rel_path}",
+                    "matched_tokens": [],
+                }
+            )
+
+    mech03_disjoint_ok = False
+    mech03_hold_ok = False
+    mech03_review_audit_ok = False
+    mech03_hw_ok = False
+    mech03_summary_data = mech03_loaded.get("mech03_summary.json")
+    mech03_manifest_data = mech03_loaded.get("mech03_manifest.json")
+    mech03_hw_data = mech03_loaded.get("mech03_npu_hardware_receipt.json")
+
+    if isinstance(mech03_summary_data, dict):
+        # Also harvest any retrospective Mech-02 confirm root IDs into mech02_confirm_ids so zero
+        # sealed confirm IDs from mech03_summary's retrospective isolation audit can ever leak.
+        retro_blob = json.dumps(
+            mech03_summary_data.get("retrospective_mech02_isolation_audit", {}),
+            sort_keys=True,
+            ensure_ascii=True,
+        )
+        mech02_confirm_ids.update(_MECH02_CONFIRM_ROOT_RE.findall(retro_blob))
+
+        m03_pins = mech03_summary_data.get("benchmark_pins", {})
+        mech03_disjoint_ok = (
+            m03_pins.get("blc17_sealed_reserve_evaluated") is False
+            and m03_pins.get("blc17_sealed_reserve_overlap_count") == 0
+            and m03_pins.get("mech02_overlap_count") == 0
+            and m03_pins.get("n_independent_quad_roots") == 16
+            and m03_pins.get("n_fresh_unseen_plays") == 64
+        )
+        if not mech03_disjoint_ok:
+            custody_violations.append(
+                {
+                    "check": "mech03_pinned_custody_and_hold_verified",
+                    "example_id": "__custody_registry__",
+                    "reason": (
+                        "Mechanism-03 benchmark_pins violated disjointness or BLC-17 sealed "
+                        f"reserve custody: {m03_pins}"
+                    ),
+                    "matched_tokens": [],
+                }
+            )
+
+        canon_block = mech03_summary_data.get("mam02_canonical_with_modeled_review_time", {})
+        hw_block = mech03_summary_data.get("mam02_sensitivity_hardware_only_cost", {})
+        mech03_hold_ok = (
+            canon_block.get("release_decision") == "HOLD"
+            and canon_block.get("admissible_frontier") == []
+            and canon_block.get("exploratory_frontier") == ["fixed_workflow_plus_counter"]
+            and hw_block.get("release_decision") == "HOLD"
+            and hw_block.get("admissible_frontier") == []
+            and mech03_summary_data.get("summary_sha256") == mech03_ref["summary_canonical_sha256"]
+        )
+        if isinstance(mech03_manifest_data, dict):
+            mech03_hold_ok = mech03_hold_ok and (
+                mech03_manifest_data.get("summary_sha256") == mech03_ref["summary_canonical_sha256"]
+            )
+        if not mech03_hold_ok:
+            custody_violations.append(
+                {
+                    "check": "mech03_pinned_custody_and_hold_verified",
+                    "example_id": "__custody_registry__",
+                    "reason": (
+                        "Mechanism-03 HOLD / empty admissible_frontier / canonical summary_sha256 "
+                        "invariant failed."
+                    ),
+                    "matched_tokens": [],
+                }
+            )
+
+        rev_audit = mech03_summary_data.get("review_time_measurement_audit", {})
+        mech03_review_audit_ok = rev_audit.get("mech02_review_time_is_measured_human_time") is False
+        if not mech03_review_audit_ok:
+            custody_violations.append(
+                {
+                    "check": "mech03_pinned_custody_and_hold_verified",
+                    "example_id": "__custody_registry__",
+                    "reason": (
+                        "Mechanism-03 review_time_measurement_audit must record "
+                        "mech02_review_time_is_measured_human_time == False."
+                    ),
+                    "matched_tokens": [],
+                }
+            )
+
+    if isinstance(mech03_hw_data, dict):
+        mech03_hw_ok = (
+            mech03_hw_data.get("discrete_gpu_vram_mib") == 0
+            and mech03_hw_data.get("total_npu_probes") == 320
+            and mech03_hw_data.get("n_quads") == 16
+            and mech03_hw_data.get("n_plays") == 64
+        )
+        if not mech03_hw_ok:
+            custody_violations.append(
+                {
+                    "check": "mech03_pinned_custody_and_hold_verified",
+                    "example_id": "__custody_registry__",
+                    "reason": f"Mechanism-03 NPU hardware receipt invariant failed: {mech03_hw_data}",
+                    "matched_tokens": [],
+                }
+            )
+
     return {
         "cb21_root_ids": cb21_root_ids,
         "cb21_case_ids": cb21_case_ids,
@@ -578,6 +756,15 @@ def _load_sealed_custody_registry(repo_root: Path, study_root: Path) -> dict[str
                 "actual_prospective_status": actual_prospective_status,
                 "prospective_status_match": prospective_status_match,
             },
+            "mech03_prospective_blc21_quads": {
+                "evalmath_commit": mech03_ref["commit"],
+                "all_pinned_sha256_match": mech03_all_sha_match,
+                "disjoint_and_reserve_unopened": mech03_disjoint_ok,
+                "hold_and_empty_admissible_frontier": mech03_hold_ok,
+                "review_time_modeled_proxy_audit_ok": mech03_review_audit_ok,
+                "npu_hardware_receipt_ok": mech03_hw_ok,
+                "pinned_files": mech03_file_hashes,
+            },
         },
     }
 
@@ -586,7 +773,7 @@ def run_leakage_audit(
     worktree_root: Path,
     advisory_examples: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Run all 6 fail-closed leakage, custody, and retrospective quarantine checks."""
+    """Run all 7 fail-closed leakage, custody, pinned-integrity, and quarantine checks."""
     repo_root, study_root = _resolve_roots(worktree_root)
     registry = _load_sealed_custody_registry(repo_root, study_root)
 
@@ -815,6 +1002,9 @@ def run_leakage_audit(
         "zero_forbidden_split_custody": "zero_forbidden_split_custody" not in failed_check_names,
         "retrospective_post_diagnosis_properly_quarantined": (
             "retrospective_post_diagnosis_properly_quarantined" not in failed_check_names
+        ),
+        "mech03_pinned_custody_and_hold_verified": (
+            "mech03_pinned_custody_and_hold_verified" not in failed_check_names
         ),
     }
     audit_passed = all(checks.values()) and len(violations) == 0
@@ -1718,7 +1908,8 @@ def build_costed_training_plan(worktree_root: Path | None = None) -> dict[str, A
                     "run_leakage_audit passes with audit_passed=True and exact 0 overlaps across "
                     "cb21_confirm (96 roots / 128 items), cb22_confirm (64 roots), "
                     "blc17_72_world_reserve (evaluated=False), mech02_confirm, forbidden custody "
-                    "tags, and quarantined retrospective post-diagnosis examples."
+                    "tags, quarantined retrospective post-diagnosis examples, and all 4 pinned "
+                    "COMPACTRSI-MECHANISM-03 (EvalMath@04005a4c) SHA-256 / disjointness / HOLD gates."
                 ),
                 "blocking": True,
             },

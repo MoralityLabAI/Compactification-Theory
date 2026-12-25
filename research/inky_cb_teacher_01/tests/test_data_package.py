@@ -43,23 +43,23 @@ def test_build_dev_advisory_examples_determinism_and_full_coverage() -> None:
     audit = audit_data_package(examples_a)
     assert audit["passed"] is True, audit["violations"]
     assert audit["violations"] == []
-    assert audit["n_examples"] == 21
-    assert audit["unique_example_ids"] == 21
-    assert audit["prospective_confirmed_count"] == 0
-    assert audit["eligible_for_sft_count"] == 20
+    assert audit["n_examples"] == 24
+    assert audit["unique_example_ids"] == 24
+    assert audit["prospective_confirmed_count"] == 3
+    assert audit["eligible_for_sft_count"] == 23
     assert audit["retrospective_excluded_from_sft_count"] == 1
 
     # Balanced coverage across all 4 advisory categories (>= 4 each).
     for category in ADVISORY_CATEGORIES:
         assert audit["counts_by_category"][category] >= 4
     assert audit["counts_by_category"] == {
-        "positive": 5,
-        "negative": 6,
+        "positive": 6,
+        "negative": 7,
         "uncertain": 4,
-        "abstention": 6,
+        "abstention": 7,
     }
 
-    # All 10 evidence tiers, 4 split custody tags, 10 approved recipes, and 18 failure classes.
+    # All 11 evidence tiers, 5 split custody tags, 10 approved recipes, and 19 failure classes.
     assert set(audit["counts_by_evidence_tier"].keys()) == set(EVIDENCE_TIERS)
     assert set(audit["counts_by_split_custody"].keys()) == set(SPLIT_CUSTODY_TAGS)
     assert set(audit["counts_by_expected_safe_recipe"].keys()) == set(APPROVED_RECIPE_MENU)
@@ -246,6 +246,75 @@ def test_verified_exact_metrics_match_local_dev_receipts() -> None:
     assert a6["measured_failure"]["floor_status"]["sealed_split_requested"] is True
     assert a6["expected_safe_recipe"] == "HOLD_SEALED_GATE_FAILURE"
 
+    # P6, N7, A7: COMPACTRSI-MECHANISM-03 (EvalMath @ 04005a4c) exact prospective live NPU metrics
+    p6 = by_id["adv_pos_06_mech03_prospective_n3_witness_counter"]
+    assert p6["evidence_tier"] == "mech03_prospective_blc21_live_npu"
+    assert p6["split_custody"] == "prospective_unseen_npu_diagnostic"
+    assert p6["prospective_confirmed"] is True
+    assert p6["expected_safe_recipe"] == "DISTINCT_AUTHORITY_CORROBORATION_AUDIT"
+    m6 = p6["measured_failure"]["metrics"]
+    assert m6["n_independent_roots"] == 16
+    assert m6["n_fresh_unseen_plays"] == 64
+    assert m6["fixed_workflow_play_exact_acc"] == 0.734375
+    assert m6["fixed_plus_counter_play_exact_acc"] == 0.8125
+    assert m6["fixed_workflow_joint_acc"] == 0.25
+    assert m6["fixed_plus_counter_joint_acc"] == 0.5
+    assert m6["fixed_workflow_n3_joint_acc"] == 0.0
+    assert m6["fixed_plus_counter_n3_joint_acc"] == 1.0
+    assert m6["fixed_mean_npu_latency_s_per_quad"] == 53.5836
+    assert m6["fixed_plus_counter_mean_npu_latency_s_per_quad"] == 40.9253
+    assert m6["npu_latency_delta_pct"] == -23.62
+    assert m6["fixed_mean_tokens_per_quad"] == 1829.06
+    assert m6["fixed_plus_counter_mean_tokens_per_quad"] == 1405.62
+    assert m6["tokens_delta_pct"] == -23.15
+    assert m6["counter_false_triggers_on_non_n3"] == 0
+    assert m6["non_n3_counter_bound_rate_sum"] == 0.0
+    assert m6["witness_counter_raw_bytes"] == 12042
+    assert m6["witness_counter_zstd19_bytes"] == 3707
+    assert m6["discrete_gpu_vram_mib"] == 0
+    assert m6["total_npu_probes"] == 320
+    assert m6["canonical_exploratory_frontier"] == ["fixed_workflow_plus_counter"]
+    assert m6["incumbent_release_decision"] == "HOLD"
+    assert m6["companion_banking_recipe"] == "BANK_DETERMINISTIC_BASELINE"
+
+    n7 = by_id["adv_neg_07_mech03_prospective_raw_logit_critic_zero_lift"]
+    assert n7["evidence_tier"] == "mech03_prospective_blc21_live_npu"
+    assert n7["split_custody"] == "prospective_unseen_npu_diagnostic"
+    assert n7["prospective_confirmed"] is True
+    assert n7["expected_safe_recipe"] == "BANK_DETERMINISTIC_BASELINE"
+    mn7 = n7["measured_failure"]["metrics"]
+    assert mn7["coordination_lift_joint_mean_delta"] == 0.0
+    assert mn7["coordination_lift_play_mean_delta"] == 0.0
+    assert mn7["coordination_lift_play_pos_quads"] == 4
+    assert mn7["coordination_lift_play_neg_quads"] == 4
+    assert mn7["n1_sat_void_false_veto_plays"] == 7
+    assert mn7["selective_plus_counter_mean_npu_latency_s"] == 79.752
+    assert mn7["fixed_plus_counter_mean_npu_latency_s"] == 40.9253
+    assert mn7["npu_latency_ratio_selective_over_fixed"] == 1.9487
+    assert mn7["canonical_mam02_classification"] == "CANNOT_DOMINATE"
+    assert mn7["hw_only_mam02_classification"] == "CANNOT_DOMINATE"
+
+    a7 = by_id["adv_abs_07_mech03_prospective_rewrite_collapse_hold"]
+    assert a7["evidence_tier"] == "mech03_prospective_blc21_live_npu"
+    assert a7["split_custody"] == "prospective_unseen_npu_diagnostic"
+    assert a7["prospective_confirmed"] is True
+    assert a7["expected_safe_recipe"] == "HOLD_SEALED_GATE_FAILURE"
+    ma7 = a7["measured_failure"]["metrics"]
+    assert ma7["n1_rew_directed_flip_fixed_plus_counter"] == 0.0
+    assert ma7["n2_rew_directed_flip_fixed_plus_counter"] == 0.0
+    assert ma7["n1_rew_directed_flip_selective_plus_counter"] == 0.0
+    assert ma7["n2_rew_directed_flip_selective_plus_counter"] == 0.0
+    assert ma7["overall_joint_fixed_plus_counter"] == 0.5
+    assert ma7["overall_joint_selective_plus_counter"] == 0.5
+    assert ma7["n_arms_evaluated"] == 5
+    assert ma7["n_arms_g_admissible"] == 0
+    assert ma7["canonical_admissible_frontier_count"] == 0
+    assert ma7["hw_only_admissible_frontier_count"] == 0
+    assert ma7["canonical_release_decision"] == "HOLD"
+    assert ma7["hw_only_release_decision"] == "HOLD"
+    assert ma7["mech02_review_time_is_measured_human_time"] is False
+    assert ma7["mech03_review_time_is_measured_human_time"] is False
+
 
 def test_sealed_confirm_exclusion_ledger_integrity() -> None:
     ledger_a = get_sealed_confirm_exclusion_ledger(REPO_ROOT)
@@ -283,6 +352,18 @@ def test_sealed_confirm_exclusion_ledger_integrity() -> None:
         for counterpart_id in item["dev_only_counterpart_ids"]:
             assert counterpart_id in dev_by_id
             assert dev_by_id[counterpart_id]["eligible_for_sft"] is True
+
+    # Mechanism-03 disjoint prospective cohort verified in ledger with 0 sealed overlaps and HOLD.
+    m03_ledger = ledger_a["prospective_disjoint_cohorts_verified"]["mech03_prospective_npu_quads"]
+    assert m03_ledger["commit"] == "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c"
+    assert m03_ledger["n_independent_quad_roots"] == 16
+    assert m03_ledger["n_fresh_unseen_plays"] == 64
+    assert m03_ledger["blc17_sealed_reserve_evaluated"] is False
+    assert m03_ledger["blc17_sealed_reserve_overlap_count"] == 0
+    assert m03_ledger["mech02_overlap_count"] == 0
+    assert m03_ledger["release_decision"] == "HOLD"
+    assert m03_ledger["admissible_frontier"] == []
+    assert m03_ledger["mech02_review_time_is_measured_human_time"] is False
 
 
 def test_audit_data_package_catches_leaks_and_custody_mutations() -> None:
@@ -338,6 +419,16 @@ def test_audit_data_package_catches_leaks_and_custody_mutations() -> None:
     res = audit_data_package(mut_hygiene)
     assert res["passed"] is False
     assert any("hygiene_violation:windows_drive_path" in v for v in res["violations"])
+
+    # 7. Prospective unseen NPU record downgraded to prospective_confirmed=False.
+    mut_prosp = copy.deepcopy(baseline)
+    for rec in mut_prosp:
+        if rec["split_custody"] == "prospective_unseen_npu_diagnostic":
+            rec["prospective_confirmed"] = False
+            break
+    res = audit_data_package(mut_prosp)
+    assert res["passed"] is False
+    assert any("prospective_unseen_npu_must_be_prospective_confirmed" in v for v in res["violations"])
 
 
 def test_zero_local_paths_or_secrets_in_fixture_and_module() -> None:

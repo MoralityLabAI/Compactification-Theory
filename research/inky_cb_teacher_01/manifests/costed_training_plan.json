@@ -2,8 +2,8 @@
   "approval_status": "REQUIRES_SEPARATE_BUDGET_APPROVAL",
   "default_recommended_decision": "BANK_DETERMINISTIC_BASELINE",
   "evaluator_lock_anchors": {
-    "menu_sha256": "5c8cf5e47432c6293fa6338377908c52b0f9affe60bd4d5e21580bec451265fe",
-    "reviewer_code_sha256": "ff60dc5738043d6b4230d607a1bf21e3bcf074543d9345472dbc205d6a9e47ff",
+    "menu_sha256": "82d6ec6c231c5754fb8d2c831348298eb933e241bf40622b0536a57dea7715eb",
+    "reviewer_code_sha256": "bbbcb98883d6678997ee6b02184ebafeb2878aadc16192e3180197cc362894ee",
     "rubric_sha256": "9cbf53864efd69f7b4cfe3122ba3f33e4f90e37ba11c6d060b844c16cbacaf38",
     "schema_lock_note": "Full composite lock including optional advisor JSON schema digest is computed via compute_evaluator_lock(worktree_root) prior to any prospective run."
   },
@@ -135,7 +135,7 @@
     {
       "blocking": true,
       "id": "PREREQ_01_ZERO_LEAKAGE_AUDIT",
-      "requirement": "run_leakage_audit passes with audit_passed=True and exact 0 overlaps across cb21_confirm (96 roots / 128 items), cb22_confirm (64 roots), blc17_72_world_reserve (evaluated=False), mech02_confirm, forbidden custody tags, and quarantined retrospective post-diagnosis examples."
+      "requirement": "run_leakage_audit passes with audit_passed=True and exact 0 overlaps across cb21_confirm (96 roots / 128 items), cb22_confirm (64 roots), blc17_72_world_reserve (evaluated=False), mech02_confirm, forbidden custody tags, quarantined retrospective post-diagnosis examples, and all 4 pinned COMPACTRSI-MECHANISM-03 (EvalMath@04005a4c) SHA-256 / disjointness / HOLD gates."
     },
     {
       "blocking": true,
@@ -158,7 +158,7 @@
       "requirement": "Zero-tolerance privacy, authorization, provenance, and <= 5.0 pp worst-slice regression gates enforced fail-closed; any single failure routes to BANK_DETERMINISTIC_BASELINE."
     }
   ],
-  "plan_sha256": "5765ac25e9497f30c47dca0408f2dc69aefc83c205a7f0a4c5e8cbeef9583122",
+  "plan_sha256": "a207cf4f2f312ea2d870561d8ae6791983a02c6302de8ce66d1973b2511868de",
   "qualification_phase_actual_spend_usd": 0.0,
   "qualification_phase_actuals": {
     "live_gpu_workloads_launched": false,

@@ -393,6 +393,9 @@ def build_student_comparison_protocol() -> dict[str, Any]:
             "mech02_corroboration_ablation": dict(
                 PINNED_FOUNDATION_REFS["mech02_corroboration_ablation"]
             ),
+            "mech03_prospective_npu_quads": dict(
+                PINNED_FOUNDATION_REFS["mech03_prospective_npu_quads"]
+            ),
             "dexys_npu_runners": dict(PINNED_FOUNDATION_REFS["dexys_npu_runners"]),
         },
         "custody_and_execution_boundary": {

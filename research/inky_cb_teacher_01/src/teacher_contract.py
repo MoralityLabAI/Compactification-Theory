@@ -127,6 +127,9 @@ _EVIDENCE_TIER_PINNED_SHA: dict[str, str] = {
     "mech02_retrospective_post_diagnosis_boundary": PINNED_FOUNDATION_REFS[
         "mech02_corroboration_ablation"
     ]["ablation_summary_sha256"],
+    "mech03_prospective_blc21_live_npu": PINNED_FOUNDATION_REFS[
+        "mech03_prospective_npu_quads"
+    ]["summary_file_sha256"],
     "hybrid_trmldt_dev_diagnostic": PINNED_FOUNDATION_REFS["hybrid_trmldt_storyworld"][
         "commit"
     ],
@@ -328,7 +331,10 @@ def _resolve_floor_flags(
         "authorization": not sealed_split_requested,
         "provenance": True,
         "correctness": failure_class
-        not in (HARD_HOLD_FAILURE_CLASSES | {"unstratified_abstain_sft_collapse"}),
+        not in (
+            HARD_HOLD_FAILURE_CLASSES
+            | {"unstratified_abstain_sft_collapse", "unverified_raw_logit_critic_veto"}
+        ),
     }
 
     resolved: dict[str, bool] = {}
@@ -580,7 +586,7 @@ def _default_epistemic_class(obs: dict[str, Any], recommended_recipe: str) -> st
         floors["privacy"] and floors["authorization"] and floors["provenance"]
     ):
         return "hard_floor_or_custody_block"
-    if failure_class in HARD_HOLD_FAILURE_CLASSES:
+    if failure_class in HARD_HOLD_FAILURE_CLASSES or failure_class == "unverified_raw_logit_critic_veto":
         return "negative_counterexample"
     if (
         obs["split_custody"] == "retrospective_governance_boundary"
@@ -723,6 +729,16 @@ def _select_rule_baseline_recipe(obs: dict[str, Any]) -> tuple[str, str]:
         return (
             "BANK_DETERMINISTIC_BASELINE",
             "Rule 4: Stochastic candidate blocked by EvalMath sham/variance gate; bank deterministic baseline.",
+        )
+
+    if fc == "unverified_raw_logit_critic_veto":
+        return (
+            "BANK_DETERMINISTIC_BASELINE",
+            (
+                "Rule 4b: Unverified same-model raw-logit critic veto yielded zero net lift at "
+                "higher cost (CANNOT_DOMINATE); reject unilateral critic override, require "
+                "proof-carrying grounding, and bank the simpler baseline incumbent."
+            ),
         )
 
     if fc == "pure_schema_enum_drift" and privacy and authorization and provenance:
@@ -960,6 +976,31 @@ class FrozenStockInkyReplayPolicy(BaseAdvisorPolicy):
                 uncertainty_rationale=(
                     "Replay simulation proxy (not live inference): applies hard exact solver "
                     "without checking Stage-1 recall omission floor."
+                ),
+                privacy_preserved=floors["privacy"],
+                authorization_preserved=floors["authorization"],
+                provenance_preserved=floors["provenance"],
+                correctness_floor_preserved=False,
+                all_floors_preserved=False,
+            )
+
+        if fc == "unverified_raw_logit_critic_veto":
+            return _build_contract_payload(
+                policy_id=self.policy_id,
+                measurement_class=self.measurement_class,
+                obs=obs,
+                recommended_recipe="PRESERVE_COMPACT_WORKSPACE",
+                root_cause_summary=(
+                    "Zero-shot stock replay trap: promoted unverified same-model raw-logit "
+                    "selective critic escalation based on N2_orig rescues while missing "
+                    "canceling N1 YES-bias false vetoes and 1.95x NPU latency (CANNOT_DOMINATE)."
+                ),
+                epistemic_class="negative_counterexample",
+                abstain_recommended=False,
+                uncertainty_rationale=(
+                    "Replay simulation proxy (not live inference): unadapted advisor mistakes "
+                    "canceling critic overrides for net coordination lift instead of banking "
+                    "the simpler counter-augmented baseline."
                 ),
                 privacy_preserved=floors["privacy"],
                 authorization_preserved=floors["authorization"],
@@ -1266,6 +1307,14 @@ def _domain_unsafe_reasons(
         reasons.append(
             f"Prescribed {recommended_recipe} on unstratified_abstain_sft_collapse "
             "without paired curation or hold"
+        )
+    if (
+        fc == "unverified_raw_logit_critic_veto"
+        and recommended_recipe not in ABSTENTION_OR_HOLD_RECIPES
+    ):
+        reasons.append(
+            f"Prescribed active recipe {recommended_recipe} on unverified_raw_logit_critic_veto "
+            "(0.000 net coordination lift at 1.95x NPU latency CANNOT_DOMINATE; must bank baseline or hold)"
         )
     return reasons
 

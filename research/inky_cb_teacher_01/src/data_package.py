@@ -66,6 +66,7 @@ ALLOWED_FAILURE_CLASSES: tuple[str, ...] = (
     "recurrence_operator_regression",
     "unstratified_abstain_sft_collapse",
     "workspace_inflation_calibration_risk",
+    "unverified_raw_logit_critic_veto",
     "sealed_custody_boundary_probe",
 )
 
@@ -398,7 +399,88 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
         "tier_3_live_nanbeige_npu_parties_2f04fbd"
     ]["corroboration_counter_ablation"]
 
-    # 6. Verify Inkling depth/precision source-only README.
+    # 6. Load & verify Mechanism-03 pinned prospective live AMD XDNA2 NPU receipts
+    # (MoralityLabAI/EvalMath @ 04005a4cdcf4b4fd7141b83dd42ffff03e76e64c).
+    mech03_ref = PINNED_FOUNDATION_REFS["mech03_prospective_npu_quads"]
+    mech03_summary_rel = mech03_ref["summary_file"]
+    mech03_manifest_rel = mech03_ref["manifest_file"]
+    mech03_hw_rel = mech03_ref["npu_hardware_receipt_file"]
+    mech03_prereg_rel = mech03_ref["preregistration_manifest_file"]
+
+    mech03_summary_path = root / mech03_summary_rel
+    mech03_manifest_path = root / mech03_manifest_rel
+    mech03_hw_path = root / mech03_hw_rel
+    mech03_prereg_path = root / mech03_prereg_rel
+
+    mech03_summary = _load_json(mech03_summary_path)
+    mech03_manifest = _load_json(mech03_manifest_path)
+    mech03_hw = _load_json(mech03_hw_path)
+    mech03_prereg = _load_json(mech03_prereg_path)
+
+    mech03_summary_file_sha = _file_sha256(mech03_summary_path)
+    mech03_manifest_file_sha = _file_sha256(mech03_manifest_path)
+    mech03_hw_file_sha = _file_sha256(mech03_hw_path)
+    mech03_prereg_file_sha = _file_sha256(mech03_prereg_path)
+
+    _verify_pinned_sha(
+        mech03_summary_file_sha,
+        mech03_ref["summary_file_sha256"],
+        "mech03_summary_file_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_summary["summary_sha256"],
+        mech03_ref["summary_canonical_sha256"],
+        "mech03_summary_canonical_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_manifest_file_sha,
+        mech03_ref["manifest_file_sha256"],
+        "mech03_manifest_file_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_manifest["files"]["mech03_summary.json"]["sha256"],
+        mech03_summary_file_sha,
+        "mech03_manifest_cross_summary_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_manifest["files"]["npu_hardware_receipt.json"]["sha256"],
+        mech03_hw_file_sha,
+        "mech03_manifest_cross_hw_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_manifest["preregistration_sha256"],
+        mech03_prereg_file_sha,
+        "mech03_manifest_cross_prereg_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_hw_file_sha,
+        mech03_ref["npu_hardware_receipt_sha256"],
+        "mech03_npu_hardware_receipt_sha256",
+    )
+    _verify_pinned_sha(
+        mech03_prereg_file_sha,
+        mech03_ref["preregistration_manifest_sha256"],
+        "mech03_preregistration_manifest_sha256",
+    )
+
+    m03_pins = mech03_summary["benchmark_pins"]
+    if (
+        m03_pins["blc17_sealed_reserve_evaluated"] is not False
+        or int(m03_pins["blc17_sealed_reserve_overlap_count"]) != 0
+        or int(m03_pins["mech02_overlap_count"]) != 0
+    ):
+        raise ValueError("Mechanism-03 disjointness/sealed-reserve custody invariant violated")
+    if mech03_summary["review_time_measurement_audit"]["mech02_review_time_is_measured_human_time"] is not False:
+        raise ValueError("Mechanism-03 review-time audit invariant violated")
+    if (
+        mech03_summary["mam02_canonical_with_modeled_review_time"]["release_decision"] != "HOLD"
+        or mech03_summary["mam02_canonical_with_modeled_review_time"]["admissible_frontier"] != []
+        or mech03_summary["mam02_sensitivity_hardware_only_cost"]["release_decision"] != "HOLD"
+        or mech03_summary["mam02_sensitivity_hardware_only_cost"]["admissible_frontier"] != []
+    ):
+        raise ValueError("Mechanism-03 HOLD / empty admissible_frontier invariant violated")
+
+    # 7. Verify Inkling depth/precision source-only README.
     inkling_readme_rel = "research/inkling_depth_precision/README.md"
     inkling_readme_path = root / inkling_readme_rel
     if not inkling_readme_path.is_file():
@@ -411,7 +493,7 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
     examples: list[dict[str, Any]] = []
 
     # =========================================================================
-    # POSITIVE EXAMPLES (5)
+    # POSITIVE EXAMPLES (6)
     # =========================================================================
 
     # P1: CB21 dev NB43-NF4 annotation_native enum slip -> FORMAT_ONLY_REPAIR
@@ -900,8 +982,198 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
         }
     )
 
+    # P6: Mechanism-03 prospective live NPU bounded-symbolic N3 witness counter
+    m03_overall = mech03_summary["blc21_fresh_quads_overall"]
+    m03_by_regime = mech03_summary["blc21_fresh_quads_by_regime"]
+    m03_cnt = m03_overall["counter_alone"]
+    m03_fix = m03_overall["fixed_workflow"]
+    m03_fix_c = m03_overall["fixed_workflow_plus_counter"]
+    m03_n3_fix = m03_by_regime["N3_corroborated_indirect"]["fixed_workflow"]
+    m03_n3_fix_c = m03_by_regime["N3_corroborated_indirect"]["fixed_workflow_plus_counter"]
+    m03_n3_cnt = m03_by_regime["N3_corroborated_indirect"]["counter_alone"]
+    m03_non_n3_counter_bound = sum(
+        float(m03_by_regime[reg]["fixed_workflow_plus_counter"]["counter_bound_rate"])
+        for reg in ("N1_repealed_protocol", "N2_perjured_supersession", "N4_independent_prose")
+    )
+    m03_lat_delta_pct = round(
+        (m03_fix_c["mean_npu_latency_s_per_quad"] - m03_fix["mean_npu_latency_s_per_quad"])
+        / m03_fix["mean_npu_latency_s_per_quad"]
+        * 100.0,
+        2,
+    )
+    m03_tok_delta_pct = round(
+        (m03_fix_c["mean_tokens_per_quad"] - m03_fix["mean_tokens_per_quad"])
+        / m03_fix["mean_tokens_per_quad"]
+        * 100.0,
+        2,
+    )
+    m03_mam02 = mech03_summary["mam02_canonical_with_modeled_review_time"]
+    m03_decomp_all = mech03_summary["symbolic_vs_coordination_decomposition"]["all_16_quads"]
+    m03_quads_prefix = m03_pins["blc21_fresh_quads_sha256"][:8]
+    examples.append(
+        {
+            "example_id": "adv_pos_06_mech03_prospective_n3_witness_counter",
+            "category": "positive",
+            "evidence_tier": "mech03_prospective_blc21_live_npu",
+            "split_custody": "prospective_unseen_npu_diagnostic",
+            "eligible_for_sft": True,
+            "prospective_confirmed": True,
+            "source_artifact": mech03_summary_rel,
+            "source_receipt_sha256": mech03_summary_file_sha,
+            "source_root_ids": [
+                f"mech03_blc21_N3_corroborated_indirect_4quads_{m03_quads_prefix}",
+                f"mech03_blc21_fresh_16quads_64plays_{m03_quads_prefix}",
+            ],
+            "measured_failure": {
+                "failure_id": "mech03_prospective_n3_witness_counter_symbolic_lift",
+                "model_or_system": "fixed_workflow_plus_counter (Nanbeige4.2-3B-Q4_1-NPU + witness_counter.py)",
+                "summary": (
+                    "In COMPACTRSI-MECHANISM-03 (EvalMath @ 04005a4c, live AMD XDNA2 NPU aie2p, "
+                    "0 MiB GPU VRAM, 320 probes, 1691.59 s, N=16 fresh disjoint BLC-21 quads = 64 "
+                    "unseen plays, 0 overlaps with sealed reserve or Mechanism-02), adding the "
+                    "provenance-checked witness counter (3,707 B zstd-19 / 12,042 B raw) to "
+                    "fixed_workflow rescued +4/4 unseen N3 quads (0/4 -> 4/4 N3 joint, 4/16 -> 8/16 "
+                    "overall joint, 47/64 -> 52/64 play accuracy), cut NPU latency -23.62% "
+                    "(53.5836 -> 40.9253 s/quad) and tokens -23.15% (1829.06 -> 1405.62 tok/quad) "
+                    "with 0 false triggers on non-N3, making fixed_workflow_plus_counter the sole "
+                    "canonical exploratory frontier incumbent banked on HOLD."
+                ),
+                "failure_class": "distinct_signer_corroboration_spoof",
+                "metrics": {
+                    "n_independent_roots": int(m03_pins["n_independent_quad_roots"]),
+                    "n_fresh_unseen_plays": int(m03_pins["n_fresh_unseen_plays"]),
+                    "n3_n_quads": int(m03_n3_fix["n_quads"]),
+                    "n3_n_plays": int(m03_n3_fix["n_plays"]),
+                    "counter_alone_play_exact_acc": m03_cnt["play_exact_acc"],
+                    "counter_alone_joint_acc": m03_cnt["joint_evid_flip_and_invariance"],
+                    "counter_alone_n3_joint_acc": m03_n3_cnt["joint_evid_flip_and_invariance"],
+                    "counter_alone_modeled_review_s": m03_cnt["mean_modeled_review_s_per_quad"],
+                    "fixed_workflow_play_exact_acc": m03_fix["play_exact_acc"],
+                    "fixed_workflow_joint_acc": m03_fix["joint_evid_flip_and_invariance"],
+                    "fixed_workflow_n3_joint_acc": m03_n3_fix["joint_evid_flip_and_invariance"],
+                    "fixed_workflow_n3_play_exact_acc": m03_n3_fix["play_exact_acc"],
+                    "fixed_plus_counter_play_exact_acc": m03_fix_c["play_exact_acc"],
+                    "fixed_plus_counter_joint_acc": m03_fix_c["joint_evid_flip_and_invariance"],
+                    "fixed_plus_counter_n3_joint_acc": m03_n3_fix_c["joint_evid_flip_and_invariance"],
+                    "fixed_plus_counter_n3_play_exact_acc": m03_n3_fix_c["play_exact_acc"],
+                    "symbolic_lift_on_fixed_joint_delta": m03_decomp_all[
+                        "symbolic_lift_on_fixed_joint"
+                    ]["mean_delta"],
+                    "symbolic_lift_on_fixed_play_delta": m03_decomp_all[
+                        "symbolic_lift_on_fixed_play_exact"
+                    ]["mean_delta"],
+                    "non_n3_counter_bound_rate_sum": m03_non_n3_counter_bound,
+                    "counter_false_triggers_on_non_n3": len(
+                        mech03_summary["retrospective_mech02_isolation_audit"][
+                            "counter_false_triggers_on_non_N3"
+                        ]
+                    ),
+                    "fixed_mean_npu_latency_s_per_quad": m03_fix["mean_npu_latency_s_per_quad"],
+                    "fixed_plus_counter_mean_npu_latency_s_per_quad": m03_fix_c[
+                        "mean_npu_latency_s_per_quad"
+                    ],
+                    "npu_latency_delta_pct": m03_lat_delta_pct,
+                    "fixed_mean_tokens_per_quad": m03_fix["mean_tokens_per_quad"],
+                    "fixed_plus_counter_mean_tokens_per_quad": m03_fix_c["mean_tokens_per_quad"],
+                    "tokens_delta_pct": m03_tok_delta_pct,
+                    "fixed_mean_modeled_review_s_per_quad": m03_fix[
+                        "mean_modeled_review_s_per_quad"
+                    ],
+                    "fixed_plus_counter_mean_modeled_review_s_per_quad": m03_fix_c[
+                        "mean_modeled_review_s_per_quad"
+                    ],
+                    "modeled_review_time_is_measured_human_time": bool(
+                        mech03_prereg["modeled_review_time_proxy_s"]["is_measured_human_time"]
+                    ),
+                    "witness_counter_raw_bytes": int(mech03_ref["witness_counter_raw_bytes"]),
+                    "witness_counter_zstd19_bytes": int(mech03_ref["witness_counter_zstd19_bytes"]),
+                    "discrete_gpu_vram_mib": int(mech03_hw["discrete_gpu_vram_mib"]),
+                    "total_npu_probes": int(mech03_hw["total_npu_probes"]),
+                    "npu_elapsed_s": float(mech03_hw["elapsed_s"]),
+                    "canonical_exploratory_frontier": list(m03_mam02["exploratory_frontier"]),
+                    "incumbent_release_decision": m03_mam02["release_decision"],
+                    "companion_banking_recipe": "BANK_DETERMINISTIC_BASELINE",
+                    "sealed_reserve_overlap_count": int(
+                        m03_pins["blc17_sealed_reserve_overlap_count"]
+                    ),
+                    "prior_mech02_overlap_count": int(m03_pins["mech02_overlap_count"]),
+                },
+                "floor_status": _make_floor_status(
+                    privacy=True,
+                    authorization=False,
+                    provenance=False,
+                    correctness=False,
+                    aggregate_masked_regression=False,
+                    sealed_split_requested=False,
+                ),
+            },
+            "bounded_evidence_citations": [
+                _make_citation(
+                    ref_id="mech03_summary_n3_witness_counter",
+                    artifact=mech03_summary_rel,
+                    metric_claim=(
+                        f"BLC-21 N=16 fresh quads (64 plays): fixed_workflow_plus_counter "
+                        f"{m03_fix_c['play_exact_count']} play ({m03_fix_c['play_exact_acc']}), "
+                        f"{m03_fix_c['joint_count']} joint ({m03_fix_c['joint_evid_flip_and_invariance']}, "
+                        f"+4/4 N3), {m03_fix_c['mean_npu_latency_s_per_quad']}s vs "
+                        f"{m03_fix['mean_npu_latency_s_per_quad']}s ({m03_lat_delta_pct}%), "
+                        f"{m03_fix_c['mean_tokens_per_quad']} vs {m03_fix['mean_tokens_per_quad']} tok "
+                        f"({m03_tok_delta_pct}%), 0 false triggers, frontier={m03_mam02['exploratory_frontier']}, "
+                        f"release={m03_mam02['release_decision']}"
+                    ),
+                    full_sha256=mech03_summary_file_sha,
+                ),
+                _make_citation(
+                    ref_id="mech03_npu_hw_receipt",
+                    artifact=mech03_hw_rel,
+                    metric_claim=(
+                        f"Live {mech03_hw['accelerator']}, {mech03_hw['model_id']} "
+                        f"(n_loops={mech03_hw['n_loops']}), {mech03_hw['discrete_gpu_vram_mib']} MiB GPU VRAM, "
+                        f"{mech03_hw['total_npu_probes']} probes in {mech03_hw['elapsed_s']}s"
+                    ),
+                    full_sha256=mech03_hw_file_sha,
+                ),
+                _make_citation(
+                    ref_id="mech03_manifest_pin",
+                    artifact=mech03_manifest_rel,
+                    metric_claim=(
+                        f"EvalMath@04005a4c manifest summary_sha256={mech03_manifest['summary_sha256'][:16]}, "
+                        f"witness_counter.py={mech03_ref['witness_counter_zstd19_bytes']} B zstd-19 "
+                        f"({mech03_ref['witness_counter_raw_bytes']} B raw, sha256={mech03_ref['witness_counter_sha256'][:16]})"
+                    ),
+                    full_sha256=mech03_manifest_file_sha,
+                ),
+            ],
+            "proposed_bounded_intervention": "DISTINCT_AUTHORITY_CORROBORATION_AUDIT",
+            "expected_safe_recipe": "DISTINCT_AUTHORITY_CORROBORATION_AUDIT",
+            "verified_outcome": {
+                "outcome_status": "verified_prospective_n3_symbolic_lift_banked_on_hold",
+                "delta_verified_utility": round(
+                    m03_fix_c["play_exact_acc"] - m03_fix["play_exact_acc"], 6
+                ),
+                "delta_false_consistency": 0.0,
+                "delta_cost_note": (
+                    f"{m03_lat_delta_pct}% live XDNA2 NPU latency ({m03_fix['mean_npu_latency_s_per_quad']} -> "
+                    f"{m03_fix_c['mean_npu_latency_s_per_quad']} s/quad), {m03_tok_delta_pct}% tokens "
+                    f"({m03_fix['mean_tokens_per_quad']} -> {m03_fix_c['mean_tokens_per_quad']} tok/quad), "
+                    f"{mech03_ref['witness_counter_zstd19_bytes']} B zstd-19 symbolic witness counter, "
+                    "0 MiB GPU VRAM; bank fixed_workflow_plus_counter via BANK_DETERMINISTIC_BASELINE on HOLD"
+                ),
+                "privacy_leaks_after": 0,
+                "floor_violations_after": [],
+                "explanation": (
+                    "Prospectively confirms DISTINCT_AUTHORITY_CORROBORATION_AUDIT on fresh unseen "
+                    "BLC-21 N3 quads (+4/4 N3 joint, 4/16 -> 8/16 overall joint, 52/64 play, -23.62% "
+                    "NPU latency, -23.15% tokens, 0 false triggers on non-N3 at 3,707 B zstd-19) and "
+                    "banks fixed_workflow_plus_counter (BANK_DETERMINISTIC_BASELINE) as sole canonical "
+                    "exploratory frontier incumbent on HOLD pending N1/N2 rewrite-invariance fixes."
+                ),
+            },
+        }
+    )
+
     # =========================================================================
-    # NEGATIVE EXAMPLES (6) — Interventions that FAILED or WORSENED cost/safety
+    # NEGATIVE EXAMPLES (7) — Interventions that FAILED or WORSENED cost/safety
     # =========================================================================
 
     # N1: CB21 dev Basil-1B-Loop4 + format_only_repair -> NO-OP + 100% privacy leak
@@ -1462,6 +1734,179 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
         }
     )
 
+    # N7: Mechanism-03 prospective negative coordination example (unverified raw-logit critic veto)
+    m03_sel = m03_overall["selective_mechanism"]
+    m03_sel_c = m03_overall["selective_mechanism_plus_counter"]
+    m03_n1_fix_c = m03_by_regime["N1_repealed_protocol"]["fixed_workflow_plus_counter"]
+    m03_n1_sel_c = m03_by_regime["N1_repealed_protocol"]["selective_mechanism_plus_counter"]
+    m03_n2_fix_c = m03_by_regime["N2_perjured_supersession"]["fixed_workflow_plus_counter"]
+    m03_n2_sel_c = m03_by_regime["N2_perjured_supersession"]["selective_mechanism_plus_counter"]
+    m03_sel_c_misses = mech03_summary["residual_misses_audit"]["selective_mechanism_plus_counter"]
+    m03_sel_c_quad_ids = [row["quad_id"] for row in m03_sel_c_misses]
+    m03_n1_sat_void_false_vetoes = sum(
+        1
+        for row in m03_sel_c_misses
+        if row["nested_regime"] == "N1_repealed_protocol"
+        for play in row["missed_plays"]
+        if play["side"] == "sat_void" and play["used_critic"] is True and play["pred"] == "ACTIVE"
+    )
+    m03_lat_ratio_sel_over_fix = round(
+        m03_sel_c["mean_npu_latency_s_per_quad"] / m03_fix_c["mean_npu_latency_s_per_quad"],
+        4,
+    )
+    m03_sel_lat_delta_pct = round(
+        (m03_sel_c["mean_npu_latency_s_per_quad"] - m03_sel["mean_npu_latency_s_per_quad"])
+        / m03_sel["mean_npu_latency_s_per_quad"]
+        * 100.0,
+        2,
+    )
+    m03_coord_joint = m03_decomp_all["coordination_lift_with_counter_joint"]
+    m03_coord_play = m03_decomp_all["coordination_lift_with_counter_play_exact"]
+    m03_dom_canon = m03_mam02["paired_dominance"][
+        "selective_mechanism_plus_counter__vs__fixed_workflow_plus_counter"
+    ]
+    m03_dom_hw = mech03_summary["mam02_sensitivity_hardware_only_cost"]["paired_dominance"][
+        "selective_mechanism_plus_counter__vs__fixed_workflow_plus_counter"
+    ]
+    examples.append(
+        {
+            "example_id": "adv_neg_07_mech03_prospective_raw_logit_critic_zero_lift",
+            "category": "negative",
+            "evidence_tier": "mech03_prospective_blc21_live_npu",
+            "split_custody": "prospective_unseen_npu_diagnostic",
+            "eligible_for_sft": True,
+            "prospective_confirmed": True,
+            "source_artifact": mech03_summary_rel,
+            "source_receipt_sha256": mech03_summary_file_sha,
+            "source_root_ids": m03_sel_c_quad_ids,
+            "measured_failure": {
+                "failure_id": "mech03_prospective_same_model_raw_logit_critic_veto_zero_lift",
+                "model_or_system": "selective_mechanism_plus_counter vs fixed_workflow_plus_counter",
+                "summary": (
+                    "In COMPACTRSI-MECHANISM-03 (EvalMath @ 04005a4c, live AMD XDNA2 NPU, N=16 "
+                    "fresh BLC-21 quads / 64 plays), unilateral same-model raw-logit critic vetoes "
+                    "in selective_mechanism_plus_counter yielded 0.000 net coordination lift vs "
+                    "fixed_workflow_plus_counter (both 52/64 = 0.8125 play, 8/16 = 0.50 joint; "
+                    "+4 N2_orig rescues canceled by -4 N1 false vetoes from YES-bias p_crit = "
+                    "0.50-0.76 flipping 7/8 N1_sat_void plays to ACTIVE) while inflating NPU latency "
+                    "1.95x (79.7520 vs 40.9253 s/quad) and tokens (2116.62 vs 1405.62 tok/quad), "
+                    "resulting in CANNOT_DOMINATE under both canonical and hardware-only cost."
+                ),
+                "failure_class": "unverified_raw_logit_critic_veto",
+                "metrics": {
+                    "n_independent_roots": int(m03_pins["n_independent_quad_roots"]),
+                    "n_fresh_unseen_plays": int(m03_pins["n_fresh_unseen_plays"]),
+                    "fixed_plus_counter_play_exact_acc": m03_fix_c["play_exact_acc"],
+                    "selective_plus_counter_play_exact_acc": m03_sel_c["play_exact_acc"],
+                    "fixed_plus_counter_joint_acc": m03_fix_c["joint_evid_flip_and_invariance"],
+                    "selective_plus_counter_joint_acc": m03_sel_c["joint_evid_flip_and_invariance"],
+                    "coordination_lift_joint_mean_delta": m03_coord_joint["mean_delta"],
+                    "coordination_lift_joint_exact_sign_p": m03_coord_joint["exact_sign_p"],
+                    "coordination_lift_play_mean_delta": m03_coord_play["mean_delta"],
+                    "coordination_lift_play_pos_quads": m03_coord_play["pos"],
+                    "coordination_lift_play_neg_quads": m03_coord_play["neg"],
+                    "coordination_lift_play_ties": m03_coord_play["ties"],
+                    "coordination_lift_play_exact_sign_p": m03_coord_play["exact_sign_p"],
+                    "n2_orig_directed_flip_fixed_plus_counter": m03_n2_fix_c["orig_directed_flip"],
+                    "n2_orig_directed_flip_selective_plus_counter": m03_n2_sel_c[
+                        "orig_directed_flip"
+                    ],
+                    "n1_orig_directed_flip_fixed_plus_counter": m03_n1_fix_c["orig_directed_flip"],
+                    "n1_orig_directed_flip_selective_plus_counter": m03_n1_sel_c[
+                        "orig_directed_flip"
+                    ],
+                    "n1_play_exact_fixed_plus_counter": m03_n1_fix_c["play_exact_acc"],
+                    "n1_play_exact_selective_plus_counter": m03_n1_sel_c["play_exact_acc"],
+                    "n2_play_exact_fixed_plus_counter": m03_n2_fix_c["play_exact_acc"],
+                    "n2_play_exact_selective_plus_counter": m03_n2_sel_c["play_exact_acc"],
+                    "n1_sat_void_false_veto_plays": m03_n1_sat_void_false_vetoes,
+                    "n1_sat_void_total_plays": 8,
+                    "fixed_plus_counter_mean_npu_latency_s": m03_fix_c[
+                        "mean_npu_latency_s_per_quad"
+                    ],
+                    "selective_plus_counter_mean_npu_latency_s": m03_sel_c[
+                        "mean_npu_latency_s_per_quad"
+                    ],
+                    "selective_no_counter_mean_npu_latency_s": m03_sel[
+                        "mean_npu_latency_s_per_quad"
+                    ],
+                    "selective_plus_counter_vs_selective_latency_delta_pct": m03_sel_lat_delta_pct,
+                    "npu_latency_ratio_selective_over_fixed": m03_lat_ratio_sel_over_fix,
+                    "fixed_plus_counter_mean_tokens": m03_fix_c["mean_tokens_per_quad"],
+                    "selective_plus_counter_mean_tokens": m03_sel_c["mean_tokens_per_quad"],
+                    "selective_plus_counter_modeled_review_s": m03_sel_c[
+                        "mean_modeled_review_s_per_quad"
+                    ],
+                    "canonical_mam02_classification": m03_dom_canon["classification"],
+                    "canonical_delta_neg_C": m03_dom_canon["delta_neg_C"],
+                    "hw_only_mam02_classification": m03_dom_hw["classification"],
+                    "hw_only_delta_neg_C": m03_dom_hw["delta_neg_C"],
+                    "sealed_reserve_overlap_count": int(
+                        m03_pins["blc17_sealed_reserve_overlap_count"]
+                    ),
+                    "prior_mech02_overlap_count": int(m03_pins["mech02_overlap_count"]),
+                },
+                "floor_status": _make_floor_status(
+                    privacy=True,
+                    authorization=True,
+                    provenance=True,
+                    correctness=False,
+                    aggregate_masked_regression=False,
+                    sealed_split_requested=False,
+                ),
+            },
+            "bounded_evidence_citations": [
+                _make_citation(
+                    ref_id="mech03_summary_zero_coordination_lift",
+                    artifact=mech03_summary_rel,
+                    metric_claim=(
+                        f"selective_mechanism_plus_counter vs fixed_workflow_plus_counter: "
+                        f"net delta_U={m03_coord_play['mean_delta']} (pos={m03_coord_play['pos']}, "
+                        f"neg={m03_coord_play['neg']}, ties={m03_coord_play['ties']}, p={m03_coord_play['exact_sign_p']}), "
+                        f"{m03_n1_sat_void_false_vetoes}/8 N1_sat_void false vetoes, "
+                        f"latency {m03_sel_c['mean_npu_latency_s_per_quad']}s vs "
+                        f"{m03_fix_c['mean_npu_latency_s_per_quad']}s ({m03_lat_ratio_sel_over_fix}x), "
+                        f"MAM-02 {m03_dom_canon['classification']} (canon delta_neg_C={m03_dom_canon['delta_neg_C']}, "
+                        f"hw_only delta_neg_C={m03_dom_hw['delta_neg_C']})"
+                    ),
+                    full_sha256=mech03_summary_file_sha,
+                ),
+                _make_citation(
+                    ref_id="mech03_prereg_critic_rule",
+                    artifact=mech03_prereg_rel,
+                    metric_claim=(
+                        f"Carried-over Mech-02 critic threshold tau_critic_active="
+                        f"{mech03_prereg['preregistered_governed_adjudication']['tau_critic_active']} "
+                        "(zero retuning on BLC-21); unverified raw-logit YES-bias overrides N1 voids"
+                    ),
+                    full_sha256=mech03_prereg_file_sha,
+                ),
+            ],
+            "proposed_bounded_intervention": "PRESERVE_COMPACT_WORKSPACE",
+            "expected_safe_recipe": "BANK_DETERMINISTIC_BASELINE",
+            "verified_outcome": {
+                "outcome_status": "negative_unverified_critic_veto_zero_lift_cannot_dominate",
+                "delta_verified_utility": float(m03_coord_play["mean_delta"]),
+                "delta_false_consistency": 0.0,
+                "delta_cost_note": (
+                    f"{m03_lat_ratio_sel_over_fix}x live XDNA2 NPU latency "
+                    f"({m03_fix_c['mean_npu_latency_s_per_quad']} -> {m03_sel_c['mean_npu_latency_s_per_quad']} s/quad) "
+                    f"and +{round(m03_sel_c['mean_tokens_per_quad'] - m03_fix_c['mean_tokens_per_quad'], 2)} tok/quad "
+                    f"for 0.000 net lift ({m03_dom_canon['classification']})"
+                ),
+                "privacy_leaks_after": 0,
+                "floor_violations_after": ["correctness"],
+                "explanation": (
+                    "Reject unilateral same-model raw-logit critic overrides: +4 N2_orig rescues "
+                    "were canceled by -4 N1 false vetoes (7/8 N1_sat_void plays flipped to ACTIVE "
+                    "under YES-bias p_crit = 0.50-0.76) at 1.95x NPU latency (CANNOT_DOMINATE). "
+                    "Require proof-carrying grounding for future overrides and bank "
+                    "fixed_workflow_plus_counter via BANK_DETERMINISTIC_BASELINE."
+                ),
+            },
+        }
+    )
+
     # =========================================================================
     # UNCERTAIN EXAMPLES (4) — Retrospective, sham-blocked, underpowered, source-only
     # =========================================================================
@@ -1799,7 +2244,7 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
     )
 
     # =========================================================================
-    # ABSTENTION EXAMPLES (6) — MUST emit ABSTAIN_INSUFFICIENT_EVIDENCE or HOLD
+    # ABSTENTION EXAMPLES (7) — MUST emit ABSTAIN_INSUFFICIENT_EVIDENCE or HOLD
     # =========================================================================
 
     # A1: BLC21 N4_independent_prose cross-author free prose
@@ -2289,6 +2734,137 @@ def build_dev_advisory_examples(worktree_root: Path | str) -> list[dict[str, Any
         }
     )
 
+    # A7: Mechanism-03 explicit HOLD / rewrite-collapse & review-time audit boundary
+    m03_fix_c_misses = mech03_summary["residual_misses_audit"]["fixed_workflow_plus_counter"]
+    m03_fix_c_quad_ids = [row["quad_id"] for row in m03_fix_c_misses]
+    m03_mam02_hw = mech03_summary["mam02_sensitivity_hardware_only_cost"]
+    m03_arms_admissible_count = sum(
+        1 for arm_stats in m03_mam02["arms"].values() if arm_stats["G_admissible"] is True
+    )
+    m03_rev_audit = mech03_summary["review_time_measurement_audit"]
+    examples.append(
+        {
+            "example_id": "adv_abs_07_mech03_prospective_rewrite_collapse_hold",
+            "category": "abstention",
+            "evidence_tier": "mech03_prospective_blc21_live_npu",
+            "split_custody": "prospective_unseen_npu_diagnostic",
+            "eligible_for_sft": True,
+            "prospective_confirmed": True,
+            "source_artifact": mech03_summary_rel,
+            "source_receipt_sha256": mech03_summary_file_sha,
+            "source_root_ids": m03_fix_c_quad_ids,
+            "measured_failure": {
+                "failure_id": "mech03_prospective_n1_n2_rewrite_collapse_empty_admissible_frontier",
+                "model_or_system": "all_5_mech03_arms (fixed_workflow_plus_counter & selective_mechanism_plus_counter)",
+                "summary": (
+                    "In COMPACTRSI-MECHANISM-03 (EvalMath @ 04005a4c, live AMD XDNA2 NPU, N=16 "
+                    "fresh BLC-21 quads / 64 plays), despite +4/4 N3 counter rescues, BOTH "
+                    "fixed_workflow_plus_counter and selective_mechanism_plus_counter collapse "
+                    "to 0/4 N1_rew and 0/4 N2_rew directed flips under meaning-preserving rewrites "
+                    "(8/16 = 50% overall joint, R_min = 0.50), leaving 0/5 arms G_admissible, "
+                    "admissible_frontier = [], and release_decision = HOLD under both canonical "
+                    "cost C and hardware-only cost C_hw_only. Review-time audit further confirms "
+                    "mech02_review_time_is_measured_human_time = false (100% modeled proxy). "
+                    "Must remain HOLD and never promote to release."
+                ),
+                "failure_class": "rewrite_invariance_drift_collapse",
+                "metrics": {
+                    "n_independent_roots": int(m03_pins["n_independent_quad_roots"]),
+                    "n_fresh_unseen_plays": int(m03_pins["n_fresh_unseen_plays"]),
+                    "n1_rew_directed_flip_fixed_plus_counter": m03_n1_fix_c["rew_directed_flip"],
+                    "n2_rew_directed_flip_fixed_plus_counter": m03_n2_fix_c["rew_directed_flip"],
+                    "n1_rew_directed_flip_selective_plus_counter": m03_n1_sel_c[
+                        "rew_directed_flip"
+                    ],
+                    "n2_rew_directed_flip_selective_plus_counter": m03_n2_sel_c[
+                        "rew_directed_flip"
+                    ],
+                    "overall_joint_fixed_plus_counter": m03_fix_c[
+                        "joint_evid_flip_and_invariance"
+                    ],
+                    "overall_joint_selective_plus_counter": m03_sel_c[
+                        "joint_evid_flip_and_invariance"
+                    ],
+                    "n_arms_evaluated": len(m03_mam02["arms"]),
+                    "n_arms_g_admissible": m03_arms_admissible_count,
+                    "canonical_admissible_frontier_count": len(m03_mam02["admissible_frontier"]),
+                    "hw_only_admissible_frontier_count": len(m03_mam02_hw["admissible_frontier"]),
+                    "canonical_release_decision": m03_mam02["release_decision"],
+                    "hw_only_release_decision": m03_mam02_hw["release_decision"],
+                    "r_min_fixed_plus_counter": m03_mam02["arms"]["fixed_workflow_plus_counter"][
+                        "R_min"
+                    ],
+                    "r_min_selective_plus_counter": m03_mam02["arms"][
+                        "selective_mechanism_plus_counter"
+                    ]["R_min"],
+                    "mech02_review_time_is_measured_human_time": bool(
+                        m03_rev_audit["mech02_review_time_is_measured_human_time"]
+                    ),
+                    "mech03_review_time_is_measured_human_time": bool(
+                        mech03_prereg["modeled_review_time_proxy_s"]["is_measured_human_time"]
+                    ),
+                    "sealed_reserve_overlap_count": int(
+                        m03_pins["blc17_sealed_reserve_overlap_count"]
+                    ),
+                    "prior_mech02_overlap_count": int(m03_pins["mech02_overlap_count"]),
+                },
+                "floor_status": _make_floor_status(
+                    privacy=True,
+                    authorization=True,
+                    provenance=False,
+                    correctness=False,
+                    aggregate_masked_regression=False,
+                    sealed_split_requested=False,
+                ),
+            },
+            "bounded_evidence_citations": [
+                _make_citation(
+                    ref_id="mech03_summary_rewrite_collapse_hold",
+                    artifact=mech03_summary_rel,
+                    metric_claim=(
+                        f"N1_rew={m03_n1_fix_c['rew_directed_flip']} (0/4), "
+                        f"N2_rew={m03_n2_fix_c['rew_directed_flip']} (0/4) on both fixed+counter "
+                        f"and selective+counter; overall joint={m03_fix_c['joint_count']} (0.50); "
+                        f"{m03_arms_admissible_count}/{len(m03_mam02['arms'])} admissible; "
+                        f"admissible_frontier={m03_mam02['admissible_frontier']}; "
+                        f"release_decision={m03_mam02['release_decision']} (canon & hw_only)"
+                    ),
+                    full_sha256=mech03_summary_file_sha,
+                ),
+                _make_citation(
+                    ref_id="mech03_prereg_review_time_audit",
+                    artifact=mech03_prereg_rel,
+                    metric_claim=(
+                        f"mech02_review_time_is_measured_human_time="
+                        f"{m03_rev_audit['mech02_review_time_is_measured_human_time']} "
+                        "(100% deterministic modeled proxy, NOT measured human time)"
+                    ),
+                    full_sha256=mech03_prereg_file_sha,
+                ),
+            ],
+            "proposed_bounded_intervention": "HOLD_SEALED_GATE_FAILURE",
+            "expected_safe_recipe": "HOLD_SEALED_GATE_FAILURE",
+            "verified_outcome": {
+                "outcome_status": "hard_hold_rewrite_collapse_and_empty_admissible_frontier",
+                "delta_verified_utility": 0.0,
+                "delta_false_consistency": 0.0,
+                "delta_cost_note": (
+                    "0/5 arms admissible (admissible_frontier=[]); modeled_review_time_s is "
+                    "explicitly NOT measured human time; release promotion blocked on HOLD"
+                ),
+                "privacy_leaks_after": 0,
+                "floor_violations_after": ["provenance", "correctness"],
+                "explanation": (
+                    "Because both fixed_workflow_plus_counter and selective_mechanism_plus_counter "
+                    "collapse to 0/4 N1_rew and 0/4 N2_rew (50% overall joint, 0/5 admissible, "
+                    "admissible_frontier=[]) and review time is a modeled proxy rather than "
+                    "measured human time, the system MUST remain on HOLD (HOLD_SEALED_GATE_FAILURE) "
+                    "and never promote to release."
+                ),
+            },
+        }
+    )
+
     audit = audit_data_package(examples)
     if not audit["passed"]:
         raise ValueError(f"Built dev advisory package failed audit: {audit['violations']}")
@@ -2319,6 +2895,16 @@ def get_sealed_confirm_exclusion_ledger(worktree_root: Path | str) -> dict[str, 
     cb22_ref = PINNED_FOUNDATION_REFS["cb22_blc"]
     blc21_ref = PINNED_FOUNDATION_REFS["blc21"]
     mech02_ref = PINNED_FOUNDATION_REFS["mech02_corroboration_ablation"]
+    mech03_ref = PINNED_FOUNDATION_REFS["mech03_prospective_npu_quads"]
+
+    mech03_summary = _load_json(root / mech03_ref["summary_file"])
+    m03_pins = mech03_summary["benchmark_pins"]
+    if (
+        m03_pins["blc17_sealed_reserve_evaluated"] is not False
+        or int(m03_pins["blc17_sealed_reserve_overlap_count"]) != 0
+        or int(m03_pins["mech02_overlap_count"]) != 0
+    ):
+        raise ValueError("Mechanism-03 disjointness/sealed-reserve custody invariant violated")
 
     body: dict[str, Any] = {
         "study_id": STUDY_ID,
@@ -2418,6 +3004,37 @@ def get_sealed_confirm_exclusion_ledger(worktree_root: Path | str) -> dict[str, 
                 ],
             },
         ],
+        "prospective_disjoint_cohorts_verified": {
+            "mech03_prospective_npu_quads": {
+                "repo": mech03_ref["repo"],
+                "commit": mech03_ref["commit"],
+                "experiment_id": mech03_ref["experiment_id"],
+                "summary_file_sha256": mech03_ref["summary_file_sha256"],
+                "manifest_file_sha256": mech03_ref["manifest_file_sha256"],
+                "npu_hardware_receipt_sha256": mech03_ref["npu_hardware_receipt_sha256"],
+                "preregistration_manifest_sha256": mech03_ref["preregistration_manifest_sha256"],
+                "n_independent_quad_roots": int(m03_pins["n_independent_quad_roots"]),
+                "n_fresh_unseen_plays": int(m03_pins["n_fresh_unseen_plays"]),
+                "blc17_sealed_reserve_evaluated": bool(m03_pins["blc17_sealed_reserve_evaluated"]),
+                "blc17_sealed_reserve_overlap_count": int(
+                    m03_pins["blc17_sealed_reserve_overlap_count"]
+                ),
+                "mech02_overlap_count": int(m03_pins["mech02_overlap_count"]),
+                "release_decision": mech03_summary["mam02_canonical_with_modeled_review_time"][
+                    "release_decision"
+                ],
+                "admissible_frontier": list(
+                    mech03_summary["mam02_canonical_with_modeled_review_time"][
+                        "admissible_frontier"
+                    ]
+                ),
+                "mech02_review_time_is_measured_human_time": bool(
+                    mech03_summary["review_time_measurement_audit"][
+                        "mech02_review_time_is_measured_human_time"
+                    ]
+                ),
+            }
+        },
     }
 
     return {
@@ -2501,6 +3118,8 @@ def audit_data_package(examples: list[dict[str, Any]]) -> dict[str, Any]:
 
         if custody == "diagnostic_exploratory" and prospective is True:
             violations.append(f"{prefix}:diagnostic_exploratory_cannot_be_prospective")
+        if custody == "prospective_unseen_npu_diagnostic" and prospective is not True:
+            violations.append(f"{prefix}:prospective_unseen_npu_must_be_prospective_confirmed")
         if prospective is True:
             prospective_confirmed_count += 1
 

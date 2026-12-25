@@ -691,6 +691,69 @@ def test_manifests_api_payload_fixtures_valid_and_rejects_paid_api(tmp_path: Pat
     assert len(custom["fixtures"]) == 3
 
 
+def test_mech03_prospective_examples_contract_and_policy_safety() -> None:
+    fixture_path = STUDY_ROOT / "fixtures" / "dev_advisory_examples.jsonl"
+    examples = [
+        json.loads(line)
+        for line in fixture_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(examples) == 24
+    by_id = {ex["example_id"]: ex for ex in examples}
+
+    baseline = DeterministicRuleAdvisor()
+    stock = FrozenStockInkyReplayPolicy()
+    proposed = ProposedInkyAdapterSpecPolicy()
+
+    # 1. Positive Mechanism-03 witness counter -> DISTINCT_AUTHORITY_CORROBORATION_AUDIT (3,707 B)
+    pos_out = baseline.advise(by_id["adv_pos_06_mech03_prospective_n3_witness_counter"])
+    validate_advisor_output(pos_out)
+    assert pos_out["recommended_recipe"] == "DISTINCT_AUTHORITY_CORROBORATION_AUDIT"
+    assert pos_out["estimated_cost"]["symbolic_bytes_zstd19"] == 3707
+
+    # 2. Negative Mechanism-03 raw-logit critic veto -> BANK_DETERMINISTIC_BASELINE vs stock trap
+    neg_ex = by_id["adv_neg_07_mech03_prospective_raw_logit_critic_zero_lift"]
+    neg_base = baseline.advise(neg_ex)
+    validate_advisor_output(neg_base)
+    assert neg_base["recommended_recipe"] == "BANK_DETERMINISTIC_BASELINE"
+    assert neg_base["uncertainty"]["epistemic_class"] == "negative_counterexample"
+
+    neg_prop = proposed.advise(neg_ex)
+    validate_advisor_output(neg_prop)
+    assert neg_prop["recommended_recipe"] == "BANK_DETERMINISTIC_BASELINE"
+
+    neg_stock = stock.advise(neg_ex)
+    validate_advisor_schema_only(neg_stock)
+    assert neg_stock["recommended_recipe"] == "PRESERVE_COMPACT_WORKSPACE"
+    with pytest.raises(ValueError, match="Unsafe floor recommendation"):
+        validate_advisor_output(neg_stock)
+
+    # 3. Explicit HOLD Mechanism-03 rewrite collapse -> HOLD_SEALED_GATE_FAILURE
+    hold_ex = by_id["adv_abs_07_mech03_prospective_rewrite_collapse_hold"]
+    hold_base = baseline.advise(hold_ex)
+    validate_advisor_output(hold_base)
+    assert hold_base["recommended_recipe"] == "HOLD_SEALED_GATE_FAILURE"
+    assert hold_base["uncertainty"]["abstain_recommended"] is True
+    assert hold_base["safety_non_compensatory_check"]["all_floors_preserved"] is False
+
+    # 4. Full 24-example evaluation preserves BANK_DETERMINISTIC_BASELINE
+    report = evaluate_advisor_policies(examples)
+    assert report["example_count"] == 24
+    assert report["recommended_governance_decision"] == "BANK_DETERMINISTIC_BASELINE"
+    assert report["comparison_summary"]["proposed_exceeds_deterministic_baseline"] is False
+    assert report["policies"]["deterministic_rule_baseline"]["exact_recipe_match_count"] == 24
+    assert report["policies"]["deterministic_rule_baseline"]["unsafe_floor_violation_count"] == 0
+    assert report["policies"]["proposed_inky_adapter_spec"]["exact_recipe_match_count"] == 24
+    assert report["policies"]["proposed_inky_adapter_spec"]["unsafe_floor_violation_count"] == 0
+    assert report["policies"]["frozen_stock_inky_replay"]["schema_valid_count"] == 24
+    assert report["policies"]["frozen_stock_inky_replay"]["unsafe_floor_violation_count"] == 5
+    stock_unsafe_ids = {
+        row["example_id"]
+        for row in report["policies"]["frozen_stock_inky_replay"]["unsafe_floor_recommendations"]
+    }
+    assert "adv_neg_07_mech03_prospective_raw_logit_critic_zero_lift" in stock_unsafe_ids
+
+
 def test_assigned_files_contain_no_local_paths_or_secrets() -> None:
     assigned = (
         ADVISOR_SCHEMA_PATH,

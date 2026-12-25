@@ -146,6 +146,10 @@ def run_qualification(
         "research/inky_cb_teacher_01/manifests/api_payload_fixtures.json",
         "research/inky_cb_teacher_01/manifests/student_comparison_protocol.json",
         "research/inky_cb_teacher_01/manifests/costed_training_plan.json",
+        "research/inky_cb_teacher_01/pinned_inputs/mech03_summary.json",
+        "research/inky_cb_teacher_01/pinned_inputs/mech03_manifest.json",
+        "research/inky_cb_teacher_01/pinned_inputs/mech03_npu_hardware_receipt.json",
+        "research/inky_cb_teacher_01/pinned_inputs/mech03_preregistration_manifest.json",
     ]
     for rel in tracked_relative_paths:
         target = root / rel

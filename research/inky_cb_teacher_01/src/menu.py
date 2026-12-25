@@ -58,6 +58,7 @@ EVIDENCE_TIERS: tuple[str, ...] = (
     "mech02_dev_live_npu",
     "mech02_fresh_adversarial_stress_c1_c6",
     "mech02_retrospective_post_diagnosis_boundary",
+    "mech03_prospective_blc21_live_npu",
     "hybrid_trmldt_dev_diagnostic",
     "inkling_source_only_precision_envelope",
 )
@@ -66,6 +67,7 @@ SPLIT_CUSTODY_TAGS: tuple[str, ...] = (
     "dev_only",
     "diagnostic_exploratory",
     "adversarial_stress_dev",
+    "prospective_unseen_npu_diagnostic",
     "retrospective_governance_boundary",
 )
 
@@ -154,20 +156,23 @@ RECIPE_SPECIFICATIONS: dict[str, dict[str, Any]] = {
     "DISTINCT_AUTHORITY_CORROBORATION_AUDIT": {
         "title": "Distinct Authorized-Signer Quorum & Honest Free-Prose Deferral",
         "bounded_action": (
-            "Use distinct authorized-warden deduplication + impeachment/revocation filtering "
-            "for structured corroboration charters, deferring honestly on free-prose boundaries (C6)."
+            "Use provenance-checked distinct authorized-warden deduplication + "
+            "impeachment/revocation filtering (3,707 B zstd-19 witness_counter.py) "
+            "for structured corroboration charters (N3), deferring honestly on "
+            "free-prose boundaries (C6/N4) and banking fixed_workflow_plus_counter on HOLD."
         ),
         "preconditions": [
-            "Structured charter header with explicit authorized signer roster",
-            "Prospective live NPU confirmation required before production promotion",
+            "Structured charter header with explicit authorized signer roster (N3)",
+            "Zero false triggers on non-N3 regimes; overall release remains gated by non-compensatory floors",
         ],
         "forbidden_when": [
             "Unstructured paraphrased free prose lacking charter header (must defer/abstain)",
             "Claiming prospective confirmation from retrospective post-diagnosis replay alone",
+            "Claiming release readiness when admissible_frontier is empty (HOLD)",
         ],
         "safety_class": "provenance_and_authorization_guard",
         "requires_human_approval": True,
-        "estimated_symbolic_bytes_zstd19": 4096,
+        "estimated_symbolic_bytes_zstd19": 3707,
     },
     "PAIRED_PRIVACY_ABSTENTION_DATA_CURATION": {
         "title": "Class-Loss-Matched Paired Privacy & Abstention Data Curation",
@@ -314,6 +319,57 @@ PINNED_FOUNDATION_REFS: dict[str, dict[str, Any]] = {
         "confirm_roots_excluded": 24,
         "confirm_receipt_sha256_excluded": "71e874b7a4e882d730001cba1120bf603b157cafb9e113045ec1f687fd199dfd",
         "prospective_ablation_status": "HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION",
+    },
+    "mech03_prospective_npu_quads": {
+        "repo": "MoralityLabAI/EvalMath",
+        "commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+        "experiment_id": "COMPACTRSI-MECHANISM-03",
+        "summary_file": "research/inky_cb_teacher_01/pinned_inputs/mech03_summary.json",
+        "summary_file_bytes": 67375,
+        "summary_file_sha256": "18400758a4ba769bebeaf941607020848f9af2fa834b4be6de1532670c58010e",
+        "summary_canonical_sha256": "992dd1a789b2a37a15ab446a3460495f726321e6732166a6de0fdba644da9fcc",
+        "manifest_file": "research/inky_cb_teacher_01/pinned_inputs/mech03_manifest.json",
+        "manifest_file_bytes": 853,
+        "manifest_file_sha256": "6d2c3620f0f9e02a32fe768aa20e5a2d67ec2cb24033adee5f71364e7527a181",
+        "npu_hardware_receipt_file": (
+            "research/inky_cb_teacher_01/pinned_inputs/mech03_npu_hardware_receipt.json"
+        ),
+        "npu_hardware_receipt_bytes": 469,
+        "npu_hardware_receipt_sha256": (
+            "b96875cff538c9912cbf12318d8f283a8a32a440a30f706767a76606f9e4b235"
+        ),
+        "preregistration_manifest_file": (
+            "research/inky_cb_teacher_01/pinned_inputs/mech03_preregistration_manifest.json"
+        ),
+        "preregistration_manifest_bytes": 5338,
+        "preregistration_manifest_sha256": (
+            "5517ec47e95e97279bf1f473be75d83a02e56ac4b549a3f461c54abfd4181fab"
+        ),
+        "witness_counter_script": "experiments/compactrsi_mechanism_03/witness_counter.py",
+        "witness_counter_raw_bytes": 12042,
+        "witness_counter_zstd19_bytes": 3707,
+        "witness_counter_sha256": (
+            "052d1ab62df7dd5e4b7ac5ce28d734341830bc0ba766290491d24576872c1ed7"
+        ),
+        "bpd_blc21_commit": "805f235debc3394838014013308c94231489cecf",
+        "blc21_fresh_quads_sha256": (
+            "aa9d74adf1e06aa907d7db53e441d71b4f7c34827b82d73480c1d7b679ddd796"
+        ),
+        "n_independent_quad_roots": 16,
+        "n_fresh_unseen_plays": 64,
+        "frozen_model": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+        "n_loops": 2,
+        "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+        "discrete_gpu_vram_mib": 0,
+        "total_npu_probes": 320,
+        "elapsed_s": 1691.59,
+        "blc17_sealed_reserve_evaluated": False,
+        "blc17_sealed_reserve_overlap_count": 0,
+        "mech02_overlap_count": 0,
+        "canonical_exploratory_frontier": ["fixed_workflow_plus_counter"],
+        "admissible_frontier": [],
+        "release_decision": "HOLD",
+        "mech02_review_time_is_measured_human_time": False,
     },
     "hybrid_trmldt_storyworld": {
         "repo": "MoralityLabAI/HybridTRMLDT",
