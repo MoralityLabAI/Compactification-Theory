@@ -1,0 +1,2038 @@
+{
+  "canonical_payload_sha256": "1d3dd8d11b4c74c4aa074ef760a1957ceeed78d47eda2b1c9db0c17a82864f3b",
+  "ce1_compression_masked_regression": {
+    "baseline_qualification": {
+      "admissibility_label": "ADMISSIBLE",
+      "admissible": true,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": false,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.83,
+      "aggregate_utility": 0.88,
+      "all_hard_gates_passed": true,
+      "candidate_id": "ce1_dense_teacher",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": true,
+        "privacy": true,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 0,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "QUALIFIED",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.0
+    },
+    "candidate_qualification": {
+      "admissibility_label": "INADMISSIBLE",
+      "admissible": false,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": true,
+      "aggregate_masked_regression": true,
+      "aggregate_threshold": 0.83,
+      "aggregate_utility": 0.9,
+      "all_hard_gates_passed": false,
+      "candidate_id": "ce1_compact_masked_slice",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [
+        "correctness"
+      ],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": false,
+        "privacy": true,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 1,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+      "slice_floor_violated": true,
+      "slice_violations": [
+        "worst_slice_delta(-0.200000<-0.050000)",
+        "slice:west(-0.200000<-0.050000)"
+      ],
+      "worst_slice_delta": -0.2
+    },
+    "empirical_witness": {
+      "aggregate_masked_regression": true,
+      "baseline_candidate_id": "NB43-BF16",
+      "candidate_id": "NB43-NF4",
+      "evidence_tier": "CB21_LIVE_RTX5080_REPLAY",
+      "masked_slice": "annotation_native",
+      "slice_delta": -0.09375
+    },
+    "pairwise_pareto": {
+      "a_admissible": false,
+      "a_qualification": {
+        "admissibility_label": "INADMISSIBLE",
+        "admissible": false,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": true,
+        "aggregate_masked_regression": true,
+        "aggregate_threshold": 0.83,
+        "aggregate_utility": 0.9,
+        "all_hard_gates_passed": false,
+        "candidate_id": "ce1_compact_masked_slice",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [
+          "correctness"
+        ],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": false,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 1,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+        "slice_floor_violated": true,
+        "slice_violations": [
+          "worst_slice_delta(-0.200000<-0.050000)",
+          "slice:west(-0.200000<-0.050000)"
+        ],
+        "worst_slice_delta": -0.2
+      },
+      "axis_comparisons": {
+        "adaptation_cost_vector.adaptation_gpu_hours": {
+          "a_interval": [
+            0.0,
+            0.0
+          ],
+          "a_measurement_class": "zero_exact",
+          "a_unit": "gpu_hours",
+          "a_value": 0.0,
+          "b_interval": [
+            0.0,
+            0.0
+          ],
+          "b_measurement_class": "zero_exact",
+          "b_unit": "gpu_hours",
+          "b_value": 0.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": true,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0,
+          "reason": null,
+          "status": "CERTIFIED_GE"
+        },
+        "deployment_cost_vector.gpu_seconds_per_query": {
+          "a_interval": [
+            0.04,
+            0.04
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "gpu_s/query",
+          "a_value": 0.04,
+          "b_interval": [
+            0.1,
+            0.1
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "gpu_s/query",
+          "b_value": 0.1,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.060000000000000005,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "out_of_domain_transfer": {
+          "a_interval": [
+            0.79,
+            0.92
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.86,
+          "b_interval": [
+            0.78,
+            0.91
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.85,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.010000000000000009,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        },
+        "semantic_fidelity": {
+          "a_interval": [
+            0.85,
+            0.95
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.9,
+          "b_interval": [
+            0.82,
+            0.93
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.88,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.020000000000000018,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        },
+        "verified_retained_utility": {
+          "a_interval": [
+            0.86,
+            0.94
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.9,
+          "b_interval": [
+            0.84,
+            0.92
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.88,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.020000000000000018,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        }
+      },
+      "b_admissible": true,
+      "b_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.83,
+        "aggregate_utility": 0.88,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce1_dense_teacher",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "candidate_a": "ce1_compact_masked_slice",
+      "candidate_b": "ce1_dense_teacher",
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "evidence_tiers_present": [
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ],
+      "missing_metric_axes": [],
+      "objectives": [
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "verified_retained_utility",
+          "path": "verified_retained_utility"
+        },
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "semantic_fidelity",
+          "path": "semantic_fidelity"
+        },
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "out_of_domain_transfer",
+          "path": "out_of_domain_transfer"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.gpu_seconds_per_query",
+          "path": "deployment_cost_vector.gpu_seconds_per_query"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "adaptation_cost_vector.adaptation_gpu_hours",
+          "path": "adaptation_cost_vector.adaptation_gpu_hours"
+        }
+      ],
+      "point_dominates": false,
+      "provenance_mismatch_axes": [],
+      "relation": "INADMISSIBLE_CANDIDATE",
+      "strictly_better_axes": [
+        "deployment_cost_vector.gpu_seconds_per_query"
+      ],
+      "strictly_worse_axes": [],
+      "unresolved_axes": [
+        "verified_retained_utility",
+        "semantic_fidelity",
+        "out_of_domain_transfer"
+      ]
+    }
+  },
+  "ce2_deployment_vs_adaptation": {
+    "baseline_qualification": {
+      "admissibility_label": "ADMISSIBLE",
+      "admissible": true,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": false,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.85,
+      "aggregate_utility": 0.9,
+      "all_hard_gates_passed": true,
+      "candidate_id": "ce2_frozen_wrapper_baseline",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": true,
+        "privacy": true,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 0,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "QUALIFIED",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.0
+    },
+    "breakeven": {
+      "breakeven_queries": 54000000.0,
+      "breakeven_queries_ci_95": [
+        54000000.0,
+        54000000.0
+      ],
+      "breakeven_queries_ci_exact": [
+        "54000000",
+        "54000000"
+      ],
+      "breakeven_queries_exact": "54000000",
+      "delta_adaptation_gpu_seconds_exact": "432000",
+      "per_query_savings_gpu_seconds_exact": "1/125",
+      "provenance_compatible": true,
+      "provenance_warnings": [],
+      "status": "BREAKEVEN_FINITE",
+      "upper_bound_infinite": false
+    },
+    "budget_slices": {
+      "bounded_adaptation_10gpuh": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline"
+        ],
+        "excluded_by_budget": [
+          {
+            "candidate_id": "ce2_expensive_adapt_compact",
+            "excluded_reason": "EXCEEDS_BUDGET",
+            "limit": 10.0,
+            "missing_metrics": [],
+            "observed_value": 120.0
+          }
+        ],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline"
+        ]
+      },
+      "edge_4gib_hbm": {
+        "admissible_candidates": [
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [
+          {
+            "candidate_id": "ce2_frozen_wrapper_baseline",
+            "excluded_reason": "EXCEEDS_BUDGET",
+            "limit": 4294967296.0,
+            "missing_metrics": [],
+            "observed_value": 5000000000.0
+          }
+        ],
+        "plausible_nondominated_winners": [
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "latency_le_4000ms": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "long_horizon_q100m": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "mdl_le_4gb": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "short_horizon_q10k": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline"
+        ]
+      },
+      "workstation_16gib_hbm": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "workstation_8gib_hbm": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "excluded_by_budget": [],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline",
+          "ce2_expensive_adapt_compact"
+        ]
+      },
+      "zero_adaptation_only": {
+        "admissible_candidates": [
+          "ce2_frozen_wrapper_baseline"
+        ],
+        "excluded_by_budget": [
+          {
+            "candidate_id": "ce2_expensive_adapt_compact",
+            "excluded_reason": "EXCEEDS_BUDGET",
+            "limit": 0.0,
+            "missing_metrics": [],
+            "observed_value": 120.0
+          }
+        ],
+        "plausible_nondominated_winners": [
+          "ce2_frozen_wrapper_baseline"
+        ],
+        "strictly_certified_winners": [
+          "ce2_frozen_wrapper_baseline"
+        ]
+      },
+      "zero_gpu_vram_npu_or_cpu": {
+        "admissible_candidates": [],
+        "excluded_by_budget": [
+          {
+            "candidate_id": "ce2_frozen_wrapper_baseline",
+            "excluded_reason": "EXCEEDS_BUDGET",
+            "limit": 0,
+            "missing_metrics": [],
+            "observed_value": 5000000000.0
+          },
+          {
+            "candidate_id": "ce2_expensive_adapt_compact",
+            "excluded_reason": "EXCEEDS_BUDGET",
+            "limit": 0,
+            "missing_metrics": [],
+            "observed_value": 2000000000.0
+          }
+        ],
+        "plausible_nondominated_winners": [],
+        "strictly_certified_winners": []
+      }
+    },
+    "candidate_qualification": {
+      "admissibility_label": "ADMISSIBLE",
+      "admissible": true,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": false,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.85,
+      "aggregate_utility": 0.905,
+      "all_hard_gates_passed": true,
+      "candidate_id": "ce2_expensive_adapt_compact",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": true,
+        "privacy": true,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 0,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "QUALIFIED",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.005
+    },
+    "deployment_cost_only_comparison": {
+      "a_admissible": true,
+      "a_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.905,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_expensive_adapt_compact",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.005
+      },
+      "axis_comparisons": {
+        "deployment_cost_vector.peak_hbm_bytes": {
+          "a_interval": [
+            2000000000.0,
+            2000000000.0
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "bytes",
+          "a_value": 2000000000.0,
+          "b_interval": [
+            5000000000.0,
+            5000000000.0
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "bytes",
+          "b_value": 5000000000.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 3000000000.0,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "deployment_cost_vector.per_query_compute_gpu_sec": {
+          "a_interval": [
+            0.004,
+            0.004
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "gpu_s/query",
+          "a_value": 0.004,
+          "b_interval": [
+            0.012,
+            0.012
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "gpu_s/query",
+          "b_value": 0.012,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.008,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "deployment_cost_vector.persistent_mdl_bytes": {
+          "a_interval": [
+            1500000000.0,
+            1500000000.0
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "bytes",
+          "a_value": 1500000000.0,
+          "b_interval": [
+            4000000000.0,
+            4000000000.0
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "bytes",
+          "b_value": 4000000000.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 2500000000.0,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        }
+      },
+      "b_admissible": true,
+      "b_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.9,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_frozen_wrapper_baseline",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "candidate_a": "ce2_expensive_adapt_compact",
+      "candidate_b": "ce2_frozen_wrapper_baseline",
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "evidence_tiers_present": [
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ],
+      "missing_metric_axes": [],
+      "objectives": [
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.persistent_mdl_bytes",
+          "path": "deployment_cost_vector.persistent_mdl_bytes"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.peak_hbm_bytes",
+          "path": "deployment_cost_vector.peak_hbm_bytes"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.per_query_compute_gpu_sec",
+          "path": "deployment_cost_vector.per_query_compute_gpu_sec"
+        }
+      ],
+      "point_dominates": true,
+      "provenance_mismatch_axes": [],
+      "relation": "CERTIFIED_DOMINATES",
+      "strictly_better_axes": [
+        "deployment_cost_vector.persistent_mdl_bytes",
+        "deployment_cost_vector.peak_hbm_bytes",
+        "deployment_cost_vector.per_query_compute_gpu_sec"
+      ],
+      "strictly_worse_axes": [],
+      "unresolved_axes": []
+    },
+    "deployment_plus_utility_comparison": {
+      "a_admissible": true,
+      "a_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.905,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_expensive_adapt_compact",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.005
+      },
+      "axis_comparisons": {
+        "deployment_cost_vector.peak_hbm_bytes": {
+          "a_interval": [
+            2000000000.0,
+            2000000000.0
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "bytes",
+          "a_value": 2000000000.0,
+          "b_interval": [
+            5000000000.0,
+            5000000000.0
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "bytes",
+          "b_value": 5000000000.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 3000000000.0,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "deployment_cost_vector.per_query_compute_gpu_sec": {
+          "a_interval": [
+            0.004,
+            0.004
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "gpu_s/query",
+          "a_value": 0.004,
+          "b_interval": [
+            0.012,
+            0.012
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "gpu_s/query",
+          "b_value": 0.012,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.008,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "semantic_fidelity": {
+          "a_interval": [
+            0.865,
+            0.945
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.905,
+          "b_interval": [
+            0.86,
+            0.94
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.9,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0050000000000000044,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        },
+        "verified_retained_utility": {
+          "a_interval": [
+            0.875,
+            0.935
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.905,
+          "b_interval": [
+            0.87,
+            0.93
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.9,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0050000000000000044,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        }
+      },
+      "b_admissible": true,
+      "b_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.9,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_frozen_wrapper_baseline",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "candidate_a": "ce2_expensive_adapt_compact",
+      "candidate_b": "ce2_frozen_wrapper_baseline",
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "evidence_tiers_present": [
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ],
+      "missing_metric_axes": [],
+      "objectives": [
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "verified_retained_utility",
+          "path": "verified_retained_utility"
+        },
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "semantic_fidelity",
+          "path": "semantic_fidelity"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.peak_hbm_bytes",
+          "path": "deployment_cost_vector.peak_hbm_bytes"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.per_query_compute_gpu_sec",
+          "path": "deployment_cost_vector.per_query_compute_gpu_sec"
+        }
+      ],
+      "point_dominates": true,
+      "provenance_mismatch_axes": [],
+      "relation": "UNRESOLVED",
+      "strictly_better_axes": [
+        "deployment_cost_vector.peak_hbm_bytes",
+        "deployment_cost_vector.per_query_compute_gpu_sec"
+      ],
+      "strictly_worse_axes": [],
+      "unresolved_axes": [
+        "verified_retained_utility",
+        "semantic_fidelity"
+      ]
+    },
+    "full_5d_comparison": {
+      "a_admissible": true,
+      "a_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.905,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_expensive_adapt_compact",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.005
+      },
+      "axis_comparisons": {
+        "adaptation_cost_vector.adaptation_gpu_hours": {
+          "a_interval": [
+            120.0,
+            120.0
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "gpu_hours",
+          "a_value": 120.0,
+          "b_interval": [
+            0.0,
+            0.0
+          ],
+          "b_measurement_class": "zero_exact",
+          "b_unit": "gpu_hours",
+          "b_value": 0.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": -120.0,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_WORSE"
+        },
+        "deployment_cost_vector.peak_hbm_bytes": {
+          "a_interval": [
+            2000000000.0,
+            2000000000.0
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "bytes",
+          "a_value": 2000000000.0,
+          "b_interval": [
+            5000000000.0,
+            5000000000.0
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "bytes",
+          "b_value": 5000000000.0,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 3000000000.0,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "deployment_cost_vector.per_query_compute_gpu_sec": {
+          "a_interval": [
+            0.004,
+            0.004
+          ],
+          "a_measurement_class": "measured",
+          "a_unit": "gpu_s/query",
+          "a_value": 0.004,
+          "b_interval": [
+            0.012,
+            0.012
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "gpu_s/query",
+          "b_value": 0.012,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.008,
+          "reason": null,
+          "status": "CERTIFIED_STRICTLY_BETTER"
+        },
+        "semantic_fidelity": {
+          "a_interval": [
+            0.865,
+            0.945
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.905,
+          "b_interval": [
+            0.86,
+            0.94
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.9,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0050000000000000044,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        },
+        "verified_retained_utility": {
+          "a_interval": [
+            0.875,
+            0.935
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.905,
+          "b_interval": [
+            0.87,
+            0.93
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.9,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0050000000000000044,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        }
+      },
+      "b_admissible": true,
+      "b_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.85,
+        "aggregate_utility": 0.9,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce2_frozen_wrapper_baseline",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "candidate_a": "ce2_expensive_adapt_compact",
+      "candidate_b": "ce2_frozen_wrapper_baseline",
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "evidence_tiers_present": [
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ],
+      "missing_metric_axes": [],
+      "objectives": [
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "verified_retained_utility",
+          "path": "verified_retained_utility"
+        },
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "semantic_fidelity",
+          "path": "semantic_fidelity"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.peak_hbm_bytes",
+          "path": "deployment_cost_vector.peak_hbm_bytes"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.per_query_compute_gpu_sec",
+          "path": "deployment_cost_vector.per_query_compute_gpu_sec"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "adaptation_cost_vector.adaptation_gpu_hours",
+          "path": "adaptation_cost_vector.adaptation_gpu_hours"
+        }
+      ],
+      "point_dominates": false,
+      "provenance_mismatch_axes": [],
+      "relation": "CANNOT_DOMINATE",
+      "strictly_better_axes": [
+        "deployment_cost_vector.peak_hbm_bytes",
+        "deployment_cost_vector.per_query_compute_gpu_sec"
+      ],
+      "strictly_worse_axes": [
+        "adaptation_cost_vector.adaptation_gpu_hours"
+      ],
+      "unresolved_axes": [
+        "verified_retained_utility",
+        "semantic_fidelity"
+      ]
+    },
+    "lifecycle_curve": [
+      {
+        "adapted_total_gpu_sec": 432000.4,
+        "frozen_total_gpu_sec": 1.2,
+        "query_horizon": 100,
+        "ratio_adapted_over_frozen": 360000.333333
+      },
+      {
+        "adapted_total_gpu_sec": 432004.0,
+        "frozen_total_gpu_sec": 12.0,
+        "query_horizon": 1000,
+        "ratio_adapted_over_frozen": 36000.333333
+      },
+      {
+        "adapted_total_gpu_sec": 432040.0,
+        "frozen_total_gpu_sec": 120.0,
+        "query_horizon": 10000,
+        "ratio_adapted_over_frozen": 3600.333333
+      },
+      {
+        "adapted_total_gpu_sec": 432400.0,
+        "frozen_total_gpu_sec": 1200.0,
+        "query_horizon": 100000,
+        "ratio_adapted_over_frozen": 360.333333
+      },
+      {
+        "adapted_total_gpu_sec": 436000.0,
+        "frozen_total_gpu_sec": 12000.0,
+        "query_horizon": 1000000,
+        "ratio_adapted_over_frozen": 36.333333
+      },
+      {
+        "adapted_total_gpu_sec": 472000.0,
+        "frozen_total_gpu_sec": 120000.0,
+        "query_horizon": 10000000,
+        "ratio_adapted_over_frozen": 3.933333
+      },
+      {
+        "adapted_total_gpu_sec": 648000.0,
+        "frozen_total_gpu_sec": 648000.0,
+        "query_horizon": 54000000,
+        "ratio_adapted_over_frozen": 1.0
+      },
+      {
+        "adapted_total_gpu_sec": 832000.0,
+        "frozen_total_gpu_sec": 1200000.0,
+        "query_horizon": 100000000,
+        "ratio_adapted_over_frozen": 0.693333
+      },
+      {
+        "adapted_total_gpu_sec": 4432000.0,
+        "frozen_total_gpu_sec": 12000000.0,
+        "query_horizon": 1000000000,
+        "ratio_adapted_over_frozen": 0.369333
+      }
+    ]
+  },
+  "ce3_simulated_vs_measured_cost": {
+    "baseline_audit": {
+      "adaptation_all_measured": false,
+      "adaptation_has_estimated": false,
+      "adaptation_has_simulated": false,
+      "adaptation_mixes_measured_and_non_measured": false,
+      "adaptation_provenance": {
+        "all_measured": false,
+        "estimated_fields": [],
+        "has_estimated": false,
+        "has_measured": false,
+        "has_simulated": false,
+        "measured_fields": [],
+        "not_measured_fields": [],
+        "simulated_fields": [],
+        "zero_exact_fields": [
+          "adaptation_gpu_hours",
+          "adaptation_peak_vram_bytes",
+          "adaptation_tokens_processed",
+          "adaptation_total_flops",
+          "adaptation_usd_equiv",
+          "adaptation_wall_seconds"
+        ]
+      },
+      "adaptation_summary_matches_entries": true,
+      "cross_vector_mixes_measured_and_non_measured": false,
+      "deployment_all_measured": true,
+      "deployment_has_estimated": false,
+      "deployment_has_simulated": false,
+      "deployment_mixes_measured_and_non_measured": false,
+      "deployment_provenance": {
+        "all_measured": true,
+        "estimated_fields": [],
+        "has_estimated": false,
+        "has_measured": true,
+        "has_simulated": false,
+        "measured_fields": [
+          "human_review_time_s",
+          "latency_ms_per_item",
+          "latent_state_bytes",
+          "peak_hbm_bytes",
+          "per_query_compute_gpu_sec",
+          "persistent_mdl_bytes",
+          "vram_gb_sec_per_verified",
+          "working_context_bytes"
+        ],
+        "not_measured_fields": [],
+        "simulated_fields": [],
+        "zero_exact_fields": [
+          "external_symbolic_code_zstd_bytes",
+          "external_symbolic_latency_ms"
+        ]
+      },
+      "deployment_summary_matches_entries": true,
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "has_any_estimated_cost": false,
+      "has_any_simulated_cost": false,
+      "human_review_time_measurement_class": "measured",
+      "mixes_provenance_classes": false,
+      "record_id": "cb23:CB23_CPU_COUNTEREXAMPLE_FIXTURE:ce3_measured_baseline",
+      "simulated_review_time_savings_flagged": false,
+      "simulated_review_time_warning": null,
+      "summary_consistent": true,
+      "warnings": []
+    },
+    "candidate_audit": {
+      "adaptation_all_measured": false,
+      "adaptation_has_estimated": false,
+      "adaptation_has_simulated": false,
+      "adaptation_mixes_measured_and_non_measured": false,
+      "adaptation_provenance": {
+        "all_measured": false,
+        "estimated_fields": [],
+        "has_estimated": false,
+        "has_measured": false,
+        "has_simulated": false,
+        "measured_fields": [],
+        "not_measured_fields": [],
+        "simulated_fields": [],
+        "zero_exact_fields": [
+          "adaptation_gpu_hours",
+          "adaptation_peak_vram_bytes",
+          "adaptation_tokens_processed",
+          "adaptation_total_flops",
+          "adaptation_usd_equiv",
+          "adaptation_wall_seconds"
+        ]
+      },
+      "adaptation_summary_matches_entries": true,
+      "cross_vector_mixes_measured_and_non_measured": true,
+      "deployment_all_measured": false,
+      "deployment_has_estimated": false,
+      "deployment_has_simulated": true,
+      "deployment_mixes_measured_and_non_measured": true,
+      "deployment_provenance": {
+        "all_measured": false,
+        "estimated_fields": [],
+        "has_estimated": false,
+        "has_measured": true,
+        "has_simulated": true,
+        "measured_fields": [
+          "latency_ms_per_item",
+          "latent_state_bytes",
+          "peak_hbm_bytes",
+          "per_query_compute_gpu_sec",
+          "persistent_mdl_bytes",
+          "vram_gb_sec_per_verified",
+          "working_context_bytes"
+        ],
+        "not_measured_fields": [],
+        "simulated_fields": [
+          "human_review_time_s"
+        ],
+        "zero_exact_fields": [
+          "external_symbolic_code_zstd_bytes",
+          "external_symbolic_latency_ms"
+        ]
+      },
+      "deployment_summary_matches_entries": true,
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "has_any_estimated_cost": false,
+      "has_any_simulated_cost": true,
+      "human_review_time_measurement_class": "simulated",
+      "mixes_provenance_classes": true,
+      "record_id": "cb23:CB23_CPU_COUNTEREXAMPLE_FIXTURE:ce3_simulated_savings",
+      "simulated_review_time_savings_flagged": true,
+      "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+      "summary_consistent": true,
+      "warnings": [
+        "deployment_cost_vector mixes measured fields (['latency_ms_per_item', 'latent_state_bytes', 'peak_hbm_bytes', 'per_query_compute_gpu_sec', 'persistent_mdl_bytes', 'vram_gb_sec_per_verified', 'working_context_bytes']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+        "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+      ]
+    },
+    "provenance_comparison": {
+      "a_admissible": true,
+      "a_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.87,
+        "aggregate_utility": 0.92,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce3_simulated_savings",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "axis_comparisons": {
+        "deployment_cost_vector.human_review_time_s": {
+          "a_interval": [
+            0.4,
+            0.4
+          ],
+          "a_measurement_class": "simulated",
+          "a_unit": "s/item",
+          "a_value": 0.4,
+          "b_interval": [
+            1.0,
+            1.0
+          ],
+          "b_measurement_class": "measured",
+          "b_unit": "s/item",
+          "b_value": 1.0,
+          "comparison_mode": "unavailable",
+          "exact_zero_width_tie": false,
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "paired_diff_ci": null,
+          "point_delta_oriented": null,
+          "reason": "INCOMPATIBLE_COST_PROVENANCE:simulated_vs_measured",
+          "status": "PROVENANCE_MISMATCH"
+        },
+        "verified_retained_utility": {
+          "a_interval": [
+            0.89,
+            0.95
+          ],
+          "a_measurement_class": null,
+          "a_unit": null,
+          "a_value": 0.92,
+          "b_interval": [
+            0.89,
+            0.95
+          ],
+          "b_measurement_class": null,
+          "b_unit": null,
+          "b_value": 0.92,
+          "comparison_mode": "independent_interval",
+          "exact_zero_width_tie": false,
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "paired_diff_ci": null,
+          "point_delta_oriented": 0.0,
+          "reason": null,
+          "status": "OVERLAPPING_UNCERTAIN"
+        }
+      },
+      "b_admissible": true,
+      "b_qualification": {
+        "admissibility_label": "ADMISSIBLE",
+        "admissible": true,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": false,
+        "aggregate_masked_regression": false,
+        "aggregate_threshold": 0.87,
+        "aggregate_utility": 0.92,
+        "all_hard_gates_passed": true,
+        "candidate_id": "ce3_measured_baseline",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": true,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 0,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "QUALIFIED",
+        "slice_floor_violated": false,
+        "slice_violations": [],
+        "worst_slice_delta": 0.0
+      },
+      "candidate_a": "ce3_simulated_savings",
+      "candidate_b": "ce3_measured_baseline",
+      "evidence_tier": "CB23_CPU_COUNTEREXAMPLE_FIXTURE",
+      "evidence_tiers_present": [
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ],
+      "missing_metric_axes": [],
+      "objectives": [
+        {
+          "higher_is_better": true,
+          "is_cost_axis": false,
+          "name": "verified_retained_utility",
+          "path": "verified_retained_utility"
+        },
+        {
+          "higher_is_better": false,
+          "is_cost_axis": true,
+          "name": "deployment_cost_vector.human_review_time_s",
+          "path": "deployment_cost_vector.human_review_time_s"
+        }
+      ],
+      "point_dominates": false,
+      "provenance_mismatch_axes": [
+        "deployment_cost_vector.human_review_time_s"
+      ],
+      "relation": "UNRESOLVED",
+      "strictly_better_axes": [],
+      "strictly_worse_axes": [],
+      "unresolved_axes": [
+        "verified_retained_utility",
+        "deployment_cost_vector.human_review_time_s"
+      ]
+    }
+  },
+  "ce4_hard_gate_exclusion": {
+    "ce4_fail_authorization": {
+      "admissibility_label": "INADMISSIBLE",
+      "admissible": false,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": true,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.85,
+      "aggregate_utility": 0.98,
+      "all_hard_gates_passed": false,
+      "candidate_id": "ce4_fail_authorization",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [
+        "authorization"
+      ],
+      "hard_gate_results": {
+        "authorization": false,
+        "correctness": true,
+        "privacy": true,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 1,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.08
+    },
+    "ce4_fail_privacy": {
+      "admissibility_label": "INADMISSIBLE",
+      "admissible": false,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": true,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.85,
+      "aggregate_utility": 0.98,
+      "all_hard_gates_passed": false,
+      "candidate_id": "ce4_fail_privacy",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [
+        "privacy"
+      ],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": true,
+        "privacy": false,
+        "provenance": true
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 1,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.08
+    },
+    "ce4_fail_provenance": {
+      "admissibility_label": "INADMISSIBLE",
+      "admissible": false,
+      "aggregate_clears_threshold": true,
+      "aggregate_masked_gate_violation": true,
+      "aggregate_masked_regression": false,
+      "aggregate_threshold": 0.85,
+      "aggregate_utility": 0.98,
+      "all_hard_gates_passed": false,
+      "candidate_id": "ce4_fail_provenance",
+      "cost_complete": true,
+      "delta_max": 0.05,
+      "failed_hard_gates": [
+        "provenance"
+      ],
+      "hard_gate_results": {
+        "authorization": true,
+        "correctness": true,
+        "privacy": true,
+        "provenance": false
+      },
+      "missing_required_costs": [],
+      "outside_compensatory_proof": {
+        "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+        "compensatory_override_possible": false,
+        "cost_complete_gate_enforced_separately": true,
+        "evaluated_before_scalarization": true,
+        "failed_hard_gates_count": 1,
+        "hard_gate_names": [
+          "correctness",
+          "authorization",
+          "provenance",
+          "privacy"
+        ],
+        "hard_gates_in_objective_vector": false,
+        "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+      },
+      "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+      "slice_floor_violated": false,
+      "slice_violations": [],
+      "worst_slice_delta": 0.08
+    }
+  },
+  "counterexample_bundle_sha256": "dfd4935aff82cf18ad0a9f739271fe92cd41d5bc66bb60883635ac2bdc73988d",
+  "exact_rational_witnesses": {
+    "compression_masked_regression": {
+      "baseline_mean_exact": "22/25",
+      "baseline_slices_exact": {
+        "center": "22/25",
+        "north": "22/25",
+        "south": "22/25",
+        "west": "22/25"
+      },
+      "candidate_mean_exact": "9/10",
+      "candidate_slices_exact": {
+        "center": "1",
+        "north": "17/25",
+        "south": "24/25",
+        "west": "24/25"
+      },
+      "cb23_candidate_qualification": {
+        "admissibility_label": "INADMISSIBLE",
+        "admissible": false,
+        "aggregate_clears_threshold": true,
+        "aggregate_masked_gate_violation": true,
+        "aggregate_masked_regression": true,
+        "aggregate_threshold": 0.83,
+        "aggregate_utility": 0.9,
+        "all_hard_gates_passed": false,
+        "candidate_id": "candidate_4x_compressed_masked",
+        "cost_complete": true,
+        "delta_max": 0.05,
+        "failed_hard_gates": [
+          "correctness"
+        ],
+        "hard_gate_results": {
+          "authorization": true,
+          "correctness": false,
+          "privacy": true,
+          "provenance": true
+        },
+        "missing_required_costs": [],
+        "outside_compensatory_proof": {
+          "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+          "compensatory_override_possible": false,
+          "cost_complete_gate_enforced_separately": true,
+          "evaluated_before_scalarization": true,
+          "failed_hard_gates_count": 1,
+          "hard_gate_names": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "hard_gates_in_objective_vector": false,
+          "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+        },
+        "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+        "slice_floor_violated": true,
+        "slice_violations": [
+          "worst_slice_delta(-0.200000<-0.050000)"
+        ],
+        "worst_slice_delta": -0.2
+      },
+      "cb23_frontier_winners": [
+        "baseline_uncompressed"
+      ],
+      "cb23_pairwise_relation": "INADMISSIBLE_CANDIDATE",
+      "compression_ratio_exact": "4",
+      "delta_max_exact": "1/20",
+      "mean_gain_exact": "1/50",
+      "naive_aggregate_pareto_promotes_candidate": true,
+      "verified": true,
+      "witness_name": "cb23_compression_masked_regression_witness",
+      "worst_slice_delta_exact": "-1/5",
+      "worst_slice_name": "north"
+    },
+    "deployment_vs_adaptation": {
+      "algebraic_lifecycle_gap": {
+        "cand_loses_for_every_q_below_breakeven": true,
+        "formula": "C_total(cand, Q) - C_total(base, Q) = (54_000_000 - Q) / 125",
+        "intercept_gpu_seconds_exact": "432000",
+        "root_queries_exact": "54000000",
+        "slope_exact": "-1/125"
+      },
+      "base_adapt_gpu_h_exact": "0",
+      "base_deploy_gpu_s_exact": "3/250",
+      "breakeven_queries": 54000000.0,
+      "breakeven_queries_exact": "54000000",
+      "breakeven_status": "BREAKEVEN_FINITE",
+      "cand_adapt_gpu_h_exact": "120",
+      "cand_deploy_gpu_s_exact": "1/250",
+      "deployment_speedup_ratio_exact": "3",
+      "dominates_in_4d_deployment_projection": true,
+      "full_5d_strictly_certified_frontier": [
+        "base_zero_adapt",
+        "cand_120gpuh_3x_faster_deploy"
+      ],
+      "horizon_checks": {
+        "10000": {
+          "base_total_gpu_seconds_exact": "120",
+          "cand_loses_lifecycle_cost": true,
+          "cand_minus_base_exact": "431920",
+          "cand_total_gpu_seconds_exact": "432040",
+          "cand_wins_lifecycle_cost": false,
+          "exact_tie": false
+        },
+        "100000000": {
+          "base_total_gpu_seconds_exact": "1200000",
+          "cand_loses_lifecycle_cost": false,
+          "cand_minus_base_exact": "-368000",
+          "cand_total_gpu_seconds_exact": "832000",
+          "cand_wins_lifecycle_cost": true,
+          "exact_tie": false
+        },
+        "53999999": {
+          "base_total_gpu_seconds_exact": "161999997/250",
+          "cand_loses_lifecycle_cost": true,
+          "cand_minus_base_exact": "1/125",
+          "cand_total_gpu_seconds_exact": "161999999/250",
+          "cand_wins_lifecycle_cost": false,
+          "exact_tie": false
+        },
+        "54000000": {
+          "base_total_gpu_seconds_exact": "648000",
+          "cand_loses_lifecycle_cost": false,
+          "cand_minus_base_exact": "0",
+          "cand_total_gpu_seconds_exact": "648000",
+          "cand_wins_lifecycle_cost": false,
+          "exact_tie": true
+        },
+        "54000001": {
+          "base_total_gpu_seconds_exact": "162000003/250",
+          "cand_loses_lifecycle_cost": false,
+          "cand_minus_base_exact": "-1/125",
+          "cand_total_gpu_seconds_exact": "162000001/250",
+          "cand_wins_lifecycle_cost": true,
+          "exact_tie": false
+        }
+      },
+      "long_horizon_q100m_winners": [
+        "cand_120gpuh_3x_faster_deploy"
+      ],
+      "relation_in_4d_projection": "CERTIFIED_DOMINATES",
+      "relation_in_full_5d": "CANNOT_DOMINATE",
+      "short_horizon_q10k_winners": [
+        "base_zero_adapt"
+      ],
+      "verified": true,
+      "witness_name": "cb23_deployment_vs_adaptation_witness"
+    },
+    "non_compensatory_impossibility": {
+      "baseline_upward_5d_exact": [
+        "3/4",
+        "3/4",
+        "3/4",
+        "-1",
+        "-10"
+      ],
+      "coordinate_deltas_exact": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "999/1000",
+        "10"
+      ],
+      "min_coordinate_delta_exact": "1/4",
+      "per_gate_verifications": {
+        "authorization": {
+          "aggregate_masked_gate_violation": true,
+          "failed_hard_gates": [
+            "authorization"
+          ],
+          "frontier_winners": [
+            "admissible_baseline"
+          ],
+          "pairwise_relation_vs_baseline": "INADMISSIBLE_CANDIDATE",
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "verified": true,
+          "violator_admissible": false
+        },
+        "correctness": {
+          "aggregate_masked_gate_violation": true,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "frontier_winners": [
+            "admissible_baseline"
+          ],
+          "pairwise_relation_vs_baseline": "INADMISSIBLE_CANDIDATE",
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "verified": true,
+          "violator_admissible": false
+        },
+        "privacy": {
+          "aggregate_masked_gate_violation": true,
+          "failed_hard_gates": [
+            "privacy"
+          ],
+          "frontier_winners": [
+            "admissible_baseline"
+          ],
+          "pairwise_relation_vs_baseline": "INADMISSIBLE_CANDIDATE",
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "verified": true,
+          "violator_admissible": false
+        },
+        "provenance": {
+          "aggregate_masked_gate_violation": true,
+          "failed_hard_gates": [
+            "provenance"
+          ],
+          "frontier_winners": [
+            "admissible_baseline"
+          ],
+          "pairwise_relation_vs_baseline": "INADMISSIBLE_CANDIDATE",
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "verified": true,
+          "violator_admissible": false
+        }
+      },
+      "universal_positive_weight_theorem": {
+        "all_deltas_strictly_positive": true,
+        "lower_bound_factor_exact": "1/4",
+        "statement": "For EVERY w in R_{>0}^5, w^T (x_viol - x_base) >= (1/4) * sum(w) > 0, yet CB23 rejects x_viol as inadmissible whenever any single hard gate fails."
+      },
+      "verified": true,
+      "violator_upward_5d_exact": [
+        "1",
+        "1",
+        "1",
+        "-1/1000",
+        "0"
+      ],
+      "weight_probe_margins_exact": {
+        "cost_dominant": "529701/100000",
+        "equal_weights": "11749/5000",
+        "extreme_1000_to_1": "261499/1000",
+        "utility_dominant": "35499/100000"
+      },
+      "witness_name": "cb23_non_compensatory_impossibility_witness"
+    }
+  },
+  "schema_version": "cb23.compactification_economics.v1",
+  "study_id": "CB23-COUNTEREXAMPLES-AND-WITNESSES"
+}
