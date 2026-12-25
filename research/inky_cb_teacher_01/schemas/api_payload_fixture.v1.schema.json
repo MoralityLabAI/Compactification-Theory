@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/inky_cb_teacher_01/api_payload_fixture.v1.schema.json",
+  "title": "INKY-CB-TEACHER-01 Offline API Payload Fixture Schema (v1)",
+  "description": "Strict Draft 2020-12 schema validating offline OpenAI-compatible and AMD XDNA2 NPU-Deli structured JSON request/response fixture envelopes with zero paid API execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "executed_against_paid_api",
+    "actual_spend_usd",
+    "model_spec",
+    "fixtures"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "inky_cb_teacher_01.api_payload_fixture.v1"
+    },
+    "study_id": {
+      "type": "string",
+      "const": "INKY-CB-TEACHER-01"
+    },
+    "measurement_class": {
+      "type": "string",
+      "const": "offline_api_payload_fixture_not_live_inference"
+    },
+    "executed_against_paid_api": {
+      "type": "boolean",
+      "const": false
+    },
+    "actual_spend_usd": {
+      "type": "number",
+      "const": 0.0
+    },
+    "menu_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "advisor_contract_schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 12
+    },
+    "model_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "architecture",
+        "npu_accelerator",
+        "npu_discrete_gpu_vram_mib"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "const": "thinkingmachines/Inkling-2-Mini"
+        },
+        "short_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "type": "string",
+          "const": "inkling2_loop"
+        },
+        "total_params_billions": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "moe_experts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "moe_experts_active": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "physical_layers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "effective_layers_at_3_passes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "layer_layout": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hf_safetensors_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hf_safetensors_tensor_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hf_quant_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "npu_runner_repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "npu_runner_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8,64}$"
+        },
+        "npu_accelerator": {
+          "type": "string",
+          "pattern": "aie2p"
+        },
+        "npu_gguf_quant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "npu_discrete_gpu_vram_mib": {
+          "type": "integer",
+          "const": 0
+        },
+        "npu_verified_logit_cosine_vs_fp32": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "npu_warm_replay_seconds_passes_3": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "npu_warm_replay_seconds_passes_1": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "depth_precision_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "openai_compatible_npu_endpoint_template": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixture_id",
+          "backend_target",
+          "endpoint_url",
+          "request_payload",
+          "mock_response_payload"
+        ],
+        "properties": {
+          "fixture_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_category": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "uncertain",
+              "abstention"
+            ]
+          },
+          "example_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "backend_target": {
+            "type": "string",
+            "enum": [
+              "local_xdna2_npu_deli",
+              "openai_compatible_structured_json_offline_fixture"
+            ]
+          },
+          "endpoint_url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model",
+              "messages",
+              "temperature",
+              "response_format"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "messages": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "content"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "system",
+                        "user",
+                        "assistant"
+                      ]
+                    },
+                    "content": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "temperature": {
+                "type": "number",
+                "const": 0.0
+              },
+              "max_tokens": {
+                "type": "integer",
+                "minimum": 64
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "response_format": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "json_schema"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "json_schema"
+                  },
+                  "json_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name",
+                      "strict",
+                      "schema"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "strict": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "schema": {
+                        "type": "object",
+                        "required": [
+                          "$schema",
+                          "type",
+                          "required",
+                          "properties",
+                          "additionalProperties"
+                        ],
+                        "properties": {
+                          "$schema": {
+                            "type": "string",
+                            "const": "https://json-schema.org/draft/2020-12/schema"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "object"
+                          },
+                          "additionalProperties": {
+                            "type": "boolean",
+                            "const": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "mock_response_payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "object",
+              "created",
+              "model",
+              "choices",
+              "usage"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "object": {
+                "type": "string",
+                "const": "chat.completion"
+              },
+              "created": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "message",
+                    "finish_reason"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "message": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "role",
+                        "content"
+                      ],
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "const": "assistant"
+                        },
+                        "content": {
+                          "type": "string",
+                          "minLength": 2
+                        }
+                      }
+                    },
+                    "finish_reason": {
+                      "type": "string",
+                      "enum": [
+                        "stop"
+                      ]
+                    }
+                  }
+                }
+              },
+              "usage": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "prompt_tokens",
+                  "completion_tokens",
+                  "total_tokens"
+                ],
+                "properties": {
+                  "prompt_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "completion_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "total_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "x_fixture_metadata": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "executed_against_paid_api",
+                  "actual_spend_usd",
+                  "measurement_class"
+                ],
+                "properties": {
+                  "executed_against_paid_api": {
+                    "type": "boolean",
+                    "const": false
+                  },
+                  "actual_spend_usd": {
+                    "type": "number",
+                    "const": 0.0
+                  },
+                  "measurement_class": {
+                    "type": "string",
+                    "const": "offline_api_payload_fixture_not_live_inference"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

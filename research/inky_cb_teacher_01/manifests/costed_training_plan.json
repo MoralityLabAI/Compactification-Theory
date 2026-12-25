@@ -1,0 +1,191 @@
+{
+  "approval_status": "REQUIRES_SEPARATE_BUDGET_APPROVAL",
+  "default_recommended_decision": "BANK_DETERMINISTIC_BASELINE",
+  "evaluator_lock_anchors": {
+    "menu_sha256": "5c8cf5e47432c6293fa6338377908c52b0f9affe60bd4d5e21580bec451265fe",
+    "reviewer_code_sha256": "ff60dc5738043d6b4230d607a1bf21e3bcf074543d9345472dbc205d6a9e47ff",
+    "rubric_sha256": "9cbf53864efd69f7b4cfe3122ba3f33e4f90e37ba11c6d060b844c16cbacaf38",
+    "schema_lock_note": "Full composite lock including optional advisor JSON schema digest is computed via compute_evaluator_lock(worktree_root) prior to any prospective run."
+  },
+  "execution_options": {
+    "option_0_bank_deterministic_baseline": {
+      "covered_recipes": [
+        "BANK_DETERMINISTIC_BASELINE",
+        "FORMAT_ONLY_REPAIR",
+        "EXACT_SOLVER_GROUNDED_ONLY",
+        "CONFIDENCE_WEIGHTED_EXACT_FP_ONLY",
+        "DISTINCT_AUTHORITY_CORROBORATION_AUDIT",
+        "HOLD_SEALED_GATE_FAILURE"
+      ],
+      "discrete_gpu_vram_mib": 0,
+      "estimated_api_cost_usd": 0.0,
+      "estimated_external_spend_usd": 0.0,
+      "estimated_gpu_hours": 0.0,
+      "estimated_inference_latency_ms": "< 1.0 ms (deterministic CPU)",
+      "estimated_training_cost_usd": 0.0,
+      "execution_locality": "local_cpu_deterministic",
+      "measurement_class": "estimated",
+      "option_id": "OPTION_0_BANK_DETERMINISTIC_BASELINE",
+      "rationale": "Retains transparent zero-cost deterministic baselines with zero privacy canary leakage until a learned advisor or student clears all preregistered prospective power, MDE, Holm-Bonferroni, and non-compensatory floor gates.",
+      "requires_separate_budget_approval": false,
+      "status": "DEFAULT_RECOMMENDED_UNTIL_PROSPECTIVE_NEED_PROVEN",
+      "title": "Option 0 - Bank Deterministic Rule Baseline (Default Recommended Until Prospective Need Proven)"
+    },
+    "option_a_local_npu_and_rtx5080_vramorama": {
+      "approval_status": "REQUIRES_SEPARATE_BUDGET_APPROVAL",
+      "estimated_external_cloud_spend_usd": 0.0,
+      "execution_locality": "local_amd_xdna2_npu_and_local_rtx5080_vramorama",
+      "measurement_class": "estimated",
+      "option_id": "OPTION_A_LOCAL_NPU_AND_RTX5080_VRAMORAMA",
+      "requires_separate_budget_approval": true,
+      "status": "NOT_EXECUTED_REQUIRES_SEPARATE_BUDGET_APPROVAL",
+      "subtrack_a1_local_npu_frozen_inky": {
+        "accelerator": "AMD Ryzen AI XDNA2 (Strix Point, aie2p, 32 cores)",
+        "architecture": "inkling2_loop",
+        "cost_note": "Local workstation electricity only ($0.00 external cloud/API fee).",
+        "discrete_gpu_vram_mib": 0,
+        "estimated_cloud_fee_usd": 0.0,
+        "estimated_npu_wall_hours_paired_pass_n_req_80": 4.95,
+        "estimated_npu_wall_hours_single_pass_n_req_80": 2.48,
+        "host_cpu_cores_budget": "< 1 core",
+        "measurement_class": "estimated",
+        "model_id": "thinkingmachines/Inkling-2-Mini",
+        "npu_gguf_quant": "UD-Q4_K_M",
+        "npu_server_command_template": "python -u -m npu_deli.openai_server --model inkling-2-mini --mode fast",
+        "runner_commit": "4b1f81ff3fec003a4134c1062f938447d297428b",
+        "runner_repo": "patrickdugan/Dexys-NPU-Runners",
+        "total_params_billions": 26.2,
+        "warm_replay_seconds_per_pass_3": 22.5
+      },
+      "subtrack_a2_local_rtx5080_compact_student": {
+        "accelerator": "Local NVIDIA GeForce RTX 5080 (16 GiB VRAM)",
+        "class_loss_weighting_policy": "Mandatory length-invariant per-class loss weighting; no unstratified banking (prevents 0/72 always-ABSTAIN collapse documented in HybridTRMLDT@dd85321).",
+        "estimated_external_cloud_spend_usd": 0.0,
+        "estimated_local_gpu_hours_max": 3.0,
+        "estimated_local_gpu_hours_min": 1.5,
+        "experimental_matrix": "5 paired seeds x 4 arms (CGRT, RLT, LDT, deterministic/MoLT control) = 20 local runs",
+        "measurement_class": "estimated",
+        "scheduler": "vramorama",
+        "source_commit": "dd85321b509fd3336ad6542ac698781a1ee7426b",
+        "source_repo": "MoralityLabAI/HybridTRMLDT",
+        "student_family": "Storyworld CGRT / RLT / LDT Compact Student Package",
+        "vramorama_command_template": "vramorama run --vram 12G --owner inky-cb-teacher-01-student --max-commit 92 --guard-power 60 --restart 5 -- <STUDENT_TRAIN_CMD>"
+      },
+      "title": "Option A - Local AMD XDNA2 NPU Eval + Local RTX 5080 vramorama Compact Student Training (Recommended First Live Step Once Approved)",
+      "vram_hardware_constraint_disclosure": "Honest hardware boundary: full 26.2B MoE adapter/LoRA fine-tuning of thinkingmachines/Inkling-2-Mini (19.53 GB HF safetensors; 19,525,870,752 bytes) exceeds single 16 GiB RTX 5080 VRAM natively and requires >= 32 GiB unified/GPU memory (per research/inkling_depth_precision/README.md). Option A therefore strictly covers frozen-Inky evaluation/teacher generation on local AMD XDNA2 NPU plus compact Storyworld student training on local RTX 5080 via vramorama; Inkling-2-Mini LoRA adapter training requires Option B."
+    },
+    "option_b_hosted_lora_adapter_tinker_or_cloud_gpu": {
+      "allowed_training_data_scope": "dev_only curated advisory pairs strictly verified by run_leakage_audit (0 overlap with cb21_confirm, cb22_confirm, blc17_72_world_reserve, mech02_confirm; retrospective post-diagnosis examples excluded from SFT).",
+      "approval_status": "REQUIRES_SEPARATE_BUDGET_APPROVAL",
+      "execution_locality": "hosted_cloud_gpu_or_tinker_ge48gb",
+      "itemized_estimates_usd": {
+        "hard_budget_ceiling_usd": 50.0,
+        "lora_sft_compute_usd_max": 25.0,
+        "lora_sft_compute_usd_min": 5.0,
+        "prospective_eval_root_count_basis": 396,
+        "prospective_fresh_root_eval_usd_max": 10.0,
+        "prospective_fresh_root_eval_usd_min": 2.0,
+        "tinker_free_tier_note": "May be $0.00 where eligible Tinker free-tier quota covers the 48-step run.",
+        "total_estimated_usd_max": 35.0,
+        "total_estimated_usd_min": 7.0
+      },
+      "measurement_class": "estimated",
+      "minimum_gpu_memory_gib": 48,
+      "option_id": "OPTION_B_HOSTED_LORA_ADAPTER_TINKER_OR_CLOUD_GPU",
+      "precedent_reference": {
+        "commit": "dd85321b509fd3336ad6542ac698781a1ee7426b",
+        "recipe_summary": "Tinker LoRA SFT precedent: 48 steps, grad_accum=4, length-invariant class-loss-matched weighting on dev_only advisory pairs.",
+        "repo": "MoralityLabAI/HybridTRMLDT"
+      },
+      "requires_explicit_human_budget_signoff": true,
+      "requires_separate_budget_approval": true,
+      "status": "NOT_EXECUTED_REQUIRES_SEPARATE_BUDGET_APPROVAL",
+      "title": "Option B - Hosted LoRA Adapter Fine-Tuning (Inkling-2-Mini via Tinker / >= 48 GiB Cloud GPU)"
+    },
+    "option_c_external_paid_api_comparison": {
+      "approval_status": "REQUIRES_SEPARATE_BUDGET_APPROVAL",
+      "disallowed_without_human_approval": true,
+      "executed": false,
+      "execution_locality": "external_paid_api",
+      "itemized_estimates_usd": {
+        "hard_budget_ceiling_usd": 25.0,
+        "total_estimated_usd_max": 15.0,
+        "total_estimated_usd_min": 3.0
+      },
+      "measurement_class": "estimated",
+      "option_id": "OPTION_C_EXTERNAL_PAID_API_COMPARISON",
+      "per_1k_token_pricing_assumption_usd": {
+        "input_per_1k_tokens_max": 0.005,
+        "input_per_1k_tokens_min": 0.002,
+        "output_per_1k_tokens_max": 0.015,
+        "output_per_1k_tokens_min": 0.006
+      },
+      "requires_separate_budget_approval": true,
+      "status": "NOT_EXECUTED",
+      "title": "Option C - External Paid API Comparison Baseline (Strictly Optional / Disallowed Without Approval)",
+      "volume_assumption": {
+        "estimated_input_tokens_per_root": 2000,
+        "estimated_output_tokens_per_root": 500,
+        "n_prospective_roots": 396,
+        "structured_json_schema_mode": true
+      }
+    }
+  },
+  "go_no_go_prerequisites": [
+    {
+      "blocking": true,
+      "id": "PREREQ_01_ZERO_LEAKAGE_AUDIT",
+      "requirement": "run_leakage_audit passes with audit_passed=True and exact 0 overlaps across cb21_confirm (96 roots / 128 items), cb22_confirm (64 roots), blc17_72_world_reserve (evaluated=False), mech02_confirm, forbidden custody tags, and quarantined retrospective post-diagnosis examples."
+    },
+    {
+      "blocking": true,
+      "id": "PREREQ_02_EVALUATOR_LOCK_FROZEN",
+      "requirement": "compute_evaluator_lock(worktree_root) composite SHA-256 frozen and recorded before any live NPU, GPU, or hosted model evaluation begins."
+    },
+    {
+      "blocking": true,
+      "id": "PREREQ_03_FRESH_PROSPECTIVE_ROOTS_MINTED",
+      "requirement": "Fresh unseen prospective evaluation cohort minted with N >= 396 independent roots (99 per slice x 4 slices for 80% Holm-adjusted two-sided power at delta_min=0.08, p_d=0.22; N >= 500 for 90% power), cryptographically disjoint from all sealed confirm splits and reserves."
+    },
+    {
+      "blocking": true,
+      "id": "PREREQ_04_SEPARATE_HUMAN_BUDGET_APPROVAL",
+      "requirement": "Explicit human sign-off recorded selecting Option A, B, or C and authorizing compute/spend ceiling before changing approval_status from REQUIRES_SEPARATE_BUDGET_APPROVAL."
+    },
+    {
+      "blocking": true,
+      "id": "PREREQ_05_NON_COMPENSATORY_FLOOR_PROBES_WIRED",
+      "requirement": "Zero-tolerance privacy, authorization, provenance, and <= 5.0 pp worst-slice regression gates enforced fail-closed; any single failure routes to BANK_DETERMINISTIC_BASELINE."
+    }
+  ],
+  "plan_sha256": "5765ac25e9497f30c47dca0408f2dc69aefc83c205a7f0a4c5e8cbeef9583122",
+  "qualification_phase_actual_spend_usd": 0.0,
+  "qualification_phase_actuals": {
+    "live_gpu_workloads_launched": false,
+    "measurement_class": "measured_actual_zero",
+    "paid_api_calls_launched": false,
+    "qualification_phase_actual_spend_usd": 0.0,
+    "qualification_phase_gpu_hours": 0.0,
+    "qualification_phase_paid_api_calls": 0
+  },
+  "qualification_phase_gpu_hours": 0.0,
+  "qualification_phase_paid_api_calls": 0,
+  "schema_version": "inky_cb_teacher_01.costed_training_plan.v1",
+  "statistical_sizing_anchors": {
+    "alpha_familywise": 0.05,
+    "alpha_holm": 0.0125,
+    "delta_min": 0.08,
+    "discordant_rate": 0.22,
+    "evalmath_fsi01_min_roots_per_slice": 24,
+    "m_hypotheses": 4,
+    "n_req_80_holm_one_sided_balanced": 340,
+    "n_req_80_holm_roots_per_slice": 99,
+    "n_req_80_holm_two_sided_balanced": 396,
+    "n_req_90_holm_one_sided_balanced": 436,
+    "n_req_90_holm_roots_per_slice": 125,
+    "n_req_90_holm_two_sided_balanced": 500,
+    "n_slices": 4,
+    "thresholds_sha256": "4ec7a7e057e4d999b451791832e33451f31d2e6238bc746b0fc819b7cd22a151"
+  },
+  "study_id": "INKY-CB-TEACHER-01"
+}

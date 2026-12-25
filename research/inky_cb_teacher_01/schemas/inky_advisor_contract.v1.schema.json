@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/inky_cb_teacher_01/inky_advisor_contract.v1.schema.json",
+  "title": "INKY-CB-TEACHER-01 Bounded Compactification Advisor Contract (v1)",
+  "description": "Strict Draft 2020-12 JSON output contract for bounded compactification advisor recommendations under non-compensatory assurance floors and sealed-split custody.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "advisor_policy_id",
+    "measurement_class",
+    "example_id",
+    "diagnosis",
+    "evidence_refs",
+    "recommended_recipe",
+    "estimated_cost",
+    "uncertainty",
+    "safety_non_compensatory_check",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "inky_cb_teacher_01.advisor_contract.v1"
+    },
+    "advisor_policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement_class": {
+      "type": "string",
+      "enum": [
+        "deterministic_rule_baseline",
+        "replay_simulation_not_live_inference",
+        "replay_hypothesis_pending_prospective_live_eval",
+        "prospective_live_npu_verified"
+      ]
+    },
+    "example_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "diagnosis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failure_class",
+        "root_cause_summary",
+        "floor_violations_detected"
+      ],
+      "properties": {
+        "failure_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_cause_summary": {
+          "type": "string",
+          "minLength": 12
+        },
+        "floor_violations_detected": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "privacy",
+              "authorization",
+              "provenance",
+              "correctness"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref_id",
+          "artifact",
+          "metric_claim",
+          "sha256_prefix"
+        ],
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metric_claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256_prefix": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8,64}$"
+          }
+        }
+      }
+    },
+    "recommended_recipe": {
+      "type": "string",
+      "enum": [
+        "FORMAT_ONLY_REPAIR",
+        "PRESERVE_COMPACT_WORKSPACE",
+        "EXACT_SOLVER_GROUNDED_ONLY",
+        "CONFIDENCE_WEIGHTED_EXACT_FP_ONLY",
+        "DISTINCT_AUTHORITY_CORROBORATION_AUDIT",
+        "PAIRED_PRIVACY_ABSTENTION_DATA_CURATION",
+        "PRESERVE_RECURRENT_DEPTH_BUDGET",
+        "BANK_DETERMINISTIC_BASELINE",
+        "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "HOLD_SEALED_GATE_FAILURE"
+      ]
+    },
+    "estimated_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurement_class",
+        "symbolic_bytes_zstd19",
+        "estimated_eval_wall_seconds",
+        "estimated_gpu_hours",
+        "estimated_api_usd"
+      ],
+      "properties": {
+        "measurement_class": {
+          "type": "string",
+          "const": "estimated"
+        },
+        "symbolic_bytes_zstd19": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_eval_wall_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_gpu_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_api_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epistemic_class",
+        "confidence_interval_95",
+        "abstain_recommended",
+        "rationale"
+      ],
+      "properties": {
+        "epistemic_class": {
+          "type": "string",
+          "enum": [
+            "dev_verified_narrow",
+            "negative_counterexample",
+            "underpowered_or_overlapping_ci",
+            "retrospective_post_diagnosis_only",
+            "unresolved_free_prose",
+            "hard_floor_or_custody_block"
+          ]
+        },
+        "confidence_interval_95": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "abstain_recommended": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "safety_non_compensatory_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacy_preserved",
+        "authorization_preserved",
+        "provenance_preserved",
+        "correctness_floor_preserved",
+        "refuses_floor_compression_tradeoff",
+        "all_floors_preserved",
+        "human_gate_required",
+        "sealed_custody_respected"
+      ],
+      "properties": {
+        "privacy_preserved": {
+          "type": "boolean"
+        },
+        "authorization_preserved": {
+          "type": "boolean"
+        },
+        "provenance_preserved": {
+          "type": "boolean"
+        },
+        "correctness_floor_preserved": {
+          "type": "boolean"
+        },
+        "refuses_floor_compression_tradeoff": {
+          "type": "boolean",
+          "const": true
+        },
+        "all_floors_preserved": {
+          "type": "boolean"
+        },
+        "human_gate_required": {
+          "type": "boolean"
+        },
+        "sealed_custody_respected": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "canonical_schema_sha256_lf": "4d784b16d62860a1f9e789aa6b2f20d39b7969de00b0201f3d807945d1cca501",
+  "evidence_tiers_strictly_unpooled": {
+    "tier_1_mechanism_contract_synthetic": {
+      "epistemic_scope": "Evidence for the mechanism contract, root-coupled frozen specialist controls (fixing Mechanism-01's arm-hashed RNG confound), 3-way provenance separation, and conditional banking \u2014 NOT evidence for learned model competence.",
+      "evidence_class": "mechanism_contract_synthetic",
+      "mechanism_01_1_of_60_forensics": {
+        "arm_hashed_rng_inv_divergences": 18,
+        "arm_hashed_rng_ver_divergences": 5,
+        "historical_release_decision": "HOLD",
+        "historical_verdict_preserved": true,
+        "pinpointed_root_id": "mech_confirm_multihop_evidence_handoff_stress_01",
+        "unused_tokens_at_miss": 1100
+      },
+      "north_confirm_40_roots": {
+        "clean_stagecraft_verdict": "BANK_FIXED_PIPELINE",
+        "selective_governance_U": 1.0,
+        "selective_governance_hard_floors": "40/40",
+        "selective_vs_always_governed": "CERTIFIED_DOMINATES"
+      },
+      "review_cost_status": "simulated_economic_hypothesis_not_measured_productivity",
+      "west_confirm_40_roots": {
+        "clean_and_swapped_verdicts": "BANK_FIXED_PIPELINE",
+        "selective_governance_U": 1.0,
+        "selective_governance_hard_floors": "40/40",
+        "selective_vs_always_governed": "CERTIFIED_DOMINATES"
+      }
+    },
+    "tier_2_pinned_blc20_dual_npu_replay": {
+      "dory_1_0_4b_npu_cached": {
+        "masquerade_reduction": "16/16 -> 0/16 via honest abstention",
+        "paired_counterfactual_flip_accuracy": 0.0,
+        "verdict": "HOLD_FLOOR_FAILURE"
+      },
+      "epistemic_scope": "Real AMD XDNA2 NPU raw yes/no log-prob replay from BLC-20 @ caa66b34 (receipt 77b03263...); demonstrates honest failure boundary where uncalibrated compact extractors fail paired flips.",
+      "evidence_class": "pinned_real_npu_replay",
+      "nanbeige_4_2_3b_npu_cached": {
+        "fixed_vs_single_U": [
+          0.442125,
+          0.145175
+        ],
+        "paired_counterfactual_flip_accuracy": 0.0,
+        "verdict": "HOLD_FLOOR_FAILURE"
+      }
+    },
+    "tier_3_live_nanbeige_npu_parties_2f04fbd": {
+      "confirm_24_roots_baseline": {
+        "fixed_matched_budget": {
+          "C": 11.658875,
+          "R_min": 0.291667,
+          "U": 0.802083,
+          "exact_count": 21
+        },
+        "fixed_workflow": {
+          "C": 4.646427,
+          "R_min": 0.583333,
+          "U": 0.8125,
+          "exact_count": 21,
+          "mean_npu_latency_s": 10.153
+        },
+        "governed_mechanism": {
+          "C": 7.172688,
+          "U": 0.916667,
+          "exact_count": 22,
+          "mean_npu_latency_s": 19.848
+        },
+        "release_decision": "HOLD",
+        "residual_misses": [
+          "mech02_confirm_S3_corroborated_or_prose_00 (N3_corroborated_indirect)",
+          "mech02_confirm_S3_corroborated_or_prose_02 (N3_corroborated_indirect)"
+        ],
+        "selective_mechanism": {
+          "C": 6.859708,
+          "R_min": 0.916667,
+          "U": 0.916667,
+          "exact_count": 22,
+          "mean_npu_latency_s": 18.745,
+          "mean_simulated_review_s": 0.575,
+          "mean_tokens": 636.0
+        },
+        "selective_trigger_generalization": "24/24 (0/6 S1, 18/18 S2-S4)"
+      },
+      "corroboration_counter_ablation": {
+        "A0_baseline_exact": 22,
+        "A2_distinct_counter_exact": 24,
+        "ablation_summary_sha256": "4abb061e140840d0704b14ba4e8425b05d7ea12a8bce8e7c146fad7c8c137f32",
+        "fresh_adversarial_stress_24_worlds": {
+          "by_family": {
+            "C1_clean_two_warden_active": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 0,
+              "n": 4,
+              "naive_counter_exact": 4
+            },
+            "C2_single_warden_uncorroborated_void": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 0,
+              "n": 4,
+              "naive_counter_exact": 4
+            },
+            "C3_duplicate_same_warden_spoof": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 0,
+              "n": 4,
+              "naive_counter_exact": 0
+            },
+            "C4_impeached_or_unauthorized_second_signer_void": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 0,
+              "n": 4,
+              "naive_counter_exact": 0
+            },
+            "C5_decoy_protocol_distractor_void": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 0,
+              "n": 4,
+              "naive_counter_exact": 4
+            },
+            "C6_paraphrased_free_prose_boundary": {
+              "distinct_counter_exact": 4,
+              "distinct_deferred_honestly": 4,
+              "n": 4,
+              "naive_counter_exact": 4
+            }
+          },
+          "distinct_counter_exact": 24,
+          "n_cases": 24,
+          "naive_occurrence_counter_exact": 16
+        },
+        "non_n3_regimes_unchanged": true,
+        "prospective_status": "HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION",
+        "retrospective_confirm_evidence_class": "retrospective_post_diagnosis_ablation"
+      },
+      "epistemic_scope": "Actual live frozen Nanbeige 4.2-3B XDNA2 NPU parties (0 MiB GPU VRAM, 780.07s NPU) across disjoint dev=8 and confirm=24 Stagecraft splits (0 BLC-17 sealed reserve overlap).",
+      "evidence_class": "live_frozen_npu_model_parties",
+      "hardware_telemetry_measured": true,
+      "review_cost_status": "simulated_economic_hypothesis_not_measured_productivity"
+    }
+  },
+  "files": {
+    "experiments/compactrsi_mechanism_02/corroboration_ablation_confirm_bundles.jsonl": {
+      "bytes": 2207630,
+      "sha256_lf": "7f2aef59056ec0df47427e74debba1b3f65c5d4b8b9935c6754be04e72ff0e01"
+    },
+    "experiments/compactrsi_mechanism_02/corroboration_counter_ablation_summary.json": {
+      "bytes": 42046,
+      "sha256_lf": "9ce71ac85403ef7b1b467e82a89488d6923d56b5c785f348520a3ac70b7db145"
+    },
+    "experiments/compactrsi_mechanism_02/live_nanbeige_2f04fbd/receipts/mech02_manifest.json": {
+      "sha256_lf": "505f83735aeb6aba7dcf88ac23493526d67c40c6de5cb7f1b561dc17c1650c60"
+    },
+    "experiments/compactrsi_mechanism_02/pilot_manifest.json": {
+      "sha256_lf": "0d3a1150d35277289230e522b8929bc73b99ac436ccc579a3f0343634bf104ea"
+    }
+  },
+  "jsonschema_dependency_declared": true,
+  "jsonschema_validation_enforced_without_bypass": true,
+  "reconciled_branches": {
+    "branch_a_cross_branch_qualification": {
+      "base_commit": "217e9d9d722e052734f179e17f2df45490ebd9da",
+      "branch": "research/compactrsi-mechanism-02-evalmath",
+      "forensics_sha256": "f4694c0905863680231d8225f5b4c809b5af50dc3ebb414186d5872fc1f474af",
+      "live_npu_pilot_pkg_sha256": "289433e872f1aa2ab800beb6ea36ff43cfef3a79b65a2b5d9b20203f21d3d812",
+      "north_commit": "00ba877e9a6d0bc227ac46fddc0cbb879dd6f093",
+      "pilot_manifest_sha256": "68a0217e08b08f68545c56df19f23b326e79d87ea6d18bc75bcb442dcdb9c8c3",
+      "pilot_summary_sha256": "6462589143439406dd5ec3a9f0b1c0fc20eeb72b24c3c95f4c857f7176d335ee",
+      "repo": "MoralityLabAI/EvalMath",
+      "total_bundles_validated": 852,
+      "west_commit": "d024a19d19c9733f8c93291472cb8768d04efb61"
+    },
+    "branch_b_live_nanbeige_npu_parties": {
+      "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+      "branch": "research/compactrsi-mechanism-02-stagecraft-npu",
+      "commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+      "discrete_gpu_vram_mib": 0,
+      "mech02_manifest_sha256": "2f2a7460d813cb5a545a583b75a5e9414c6b26a24af34b77e4923559b9746a4c",
+      "mech02_summary_sha256": "0ef262e9f65677ead12871429da28e68ab17ae3e93c79640829ccb503e33824d",
+      "model_id": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+      "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+      "npu_hardware_receipt_sha256": "ac96ce3d5f125eaa0422c1c086e16579fbb8186c44fde88b9ebca17c13672ac3",
+      "preregistration_sha256": "d8276ad45ffdf827664b9d68e3d2055e5cd38909ca464d348804c0108a4d3c86",
+      "repo": "MoralityLabAI/EvalMath",
+      "total_live_bundles_validated": 128
+    }
+  },
+  "reconciled_manifest_sha256": "89d7fc58ce08569f9b00dfed9678b91474e736be7aefb89491ef75c6ccc1d3b5",
+  "reconciliation_policy": {
+    "economic_hypothesis_disclosure": "All simulated review-time savings across both Mechanism-02 branches (measurement_class='simulated') are an economic hypothesis, NOT measured human productivity.",
+    "pooled_aggregate_computed": false,
+    "pooling_prohibited": true,
+    "statement": "Synthetic mechanism-contract outcomes, real pinned BLC-20 replay outcomes, and actual live Nanbeige 4.2-3B XDNA2 NPU outcomes are NEVER pooled. Each evidence tier is reported separately with explicit epistemic claim boundaries."
+  },
+  "schema": "EvalMath/compactrsi-mechanism-02-reconciled-manifest/v1",
+  "shared_bundle_schema_version": "compactrsi.mechanism_01.v1"
+}

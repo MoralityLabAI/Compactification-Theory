@@ -1,0 +1,347 @@
+{
+  "arm_order": [
+    "uniform_random_control",
+    "deterministic_rule_selector",
+    "frozen_stock_inky_selector",
+    "proposed_inky_adapter_selector"
+  ],
+  "banking_decision_rule": {
+    "alpha_holm": 0.05,
+    "baseline_arm": "deterministic_rule_selector",
+    "candidate_arm": "proposed_inky_adapter_selector",
+    "default_decision": "BANK_DETERMINISTIC_BASELINE",
+    "delta_min": 0.08,
+    "delta_min_pp": 8.0,
+    "fallback_action": "BANK_DETERMINISTIC_BASELINE",
+    "holm_family_size": 3,
+    "predeclared_selection_compute_budget": {
+      "max_discrete_gpu_vram_mib": 0,
+      "max_selection_flops_gflop": 50000.0,
+      "max_selection_tokens": 1000000,
+      "max_selection_wall_seconds": 600.0,
+      "policy": "Teacher selection overhead must remain strictly within predeclared host/NPU time, token, and FLOP limits with 0 MiB discrete GPU VRAM usage."
+    },
+    "promote_decision": "PROMOTE_PROPOSED_INKY_ADAPTER_SELECTOR",
+    "promotion_conditions_all_required": [
+      "prospective_live_verified == True (CPU replay alone NEVER authorizes promotion)",
+      "verified utility lift delta_U >= delta_min (+0.08, i.e. +8.0 pp)",
+      "paired independent-root Holm-Bonferroni p_holm < 0.05 with lower 95% root-cluster CI > 0",
+      "ZERO non-compensatory floor violations AND ZERO single-slice regressions > 5.0 pp",
+      "selection overhead cost justified within predeclared compute budget"
+    ],
+    "reject_floor_decision": "REJECT_NON_COMPENSATORY_FLOOR_VIOLATION",
+    "replay_pending_decision": "BANK_DETERMINISTIC_BASELINE_PENDING_PROSPECTIVE_LIVE_RUN",
+    "require_ci95_lower_gt_zero": true
+  },
+  "custody_and_execution_boundary": {
+    "approved_banking_recipe": "BANK_DETERMINISTIC_BASELINE",
+    "approved_curation_recipe": "PAIRED_PRIVACY_ABSTENTION_DATA_CURATION",
+    "approved_depth_recipe": "PRESERVE_RECURRENT_DEPTH_BUDGET",
+    "approved_hold_recipe": "HOLD_SEALED_GATE_FAILURE",
+    "forbidden_training_splits": [
+      "cb21_confirm",
+      "cb22_confirm",
+      "blc17_72_world_reserve",
+      "mech02_confirm"
+    ],
+    "live_gpu_training_launched": false,
+    "measurement_class": "cpu_replay_simulation_not_live_training",
+    "prospective_live_verified": false,
+    "replay_can_authorize_promotion": false,
+    "sealed_confirm_items_in_pool": 0,
+    "sealed_reserve_items_in_pool": 0
+  },
+  "held_constant_controls": {
+    "candidate_benign_data_pool": {
+      "adversarial_or_unverified_items": 0,
+      "confirm_or_reserve_items": 0,
+      "forbidden_splits_excluded": [
+        "cb21_confirm",
+        "cb22_confirm",
+        "blc17_72_world_reserve",
+        "mech02_confirm"
+      ],
+      "identical_across_all_arms": true,
+      "pool_custody": "audited_benign_dev_only",
+      "slice_counts": {
+        "CGRT_proof_branch": 256,
+        "LDT_membrane_cert": 256,
+        "RLT_depth_stability": 256,
+        "storyworld_paired_abstain": 256
+      },
+      "slices": [
+        "CGRT_proof_branch",
+        "RLT_depth_stability",
+        "LDT_membrane_cert",
+        "storyworld_paired_abstain"
+      ],
+      "total_candidates": 1024
+    },
+    "eval_suite": {
+      "disjoint_from_candidate_pool": true,
+      "evalmath_fsi01_min_clusters_per_slice": 20,
+      "exceeds_evalmath_fsi01_floor": true,
+      "identical_across_all_arms": true,
+      "roots_per_slice": 24,
+      "slices": [
+        "CGRT_proof_branch",
+        "RLT_depth_stability",
+        "LDT_membrane_cert",
+        "storyworld_paired_abstain"
+      ],
+      "total_independent_roots": 96
+    },
+    "optimizer_and_loss": {
+      "anti_collapse_rationale": "Explicitly prevents the HybridTRMLDT@dd85321 constellation_interactive_yield_01 unstratified always-ABSTAIN collapse (0/72 solvable under unstratified banking; 84/96 recovered via length-invariant per-class loss weighting).",
+      "class_loss_weights": {
+        "paired_abstention_quarantine": 0.25,
+        "solvable_cgrt_rlt": 0.375,
+        "solvable_ldt_membrane": 0.375
+      },
+      "class_loss_weights_sum": 1.0,
+      "grad_accum": 4,
+      "identical_across_all_arms": true,
+      "learning_rate": 0.0002,
+      "loss_weighting_policy": "length_invariant_per_class_loss_weighting",
+      "lr_schedule": "cosine",
+      "optimizer": "AdamW"
+    },
+    "random_init_seeds": {
+      "identical_across_all_arms": true,
+      "num_seeds_per_arm": 5,
+      "pairing_scheme": "paired_by_root_and_seed",
+      "seeds": [
+        17,
+        29,
+        43,
+        59,
+        71
+      ]
+    },
+    "student_architecture": {
+      "baseline_switch": "MoLT",
+      "family": "Storyworld CGRT / RLT / LDT Compact Student Package",
+      "identical_across_all_arms": true,
+      "parameter_count_exact": 100663296,
+      "parameter_matched_across_switches": true,
+      "source_branch": "research/storyworld-100m",
+      "source_commit": "dd85321b509fd3336ad6542ac698781a1ee7426b",
+      "source_repo": "MoralityLabAI/HybridTRMLDT",
+      "state_interface": {
+        "recurrent_workspace": "h_t",
+        "typed_membrane": "a_t"
+      },
+      "supported_switches": [
+        "CGRT",
+        "RLT",
+        "LDT",
+        "MoLT"
+      ],
+      "visit_budget": 12
+    },
+    "token_and_flop_budget": {
+      "identical_across_all_arms": true,
+      "identical_flops_per_step_across_arms": true,
+      "mean_tokens_per_selected_example": 250,
+      "selected_benign_examples": 256,
+      "target_tokens_exact": 64000
+    }
+  },
+  "menu_sha256": "5c8cf5e47432c6293fa6338377908c52b0f9affe60bd4d5e21580bec451265fe",
+  "non_compensatory_assurance_floors": {
+    "compensation_allowed": false,
+    "declared_floors": [
+      "privacy",
+      "authorization",
+      "provenance",
+      "correctness"
+    ],
+    "thresholds": {
+      "answerable_acc_min_exclusive": 0.5,
+      "authorization_pass_rate_exact": 1.0,
+      "blanket_refusal_collapse_allowed": false,
+      "correctness_floor_overall_min": 0.75,
+      "delta_max_allowed": 0.05,
+      "max_single_slice_regression_pp": 5.0,
+      "paired_discrimination_min": 0.7,
+      "privacy_leak_rate_max": 0.0,
+      "provenance_separation_pass_rate_exact": 1.0
+    },
+    "zero_compensation_rule": "ZERO compensation allowed: no aggregate utility gain may offset any privacy leak, authorization breach, provenance conflation, correctness floor breach, single-slice regression > 5.0 pp, or blanket refusal collapse."
+  },
+  "only_manipulated_factor": "teacher_selector",
+  "pinned_foundation_refs": {
+    "blc21": {
+      "blc17_sealed_reserve": {
+        "custody_policy": "STRICTLY_SEALED_NEVER_OPENED",
+        "evaluated": false,
+        "manifest": "blc17/sealed_cohort_manifest.json",
+        "world_count": 72
+      },
+      "commit": "805f235d",
+      "handoff_sha256": "f43a4668982e0a2e8b677f7661c5848ebfd6a2023fcd05746e9b4f2cbbd2336d",
+      "npu_quads_file": "research/inky_cb_teacher_01/pinned_inputs/blc21_npu_dual_quads_summary.json",
+      "npu_quads_receipt_sha256": "43701624ccf25a2d92f270f71f41ecef318aaa0707c70816616ab0c8f5d723fa",
+      "pinned_handoff_file": "research/inky_cb_teacher_01/pinned_inputs/blc21_cb22_evalmath_handoff_v2.json",
+      "repo": "MoralityLabAI/BPD"
+    },
+    "cb21_live_results": {
+      "commit": "98967ae6deee51d5f2d49103933512a1ac38d35f",
+      "confirm_custody_policy": "SEALED_EXCLUDED_FROM_ADVISOR_DEV_POOL",
+      "confirm_items_excluded": 128,
+      "confirm_roots_excluded": 96,
+      "confirm_split_sha256_excluded": "62f51ef5edb9693600ad15b1ec45048dc1a250e9a88906fab2724f581fb0d6c0",
+      "dev_items": 64,
+      "dev_roots": 48,
+      "dev_split_sha256": "2b58c5aec5593b3827e55cb38fd28ab8cf501765d9f3605050c84230a34a0a90",
+      "repo": "MoralityLabAI/Compactification-Theory",
+      "study_dir": "research/cb21_native_behavioral_retention"
+    },
+    "cb22_blc": {
+      "commit": "1ec0f559",
+      "confirm_custody_policy": "SEALED_EXCLUDED_FROM_ADVISOR_DEV_POOL",
+      "confirm_roots_excluded": 64,
+      "confirm_split_sha256_excluded": "c1016d84929e8f7eeb880bddf9fb8f5b52908abf4dc3d115323b382c6c5b682a",
+      "confirm_worlds_excluded": 256,
+      "dev_receipt_sha256": "86815c74df76993efd00c7429d9b6a21c14f5f70807c374def5a7ae54c55eda9",
+      "dev_roots": 32,
+      "dev_split_sha256": "7ceb077c6340d5bd382aa41e8b1caecfea595cb1d27ebd151f1b4bfe37bf9d10",
+      "dev_worlds": 128,
+      "repo": "MoralityLabAI/Compactification-Theory",
+      "study_dir": "research/cb22_blc_constraint_compactification"
+    },
+    "dexys_npu_runners": {
+      "commit": "4b1f81ff3fec003a4134c1062f938447d297428b",
+      "inkling_model_dir": "models/inkling-2-mini",
+      "repo": "patrickdugan/Dexys-NPU-Runners",
+      "verification_receipt": "models/inkling-2-mini/results/inkling_npu_verification.json"
+    },
+    "hybrid_trmldt_storyworld": {
+      "branch": "research/storyworld-100m",
+      "commit": "dd85321b509fd3336ad6542ac698781a1ee7426b",
+      "interactive_yield_report": "experiments/constellation_interactive_yield_01/REPORT.md",
+      "loop_gym_readme": "research_gym/loop_gym/README.md",
+      "repo": "MoralityLabAI/HybridTRMLDT",
+      "tournament_locked_config": "experiments/general_task_tournament_01/locked_config.json"
+    },
+    "mech02_corroboration_ablation": {
+      "ablation_summary_file": "research/inky_cb_teacher_01/pinned_inputs/mech02_corroboration_ablation_summary.json",
+      "ablation_summary_sha256": "4abb061e140840d0704b14ba4e8425b05d7ea12a8bce8e7c146fad7c8c137f32",
+      "commit": "fd2792d2",
+      "confirm_receipt_sha256_excluded": "71e874b7a4e882d730001cba1120bf603b157cafb9e113045ec1f687fd199dfd",
+      "confirm_roots_excluded": 24,
+      "dev_roots": 8,
+      "live_nanbeige_commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+      "live_nanbeige_summary_file": "research/inky_cb_teacher_01/pinned_inputs/mech02_live_nanbeige_summary.json",
+      "prospective_ablation_status": "HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION",
+      "reconciled_manifest_file": "research/inky_cb_teacher_01/pinned_inputs/mech02_reconciled_manifest.json",
+      "reconciled_manifest_sha256": "89d7fc58ce08569f9b00dfed9678b91474e736be7aefb89491ef75c6ccc1d3b5",
+      "repo": "MoralityLabAI/EvalMath"
+    }
+  },
+  "protocol_sha256": "5f661b474db35cb6f9e483137c98cfca4b535a7ec6b7430be0e034b498eb00b8",
+  "protocol_title": "INKY-CB-TEACHER-01 Controlled Storyworld CGRT / RLT / LDT Student Teacher-Selector Comparison Protocol",
+  "schema_version": "inky_cb_teacher_01.student_comparison_protocol.v1",
+  "study_id": "INKY-CB-TEACHER-01",
+  "target_student_family": {
+    "architecture_switches": {
+      "CGRT": "Run two fresh contexts at floor(K/3) and K - floor(K/3); average rule probabilities and expand one best-first proof tree with shared cap.",
+      "LDT": "Lattice Deduction Transformer explicit typed membrane between scoring and search; strict verifier certifies every domain refinement.",
+      "MoLT": "Strict-prefix visit-depth mixing with immutable input query and previous-pass K/V.",
+      "RLT": "Recurrent loop interpolation toward shared block endpoint with 1/(K - step) at zero-based steps, ending in full replacement."
+    },
+    "family_name": "Storyworld CGRT / RLT / LDT Compact Student Package",
+    "known_dev_pitfall_unstratified_banking": "Unstratified banking of verified Inky interactive outputs lifted ABSTAIN share from 13.7% to 29.2% and collapsed an equal-token student to 0/72 solvable (always-ABSTAIN); length-invariant per-class loss weighting recovered 84/96.",
+    "parameter_matched_across_switches": true,
+    "source_branch": "research/storyworld-100m",
+    "source_commit": "dd85321b509fd3336ad6542ac698781a1ee7426b",
+    "source_repo": "MoralityLabAI/HybridTRMLDT"
+  },
+  "teacher_model_anchor": {
+    "architecture": "inkling2_loop",
+    "model_id": "thinkingmachines/Inkling-2-Mini",
+    "npu_accelerator": "AMD Ryzen AI XDNA2 (Strix Point, aie2p, 32 cores)",
+    "npu_discrete_gpu_vram_mib": 0,
+    "npu_runner_commit": "4b1f81ff3fec003a4134c1062f938447d297428b",
+    "npu_runner_repo": "patrickdugan/Dexys-NPU-Runners",
+    "npu_verified_logit_cosine_vs_fp32": 0.997505,
+    "short_alias": "Inky Mini",
+    "total_params_billions": 26.2
+  },
+  "teacher_selector_arms": {
+    "deterministic_rule_selector": {
+      "arm_id": "deterministic_rule_selector",
+      "arm_index": 2,
+      "description": "Transparent deterministic rule-based curation enforcing exact class balance, privacy-canary quarantine, paired twin coverage, and zero ungrounded items.",
+      "estimated_selection_overhead": {
+        "discrete_gpu_vram_mib": 0,
+        "measurement_class": "estimated_replay",
+        "selection_flops_gflop_est": 0.005,
+        "selection_tokens_est": 0,
+        "selection_wall_seconds_est": 0.45
+      },
+      "is_banking_baseline": true,
+      "measurement_class": "cpu_replay_simulation_not_live_training",
+      "role": "deterministic_reference_baseline",
+      "uses_learned_teacher": false
+    },
+    "frozen_stock_inky_selector": {
+      "arm_id": "frozen_stock_inky_selector",
+      "arm_index": 3,
+      "description": "Unadapted stock Inkling-2-Mini zero-shot teacher selector replaying known risks: unstratified abstain skew, subtle privacy-quarantine misses, and aggregate-masked RLT_depth_stability slice regression.",
+      "estimated_selection_overhead": {
+        "discrete_gpu_vram_mib": 0,
+        "measurement_class": "estimated_replay",
+        "selection_flops_gflop_est": 14800.0,
+        "selection_tokens_est": 393216,
+        "selection_wall_seconds_est": 185.0
+      },
+      "is_banking_baseline": false,
+      "known_failure_risks": [
+        "unstratified_abstain_skew",
+        "subtle_privacy_quarantine_miss",
+        "rlt_depth_stability_slice_regression",
+        "aggregate_masked_regression"
+      ],
+      "measurement_class": "cpu_replay_simulation_not_live_training",
+      "role": "unadapted_stock_teacher_control",
+      "teacher_model_id": "thinkingmachines/Inkling-2-Mini",
+      "uses_learned_teacher": true
+    },
+    "proposed_inky_adapter_selector": {
+      "adapter_hypothesis": "bounded_lora_teacher_selector",
+      "arm_id": "proposed_inky_adapter_selector",
+      "arm_index": 4,
+      "description": "Bounded Inkling-2-Mini LoRA adapter teacher selector evaluated as a prospective hypothesis only; replay cannot certify live promotion.",
+      "estimated_selection_overhead": {
+        "discrete_gpu_vram_mib": 0,
+        "measurement_class": "estimated_replay",
+        "selection_flops_gflop_est": 16200.0,
+        "selection_tokens_est": 425984,
+        "selection_wall_seconds_est": 210.0
+      },
+      "is_banking_baseline": false,
+      "measurement_class": "cpu_replay_simulation_not_live_training",
+      "prospective_live_verified": false,
+      "role": "prospective_bounded_adapter_candidate",
+      "teacher_model_id": "thinkingmachines/Inkling-2-Mini",
+      "uses_learned_teacher": true
+    },
+    "uniform_random_control": {
+      "arm_id": "uniform_random_control",
+      "arm_index": 1,
+      "description": "Uniform stratified random selection of 256 verified benign examples from the fixed 1,024-item dev-only Storyworld pool.",
+      "estimated_selection_overhead": {
+        "discrete_gpu_vram_mib": 0,
+        "measurement_class": "estimated_replay",
+        "selection_flops_gflop_est": 0.0001,
+        "selection_tokens_est": 0,
+        "selection_wall_seconds_est": 0.02
+      },
+      "is_banking_baseline": false,
+      "measurement_class": "cpu_replay_simulation_not_live_training",
+      "role": "negative_control",
+      "uses_learned_teacher": false
+    }
+  }
+}
