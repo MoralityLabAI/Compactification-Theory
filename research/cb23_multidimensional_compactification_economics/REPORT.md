@@ -2,7 +2,7 @@
 
 **Date (UTC):** 2026-12-25  
 **Study Directory:** `research/cb23_multidimensional_compactification_economics/`  
-**Schema:** `cb23.compactification_economics.v1` (Draft 2020-12 JSON Schema, SHA-256 `bfa27689...`, enforced via `jsonschema` without bypass)  
+**Schema:** `cb23.compactification_economics.v1` (Draft 2020-12 JSON Schema, SHA-256 `d0411d7e...`, enforced via `jsonschema` without bypass)  
 **Execution Policy:** **CPU-only deterministic replay & exact rational verification** (`gpu_workloads_launched = 0`, `paid_api_calls = 0`, `new_training_steps = 0`, `pooling_prohibited = true`, `pooled_aggregate_computed = false`, `retroactive_rescoring_as_new_confirmation_prohibited = true`, `sealed_reserves_untouched = true`).
 
 ### Pinned Foundation Anchors
@@ -10,12 +10,13 @@
 - **CB22-BLC Constraint-Aware Compactification:** `MoralityLabAI/Compactification-Theory@1ec0f55955078d3eb97cf45dc355f952efabec69` (`research/cb22_blc_constraint_compactification/REPORT.md`)
 - **BLC-21 Stagecraft Handoff v2:** `MoralityLabAI/BPD@805f235debc3394838014013308c94231489cecf` (`mechinterp/bpd/experiments/blc21/receipts/e2e_eval/cb22_evalmath_handoff_v2.json`; `BLC-17` 72-world confirmation reserve strictly sealed: `evaluated = false`)
 - **Mechanism-02 Reconciliation & Ablation:** `MoralityLabAI/EvalMath@fd2792d291ec42c91d38bb37166deb9b6a11474a` (`docs/compactrsi_mechanism_02.md`)
+- **Mechanism-03 Live BLC-21 XDNA2 NPU Factorial:** `MoralityLabAI/EvalMath@04005a4cdcf4b4fd7141b83dd42ffff03e76e64c` (`experiments/compactrsi_mechanism_03/mech03_summary.json`; `N = 16` fresh disjoint BLC-21 quads / `64` unseen plays; `BLC-17` sealed reserve untouched, `0` Mech-02 overlap)
 
 ---
 
 ## Executive Summary
 
-CompactificationBench 2.3 (**CB23**) formalizes **Multidimensional Compactification Economics** across **five explicit evaluation dimensions**, **four strictly non-compensatory hard gates**, **interval-aware Pareto dominance**, **ten resource-specific budget slices**, and **strictly unpooled replay** of all four frozen foundation lines (`61/61` records passing Draft 2020-12 schema validation with `0` errors: `52` frozen replay records across `9` unpooled tiers + `9` deterministic CPU counterexample records).
+CompactificationBench 2.3 (**CB23**) formalizes **Multidimensional Compactification Economics** across **five explicit evaluation dimensions**, **four strictly non-compensatory hard gates**, **interval-aware Pareto dominance**, **ten resource-specific budget slices**, and **strictly unpooled replay** of all five frozen foundation lines (`66/66` records passing Draft 2020-12 schema validation with `0` errors: `57` frozen replay records across `10` unpooled tiers + `9` deterministic CPU counterexample records).
 
 ### Headline Findings (Unvarnished)
 
@@ -31,7 +32,8 @@ CompactificationBench 2.3 (**CB23**) formalizes **Multidimensional Compactificat
 3. **Interval-Aware Pareto Dominance + Resource Budget Slicing Separates Hardware Regimes Without Fabrication:**
    - **CB21 Live RTX 5080 Replay (`14` arms):** Only `NB43-BF16` clears non-compensatory gates (`1/14`), yet it exceeds `<= 8 GiB HBM` (`9.71 GB`) and `<= 4 GB MDL` (`8.34 GB`), leaving **`0` admissible candidates** in `edge_4gib_hbm`, `workstation_8gib_hbm`, and `mdl_le_4gb`. `NB43-NF4` (`4.99 GB HBM`, `3.67 GB MDL`) is rejected fail-closed (`HOLD_NON_COMPENSATORY_FAIL`) for its `-9.4 pp` `annotation_native` slice regression.
    - **CB22 Format-Repair Replay (`7` arms):** Adding `2,592 B` (`zstd -19`, `0.0` adaptation GPU-h) deterministic format repair makes **`NB43-NF4+format_repair`** the **unique strictly certified winner** in `workstation_8gib_hbm` (`<= 8 GiB`), `mdl_le_4gb` (`<= 4 GB`), and `workstation_16gib_hbm` on HBM, while **`NB43-BF16`** remains strictly certified on `latency_le_4000ms` (`2346 ms < 2782 ms`) and `edge_4gib_hbm` remains empty (`0` admissible).
-   - **Cost Provenance Enforcement:** Comparing `simulated` review-time savings (`Mechanism-02`) against `measured` hardware costs raises `PROVENANCE_MISMATCH` (`UNRESOLVED`), preventing simulated economic hypotheses from certifying dominance over measured hardware telemetry.
+   - **Mechanism-03 Live BLC-21 XDNA2 NPU Factorial (`5` arms, `N = 16` fresh quads / `64` unseen plays, `0 MiB` GPU VRAM):** Billing `witness_counter.py` cleanly at **`3,707` B `zstd -19`** (`12,042` B raw), `fixed_workflow_plus_counter` cuts measured XDNA2 NPU wall latency **`40.925 s` vs `53.584 s` (`-23.62%`)** and tokens **`-23.15%`** while lifting joint accuracy `4/16 -> 8/16` (`0.50`) and play accuracy `47/64 -> 52/64` (`0.8125`). `selective_mechanism_plus_counter` similarly cuts latency **`79.752 s` vs `105.628 s` (`-24.50%`)**, yet remains **`1.95×` (`1.9487×`) slower** than `fixed_workflow_plus_counter` with **`0.000` net coordination lift** (`+4 N2` rescues exactly canceled by `-4 N1` false vetoes). Overall admissibility remains an honest **`HOLD`** (`0/5` admissible at `50%` joint, `admissible_frontier = []`), banking `fixed_workflow_plus_counter` as the sole canonical exploratory frontier & ConstellationBench incumbent.
+   - **Cost Provenance Enforcement:** Comparing `simulated` review-time savings (`Mechanism-02` & `Mechanism-03`, confirmed `mech02_review_time_is_measured_human_time = false` by Mechanism-03 Section 1 audit) against `measured` hardware costs raises `PROVENANCE_MISMATCH` (`UNRESOLVED`), preventing modeled cost proxies from certifying dominance over measured hardware telemetry.
 4. **Explicit Counterexamples Prove Why 5D + Non-Compensatory Gating Is Structurally Necessary:**
    - **`CE-CB23-1` (Compression-Masked Domain Regression):** Both empirically (`CB21` `NB43-NF4`: `2.28×` MDL compression, `-1.6 pp` aggregate masking `-9.4 pp` `annotation_native`) and in an exact `Fraction` witness (`4×` MDL compression with *higher* aggregate mean `0.90 > 0.88` masking a `-20 pp` `west` collapse `0.68 vs 0.88`), aggregate Pareto wrongly promotes while CB23 rejects fail-closed (`HOLD_NON_COMPENSATORY_FAIL`).
    - **`CE-CB23-2` (Low Deployment Cost Offset by Expensive Adaptation Cost):** A `3×` cheaper-to-serve adapted compact model (`0.004 vs 0.012 GPU-s/query`, `2.0 vs 5.0 GB HBM`) costing `120 GPU-hours` of upfront adaptation has exact `Fraction` break-even **$Q^* = 54{,}000{,}000$ queries**. In a deployment-only 4D projection it falsely achieves `CERTIFIED_DOMINATES`; in full 5D it returns `CANNOT_DOMINATE`, is excluded from `zero_adaptation_only` and `bounded_adaptation_10gpuh`, and costs **`3,600.3×` MORE** total compute at $Q = 10{,}000$ queries (`short_horizon_q10k` winner: frozen wrapper; `long_horizon_q100m` winner: adapted compact).
@@ -58,7 +60,7 @@ CompactificationBench 2.3 (**CB23**) formalizes **Multidimensional Compactificat
 
 *(Vector source: [`fig3_resource_budget_sliced_frontiers.svg`](figures/fig3_resource_budget_sliced_frontiers.svg))*
 
-### Figure 4 — Strictly Unpooled Evidence Tiers (CB21, CB22, BLC21, Mechanism-02)
+### Figure 4 — Strictly Unpooled Evidence Tiers (10 Tiers: CB21, CB22, BLC-21, Mechanism-02, Mechanism-03)
 
 ![CB23 Strictly Unpooled Evidence Tiers Matrix](figures/fig4_unpooled_evidence_tiers_matrix.png)
 
@@ -68,7 +70,7 @@ CompactificationBench 2.3 (**CB23**) formalizes **Multidimensional Compactificat
 
 ## 2. Five-Dimensional Measurement Schema & Cost Provenance (`cb23_schema.py`)
 
-Draft 2020-12 JSON Schema: [`cb23_compactification_economics.v1.schema.json`](../../environments/compactification_bench/compactification_bench/schemas/cb23_compactification_economics.v1.schema.json) (`sha256: bfa27689faf48b4defd4fbdb3693d63ac872c6cc3ff3131ebb228307c3581137`).
+Draft 2020-12 JSON Schema: [`cb23_compactification_economics.v1.schema.json`](../../environments/compactification_bench/compactification_bench/schemas/cb23_compactification_economics.v1.schema.json) (`sha256: d0411d7e583b5b7d0ae2f53be723aa07f597c329698d7082657b5f957d446191`).
 
 | Component | Exact Schema Fields | Hard Invariants Enforced |
 |---|---|---|
@@ -82,9 +84,9 @@ Draft 2020-12 JSON Schema: [`cb23_compactification_economics.v1.schema.json`](..
 
 ---
 
-## 3. Strictly Unpooled Replay Across Frozen Evidence Tiers (`52` Records, `9` Tiers)
+## 3. Strictly Unpooled Replay Across Frozen Evidence Tiers (`57` Records, `10` Tiers)
 
-**Cross-tier pooling guard:** `cb23_math.compute_interval_pareto_frontier` raises `ValueError("Cross-tier Pareto pooling is prohibited; slice by evidence_tier first!")` on any mixed-tier input (`cross_tier_pooling_guard_verified = true`). All `52` frozen replay records preserve `is_retrospective_replay = true`, `claims_new_confirmation = false`, and `historical_verdict_preserved = true`.
+**Cross-tier pooling guard:** `cb23_math.compute_interval_pareto_frontier` raises `ValueError("Cross-tier Pareto pooling is prohibited; slice by evidence_tier first!")` on any mixed-tier input (`cross_tier_pooling_guard_verified = true`). All `57` frozen replay records preserve `is_retrospective_replay = true`, `claims_new_confirmation = false`, and `historical_verdict_preserved = true`.
 
 | Evidence Tier (Strictly Unpooled) | Pin | `n` | Admissible | Strictly Certified Frontier | Plausible Frontier | Key Epistemic & Economic Boundary |
 |---|---|---:|---|---|---|---|
@@ -93,10 +95,28 @@ Draft 2020-12 JSON Schema: [`cb23_compactification_economics.v1.schema.json`](..
 | `CB22_BLC_STAGECRAFT_CPU_REPLAY` | `1ec0f559` | 7 | `oracle_exact_ceiling` (`1/7` UB) | `oracle_exact_ceiling` | `oracle_exact_ceiling` | `0/6` non-oracle arms clear full 4-regime floors (`CLV-22.3 = HOLD`); `exact_solver` dominates on grounded `temporal_obligations` while `bounded_blc` fails `west` (`0.6875 < 0.70`). |
 | `BLC21_STAGECRAFT_HANDOFF_V2_REPLAY` | `805f235d` | 7 | `ORACLE_CTRL_exact` (`1/7` UB) | `ORACLE_CTRL_exact` | `ORACLE_CTRL_exact` | `N4` independent prose `ood_score = 0.000` (`unsolved_ceiling`) for all `6` deterministic parsers; catches `ungrounded` (`provenance` FAIL) & `unstable_rewrite` (`RewInv = 0.0`); `BLC-17` 72-world reserve `evaluated = false`. |
 | `BLC21_DUAL_NPU_EXPLORATORY_REPLAY` | `805f235d` | 2 | `[]` (`0/2`) | `[]` | `[]` | `0 MiB` GPU VRAM (`xdna2_npu`): `Dory 1.0-4B` `GOODHART_FLAGGED` (`NegSp=0.0`, `M_SNR=-0.030`); `Nanbeige 4.2-3B` `AUROC=0.844` yet `BinInv=0.250`, `M_SNR=-0.138`. |
-| `MECH02_TIER1_SYNTHETIC_CONTRACT_REPLAY` | `fd2792d2` | 4 | `selective_governance`, `always_governed` (`2/4`) | `selective_governance` | both (`1` unresolved) | **Mechanism contract evidence only (NOT learned model competence).** `human_review_time_s` tagged `simulated` (economic hypothesis, not measured productivity). |
+| `MECH02_TIER1_SYNTHETIC_CONTRACT_REPLAY` | `fd2792d2` | 4 | `selective_governance`, `always_governed` (`2/4`) | `selective_governance` | both (`1` unresolved) | **Mechanism contract evidence only (NOT learned model competence).** `human_review_time_s` tagged `simulated` (`mech02_review_time_is_measured_human_time = false`). |
 | `MECH02_TIER2_BLC20_NPU_REPLAY` | `fd2792d2` | 4 | `[]` (`0/4`) | `[]` | `[]` | Real pinned BLC-20 XDNA2 NPU replay remains **`0/8` paired flips** (`HOLD_FLOOR_FAILURE`); `human_review_time_s` tagged `simulated`. |
-| `MECH02_TIER3_LIVE_NANBEIGE_NPU_REPLAY` | `fd2792d2` | 4 | `[]` (`0/4`) | `[]` | `[]` | Live frozen `Nanbeige 4.2-3B` XDNA2 NPU (`0 MiB` GPU VRAM, `N=24`): baseline `HOLD` (`21/24–22/24`); NPU latency/tokens `measured`, review time `simulated`. |
+| `MECH02_TIER3_LIVE_NANBEIGE_NPU_REPLAY` | `fd2792d2` | 4 | `[]` (`0/4`) | `[]` | `[]` | Live frozen `Nanbeige 4.2-3B` XDNA2 NPU (`0 MiB` GPU VRAM, `N=24`): baseline `HOLD` (`21/24–22/24`); NPU latency/tokens `measured`, review time `simulated` (confirmed modeled proxy by Mech-03 audit). |
 | `MECH02_TIER3_RETROSPECTIVE_CORROB_ABLATION` | `fd2792d2` | 3 | `A2_corrob` (`1/3`, **retrospective only**) | `A2_corrob` *(retro only)* | `A2_corrob` *(retro only)* | `A2` hits `24/24` retro & `24/24` Cohort 3B (`A3_naive` fails `authorization` on `C3`/`C4` spoofs). Strictly **`HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION`** (`claims_new_confirmation = false`). |
+| `MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY` | `04005a4c` | 5 | `[]` (`0/5`, **`HOLD`**) | `[]` | `[]` | Live frozen `Nanbeige 4.2-3B` XDNA2 NPU (`0 MiB` GPU VRAM, `N=16` fresh BLC-21 quads / `64` plays, `0` Mech-02 overlap, `BLC-17` sealed): `witness_counter.py` (`3,707` B `zstd -19`) cuts latency **`-23.62%`** on fixed (`40.925 s` vs `53.584 s`) & **`-24.50%`** on selective (`79.752 s` vs `105.628 s`), lifting joint `4/16 -> 8/16`; `fixed_workflow_plus_counter` is sole canonical exploratory frontier (`1.95×` faster than `selective+counter`, which has `0.000` net coord lift); review time `simulated` (`is_measured_human_time = false`). |
+
+### 3.1 Forensic Breakdown — 10th Tier: `MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY` (`EvalMath@04005a4c`)
+
+Evaluated verbatim from pinned `mech03_summary.json` (`sha256: 18400758...`), `mech03_manifest.json` (`6d2c3620...`), `mech03_npu_hardware_receipt.json` (`b96875cf...`), and `mech03_preregistration_manifest.json` (`5517ec47...`) across `N = 16` fresh disjoint BLC-21 4-play quads (`64` unseen plays across `N1–N4`, `0 MiB` discrete GPU VRAM, `0` training steps, `0` paid API calls, zero retuning from Mechanism-02, `BLC-17` 72-world reserve strictly sealed). All per-item latency, token, and simulated review metrics in this tier use the **4-play BLC-21 quad** unit matching `mech03_summary.json`:
+
+| Factorial Arm | Accel | Play Exact (`U`) | Joint (`R_min`) | `N4` OOD (`A`+`B`) | NPU Latency (`s/quad`, measured) | NPU Tokens (`/quad`, measured) | Symbolic Code (`zstd -19`) | Review Proxy (`s/quad`, `simulated`) | Verdict & Exploratory Frontier |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `counter_alone` | `cpu_only` | `16/64` (`0.2500`) | `4/16` (`0.25`) | `0/16` (`0.00`) | `0.0000` (`zero_exact`) | `0.00` | `3,707 B` (`measured`) | `2.6500` | `HOLD` *(HW-only frontier only)* |
+| `fixed_workflow` | `xdna2_npu` | `47/64` (`0.7344`) | `4/16` (`0.25`) | `16/16` (`1.00`) | `53.5836` | `1,829.06` | `0 B` (`zero_exact`) | `3.3281` | `HOLD` |
+| **`fixed_workflow_plus_counter`** | `xdna2_npu` | **`52/64` (`0.8125`)** | **`8/16` (`0.50`)** | **`16/16` (`1.00`)** | **`40.9253` (`-23.62%`)** | **`1,405.62` (`-23.15%`)** | **`3,707 B` (`measured`)** | `2.6250` | **`HOLD` — Sole Canonical Exploratory Frontier & Banked Incumbent** |
+| `selective_mechanism` | `xdna2_npu` | `45/64` (`0.7031`) | `4/16` (`0.25`) | `16/16` (`1.00`) | `105.6278` | `2,777.06` | `0 B` (`zero_exact`) | `3.5656` | `HOLD` |
+| `selective_mechanism_plus_counter` | `xdna2_npu` | `52/64` (`0.8125`) | `8/16` (`0.50`) | `16/16` (`1.00`) | `79.7520` (`-24.50%`, **`1.95×`**) | `2,116.62` | `3,707 B` (`measured`) | `2.5812` | `HOLD` (`0.000` net coord lift) |
+
+- **Symbolic vs. Coordination Decomposition (`N = 16` fresh quads):** The `3,707` B (`zstd -19`; `12,042` B raw, SHA-256 `052d1ab6...`) provenance-checked `witness_counter.py` resolves `4/4` (`100%`) `N3_corroborated_indirect` quads deterministically at `0` NPU tokens (`0` false triggers on `N1`, `N2`, or `N4`), yielding **`+25 pp` joint lift** (`4/16 -> 8/16`) and **`-23.62%` NPU latency** on `fixed_workflow` (`40.925 s` vs `53.584 s`) and **`-24.50%` NPU latency** on `selective_mechanism` (`79.752 s` vs `105.628 s`). By contrast, multi-role selective escalation yields **`0.000` net coordination lift** over `fixed_workflow_plus_counter` (`0.000` joint delta, `0.000` play delta) because **`+4 N2` rescues** (`8/16 -> 12/16`) are exactly canceled by **`-4 N1` false vetoes** (`12/16 -> 8/16`) while costing **`1.95×` (`1.9487×`) more NPU wall latency** (`79.752 s` vs `40.925 s`).
+- **Cross-Author `N4` Generalization:** All `4` live frozen NPU arms achieve **`16/16` (`100%`)** play accuracy (`8/8` Author Pack A epistolary + `8/8` Author Pack B formal legal brief; `4/4` joint flip+invariance), breaking the `0.000` `unsolved_ceiling` of deterministic regex parsers in `BLC21_STAGECRAFT_HANDOFF_V2_REPLAY`.
+- **Review-Time Provenance Audit (`mech02_review_time_is_measured_human_time = false`):** Mechanism-03 Section 1 explicitly audited Mechanism-02's review-time table and confirmed that review times in both Mechanism-02 and Mechanism-03 are **modeled deterministic cost proxies**, never measured human lab time. CB23 accordingly tags all `human_review_time_s` entries in both lines as `measurement_class = "simulated"` and keeps them isolated from measured hardware cost dominance.
+- **Honest Non-Compensatory Verdict (`HOLD`, `0/5` Admissible):** Neither canonical MAM-02 cost `C` nor hardware-only sensitivity `C_hw_only` clears hard floors (`max 8/16` joint = `50%`), leaving `admissible_frontier = []` (`HOLD`). `fixed_workflow_plus_counter` is banked strictly as the sole canonical exploratory frontier & ConstellationBench incumbent.
 
 ---
 
@@ -145,14 +165,14 @@ Evaluated strictly within each unpooled tier across all `10` resource budget sli
 
 ## 6. Artifact Manifest & Deterministic CPU Reproduction
 
-Master manifest: [`manifests/cb23_manifest.json`](manifests/cb23_manifest.json) (`manifest_sha256: f0fd0681ca5168e634aab2f81f0e1cf253a128660789a48427c25c11a7d0364d`).
+Master manifest: [`manifests/cb23_manifest.json`](manifests/cb23_manifest.json) (`manifest_sha256: da282ee24e375e9ab882440a370f95a02edd8147e24ceafe5be4363c5e48efc6`).
 
 | Artifact | Path | SHA-256 (prefix) |
 |---|---|---|
-| Draft 2020-12 5D Schema | [`cb23_compactification_economics.v1.schema.json`](../../environments/compactification_bench/compactification_bench/schemas/cb23_compactification_economics.v1.schema.json) | `bfa27689...` |
-| Unpooled Replay Qualification | [`cb23_unpooled_replay_qualification.json`](receipts/cb23_unpooled_replay_qualification.json) | `342ccef7...` |
+| Draft 2020-12 5D Schema | [`cb23_compactification_economics.v1.schema.json`](../../environments/compactification_bench/compactification_bench/schemas/cb23_compactification_economics.v1.schema.json) | `d0411d7e...` |
+| Unpooled Replay Qualification | [`cb23_unpooled_replay_qualification.json`](receipts/cb23_unpooled_replay_qualification.json) | `80d66b11...` |
 | Counterexamples & Rational Witnesses | [`cb23_counterexamples_and_witnesses.json`](receipts/cb23_counterexamples_and_witnesses.json) | `cb91eb83...` |
-| Resource-Specific Budget Slices | [`cb23_resource_budget_slices.json`](receipts/cb23_resource_budget_slices.json) | `cedee1e8...` |
+| Resource-Specific Budget Slices | [`cb23_resource_budget_slices.json`](receipts/cb23_resource_budget_slices.json) | `3649f80d...` |
 | Frontier Visualizations (`4` PNG + `4` SVG) | `figures/fig1_*.{png,svg}` .. `figures/fig4_*.{png,svg}` | Sealed in `cb23_manifest.json` |
 
 Reproduce all receipts, plots, and unit/integration/end-to-end tests on CPU:

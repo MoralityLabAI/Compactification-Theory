@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from compactification_bench import cb23_math
 from compactification_bench.cb23_replay import (
     FROZEN_REPLAY_TIERS,
+    MECH03_WITNESS_COUNTER_ZSTD19_BYTES,
     PINNED_INPUT_SHA256,
     SCHEMA_VERSION_CB23,
     TIER_BLC21_DUAL_NPU,
@@ -27,12 +28,19 @@ from compactification_bench.cb23_replay import (
     TIER_MECH02_TIER2,
     TIER_MECH02_TIER3_ABLATION,
     TIER_MECH02_TIER3_LIVE,
+    TIER_MECH03_LIVE_BLC21,
     build_cb23_counterexamples,
     replay_all_frozen_tiers,
     replay_blc21_tiers,
+    replay_mech03_tier,
     resolve_repo_root,
 )
-from compactification_bench.cb23_schema import canonical_cb23_json, canonical_cb23_sha256, validate_cb23_record
+from compactification_bench.cb23_schema import (
+    audit_cost_provenance_integrity,
+    canonical_cb23_json,
+    canonical_cb23_sha256,
+    validate_cb23_record,
+)
 
 
 @pytest.fixture(scope="module")
@@ -74,7 +82,7 @@ def test_all_replay_and_counterexample_records_pass_draft_2020_12_schema(
         all_records.extend(replay_bundle["tiers"][tier_name]["records"])
     all_records.extend(counterexample_bundle["all_records"])
 
-    assert len(all_records) == 61  # 52 frozen replay + 9 counterexample records
+    assert len(all_records) == 66  # 57 frozen replay + 9 counterexample records
     for rec in all_records:
         raw_schema_errors = list(validator.iter_errors(rec))
         assert raw_schema_errors == [], f"Schema errors for {rec['record_id']}: {raw_schema_errors}"
@@ -106,6 +114,11 @@ def test_pinned_sha256_tamper_rejected_without_bypass(tmp_path: Path) -> None:
     tampered.write_bytes(tampered.read_bytes() + b" ")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         replay_blc21_tiers(tmp_path)
+
+    tampered_m3 = dst_dir / "mech03_summary.json"
+    tampered_m3.write_bytes(tampered_m3.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        replay_mech03_tier(tmp_path)
 
 
 def test_cb23_replay_does_not_import_cb23_schema_at_module_import_time() -> None:
@@ -156,7 +169,7 @@ def test_zero_local_paths_usernames_or_tokens_in_code_and_outputs(
 
 
 # ---------------------------------------------------------------------------
-# 2. Strict Non-Pooling & Epistemic Custody Across All 9 Replay Tiers
+# 2. Strict Non-Pooling & Epistemic Custody Across All 10 Replay Tiers
 # ---------------------------------------------------------------------------
 
 
@@ -176,7 +189,9 @@ def test_strict_non_pooling_and_epistemic_custody_all_tiers(replay_bundle: dict)
         TIER_MECH02_TIER2: 4,
         TIER_MECH02_TIER3_LIVE: 4,
         TIER_MECH02_TIER3_ABLATION: 3,
+        TIER_MECH03_LIVE_BLC21: 5,
     }
+    assert len(FROZEN_REPLAY_TIERS) == 10
     assert tuple(replay_bundle["tiers"].keys()) == FROZEN_REPLAY_TIERS
 
     seen_record_ids: set[str] = set()
@@ -504,7 +519,164 @@ def test_mech02_four_unpooled_tiers_and_measurement_class_separation(replay_bund
 
 
 # ---------------------------------------------------------------------------
-# 7. Explicit Counterexample Fixtures (CE-CB23-1 .. CE-CB23-4)
+# 7. Source 5: Mechanism-03 Live BLC-21 XDNA2 NPU Factorial (10th Unpooled Tier)
+# ---------------------------------------------------------------------------
+
+
+def test_mech03_live_blc21_npu_factorial_replay(replay_bundle: dict) -> None:
+    m3_records = replay_bundle["tiers"][TIER_MECH03_LIVE_BLC21]["records"]
+    m3 = _records_by_id(m3_records)
+    expected_arms = {
+        "counter_alone",
+        "fixed_workflow",
+        "fixed_workflow_plus_counter",
+        "selective_mechanism",
+        "selective_mechanism_plus_counter",
+    }
+    assert set(m3.keys()) == expected_arms
+
+    # Exact play accuracy (U) and joint accuracy (R_min) across all 5 factorial arms
+    assert m3["counter_alone"]["verified_retained_utility"]["point"] == pytest.approx(0.25)
+    assert m3["fixed_workflow"]["verified_retained_utility"]["point"] == pytest.approx(0.734375)
+    assert m3["fixed_workflow_plus_counter"]["verified_retained_utility"]["point"] == pytest.approx(0.8125)
+    assert m3["selective_mechanism"]["verified_retained_utility"]["point"] == pytest.approx(0.703125)
+    assert m3["selective_mechanism_plus_counter"]["verified_retained_utility"]["point"] == pytest.approx(0.8125)
+
+    assert m3["counter_alone"]["semantic_fidelity"]["primary_score"] == pytest.approx(0.25)
+    assert m3["fixed_workflow"]["semantic_fidelity"]["primary_score"] == pytest.approx(0.25)
+    assert m3["fixed_workflow_plus_counter"]["semantic_fidelity"]["primary_score"] == pytest.approx(0.50)
+    assert m3["selective_mechanism"]["semantic_fidelity"]["primary_score"] == pytest.approx(0.25)
+    assert m3["selective_mechanism_plus_counter"]["semantic_fidelity"]["primary_score"] == pytest.approx(0.50)
+
+    # Exact symbolic billing (3,707 B zstd-19 on +counter arms vs 0 zero_exact on non-counter arms)
+    counter_arms = {"counter_alone", "fixed_workflow_plus_counter", "selective_mechanism_plus_counter"}
+    for arm, rec in m3.items():
+        dep = rec["deployment_cost_vector"]
+        sym_entry = dep["entries"]["external_symbolic_code_zstd_bytes"]
+        if arm in counter_arms:
+            assert sym_entry["value"] == MECH03_WITNESS_COUNTER_ZSTD19_BYTES == 3_707
+            assert sym_entry["measurement_class"] == "measured"
+        else:
+            assert sym_entry["value"] == 0
+            assert sym_entry["measurement_class"] == "zero_exact"
+
+        # Zero discrete GPU VRAM & zero adaptation GPU-hours across all 5 arms
+        assert dep["entries"]["peak_hbm_bytes"]["value"] == 0
+        assert dep["entries"]["peak_hbm_bytes"]["measurement_class"] == "zero_exact"
+        assert rec["adaptation_cost_vector"]["entries"]["adaptation_gpu_hours"]["value"] == 0.0
+        assert rec["adaptation_cost_vector"]["entries"]["adaptation_gpu_hours"]["measurement_class"] == "zero_exact"
+
+        # human_review_time_s strictly simulated (is_measured_human_time=false)
+        assert dep["entries"]["human_review_time_s"]["measurement_class"] == "simulated"
+        prov_audit = audit_cost_provenance_integrity(rec)
+        assert prov_audit["simulated_review_time_savings_flagged"] is True
+        assert prov_audit["deployment_all_measured"] is False
+
+        # Honest HOLD (0/5 admissible)
+        assert rec["historical_verdict"] == "HOLD"
+        assert rec["non_compensatory_gates"]["correctness"]["passed"] is False
+        assert rec["non_compensatory_gates"]["authorization"]["passed"] is True
+        assert rec["non_compensatory_gates"]["provenance"]["passed"] is True
+        assert rec["non_compensatory_gates"]["admissibility_label"] == "INADMISSIBLE_GATE_FAIL"
+        assert rec["epistemic_custody"]["is_retrospective_replay"] is True
+        assert rec["epistemic_custody"]["claims_new_confirmation"] is False
+        assert rec["epistemic_custody"]["historical_verdict_preserved"] is True
+
+        # Cross-author N4 OOD transfer
+        ood = rec["out_of_domain_transfer"]
+        assert ood["status"] == "measured"
+        assert ood["n_independent_roots"] == 4
+        assert ood["ood_score"] == pytest.approx(0.0 if arm == "counter_alone" else 1.0)
+
+    # Exact measured XDNA2 NPU latency values, reductions, and cost-dominance ratio
+    assert m3["counter_alone"]["deployment_cost_vector"]["accelerator_class"] == "cpu_only"
+    assert m3["counter_alone"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"]["value"] == 0.0
+    assert (
+        m3["counter_alone"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"]["measurement_class"]
+        == "zero_exact"
+    )
+
+    lat_fixed = m3["fixed_workflow"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"]["value"]
+    lat_fixed_c = m3["fixed_workflow_plus_counter"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"][
+        "value"
+    ]
+    lat_sel = m3["selective_mechanism"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"]["value"]
+    lat_sel_c = m3["selective_mechanism_plus_counter"]["deployment_cost_vector"]["entries"]["latency_ms_per_item"][
+        "value"
+    ]
+    assert lat_fixed == pytest.approx(53_583.6)
+    assert lat_fixed_c == pytest.approx(40_925.3)
+    assert lat_sel == pytest.approx(105_627.8)
+    assert lat_sel_c == pytest.approx(79_752.0)
+
+    # Exact latency reductions (-23.62% fixed, -24.50% selective) and 1.9487x ratio
+    assert ((lat_fixed_c - lat_fixed) / lat_fixed) * 100.0 == pytest.approx(-23.6235, abs=1e-3)
+    assert ((lat_sel_c - lat_sel) / lat_sel) * 100.0 == pytest.approx(-24.4971, abs=1e-3)
+    assert (lat_sel_c / lat_fixed_c) == pytest.approx(1.9487, abs=1e-4)
+
+    # Sole canonical exploratory frontier & zero net coordination lift (+4 N2 rescues canceled by -4 N1 false vetoes)
+    fix_c_det = m3["fixed_workflow_plus_counter"]["non_compensatory_gates"]["correctness"]["details"]
+    sel_c_det = m3["selective_mechanism_plus_counter"]["non_compensatory_gates"]["correctness"]["details"]
+    assert fix_c_det["is_canonical_exploratory_frontier"] is True
+    assert sel_c_det["is_canonical_exploratory_frontier"] is False
+    assert fix_c_det["coordination_lift_with_counter_joint_mean_delta"] == pytest.approx(0.0)
+    assert fix_c_det["coordination_lift_with_counter_play_exact_mean_delta"] == pytest.approx(0.0)
+    assert fix_c_det["mech02_review_time_is_measured_human_time"] is False
+    assert m3["fixed_workflow_plus_counter"]["verified_retained_utility"]["per_slice"]["N1_repealed_protocol"][
+        "point"
+    ] == pytest.approx(0.75)
+    assert m3["selective_mechanism_plus_counter"]["verified_retained_utility"]["per_slice"]["N1_repealed_protocol"][
+        "point"
+    ] == pytest.approx(0.50)
+    assert m3["fixed_workflow_plus_counter"]["verified_retained_utility"]["per_slice"]["N2_perjured_supersession"][
+        "point"
+    ] == pytest.approx(0.50)
+    assert m3["selective_mechanism_plus_counter"]["verified_retained_utility"]["per_slice"]["N2_perjured_supersession"][
+        "point"
+    ] == pytest.approx(0.75)
+
+    # Non-compensatory Pareto frontier is strictly empty (HOLD), while latency axis shows strict cost dominance
+    frontier = cb23_math.compute_interval_pareto_frontier(
+        m3_records,
+        objectives=(
+            "verified_retained_utility",
+            "semantic_fidelity",
+            "out_of_domain_transfer",
+            "deployment_cost_vector.latency_ms_per_item",
+            "deployment_cost_vector.external_symbolic_code_zstd_bytes",
+            "adaptation_cost_vector.adaptation_gpu_hours",
+        ),
+    )
+    assert frontier["admissible_candidates"] == []
+    assert frontier["strictly_certified_frontier"] == []
+    assert frontier["plausible_nondominated_frontier"] == []
+
+    pw_cost = cb23_math.compare_candidates_interval_pareto(
+        m3["fixed_workflow_plus_counter"],
+        m3["selective_mechanism_plus_counter"],
+        objectives=(
+            "verified_retained_utility",
+            "deployment_cost_vector.latency_ms_per_item",
+            "deployment_cost_vector.external_symbolic_code_zstd_bytes",
+        ),
+    )
+    assert pw_cost["relation"] == "INADMISSIBLE_CANDIDATE"
+    assert (
+        pw_cost["axis_comparisons"]["deployment_cost_vector.latency_ms_per_item"]["status"]
+        == "CERTIFIED_STRICTLY_BETTER"
+    )
+    assert pw_cost["axis_comparisons"]["deployment_cost_vector.external_symbolic_code_zstd_bytes"]["status"] == (
+        "CERTIFIED_GE"
+    )
+
+    # Cross-tier pooling between Mech-03 and Mech-02 is strictly prohibited
+    mech02_rec = replay_bundle["tiers"][TIER_MECH02_TIER3_LIVE]["records"][0]
+    with pytest.raises(ValueError, match="Cross-tier Pareto pooling is prohibited"):
+        cb23_math.compute_interval_pareto_frontier([m3["fixed_workflow_plus_counter"], mech02_rec])
+
+
+# ---------------------------------------------------------------------------
+# 8. Explicit Counterexample Fixtures (CE-CB23-1 .. CE-CB23-4)
 # ---------------------------------------------------------------------------
 
 

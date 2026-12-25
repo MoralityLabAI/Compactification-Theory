@@ -2,8 +2,8 @@
 
 Executes strictly CPU-only deterministic validation, non-compensatory qualification,
 interval-aware 5D Pareto frontier analysis across resource-specific budget slices,
-strictly unpooled replay across CB21 / CB22 / BLC21 / Mechanism-02 frozen receipts,
-exact-rational counterexample verification, and deterministic PNG/SVG frontier plots.
+strictly unpooled replay across CB21 / CB22 / BLC21 / Mechanism-02 / Mechanism-03 frozen
+receipts, exact-rational counterexample verification, and deterministic PNG/SVG frontier plots.
 
 Zero GPU workloads, zero paid API calls, zero model training, zero pooling across
 evidence tiers, and zero retroactive re-scoring of sealed claims as new confirmations.
@@ -47,6 +47,7 @@ from compactification_bench.cb23_replay import (
     TIER_MECH02_TIER2,
     TIER_MECH02_TIER3_ABLATION,
     TIER_MECH02_TIER3_LIVE,
+    TIER_MECH03_LIVE_BLC21,
     build_cb23_counterexamples,
     replay_all_frozen_tiers,
     resolve_repo_root,
@@ -78,6 +79,11 @@ FOUNDATION_PINS: dict[str, dict[str, str]] = {
         "repo": "MoralityLabAI/EvalMath",
         "commit": "fd2792d291ec42c91d38bb37166deb9b6a11474a",
         "path": "docs/compactrsi_mechanism_02.md",
+    },
+    "mechanism_03_blc21_npu_factorial": {
+        "repo": "MoralityLabAI/EvalMath",
+        "commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+        "path": "experiments/compactrsi_mechanism_03/mech03_summary.json",
     },
 }
 
@@ -153,6 +159,14 @@ TIER_OBJECTIVES: dict[str, tuple[str, ...]] = {
         "semantic_fidelity",
         "out_of_domain_transfer",
         "deployment_cost_vector.latency_ms_per_item",
+        "adaptation_cost_vector.adaptation_gpu_hours",
+    ),
+    TIER_MECH03_LIVE_BLC21: (
+        "verified_retained_utility",
+        "semantic_fidelity",
+        "out_of_domain_transfer",
+        "deployment_cost_vector.latency_ms_per_item",
+        "deployment_cost_vector.external_symbolic_code_zstd_bytes",
         "adaptation_cost_vector.adaptation_gpu_hours",
     ),
 }
@@ -640,7 +654,7 @@ def _plot_fig4_unpooled_evidence_tiers(
     replay_bundle: dict[str, Any],
     figures_dir: Path,
 ) -> dict[str, dict[str, Any]]:
-    """Fig 4: Strictly unpooled multi-tier evidence dashboard across CB21, CB22, BLC21, and Mechanism-02."""
+    """Fig 4: Strictly unpooled 10-tier evidence dashboard across CB21, CB22, BLC21, Mech-02, and Mech-03."""
     panels = [
         (
             "Tier 1: CB21 Live RTX5080\n(96 roots, measured GPU)",
@@ -659,7 +673,7 @@ def _plot_fig4_unpooled_evidence_tiers(
             ],
         ),
         (
-            "Tier 3: BLC21 Handoff v2 + NPU\n(N1-N3 vs N4 OOD=0.0, 0 MiB GPU)",
+            "Tier 3: BLC-21 Handoff v2\n(N1-N3 vs N4 OOD=0.0, 0 MiB GPU)",
             TIER_BLC21_HANDOFF_V2,
             [
                 "ORACLE_CTRL_exact",
@@ -670,13 +684,13 @@ def _plot_fig4_unpooled_evidence_tiers(
             ],
         ),
         (
-            "Tier 4: Mechanism-02 Live NPU & Retro\n(NPU measured | review SIMULATED)",
+            "Tier 4: Mechanism-02 Live NPU & Retro\n(N=24; NPU measured | review SIMULATED)",
             TIER_MECH02_TIER3_LIVE,
             ["selective_mechanism", "governed_mechanism", "fixed_workflow", "fixed_matched_budget"],
         ),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.6, 8.2))
+    fig, axes = plt.subplots(3, 2, figsize=(14.4, 11.4))
     for idx, (title, tier_name, cids) in enumerate(panels):
         ax = axes[idx // 2][idx % 2]
         by_id = {r["candidate_id"]: r for r in replay_bundle["tiers"][tier_name]["records"]}
@@ -689,7 +703,7 @@ def _plot_fig4_unpooled_evidence_tiers(
                 if cid in abl:
                     rows.append((cid, abl[cid], True))
 
-        y = np.arange(len(rows))
+        y = np.array([0.0, 1.0, 2.0, 3.0, 4.45, 5.45]) if idx == 3 else np.arange(len(rows), dtype=float)
         vals = [float(r["verified_retained_utility"]["point"]) for _, r, _ in rows]
         lo_errs = [
             max(0.0, float(r["verified_retained_utility"]["point"]) - float(r["verified_retained_utility"]["ci_95"][0]))
@@ -754,32 +768,151 @@ def _plot_fig4_unpooled_evidence_tiers(
             ax.text(xpos, yi, ann, va="center", ha="left", fontsize=7.4, fontweight="bold", color=tcol)
 
         if idx == 3:
-            ax.axhline(3.5, color="#b45309", linestyle="--", lw=1.2)
+            ax.axhline(3.78, color="#b45309", linestyle="--", lw=1.2)
             ax.text(
                 0.02,
-                3.44,
+                3.68,
                 "Below dashed line: Retrospective post-diagnosis ablation (NEVER new confirm)",
                 fontsize=7.2,
                 color="#92400e",
                 fontweight="bold",
                 va="bottom",
+                bbox={"boxstyle": "round,pad=0.14", "facecolor": "#fffbeb", "edgecolor": "none", "alpha": 0.92},
             )
 
         ax.set_yticks(y)
         ax.set_yticklabels(short_names, fontsize=8.0)
         ax.invert_yaxis()
-        ax.set_xlim(0.0, 1.24)
+        ax.set_xlim(0.0, 1.32)
         ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
         ax.set_xlabel("Verified Utility (95% CI) — Never Pooled Across Panels")
         ax.set_title(title)
 
+    # Row 3 Left & Right: 10th Unpooled Tier — Mechanism-03 Live BLC-21 XDNA2 NPU Factorial (5 arms)
+    m3_by_id = {r["candidate_id"]: r for r in replay_bundle["tiers"][TIER_MECH03_LIVE_BLC21]["records"]}
+    m3_order = [
+        ("fixed_workflow_plus_counter", "fixed+counter*"),
+        ("selective_mechanism_plus_counter", "selective+counter"),
+        ("fixed_workflow", "fixed_workflow"),
+        ("selective_mechanism", "selective_mech"),
+        ("counter_alone", "counter_alone"),
+    ]
+    y_m3 = np.arange(len(m3_order))
+    short_m3 = [lbl for _, lbl in m3_order]
+
+    # Panel 5 (Row 3 Left): Verified Play Utility, Joint Lift, N4 OOD & HOLD Gating
+    ax_u = axes[2][0]
+    u_vals = [float(m3_by_id[cid]["verified_retained_utility"]["point"]) for cid, _ in m3_order]
+    u_lo = [
+        max(
+            0.0,
+            float(m3_by_id[cid]["verified_retained_utility"]["point"])
+            - float(m3_by_id[cid]["verified_retained_utility"]["ci_95"][0]),
+        )
+        for cid, _ in m3_order
+    ]
+    u_hi = [
+        max(
+            0.0,
+            float(m3_by_id[cid]["verified_retained_utility"]["ci_95"][1])
+            - float(m3_by_id[cid]["verified_retained_utility"]["point"]),
+        )
+        for cid, _ in m3_order
+    ]
+    u_colors = [
+        "#2563eb" if cid == "fixed_workflow_plus_counter" else ("#94a3b8" if cid == "counter_alone" else "#dc2626")
+        for cid, _ in m3_order
+    ]
+    ax_u.barh(y_m3, u_vals, color=u_colors, alpha=0.88, height=0.58)
+    ax_u.errorbar(u_vals, y_m3, xerr=[u_lo, u_hi], fmt="none", ecolor="#0f172a", capsize=3.5, elinewidth=1.2)
+    for yi, (cid, _), val, hi_e in zip(y_m3, m3_order, u_vals, u_hi, strict=True):
+        rec = m3_by_id[cid]
+        det = rec["non_compensatory_gates"]["correctness"]["details"]
+        sym_b = int(rec["deployment_cost_vector"]["entries"]["external_symbolic_code_zstd_bytes"]["value"])
+        sym_s = "3,707B" if sym_b > 0 else "0B"
+        n4_pct = f"{float(rec['out_of_domain_transfer']['ood_score']):.0%}"
+        star = "*" if cid == "fixed_workflow_plus_counter" else ""
+        ann = f"{val:.3f} (J={det['joint_count']}) | HOLD{star} [N4={n4_pct}, {sym_s}]"
+        ax_u.text(
+            val + hi_e + 0.025,
+            yi,
+            ann,
+            va="center",
+            ha="left",
+            fontsize=7.2,
+            fontweight="bold" if cid == "fixed_workflow_plus_counter" else "normal",
+            color="#1e3a8a" if cid == "fixed_workflow_plus_counter" else "#0f172a",
+        )
+    ax_u.set_yticks(y_m3)
+    ax_u.set_yticklabels(short_m3, fontsize=8.0)
+    ax_u.invert_yaxis()
+    ax_u.set_xlim(0.0, 2.02)
+    ax_u.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax_u.set_xlabel("Play Utility (95% CI, N=16 Quads / 64 Plays) — *Sole Exploratory Frontier")
+    ax_u.set_title(
+        "Tier 5 (10th): Mechanism-03 Live BLC-21 NPU Factorial\n(0/5 Admissible=HOLD | N4=100% NPU | rev:SIM)"
+    )
+
+    # Panel 6 (Row 3 Right): Mechanism-03 Measured XDNA2 NPU Wall Latency & Symbolic Billing
+    ax_lat = axes[2][1]
+    lat_s = [
+        float(m3_by_id[cid]["deployment_cost_vector"]["entries"]["latency_ms_per_item"]["value"]) / 1000.0
+        for cid, _ in m3_order
+    ]
+    lat_colors = [
+        "#2563eb"
+        if cid == "fixed_workflow_plus_counter"
+        else ("#64748b" if cid == "fixed_workflow" else ("#94a3b8" if cid == "counter_alone" else "#dc2626"))
+        for cid, _ in m3_order
+    ]
+    ax_lat.barh(y_m3, lat_s, color=lat_colors, alpha=0.88, height=0.58)
+    for yi, (cid, _), ls in zip(y_m3, m3_order, lat_s, strict=True):
+        rec = m3_by_id[cid]
+        det = rec["non_compensatory_gates"]["correctness"]["details"]
+        tok = float(det["mean_tokens_per_quad_measured"])
+        sym_b = int(rec["deployment_cost_vector"]["entries"]["external_symbolic_code_zstd_bytes"]["value"])
+        if cid == "fixed_workflow_plus_counter":
+            delta_p = det["fixed_plus_counter_vs_fixed_npu_latency_delta_pct"]
+            lbl = f"{ls:.2f}s ({delta_p:+.1f}% vs fixed, {tok:,.0f} tok) [{sym_b:,}B]"
+        elif cid == "selective_mechanism_plus_counter":
+            delta_p = det["selective_plus_counter_vs_selective_npu_latency_delta_pct"]
+            ratio = det["selective_plus_counter_over_fixed_plus_counter_latency_ratio"]
+            lbl = f"{ls:.2f}s ({delta_p:+.1f}%, {ratio:.2f}x fix+c, 0 coord) [{sym_b:,}B]"
+        elif cid == "counter_alone":
+            lbl = f"0.00s (CPU-only, 0 tok) [{sym_b:,}B zstd-19]"
+        else:
+            lbl = f"{ls:.2f}s ({tok:,.0f} tok) [0B]"
+        ax_lat.text(
+            ls + 2.2,
+            yi,
+            lbl,
+            va="center",
+            ha="left",
+            fontsize=7.3,
+            fontweight=(
+                "bold" if cid in ("fixed_workflow_plus_counter", "selective_mechanism_plus_counter") else "normal"
+            ),
+            color="#1e293b",
+        )
+    ax_lat.set_yticks(y_m3)
+    ax_lat.set_yticklabels(short_m3, fontsize=8.0)
+    ax_lat.invert_yaxis()
+    ax_lat.set_xlim(0.0, 198.0)
+    ax_lat.set_xticks([0, 25, 50, 75, 100, 125])
+    ax_lat.set_xlabel("Measured Live XDNA2 NPU Wall Latency (s / 4-play quad, lower is better)")
+    ax_lat.set_title(
+        "Tier 5 Cost-Latency Decomposition: Live XDNA2 NPU\n"
+        "(0 MiB GPU VRAM | 3,707 B zstd-19 Counter | 0.000 Net Coord Lift)"
+    )
+
     fig.suptitle(
-        "CB23 Strictly Unpooled Evidence Tiers (CB21, CB22, BLC21, Mechanism-02) — Zero Cross-Tier Aggregation",
-        fontsize=12.6,
+        "CB23 Strictly Unpooled Evidence Tiers "
+        "(10 Tiers: CB21, CB22, BLC-21, Mech-02, Mech-03) — Zero Cross-Tier Aggregation",
+        fontsize=12.4,
         fontweight="bold",
         y=0.995,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.98))
     return _save_fig_pair(fig, figures_dir, "fig4_unpooled_evidence_tiers_matrix")
 
 

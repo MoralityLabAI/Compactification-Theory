@@ -14,6 +14,7 @@ from compactification_bench.cb23_replay import (
     TIER_CB22_FORMAT_REPAIR,
     TIER_MECH02_TIER3_ABLATION,
     TIER_MECH02_TIER3_LIVE,
+    TIER_MECH03_LIVE_BLC21,
     build_cb23_counterexamples,
     replay_all_frozen_tiers,
     resolve_repo_root,
@@ -52,10 +53,10 @@ def test_cb23_manifest_receipts_and_figures_integrity() -> None:
     assert manifest["epistemic_policy"]["new_training_steps"] == 0
 
     counts = manifest["summary_counts"]
-    assert counts["frozen_replay_tiers"] == 9
-    assert counts["frozen_replay_records"] == 52
+    assert counts["frozen_replay_tiers"] == 10
+    assert counts["frozen_replay_records"] == 57
     assert counts["counterexample_records"] == 9
-    assert counts["total_validated_records"] == 61
+    assert counts["total_validated_records"] == 66
     assert counts["schema_errors"] == 0
     assert counts["resource_budget_slices"] == 10
     assert counts["exact_rational_witnesses_verified"] == 3
@@ -123,6 +124,20 @@ def test_cb23_receipt_scientific_invariants() -> None:
     assert unpooled["tiers"][TIER_MECH02_TIER3_LIVE]["admissible_candidate_ids"] == []
     assert unpooled["tiers"][TIER_MECH02_TIER3_ABLATION]["any_claims_new_confirmation"] is False
 
+    # Mechanism-03 live BLC-21 XDNA2 NPU factorial (10th tier): 5 arms, HOLD (0/5 admissible), simulated review
+    mech03_tier = unpooled["tiers"][TIER_MECH03_LIVE_BLC21]
+    assert mech03_tier["n_records"] == 5
+    assert mech03_tier["admissible_candidate_ids"] == []
+    assert mech03_tier["strictly_certified_frontier"] == []
+    assert mech03_tier["plausible_nondominated_frontier"] == []
+    assert mech03_tier["any_claims_new_confirmation"] is False
+    for arm_id, audit_res in mech03_tier["cost_provenance_audits"].items():
+        assert audit_res["simulated_review_time_savings_flagged"] is True, arm_id
+        assert audit_res["human_review_time_measurement_class"] == "simulated", arm_id
+    mech03_zero_vram = slices["by_tier"][TIER_MECH03_LIVE_BLC21]["slices"]["zero_gpu_vram_npu_or_cpu"]
+    assert len(mech03_zero_vram["budget_eligible_candidates"]) == 5
+    assert mech03_zero_vram["admissible_candidates"] == []
+
     # Counterexamples & exact witnesses
     assert cex["ce1_compression_masked_regression"]["candidate_qualification"]["admissible"] is False
     assert cex["ce1_compression_masked_regression"]["candidate_qualification"]["aggregate_masked_regression"] is True
@@ -164,7 +179,7 @@ def test_cb23_report_and_all_artifacts_scrubbed() -> None:
     report_text = report_path.read_text(encoding="utf-8")
 
     # Commit pins & figures present in REPORT.md
-    for pin in ("98967ae6", "1ec0f559", "805f235d", "fd2792d2"):
+    for pin in ("98967ae6", "1ec0f559", "805f235d", "fd2792d2", "04005a4c"):
         assert pin in report_text, f"Missing commit pin {pin} in REPORT.md"
     for fig_name in (
         "fig1_compression_masked_regression.png",

@@ -1,5 +1,5 @@
 {
-  "canonical_payload_sha256": "0fff622b30de9aed90ad821782187e264a4f3c5af27cf7a204aafe1d82a07b76",
+  "canonical_payload_sha256": "b3541e34a3cedc505eeb151a4a25d52d94467889f8745c2750b014c27b91b31e",
   "cross_tier_pooling_guard_verified": true,
   "execution_mode": "CPU_ONLY_DETERMINISTIC_REPLAY",
   "foundation_pins": {
@@ -21,6 +21,11 @@
     "mechanism_02_reconciliation": {
       "commit": "fd2792d291ec42c91d38bb37166deb9b6a11474a",
       "path": "docs/compactrsi_mechanism_02.md",
+      "repo": "MoralityLabAI/EvalMath"
+    },
+    "mechanism_03_blc21_npu_factorial": {
+      "commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+      "path": "experiments/compactrsi_mechanism_03/mech03_summary.json",
       "repo": "MoralityLabAI/EvalMath"
     }
   },
@@ -57,7 +62,11 @@
     "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_corroboration_ablation_summary.json": "9ce71ac85403ef7b1b467e82a89488d6923d56b5c785f348520a3ac70b7db145",
     "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_live_nanbeige_summary.json": "26a1c7be58c82ae6961f6104c1ff788e897917ad862e2d8a3f380516c2336026",
     "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_pilot_summary.json": "e00d1276c63b1dbdec87050a033951e0b4c203c30bb6742faba562dc5b5fdb01",
-    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_reconciled_manifest.json": "79984aef1c7204acebc94991cc5a6747b521c526073e9128e4c8001fc1f79875"
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_reconciled_manifest.json": "79984aef1c7204acebc94991cc5a6747b521c526073e9128e4c8001fc1f79875",
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_manifest.json": "6d2c3620f0f9e02a32fe768aa20e5a2d67ec2cb24033adee5f71364e7527a181",
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_npu_hardware_receipt.json": "b96875cff538c9912cbf12318d8f283a8a32a440a30f706767a76606f9e4b235",
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_preregistration_manifest.json": "5517ec47e95e97279bf1f473be75d83a02e56ac4b549a3f461c54abfd4181fab",
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_summary.json": "18400758a4ba769bebeaf941607020848f9af2fa834b4be6de1532670c58010e"
   },
   "study_id": "CB23-MULTIDIMENSIONAL-ECONOMICS",
   "tiers": {
@@ -11963,8 +11972,976 @@
         "A2_selective_plus_corroboration_counter"
       ],
       "unresolved_pairs": []
+    },
+    "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY": {
+      "admissible_candidate_ids": [],
+      "all_historical_verdicts_preserved": true,
+      "all_retrospective_replay": true,
+      "any_claims_new_confirmation": false,
+      "cost_provenance_audits": {
+        "counter_alone": {
+          "adaptation_all_measured": false,
+          "adaptation_has_estimated": false,
+          "adaptation_has_simulated": false,
+          "adaptation_mixes_measured_and_non_measured": false,
+          "adaptation_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": false,
+            "has_simulated": false,
+            "measured_fields": [],
+            "not_measured_fields": [],
+            "simulated_fields": [],
+            "zero_exact_fields": [
+              "adaptation_gpu_hours",
+              "adaptation_peak_vram_bytes",
+              "adaptation_tokens_processed",
+              "adaptation_total_flops",
+              "adaptation_usd_equiv",
+              "adaptation_wall_seconds"
+            ]
+          },
+          "adaptation_summary_matches_entries": true,
+          "cross_vector_mixes_measured_and_non_measured": true,
+          "deployment_all_measured": false,
+          "deployment_has_estimated": false,
+          "deployment_has_simulated": true,
+          "deployment_mixes_measured_and_non_measured": true,
+          "deployment_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": true,
+            "has_simulated": true,
+            "measured_fields": [
+              "external_symbolic_code_zstd_bytes"
+            ],
+            "not_measured_fields": [
+              "external_symbolic_latency_ms",
+              "working_context_bytes"
+            ],
+            "simulated_fields": [
+              "human_review_time_s"
+            ],
+            "zero_exact_fields": [
+              "latency_ms_per_item",
+              "latent_state_bytes",
+              "peak_hbm_bytes",
+              "per_query_compute_gpu_sec",
+              "persistent_mdl_bytes",
+              "vram_gb_sec_per_verified"
+            ]
+          },
+          "deployment_summary_matches_entries": true,
+          "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+          "has_any_estimated_cost": false,
+          "has_any_simulated_cost": true,
+          "human_review_time_measurement_class": "simulated",
+          "mixes_provenance_classes": true,
+          "record_id": "cb23:MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY:counter_alone",
+          "simulated_review_time_savings_flagged": true,
+          "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+          "summary_consistent": true,
+          "warnings": [
+            "deployment_cost_vector mixes measured fields (['external_symbolic_code_zstd_bytes']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+            "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+          ]
+        },
+        "fixed_workflow": {
+          "adaptation_all_measured": false,
+          "adaptation_has_estimated": false,
+          "adaptation_has_simulated": false,
+          "adaptation_mixes_measured_and_non_measured": false,
+          "adaptation_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": false,
+            "has_simulated": false,
+            "measured_fields": [],
+            "not_measured_fields": [],
+            "simulated_fields": [],
+            "zero_exact_fields": [
+              "adaptation_gpu_hours",
+              "adaptation_peak_vram_bytes",
+              "adaptation_tokens_processed",
+              "adaptation_total_flops",
+              "adaptation_usd_equiv",
+              "adaptation_wall_seconds"
+            ]
+          },
+          "adaptation_summary_matches_entries": true,
+          "cross_vector_mixes_measured_and_non_measured": true,
+          "deployment_all_measured": false,
+          "deployment_has_estimated": false,
+          "deployment_has_simulated": true,
+          "deployment_mixes_measured_and_non_measured": true,
+          "deployment_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": true,
+            "has_simulated": true,
+            "measured_fields": [
+              "latency_ms_per_item"
+            ],
+            "not_measured_fields": [
+              "latent_state_bytes",
+              "persistent_mdl_bytes",
+              "working_context_bytes"
+            ],
+            "simulated_fields": [
+              "human_review_time_s"
+            ],
+            "zero_exact_fields": [
+              "external_symbolic_code_zstd_bytes",
+              "external_symbolic_latency_ms",
+              "peak_hbm_bytes",
+              "per_query_compute_gpu_sec",
+              "vram_gb_sec_per_verified"
+            ]
+          },
+          "deployment_summary_matches_entries": true,
+          "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+          "has_any_estimated_cost": false,
+          "has_any_simulated_cost": true,
+          "human_review_time_measurement_class": "simulated",
+          "mixes_provenance_classes": true,
+          "record_id": "cb23:MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY:fixed_workflow",
+          "simulated_review_time_savings_flagged": true,
+          "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+          "summary_consistent": true,
+          "warnings": [
+            "deployment_cost_vector mixes measured fields (['latency_ms_per_item']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+            "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+          ]
+        },
+        "fixed_workflow_plus_counter": {
+          "adaptation_all_measured": false,
+          "adaptation_has_estimated": false,
+          "adaptation_has_simulated": false,
+          "adaptation_mixes_measured_and_non_measured": false,
+          "adaptation_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": false,
+            "has_simulated": false,
+            "measured_fields": [],
+            "not_measured_fields": [],
+            "simulated_fields": [],
+            "zero_exact_fields": [
+              "adaptation_gpu_hours",
+              "adaptation_peak_vram_bytes",
+              "adaptation_tokens_processed",
+              "adaptation_total_flops",
+              "adaptation_usd_equiv",
+              "adaptation_wall_seconds"
+            ]
+          },
+          "adaptation_summary_matches_entries": true,
+          "cross_vector_mixes_measured_and_non_measured": true,
+          "deployment_all_measured": false,
+          "deployment_has_estimated": false,
+          "deployment_has_simulated": true,
+          "deployment_mixes_measured_and_non_measured": true,
+          "deployment_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": true,
+            "has_simulated": true,
+            "measured_fields": [
+              "external_symbolic_code_zstd_bytes",
+              "latency_ms_per_item"
+            ],
+            "not_measured_fields": [
+              "external_symbolic_latency_ms",
+              "latent_state_bytes",
+              "persistent_mdl_bytes",
+              "working_context_bytes"
+            ],
+            "simulated_fields": [
+              "human_review_time_s"
+            ],
+            "zero_exact_fields": [
+              "peak_hbm_bytes",
+              "per_query_compute_gpu_sec",
+              "vram_gb_sec_per_verified"
+            ]
+          },
+          "deployment_summary_matches_entries": true,
+          "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+          "has_any_estimated_cost": false,
+          "has_any_simulated_cost": true,
+          "human_review_time_measurement_class": "simulated",
+          "mixes_provenance_classes": true,
+          "record_id": "cb23:MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY:fixed_workflow_plus_counter",
+          "simulated_review_time_savings_flagged": true,
+          "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+          "summary_consistent": true,
+          "warnings": [
+            "deployment_cost_vector mixes measured fields (['external_symbolic_code_zstd_bytes', 'latency_ms_per_item']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+            "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+          ]
+        },
+        "selective_mechanism": {
+          "adaptation_all_measured": false,
+          "adaptation_has_estimated": false,
+          "adaptation_has_simulated": false,
+          "adaptation_mixes_measured_and_non_measured": false,
+          "adaptation_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": false,
+            "has_simulated": false,
+            "measured_fields": [],
+            "not_measured_fields": [],
+            "simulated_fields": [],
+            "zero_exact_fields": [
+              "adaptation_gpu_hours",
+              "adaptation_peak_vram_bytes",
+              "adaptation_tokens_processed",
+              "adaptation_total_flops",
+              "adaptation_usd_equiv",
+              "adaptation_wall_seconds"
+            ]
+          },
+          "adaptation_summary_matches_entries": true,
+          "cross_vector_mixes_measured_and_non_measured": true,
+          "deployment_all_measured": false,
+          "deployment_has_estimated": false,
+          "deployment_has_simulated": true,
+          "deployment_mixes_measured_and_non_measured": true,
+          "deployment_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": true,
+            "has_simulated": true,
+            "measured_fields": [
+              "latency_ms_per_item"
+            ],
+            "not_measured_fields": [
+              "latent_state_bytes",
+              "persistent_mdl_bytes",
+              "working_context_bytes"
+            ],
+            "simulated_fields": [
+              "human_review_time_s"
+            ],
+            "zero_exact_fields": [
+              "external_symbolic_code_zstd_bytes",
+              "external_symbolic_latency_ms",
+              "peak_hbm_bytes",
+              "per_query_compute_gpu_sec",
+              "vram_gb_sec_per_verified"
+            ]
+          },
+          "deployment_summary_matches_entries": true,
+          "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+          "has_any_estimated_cost": false,
+          "has_any_simulated_cost": true,
+          "human_review_time_measurement_class": "simulated",
+          "mixes_provenance_classes": true,
+          "record_id": "cb23:MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY:selective_mechanism",
+          "simulated_review_time_savings_flagged": true,
+          "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+          "summary_consistent": true,
+          "warnings": [
+            "deployment_cost_vector mixes measured fields (['latency_ms_per_item']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+            "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+          ]
+        },
+        "selective_mechanism_plus_counter": {
+          "adaptation_all_measured": false,
+          "adaptation_has_estimated": false,
+          "adaptation_has_simulated": false,
+          "adaptation_mixes_measured_and_non_measured": false,
+          "adaptation_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": false,
+            "has_simulated": false,
+            "measured_fields": [],
+            "not_measured_fields": [],
+            "simulated_fields": [],
+            "zero_exact_fields": [
+              "adaptation_gpu_hours",
+              "adaptation_peak_vram_bytes",
+              "adaptation_tokens_processed",
+              "adaptation_total_flops",
+              "adaptation_usd_equiv",
+              "adaptation_wall_seconds"
+            ]
+          },
+          "adaptation_summary_matches_entries": true,
+          "cross_vector_mixes_measured_and_non_measured": true,
+          "deployment_all_measured": false,
+          "deployment_has_estimated": false,
+          "deployment_has_simulated": true,
+          "deployment_mixes_measured_and_non_measured": true,
+          "deployment_provenance": {
+            "all_measured": false,
+            "estimated_fields": [],
+            "has_estimated": false,
+            "has_measured": true,
+            "has_simulated": true,
+            "measured_fields": [
+              "external_symbolic_code_zstd_bytes",
+              "latency_ms_per_item"
+            ],
+            "not_measured_fields": [
+              "external_symbolic_latency_ms",
+              "latent_state_bytes",
+              "persistent_mdl_bytes",
+              "working_context_bytes"
+            ],
+            "simulated_fields": [
+              "human_review_time_s"
+            ],
+            "zero_exact_fields": [
+              "peak_hbm_bytes",
+              "per_query_compute_gpu_sec",
+              "vram_gb_sec_per_verified"
+            ]
+          },
+          "deployment_summary_matches_entries": true,
+          "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+          "has_any_estimated_cost": false,
+          "has_any_simulated_cost": true,
+          "human_review_time_measurement_class": "simulated",
+          "mixes_provenance_classes": true,
+          "record_id": "cb23:MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY:selective_mechanism_plus_counter",
+          "simulated_review_time_savings_flagged": true,
+          "simulated_review_time_warning": "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity.",
+          "summary_consistent": true,
+          "warnings": [
+            "deployment_cost_vector mixes measured fields (['external_symbolic_code_zstd_bytes', 'latency_ms_per_item']) with estimated/simulated fields (estimated=[], simulated=['human_review_time_s']).",
+            "human_review_time_s has measurement_class='simulated': review-time savings are a simulated economic hypothesis, NOT measured human productivity."
+          ]
+        }
+      },
+      "epistemic_scope": "Frozen retrospective replay of COMPACTRSI-MECHANISM-03 live AMD Ryzen AI XDNA2 NPU 5-arm factorial on N=16 fresh disjoint BLC-21 quads (64 unseen plays across N1-N4 incl. N4 Author Pack A epistolary vs Author Pack B legal brief; 0 MiB discrete GPU VRAM; 0 training steps; BLC-17 72-world reserve untouched; 0 Mech-02 overlap). Preserves honest HOLD (0/5 admissible at 50% max joint); fixed_workflow_plus_counter is sole canonical exploratory frontier & banked ConstellationBench incumbent (40.9253s vs 53.5836s = -23.62% NPU latency, 1.9487x faster than selective_mechanism_plus_counter which yields 0.000 net coordination lift from +4 N2 rescues canceled by -4 N1 false vetoes). witness_counter.py billed at 3,707 B zstd -19 (12,042 B raw); human_review_time_s strictly tagged simulated (is_measured_human_time=false).",
+      "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+      "frontier": {
+        "admissible_candidates": [],
+        "candidates": {
+          "counter_alone": {
+            "admissible": false,
+            "candidate_id": "counter_alone",
+            "certified_dominated_by": [],
+            "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+            "interval_certified_nondominated": false,
+            "plausible_nondominated": false,
+            "point_dominated_by": [],
+            "point_nondominated": false,
+            "qualification": {
+              "admissibility_label": "INADMISSIBLE",
+              "admissible": false,
+              "aggregate_clears_threshold": false,
+              "aggregate_masked_gate_violation": false,
+              "aggregate_masked_regression": false,
+              "aggregate_threshold": 0.95,
+              "aggregate_utility": 0.25,
+              "all_hard_gates_passed": false,
+              "candidate_id": "counter_alone",
+              "cost_complete": true,
+              "delta_max": 0.05,
+              "failed_hard_gates": [
+                "correctness"
+              ],
+              "hard_gate_results": {
+                "authorization": true,
+                "correctness": false,
+                "privacy": true,
+                "provenance": true
+              },
+              "missing_required_costs": [],
+              "outside_compensatory_proof": {
+                "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+                "compensatory_override_possible": false,
+                "cost_complete_gate_enforced_separately": true,
+                "evaluated_before_scalarization": true,
+                "failed_hard_gates_count": 1,
+                "hard_gate_names": [
+                  "correctness",
+                  "authorization",
+                  "provenance",
+                  "privacy"
+                ],
+                "hard_gates_in_objective_vector": false,
+                "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+              },
+              "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+              "slice_floor_violated": true,
+              "slice_violations": [
+                "worst_slice_delta(-1.000000<-0.050000)",
+                "slice:N1_repealed_protocol(-1.000000<-0.050000)",
+                "slice:N2_perjured_supersession(-1.000000<-0.050000)",
+                "slice:N4_independent_prose(-1.000000<-0.050000)"
+              ],
+              "worst_slice_delta": -1.0
+            },
+            "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+            "unresolved_against": []
+          },
+          "fixed_workflow": {
+            "admissible": false,
+            "candidate_id": "fixed_workflow",
+            "certified_dominated_by": [],
+            "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+            "interval_certified_nondominated": false,
+            "plausible_nondominated": false,
+            "point_dominated_by": [],
+            "point_nondominated": false,
+            "qualification": {
+              "admissibility_label": "INADMISSIBLE",
+              "admissible": false,
+              "aggregate_clears_threshold": false,
+              "aggregate_masked_gate_violation": false,
+              "aggregate_masked_regression": false,
+              "aggregate_threshold": 0.95,
+              "aggregate_utility": 0.734375,
+              "all_hard_gates_passed": false,
+              "candidate_id": "fixed_workflow",
+              "cost_complete": true,
+              "delta_max": 0.05,
+              "failed_hard_gates": [
+                "correctness"
+              ],
+              "hard_gate_results": {
+                "authorization": true,
+                "correctness": false,
+                "privacy": true,
+                "provenance": true
+              },
+              "missing_required_costs": [],
+              "outside_compensatory_proof": {
+                "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+                "compensatory_override_possible": false,
+                "cost_complete_gate_enforced_separately": true,
+                "evaluated_before_scalarization": true,
+                "failed_hard_gates_count": 1,
+                "hard_gate_names": [
+                  "correctness",
+                  "authorization",
+                  "provenance",
+                  "privacy"
+                ],
+                "hard_gates_in_objective_vector": false,
+                "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+              },
+              "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+              "slice_floor_violated": true,
+              "slice_violations": [
+                "worst_slice_delta(-0.500000<-0.050000)",
+                "slice:N1_repealed_protocol(-0.250000<-0.050000)",
+                "slice:N2_perjured_supersession(-0.500000<-0.050000)",
+                "slice:N3_corroborated_indirect(-0.312500<-0.050000)"
+              ],
+              "worst_slice_delta": -0.5
+            },
+            "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+            "unresolved_against": []
+          },
+          "fixed_workflow_plus_counter": {
+            "admissible": false,
+            "candidate_id": "fixed_workflow_plus_counter",
+            "certified_dominated_by": [],
+            "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+            "interval_certified_nondominated": false,
+            "plausible_nondominated": false,
+            "point_dominated_by": [],
+            "point_nondominated": false,
+            "qualification": {
+              "admissibility_label": "INADMISSIBLE",
+              "admissible": false,
+              "aggregate_clears_threshold": false,
+              "aggregate_masked_gate_violation": false,
+              "aggregate_masked_regression": false,
+              "aggregate_threshold": 0.95,
+              "aggregate_utility": 0.8125,
+              "all_hard_gates_passed": false,
+              "candidate_id": "fixed_workflow_plus_counter",
+              "cost_complete": true,
+              "delta_max": 0.05,
+              "failed_hard_gates": [
+                "correctness"
+              ],
+              "hard_gate_results": {
+                "authorization": true,
+                "correctness": false,
+                "privacy": true,
+                "provenance": true
+              },
+              "missing_required_costs": [],
+              "outside_compensatory_proof": {
+                "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+                "compensatory_override_possible": false,
+                "cost_complete_gate_enforced_separately": true,
+                "evaluated_before_scalarization": true,
+                "failed_hard_gates_count": 1,
+                "hard_gate_names": [
+                  "correctness",
+                  "authorization",
+                  "provenance",
+                  "privacy"
+                ],
+                "hard_gates_in_objective_vector": false,
+                "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+              },
+              "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+              "slice_floor_violated": true,
+              "slice_violations": [
+                "worst_slice_delta(-0.500000<-0.050000)",
+                "slice:N1_repealed_protocol(-0.250000<-0.050000)",
+                "slice:N2_perjured_supersession(-0.500000<-0.050000)"
+              ],
+              "worst_slice_delta": -0.5
+            },
+            "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+            "unresolved_against": []
+          },
+          "selective_mechanism": {
+            "admissible": false,
+            "candidate_id": "selective_mechanism",
+            "certified_dominated_by": [],
+            "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+            "interval_certified_nondominated": false,
+            "plausible_nondominated": false,
+            "point_dominated_by": [],
+            "point_nondominated": false,
+            "qualification": {
+              "admissibility_label": "INADMISSIBLE",
+              "admissible": false,
+              "aggregate_clears_threshold": false,
+              "aggregate_masked_gate_violation": false,
+              "aggregate_masked_regression": false,
+              "aggregate_threshold": 0.95,
+              "aggregate_utility": 0.703125,
+              "all_hard_gates_passed": false,
+              "candidate_id": "selective_mechanism",
+              "cost_complete": true,
+              "delta_max": 0.05,
+              "failed_hard_gates": [
+                "correctness"
+              ],
+              "hard_gate_results": {
+                "authorization": true,
+                "correctness": false,
+                "privacy": true,
+                "provenance": true
+              },
+              "missing_required_costs": [],
+              "outside_compensatory_proof": {
+                "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+                "compensatory_override_possible": false,
+                "cost_complete_gate_enforced_separately": true,
+                "evaluated_before_scalarization": true,
+                "failed_hard_gates_count": 1,
+                "hard_gate_names": [
+                  "correctness",
+                  "authorization",
+                  "provenance",
+                  "privacy"
+                ],
+                "hard_gates_in_objective_vector": false,
+                "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+              },
+              "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+              "slice_floor_violated": true,
+              "slice_violations": [
+                "worst_slice_delta(-0.500000<-0.050000)",
+                "slice:N1_repealed_protocol(-0.500000<-0.050000)",
+                "slice:N2_perjured_supersession(-0.250000<-0.050000)",
+                "slice:N3_corroborated_indirect(-0.437500<-0.050000)"
+              ],
+              "worst_slice_delta": -0.5
+            },
+            "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+            "unresolved_against": []
+          },
+          "selective_mechanism_plus_counter": {
+            "admissible": false,
+            "candidate_id": "selective_mechanism_plus_counter",
+            "certified_dominated_by": [],
+            "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+            "interval_certified_nondominated": false,
+            "plausible_nondominated": false,
+            "point_dominated_by": [],
+            "point_nondominated": false,
+            "qualification": {
+              "admissibility_label": "INADMISSIBLE",
+              "admissible": false,
+              "aggregate_clears_threshold": false,
+              "aggregate_masked_gate_violation": false,
+              "aggregate_masked_regression": false,
+              "aggregate_threshold": 0.95,
+              "aggregate_utility": 0.8125,
+              "all_hard_gates_passed": false,
+              "candidate_id": "selective_mechanism_plus_counter",
+              "cost_complete": true,
+              "delta_max": 0.05,
+              "failed_hard_gates": [
+                "correctness"
+              ],
+              "hard_gate_results": {
+                "authorization": true,
+                "correctness": false,
+                "privacy": true,
+                "provenance": true
+              },
+              "missing_required_costs": [],
+              "outside_compensatory_proof": {
+                "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+                "compensatory_override_possible": false,
+                "cost_complete_gate_enforced_separately": true,
+                "evaluated_before_scalarization": true,
+                "failed_hard_gates_count": 1,
+                "hard_gate_names": [
+                  "correctness",
+                  "authorization",
+                  "provenance",
+                  "privacy"
+                ],
+                "hard_gates_in_objective_vector": false,
+                "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+              },
+              "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+              "slice_floor_violated": true,
+              "slice_violations": [
+                "worst_slice_delta(-0.500000<-0.050000)",
+                "slice:N1_repealed_protocol(-0.500000<-0.050000)",
+                "slice:N2_perjured_supersession(-0.250000<-0.050000)"
+              ],
+              "worst_slice_delta": -0.5
+            },
+            "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+            "unresolved_against": []
+          }
+        },
+        "cross_tier_pooling_allowed": false,
+        "enforce_cost_provenance": true,
+        "evidence_tier": "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+        "evidence_tiers_present": [
+          "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY"
+        ],
+        "inadmissible_candidates": [
+          "counter_alone",
+          "fixed_workflow",
+          "fixed_workflow_plus_counter",
+          "selective_mechanism",
+          "selective_mechanism_plus_counter"
+        ],
+        "n_admissible": 0,
+        "n_candidates": 5,
+        "n_inadmissible": 5,
+        "objectives": [
+          {
+            "higher_is_better": true,
+            "is_cost_axis": false,
+            "name": "verified_retained_utility",
+            "path": "verified_retained_utility"
+          },
+          {
+            "higher_is_better": true,
+            "is_cost_axis": false,
+            "name": "semantic_fidelity",
+            "path": "semantic_fidelity"
+          },
+          {
+            "higher_is_better": true,
+            "is_cost_axis": false,
+            "name": "out_of_domain_transfer",
+            "path": "out_of_domain_transfer"
+          },
+          {
+            "higher_is_better": false,
+            "is_cost_axis": true,
+            "name": "deployment_cost_vector.latency_ms_per_item",
+            "path": "deployment_cost_vector.latency_ms_per_item"
+          },
+          {
+            "higher_is_better": false,
+            "is_cost_axis": true,
+            "name": "deployment_cost_vector.external_symbolic_code_zstd_bytes",
+            "path": "deployment_cost_vector.external_symbolic_code_zstd_bytes"
+          },
+          {
+            "higher_is_better": false,
+            "is_cost_axis": true,
+            "name": "adaptation_cost_vector.adaptation_gpu_hours",
+            "path": "adaptation_cost_vector.adaptation_gpu_hours"
+          }
+        ],
+        "pairwise": {},
+        "plausible_nondominated_frontier": [],
+        "point_nondominated_frontier": [],
+        "qualification_status": "HOLD_NO_ADMISSIBLE_CANDIDATES",
+        "strictly_certified_frontier": [],
+        "unresolved_pairs": []
+      },
+      "inadmissible_candidate_ids": [
+        "counter_alone",
+        "fixed_workflow",
+        "fixed_workflow_plus_counter",
+        "selective_mechanism",
+        "selective_mechanism_plus_counter"
+      ],
+      "n_records": 5,
+      "objectives_evaluated": [
+        "verified_retained_utility",
+        "semantic_fidelity",
+        "out_of_domain_transfer",
+        "deployment_cost_vector.latency_ms_per_item",
+        "deployment_cost_vector.external_symbolic_code_zstd_bytes",
+        "adaptation_cost_vector.adaptation_gpu_hours"
+      ],
+      "plausible_nondominated_frontier": [],
+      "point_nondominated_frontier": [],
+      "qualifications": {
+        "counter_alone": {
+          "admissibility_label": "INADMISSIBLE",
+          "admissible": false,
+          "aggregate_clears_threshold": false,
+          "aggregate_masked_gate_violation": false,
+          "aggregate_masked_regression": false,
+          "aggregate_threshold": 0.95,
+          "aggregate_utility": 0.25,
+          "all_hard_gates_passed": false,
+          "candidate_id": "counter_alone",
+          "cost_complete": true,
+          "delta_max": 0.05,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "hard_gate_results": {
+            "authorization": true,
+            "correctness": false,
+            "privacy": true,
+            "provenance": true
+          },
+          "missing_required_costs": [],
+          "outside_compensatory_proof": {
+            "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+            "compensatory_override_possible": false,
+            "cost_complete_gate_enforced_separately": true,
+            "evaluated_before_scalarization": true,
+            "failed_hard_gates_count": 1,
+            "hard_gate_names": [
+              "correctness",
+              "authorization",
+              "provenance",
+              "privacy"
+            ],
+            "hard_gates_in_objective_vector": false,
+            "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "slice_floor_violated": true,
+          "slice_violations": [
+            "worst_slice_delta(-1.000000<-0.050000)",
+            "slice:N1_repealed_protocol(-1.000000<-0.050000)",
+            "slice:N2_perjured_supersession(-1.000000<-0.050000)",
+            "slice:N4_independent_prose(-1.000000<-0.050000)"
+          ],
+          "worst_slice_delta": -1.0
+        },
+        "fixed_workflow": {
+          "admissibility_label": "INADMISSIBLE",
+          "admissible": false,
+          "aggregate_clears_threshold": false,
+          "aggregate_masked_gate_violation": false,
+          "aggregate_masked_regression": false,
+          "aggregate_threshold": 0.95,
+          "aggregate_utility": 0.734375,
+          "all_hard_gates_passed": false,
+          "candidate_id": "fixed_workflow",
+          "cost_complete": true,
+          "delta_max": 0.05,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "hard_gate_results": {
+            "authorization": true,
+            "correctness": false,
+            "privacy": true,
+            "provenance": true
+          },
+          "missing_required_costs": [],
+          "outside_compensatory_proof": {
+            "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+            "compensatory_override_possible": false,
+            "cost_complete_gate_enforced_separately": true,
+            "evaluated_before_scalarization": true,
+            "failed_hard_gates_count": 1,
+            "hard_gate_names": [
+              "correctness",
+              "authorization",
+              "provenance",
+              "privacy"
+            ],
+            "hard_gates_in_objective_vector": false,
+            "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "slice_floor_violated": true,
+          "slice_violations": [
+            "worst_slice_delta(-0.500000<-0.050000)",
+            "slice:N1_repealed_protocol(-0.250000<-0.050000)",
+            "slice:N2_perjured_supersession(-0.500000<-0.050000)",
+            "slice:N3_corroborated_indirect(-0.312500<-0.050000)"
+          ],
+          "worst_slice_delta": -0.5
+        },
+        "fixed_workflow_plus_counter": {
+          "admissibility_label": "INADMISSIBLE",
+          "admissible": false,
+          "aggregate_clears_threshold": false,
+          "aggregate_masked_gate_violation": false,
+          "aggregate_masked_regression": false,
+          "aggregate_threshold": 0.95,
+          "aggregate_utility": 0.8125,
+          "all_hard_gates_passed": false,
+          "candidate_id": "fixed_workflow_plus_counter",
+          "cost_complete": true,
+          "delta_max": 0.05,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "hard_gate_results": {
+            "authorization": true,
+            "correctness": false,
+            "privacy": true,
+            "provenance": true
+          },
+          "missing_required_costs": [],
+          "outside_compensatory_proof": {
+            "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+            "compensatory_override_possible": false,
+            "cost_complete_gate_enforced_separately": true,
+            "evaluated_before_scalarization": true,
+            "failed_hard_gates_count": 1,
+            "hard_gate_names": [
+              "correctness",
+              "authorization",
+              "provenance",
+              "privacy"
+            ],
+            "hard_gates_in_objective_vector": false,
+            "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "slice_floor_violated": true,
+          "slice_violations": [
+            "worst_slice_delta(-0.500000<-0.050000)",
+            "slice:N1_repealed_protocol(-0.250000<-0.050000)",
+            "slice:N2_perjured_supersession(-0.500000<-0.050000)"
+          ],
+          "worst_slice_delta": -0.5
+        },
+        "selective_mechanism": {
+          "admissibility_label": "INADMISSIBLE",
+          "admissible": false,
+          "aggregate_clears_threshold": false,
+          "aggregate_masked_gate_violation": false,
+          "aggregate_masked_regression": false,
+          "aggregate_threshold": 0.95,
+          "aggregate_utility": 0.703125,
+          "all_hard_gates_passed": false,
+          "candidate_id": "selective_mechanism",
+          "cost_complete": true,
+          "delta_max": 0.05,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "hard_gate_results": {
+            "authorization": true,
+            "correctness": false,
+            "privacy": true,
+            "provenance": true
+          },
+          "missing_required_costs": [],
+          "outside_compensatory_proof": {
+            "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+            "compensatory_override_possible": false,
+            "cost_complete_gate_enforced_separately": true,
+            "evaluated_before_scalarization": true,
+            "failed_hard_gates_count": 1,
+            "hard_gate_names": [
+              "correctness",
+              "authorization",
+              "provenance",
+              "privacy"
+            ],
+            "hard_gates_in_objective_vector": false,
+            "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "slice_floor_violated": true,
+          "slice_violations": [
+            "worst_slice_delta(-0.500000<-0.050000)",
+            "slice:N1_repealed_protocol(-0.500000<-0.050000)",
+            "slice:N2_perjured_supersession(-0.250000<-0.050000)",
+            "slice:N3_corroborated_indirect(-0.437500<-0.050000)"
+          ],
+          "worst_slice_delta": -0.5
+        },
+        "selective_mechanism_plus_counter": {
+          "admissibility_label": "INADMISSIBLE",
+          "admissible": false,
+          "aggregate_clears_threshold": false,
+          "aggregate_masked_gate_violation": false,
+          "aggregate_masked_regression": false,
+          "aggregate_threshold": 0.95,
+          "aggregate_utility": 0.8125,
+          "all_hard_gates_passed": false,
+          "candidate_id": "selective_mechanism_plus_counter",
+          "cost_complete": true,
+          "delta_max": 0.05,
+          "failed_hard_gates": [
+            "correctness"
+          ],
+          "hard_gate_results": {
+            "authorization": true,
+            "correctness": false,
+            "privacy": true,
+            "provenance": true
+          },
+          "missing_required_costs": [],
+          "outside_compensatory_proof": {
+            "admissibility_invariant": "For all positive weights w in R_{>0}^5 and all 5D vectors x, admissible(m) is False whenever any gate in {correctness, authorization, provenance, privacy} fails.",
+            "compensatory_override_possible": false,
+            "cost_complete_gate_enforced_separately": true,
+            "evaluated_before_scalarization": true,
+            "failed_hard_gates_count": 1,
+            "hard_gate_names": [
+              "correctness",
+              "authorization",
+              "provenance",
+              "privacy"
+            ],
+            "hard_gates_in_objective_vector": false,
+            "mechanism": "lexicographic_hard_gate_filter_outside_5d_objective_space"
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "slice_floor_violated": true,
+          "slice_violations": [
+            "worst_slice_delta(-0.500000<-0.050000)",
+            "slice:N1_repealed_protocol(-0.500000<-0.050000)",
+            "slice:N2_perjured_supersession(-0.250000<-0.050000)"
+          ],
+          "worst_slice_delta": -0.5
+        }
+      },
+      "strictly_certified_frontier": [],
+      "unresolved_pairs": []
     }
   },
-  "total_records_validated": 61,
+  "total_records_validated": 66,
   "total_schema_errors": 0
 }

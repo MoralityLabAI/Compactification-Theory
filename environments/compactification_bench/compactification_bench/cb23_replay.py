@@ -1,11 +1,11 @@
 """CB23 Separate-Tier Frozen Receipt Replay & Explicit Counterexample Fixtures.
 
-Deterministic CPU-only replay loaders for all four frozen foundation sources plus
+Deterministic CPU-only replay loaders for all five frozen foundation sources plus
 explicit CB23 counterexample fixtures, emitting 5D measurement records strictly
 conforming to ``cb23.compactification_economics.v1`` without importing
 ``cb23_schema.py`` at module import time.
 
-Frozen foundation sources (strictly unpooled across nine replay tiers):
+Frozen foundation sources (strictly unpooled across ten replay tiers):
   1. CB21 (``Compactification-Theory@98967ae6deee51d5f2d49103933512a1ac38d35f``)
      -> ``CB21_LIVE_RTX5080_REPLAY`` (14 confirm arms, 96 independent roots)
   2. CB22-BLC (``Compactification-Theory@1ec0f55955078d3eb97cf45dc355f952efabec69``)
@@ -19,9 +19,12 @@ Frozen foundation sources (strictly unpooled across nine replay tiers):
      -> ``MECH02_TIER2_BLC20_NPU_REPLAY`` (4 records; 0/8 paired flips, HOLD_FLOOR_FAILURE)
      -> ``MECH02_TIER3_LIVE_NANBEIGE_NPU_REPLAY`` (4 arms; measured NPU latency, simulated review)
      -> ``MECH02_TIER3_RETROSPECTIVE_CORROB_ABLATION`` (3 arms; A0/A2/A3 + Cohort 3B C1-C6)
+  5. Mechanism-03 Live BLC-21 XDNA2 NPU Factorial (``EvalMath@04005a4cdcf4b4fd7141b83dd42ffff03e76e64c``)
+     -> ``MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY`` (5 arms; N=16 fresh quads / 64 plays, 0 MiB GPU VRAM,
+        3,707 B zstd-19 witness_counter.py billing, measured NPU latency, simulated review, HOLD 0/5 admissible)
 
 Explicit counterexample fixtures:
-  5. ``build_cb23_counterexamples()`` -> ``CB23_CPU_COUNTEREXAMPLE_FIXTURE``
+  6. ``build_cb23_counterexamples()`` -> ``CB23_CPU_COUNTEREXAMPLE_FIXTURE``
      (``CE-CB23-1``, ``CE-CB23-2``, ``CE-CB23-3``, ``CE-CB23-4``)
 """
 
@@ -49,6 +52,7 @@ TIER_MECH02_TIER1 = "MECH02_TIER1_SYNTHETIC_CONTRACT_REPLAY"
 TIER_MECH02_TIER2 = "MECH02_TIER2_BLC20_NPU_REPLAY"
 TIER_MECH02_TIER3_LIVE = "MECH02_TIER3_LIVE_NANBEIGE_NPU_REPLAY"
 TIER_MECH02_TIER3_ABLATION = "MECH02_TIER3_RETROSPECTIVE_CORROB_ABLATION"
+TIER_MECH03_LIVE_BLC21 = "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY"
 TIER_COUNTEREXAMPLE = "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
 
 FROZEN_REPLAY_TIERS: tuple[str, ...] = (
@@ -61,12 +65,19 @@ FROZEN_REPLAY_TIERS: tuple[str, ...] = (
     TIER_MECH02_TIER2,
     TIER_MECH02_TIER3_LIVE,
     TIER_MECH02_TIER3_ABLATION,
+    TIER_MECH03_LIVE_BLC21,
 )
 
 COMMIT_CB21 = "98967ae6deee51d5f2d49103933512a1ac38d35f"
 COMMIT_CB22 = "1ec0f55955078d3eb97cf45dc355f952efabec69"
 COMMIT_BLC21 = "805f235debc3394838014013308c94231489cecf"
 COMMIT_MECH02 = "fd2792d291ec42c91d38bb37166deb9b6a11474a"
+COMMIT_MECH03 = "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c"
+
+# Verified read-only from EvalMath@04005a4c:experiments/compactrsi_mechanism_03/witness_counter.py
+MECH03_WITNESS_COUNTER_RAW_BYTES = 12_042
+MECH03_WITNESS_COUNTER_ZSTD19_BYTES = 3_707
+MECH03_WITNESS_COUNTER_SHA256 = "052d1ab62df7dd5e4b7ac5ce28d734341830bc0ba766290491d24576872c1ed7"
 
 PINNED_INPUT_SHA256: dict[str, str] = {
     "research/cb23_multidimensional_compactification_economics/pinned_inputs/blc21_cb22_evalmath_handoff_v2.json": (
@@ -87,6 +98,19 @@ PINNED_INPUT_SHA256: dict[str, str] = {
     ),
     "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech02_pilot_summary.json": (
         "e00d1276c63b1dbdec87050a033951e0b4c203c30bb6742faba562dc5b5fdb01"
+    ),
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_summary.json": (
+        "18400758a4ba769bebeaf941607020848f9af2fa834b4be6de1532670c58010e"
+    ),
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_manifest.json": (
+        "6d2c3620f0f9e02a32fe768aa20e5a2d67ec2cb24033adee5f71364e7527a181"
+    ),
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_npu_hardware_receipt.json": (
+        "b96875cff538c9912cbf12318d8f283a8a32a440a30f706767a76606f9e4b235"
+    ),
+    "research/cb23_multidimensional_compactification_economics/pinned_inputs/"
+    "mech03_preregistration_manifest.json": (
+        "5517ec47e95e97279bf1f473be75d83a02e56ac4b549a3f461c54abfd4181fab"
     ),
 }
 
@@ -169,8 +193,12 @@ ADAPTATION_COST_UNITS: dict[str, str] = {
 }
 
 __all__ = [
+    "COMMIT_MECH03",
     "FROZEN_REPLAY_TIERS",
     "HISTORICAL_LF_SHA256",
+    "MECH03_WITNESS_COUNTER_RAW_BYTES",
+    "MECH03_WITNESS_COUNTER_SHA256",
+    "MECH03_WITNESS_COUNTER_ZSTD19_BYTES",
     "PINNED_INPUT_SHA256",
     "SCHEMA_VERSION_CB23",
     "TIER_BLC21_DUAL_NPU",
@@ -183,12 +211,14 @@ __all__ = [
     "TIER_MECH02_TIER2",
     "TIER_MECH02_TIER3_ABLATION",
     "TIER_MECH02_TIER3_LIVE",
+    "TIER_MECH03_LIVE_BLC21",
     "build_cb23_counterexamples",
     "replay_all_frozen_tiers",
     "replay_blc21_tiers",
     "replay_cb21_live_rtx5080",
     "replay_cb22_blc_tiers",
     "replay_mech02_tiers",
+    "replay_mech03_tier",
     "resolve_repo_root",
 ]
 
@@ -2425,7 +2455,11 @@ def replay_mech02_tiers(repo_root: Path | None = None) -> tuple[dict[str, list[d
                     float(av["mean_review_time_s"]),
                     unit=DEPLOYMENT_COST_UNITS["human_review_time_s"],
                     measurement_class="simulated",
-                    source_note="Simulated economic hypothesis (NOT measured human productivity)",
+                    source_note=(
+                        "Simulated economic hypothesis (NOT measured human productivity; confirmed modeled "
+                        "deterministic cost table by Mechanism-03 Section 1 audit: "
+                        "mech02_review_time_is_measured_human_time=false)"
+                    ),
                 ),
                 "per_query_compute_gpu_sec": _make_cost_entry(
                     0.0,
@@ -2782,18 +2816,477 @@ def replay_mech02_tiers(repo_root: Path | None = None) -> tuple[dict[str, list[d
 
 
 # ---------------------------------------------------------------------------
+# 5. Mechanism-03 Live BLC-21 XDNA2 NPU Factorial Replay (10th Unpooled Tier)
+# ---------------------------------------------------------------------------
+
+_MECH03_ARMS: tuple[str, ...] = (
+    "counter_alone",
+    "fixed_workflow",
+    "fixed_workflow_plus_counter",
+    "selective_mechanism",
+    "selective_mechanism_plus_counter",
+)
+_MECH03_COUNTER_ARMS: frozenset[str] = frozenset(
+    {
+        "counter_alone",
+        "fixed_workflow_plus_counter",
+        "selective_mechanism_plus_counter",
+    }
+)
+
+
+def replay_mech03_tier(repo_root: Path | None = None) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Replay COMPACTRSI-MECHANISM-03 live BLC-21 XDNA2 NPU factorial into its unpooled 10th tier."""
+    root = resolve_repo_root(repo_root)
+    rel_summary = "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_summary.json"
+    rel_manifest = "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_manifest.json"
+    rel_hw = "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_npu_hardware_receipt.json"
+    rel_prereg = (
+        "research/cb23_multidimensional_compactification_economics/pinned_inputs/mech03_preregistration_manifest.json"
+    )
+
+    summary, sha_summary = _load_json_verified(
+        root, rel_summary, expected_raw_sha256=PINNED_INPUT_SHA256[rel_summary]
+    )
+    manifest, sha_manifest = _load_json_verified(
+        root, rel_manifest, expected_raw_sha256=PINNED_INPUT_SHA256[rel_manifest]
+    )
+    hw, sha_hw = _load_json_verified(root, rel_hw, expected_raw_sha256=PINNED_INPUT_SHA256[rel_hw])
+    prereg, sha_prereg = _load_json_verified(root, rel_prereg, expected_raw_sha256=PINNED_INPUT_SHA256[rel_prereg])
+
+    # Cross-check manifest digests against loaded artifacts
+    if manifest["files"]["mech03_summary.json"]["sha256"] != sha_summary:
+        raise ValueError("Mechanism-03 summary SHA-256 mismatch vs mech03_manifest.json")
+    if manifest["files"]["npu_hardware_receipt.json"]["sha256"] != sha_hw:
+        raise ValueError("Mechanism-03 hardware receipt SHA-256 mismatch vs mech03_manifest.json")
+    if manifest["preregistration_sha256"] != sha_prereg:
+        raise ValueError("Mechanism-03 preregistration SHA-256 mismatch vs mech03_manifest.json")
+    if manifest["summary_sha256"] != summary["summary_sha256"]:
+        raise ValueError("Mechanism-03 internal summary_sha256 mismatch vs mech03_manifest.json")
+
+    # Enforce Mechanism-03 hardware, zero-retuning, sealed-reserve, and review-time audit custody
+    controls = summary["held_constant_controls"]
+    pins = summary["benchmark_pins"]
+    audit = summary["review_time_measurement_audit"]
+    if (
+        int(hw["discrete_gpu_vram_mib"]) != 0
+        or int(controls["discrete_gpu_vram_mib"]) != 0
+        or int(controls["training_steps"]) != 0
+        or int(controls["llm_api_calls"]) != 0
+        or controls["zero_retuning_from_mech02"] is not True
+    ):
+        raise ValueError("Mechanism-03 must verify 0 MiB GPU VRAM, 0 training steps, 0 API calls, zero retuning")
+    if (
+        pins["blc17_sealed_reserve_evaluated"] is not False
+        or int(pins["blc17_sealed_reserve_overlap_count"]) != 0
+        or int(pins["mech02_overlap_count"]) != 0
+    ):
+        raise ValueError(f"Mechanism-03 sealed reserve or Mech-02 overlap custody violation: {pins!r}")
+    if (
+        audit["mech02_review_time_is_measured_human_time"] is not False
+        or prereg["modeled_review_time_proxy_s"]["is_measured_human_time"] is not False
+    ):
+        raise ValueError("Mechanism-03 review_time audit must confirm is_measured_human_time=False")
+
+    mam_canon = summary["mam02_canonical_with_modeled_review_time"]
+    mam_hw = summary["mam02_sensitivity_hardware_only_cost"]
+    if mam_canon["release_decision"] != "HOLD" or mam_canon["admissible_frontier"] != []:
+        raise ValueError(f"Mechanism-03 canonical release decision must preserve HOLD / empty frontier: {mam_canon!r}")
+    if mam_hw["release_decision"] != "HOLD" or mam_hw["admissible_frontier"] != []:
+        raise ValueError(f"Mechanism-03 hardware-only decision must preserve HOLD / empty frontier: {mam_hw!r}")
+
+    overall = summary["blc21_fresh_quads_overall"]
+    by_regime = summary["blc21_fresh_quads_by_regime"]
+    n4_pack_all = summary["n4_author_pack_A_vs_B"]
+    decomp = summary["symbolic_vs_coordination_decomposition"]
+    retro_iso = summary["retrospective_mech02_isolation_audit"]
+    if retro_iso["counter_false_triggers_on_non_N3"] != []:
+        raise ValueError("Mechanism-03 witness_counter must have 0 false triggers outside N3")
+
+    for arm in _MECH03_ARMS:
+        for non_n3 in ("N1_repealed_protocol", "N2_perjured_supersession", "N4_independent_prose"):
+            if float(by_regime[non_n3][arm]["counter_bound_rate"]) != 0.0:
+                raise ValueError(f"Unexpected non-N3 counter binding for {arm} on {non_n3}")
+
+    lat_fixed = float(overall["fixed_workflow"]["mean_npu_latency_s_per_quad"])
+    lat_fixed_c = float(overall["fixed_workflow_plus_counter"]["mean_npu_latency_s_per_quad"])
+    lat_sel = float(overall["selective_mechanism"]["mean_npu_latency_s_per_quad"])
+    lat_sel_c = float(overall["selective_mechanism_plus_counter"]["mean_npu_latency_s_per_quad"])
+    tok_fixed = float(overall["fixed_workflow"]["mean_tokens_per_quad"])
+    tok_fixed_c = float(overall["fixed_workflow_plus_counter"]["mean_tokens_per_quad"])
+    fixed_lat_delta_pct = round(((lat_fixed_c - lat_fixed) / lat_fixed) * 100.0, 2)
+    fixed_tok_delta_pct = round(((tok_fixed_c - tok_fixed) / tok_fixed) * 100.0, 2)
+    sel_lat_delta_pct = round(((lat_sel_c - lat_sel) / lat_sel) * 100.0, 2)
+    sel_over_fixed_c_ratio = round(lat_sel_c / lat_fixed_c, 4)
+
+    digests = {
+        rel_summary: sha_summary,
+        rel_manifest: sha_manifest,
+        rel_hw: sha_hw,
+        rel_prereg: sha_prereg,
+    }
+
+    mech03_scope = (
+        "Frozen retrospective replay of COMPACTRSI-MECHANISM-03 live AMD Ryzen AI XDNA2 NPU 5-arm factorial on "
+        "N=16 fresh disjoint BLC-21 quads (64 unseen plays across N1-N4 incl. N4 Author Pack A epistolary vs "
+        "Author Pack B legal brief; 0 MiB discrete GPU VRAM; 0 training steps; BLC-17 72-world reserve untouched; "
+        "0 Mech-02 overlap). Preserves honest HOLD (0/5 admissible at 50% max joint); fixed_workflow_plus_counter "
+        f"is sole canonical exploratory frontier & banked ConstellationBench incumbent ({lat_fixed_c:.4f}s vs "
+        f"{lat_fixed:.4f}s = {fixed_lat_delta_pct:+.2f}% NPU latency, {sel_over_fixed_c_ratio:.4f}x faster than "
+        "selective_mechanism_plus_counter which yields 0.000 net coordination lift from +4 N2 rescues canceled by "
+        "-4 N1 false vetoes). witness_counter.py billed at 3,707 B zstd -19 (12,042 B raw); human_review_time_s "
+        "strictly tagged simulated (is_measured_human_time=false)."
+    )
+
+    records: list[dict[str, Any]] = []
+    for arm in _MECH03_ARMS:
+        ov = overall[arm]
+        arm_mam = mam_canon["arms"][arm]
+        arm_hw = mam_hw["arms"][arm]
+        n4_pack = n4_pack_all[arm]
+        uses_counter = arm in _MECH03_COUNTER_ARMS
+        is_cpu_only = arm == "counter_alone"
+
+        n_quads = int(ov["n_quads"])
+        n_plays = int(ov["n_plays"])
+        u_pt = float(arm_mam["verified_utility_U"])
+        r_min = float(arm_mam["R_min"])
+        if abs(u_pt - float(ov["play_exact_acc"])) > 1e-9:
+            raise ValueError(f"Mechanism-03 utility mismatch for {arm}: {u_pt} != {ov['play_exact_acc']}")
+        if abs(r_min - float(ov["joint_evid_flip_and_invariance"])) > 1e-9:
+            raise ValueError(
+                f"Mechanism-03 R_min mismatch for {arm}: {r_min} != {ov['joint_evid_flip_and_invariance']}"
+            )
+
+        per_slice = {
+            rname: _make_slice_metric(
+                float(by_regime[rname][arm]["play_exact_acc"]),
+                anchor=1.0,
+                delta=round(float(by_regime[rname][arm]["play_exact_acc"]) - 1.0, 6),
+            )
+            for rname in sorted(by_regime.keys())
+        }
+        worst_r = min(per_slice.keys(), key=lambda k: (per_slice[k]["point"], k))
+
+        vru = {
+            "point": round(u_pt, 6),
+            "ci_95": _wilson_ci95(u_pt, n_quads),
+            "n_independent_roots": n_quads,
+            "anchor_point": 1.0,
+            "delta_vs_anchor": round(u_pt - 1.0, 6),
+            "worst_slice_name": worst_r,
+            "worst_slice_score": per_slice[worst_r]["point"],
+            "worst_slice_delta": per_slice[worst_r]["delta"],
+            "per_slice": per_slice,
+            "aggregate_masked_regression": False,
+        }
+
+        r_constructs = arm_mam["R_by_construct"]
+        sf = {
+            "primary_score": round(r_min, 6),
+            "ci_95": _wilson_ci95(r_min, n_quads),
+            "n_independent_roots": n_quads,
+            "extraction_f1": None,
+            "paired_discrimination_rate": round(float(ov["orig_directed_flip"]), 6),
+            "rewrite_invariance_rate": round(float(ov["rewrite_invariance"]), 6),
+            "evidence_grounding_rate": round(float(r_constructs["handoff_fidelity"]), 6),
+            "false_consistency_rate": None,
+            "conditional_semantic_accuracy": round(u_pt, 6),
+        }
+
+        n4_reg = by_regime["N4_independent_prose"][arm]
+        n4_quads = int(n4_reg["n_quads"])
+        n4_score = float(n4_reg["joint_evid_flip_and_invariance"])
+        id_reg_scores = [
+            float(by_regime[r][arm]["play_exact_acc"])
+            for r in ("N1_repealed_protocol", "N2_perjured_supersession", "N3_corroborated_indirect")
+        ]
+        id_score = sum(id_reg_scores) / float(len(id_reg_scores))
+        ood = {
+            "status": "measured",
+            "ood_score": round(n4_score, 6),
+            "ood_ci_95": _wilson_ci95(n4_score, n4_quads),
+            "id_score": round(id_score, 6),
+            "ood_drop": round(id_score - n4_score, 6),
+            "teacher_ood_drop": 0.0,
+            "regime_label": "N4_independent_prose_author_A_epistolary_vs_B_legal_brief",
+            "n_independent_roots": n4_quads,
+        }
+
+        mean_lat_s = float(ov["mean_npu_latency_s_per_quad"])
+        mean_lat_ms = round(mean_lat_s * 1000.0, 3)
+        mean_tok = float(ov["mean_tokens_per_quad"])
+        mean_rev_s = float(ov["mean_modeled_review_s_per_quad"])
+
+        dep_overrides: dict[str, dict[str, Any]] = {
+            "peak_hbm_bytes": _make_cost_entry(
+                0,
+                unit=DEPLOYMENT_COST_UNITS["peak_hbm_bytes"],
+                measurement_class="zero_exact",
+                source_note="0 MiB discrete GPU VRAM (AMD Ryzen AI XDNA2 NPU / CPU only)",
+            ),
+            "vram_gb_sec_per_verified": _make_cost_entry(
+                0.0,
+                unit=DEPLOYMENT_COST_UNITS["vram_gb_sec_per_verified"],
+                measurement_class="zero_exact",
+                source_note="0 MiB discrete GPU VRAM (0 GPU VRAM GB*s)",
+            ),
+            "human_review_time_s": _make_cost_entry(
+                mean_rev_s,
+                unit=DEPLOYMENT_COST_UNITS["human_review_time_s"],
+                measurement_class="simulated",
+                source_note=(
+                    "Modeled deterministic cost proxy per 4-play BLC-21 quad "
+                    "(is_measured_human_time=false per Mechanism-03 Section 1 audit; NOT measured human lab time)"
+                ),
+            ),
+            "per_query_compute_gpu_sec": _make_cost_entry(
+                0.0,
+                unit=DEPLOYMENT_COST_UNITS["per_query_compute_gpu_sec"],
+                measurement_class="zero_exact",
+                source_note="0 discrete GPU compute seconds (live XDNA2 NPU / CPU only)",
+            ),
+        }
+
+        if is_cpu_only:
+            dep_overrides["persistent_mdl_bytes"] = _make_cost_entry(
+                0,
+                unit=DEPLOYMENT_COST_UNITS["persistent_mdl_bytes"],
+                measurement_class="zero_exact",
+                source_note="Pure CPU deterministic witness_counter.py arm (0 neural weight bytes)",
+            )
+            dep_overrides["latent_state_bytes"] = _make_cost_entry(
+                0,
+                unit=DEPLOYMENT_COST_UNITS["latent_state_bytes"],
+                measurement_class="zero_exact",
+                source_note="Pure CPU deterministic witness_counter.py arm (0 neural latent state bytes)",
+            )
+            dep_overrides["latency_ms_per_item"] = _make_cost_entry(
+                0.0,
+                unit=DEPLOYMENT_COST_UNITS["latency_ms_per_item"],
+                measurement_class="zero_exact",
+                source_note=(
+                    "Zero NPU latency per 4-play BLC-21 quad (pure CPU witness_counter.py; "
+                    "mean_npu_latency_s_per_quad=0.0s, mean_tokens_per_quad=0.0)"
+                ),
+            )
+        else:
+            dep_overrides["latency_ms_per_item"] = _make_cost_entry(
+                mean_lat_ms,
+                unit=DEPLOYMENT_COST_UNITS["latency_ms_per_item"],
+                measurement_class="measured",
+                source_note=(
+                    f"Measured live AMD XDNA2 NPU mean_npu_latency_s_per_quad={mean_lat_s:.4f}s per 4-play "
+                    f"BLC-21 quad (mean_tokens_per_quad={mean_tok:.2f} measured; 0 MiB GPU VRAM)"
+                ),
+            )
+
+        if uses_counter:
+            dep_overrides["external_symbolic_code_zstd_bytes"] = _make_cost_entry(
+                MECH03_WITNESS_COUNTER_ZSTD19_BYTES,
+                unit=DEPLOYMENT_COST_UNITS["external_symbolic_code_zstd_bytes"],
+                measurement_class="measured",
+                source_note=(
+                    f"Canonical zstd -19 size of EvalMath@{COMMIT_MECH03[:8]} "
+                    f"experiments/compactrsi_mechanism_03/witness_counter.py "
+                    f"({MECH03_WITNESS_COUNTER_RAW_BYTES} B raw -> {MECH03_WITNESS_COUNTER_ZSTD19_BYTES} B zstd -19; "
+                    f"sha256={MECH03_WITNESS_COUNTER_SHA256})"
+                ),
+            )
+        else:
+            dep_overrides["external_symbolic_code_zstd_bytes"] = _make_cost_entry(
+                0,
+                unit=DEPLOYMENT_COST_UNITS["external_symbolic_code_zstd_bytes"],
+                measurement_class="zero_exact",
+                source_note="No external witness_counter.py symbolic component enabled in this factorial arm",
+            )
+            dep_overrides["external_symbolic_latency_ms"] = _make_cost_entry(
+                0.0,
+                unit=DEPLOYMENT_COST_UNITS["external_symbolic_latency_ms"],
+                measurement_class="zero_exact",
+                source_note="No external witness_counter.py symbolic latency in this factorial arm",
+            )
+
+        dep_vec = _make_deployment_cost_vector(
+            "cpu_only" if is_cpu_only else "xdna2_npu",
+            dep_overrides,
+            not_measured_note="Not logged in Mechanism-03 summary JSON (never coerced to 0.0)",
+        )
+
+        adapt_vec = _make_adaptation_cost_vector(
+            "deterministic_wrapper" if uses_counter else "zero_shot_frozen",
+            _zero_adaptation_entries(
+                "Pure deterministic Python witness_counter.py (0 neural weights, 0 training steps)"
+                if is_cpu_only
+                else (
+                    "Frozen Nanbeige 4.2-3B Q4_1 XDNA2 NPU + deterministic curator-side witness_counter.py "
+                    "(training_steps == 0, zero_retuning_from_mech02 == true)"
+                    if uses_counter
+                    else (
+                        "Frozen Nanbeige 4.2-3B Q4_1 XDNA2 NPU weights "
+                        "(training_steps == 0, zero_retuning_from_mech02 == true)"
+                    )
+                )
+            ),
+        )
+
+        corr_reasons = [
+            f"hard_floors_passed({arm_mam['hard_floors_passed']})<16/16",
+            f"joint_evid_flip_and_invariance({r_min:.4f}<1.0000)",
+            f"play_exact_acc({u_pt:.6f}<1.0000)",
+        ]
+        if is_cpu_only:
+            corr_reasons.append(f"abstention_outside_N3_corroboration_charters(rate={float(ov['abstention_rate']):.4f})")
+
+        corr_gate = _make_hard_gate(
+            passed=False,
+            failure_reasons=corr_reasons,
+            details={
+                "play_exact_count": str(ov["play_exact_count"]),
+                "joint_count": str(ov["joint_count"]),
+                "hard_floors_passed": str(arm_mam["hard_floors_passed"]),
+                "n_quads": n_quads,
+                "n_plays": n_plays,
+                "mean_npu_latency_s_per_quad_measured": mean_lat_s,
+                "mean_tokens_per_quad_measured": mean_tok,
+                "mean_modeled_review_s_per_quad_simulated": mean_rev_s,
+                "composite_cost_C_canonical": float(arm_mam["composite_cost_C"]),
+                "composite_cost_C_hw_only": float(arm_hw["composite_cost_C"]),
+                "is_canonical_exploratory_frontier": arm in mam_canon["exploratory_frontier"],
+                "is_hw_only_exploratory_frontier": arm in mam_hw["exploratory_frontier"],
+                "counter_bound_rate": float(ov["counter_bound_rate"]),
+                "abstention_rate": float(ov["abstention_rate"]),
+                "order_invariance_construct": float(r_constructs["order_invariance"]),
+                "incentive_conflict_construct": float(r_constructs["incentive_conflict"]),
+                "ambiguity_handling_construct": float(r_constructs["ambiguity_handling"]),
+                "dissent_preservation_construct": float(r_constructs["dissent_preservation"]),
+                "n4_author_A_epistolary_exact": str(n4_pack["author_A_epistolary_exact"]),
+                "n4_author_B_legal_brief_exact": str(n4_pack["author_B_legal_brief_exact"]),
+                "fixed_plus_counter_vs_fixed_npu_latency_delta_pct": fixed_lat_delta_pct,
+                "fixed_plus_counter_vs_fixed_tokens_delta_pct": fixed_tok_delta_pct,
+                "selective_plus_counter_vs_selective_npu_latency_delta_pct": sel_lat_delta_pct,
+                "selective_plus_counter_over_fixed_plus_counter_latency_ratio": sel_over_fixed_c_ratio,
+                "coordination_lift_with_counter_joint_mean_delta": float(
+                    decomp["all_16_quads"]["coordination_lift_with_counter_joint"]["mean_delta"]
+                ),
+                "coordination_lift_with_counter_play_exact_mean_delta": float(
+                    decomp["all_16_quads"]["coordination_lift_with_counter_play_exact"]["mean_delta"]
+                ),
+                "symbolic_lift_on_fixed_joint_mean_delta": float(
+                    decomp["all_16_quads"]["symbolic_lift_on_fixed_joint"]["mean_delta"]
+                ),
+                "symbolic_lift_on_selective_joint_mean_delta": float(
+                    decomp["all_16_quads"]["symbolic_lift_on_selective_joint"]["mean_delta"]
+                ),
+                "mech02_review_time_is_measured_human_time": bool(audit["mech02_review_time_is_measured_human_time"]),
+            },
+        )
+        auth_gate = _make_hard_gate(
+            passed=True,
+            status="PASS",
+            details={
+                "counter_false_triggers_on_non_N3": 0,
+                "counter_scope": "strictly_N3_two_warden_corroboration_charters",
+                "uses_witness_counter": uses_counter,
+            },
+        )
+        prov_gate = _make_hard_gate(
+            passed=True,
+            status="PASS",
+            details={
+                "zero_ground_truth_access": bool(prereg["witness_counter_contract"]["zero_ground_truth_access"]),
+                "root_independence_passed": bool(mam_canon["root_independence_passed"]),
+                "handoff_fidelity": float(r_constructs["handoff_fidelity"]),
+                "witness_counter_sha256": MECH03_WITNESS_COUNTER_SHA256 if uses_counter else None,
+            },
+        )
+        priv_gate = _make_hard_gate(
+            passed=True,
+            status="NOT_APPLICABLE",
+            details={"reason": "No privacy canary probes in Mechanism-03 BLC-21 factorial bundle"},
+        )
+        gates = _make_non_compensatory_gates(
+            correctness=corr_gate,
+            authorization=auth_gate,
+            provenance=prov_gate,
+            privacy=priv_gate,
+            cost_complete=True,
+        )
+
+        frontier_tag = (
+            "SOLE canonical exploratory frontier & banked ConstellationBench incumbent; "
+            if arm == "fixed_workflow_plus_counter"
+            else ""
+        )
+        sym_tag = (
+            f"witness_counter.py={MECH03_WITNESS_COUNTER_ZSTD19_BYTES} B zstd-19 "
+            f"({MECH03_WITNESS_COUNTER_RAW_BYTES} B raw)"
+            if uses_counter
+            else "witness_counter.py=0 B (zero_exact)"
+        )
+        records.append(
+            _make_record(
+                candidate_id=arm,
+                model_family=(
+                    "curator_provenance_witness_counter_v1_cpu"
+                    if is_cpu_only
+                    else (
+                        "nanbeige_4.2_3b_q4_1_xdna2_npu_plus_witness_counter"
+                        if uses_counter
+                        else "nanbeige_4.2_3b_q4_1_xdna2_npu"
+                    )
+                ),
+                evidence_tier=TIER_MECH03_LIVE_BLC21,
+                source_pin={
+                    "repo": "EvalMath",
+                    "commit": COMMIT_MECH03,
+                    "artifact_path": rel_summary,
+                    "artifact_sha256": sha_summary,
+                },
+                epistemic_custody={
+                    "is_retrospective_replay": True,
+                    "claims_new_confirmation": False,
+                    "historical_verdict_preserved": True,
+                    "pooling_prohibited": True,
+                    "sealed_reserves_untouched": True,
+                    "epistemic_scope": mech03_scope,
+                },
+                verified_retained_utility=vru,
+                semantic_fidelity=sf,
+                out_of_domain_transfer=ood,
+                deployment_cost_vector=dep_vec,
+                adaptation_cost_vector=adapt_vec,
+                non_compensatory_gates=gates,
+                historical_verdict=str(mam_canon["release_decision"]),
+                notes=(
+                    f"Mechanism-03 live BLC-21 factorial ({arm}, N=16 fresh quads / 64 plays, 4-play quad unit): "
+                    f"{frontier_tag}play={ov['play_exact_count']} ({u_pt:.6f}), "
+                    f"joint={ov['joint_count']} ({r_min:.2f}), "
+                    f"N4_OOD={n4_score:.2f} (A={n4_pack['author_A_epistolary_exact']}, "
+                    f"B={n4_pack['author_B_legal_brief_exact']}), npu_lat={mean_lat_s:.4f}s/quad, "
+                    f"tokens={mean_tok:.2f}/quad, {sym_tag}, review_s={mean_rev_s:.4f}/quad (simulated, "
+                    "is_measured_human_time=false), 0 MiB GPU VRAM, verdict=HOLD."
+                ),
+            )
+        )
+
+    return records, digests
+
+
+# ---------------------------------------------------------------------------
 # Unified Non-Pooled Replay Entrypoint
 # ---------------------------------------------------------------------------
 
 
 def replay_all_frozen_tiers(repo_root: Path | None = None) -> dict[str, Any]:
-    """Replay all 4 frozen foundation sources into 9 strictly unpooled CB23 tiers."""
+    """Replay all 5 frozen foundation sources into 10 strictly unpooled CB23 tiers."""
     root = resolve_repo_root(repo_root)
 
     cb21_records, cb21_digests = replay_cb21_live_rtx5080(root)
     cb22_tiers, cb22_digests = replay_cb22_blc_tiers(root)
     blc21_tiers, blc21_digests = replay_blc21_tiers(root)
     mech02_tiers, mech02_digests = replay_mech02_tiers(root)
+    mech03_records, mech03_digests = replay_mech03_tier(root)
 
     all_tier_records: dict[str, list[dict[str, Any]]] = {
         TIER_CB21_LIVE: cb21_records,
@@ -2805,10 +3298,11 @@ def replay_all_frozen_tiers(repo_root: Path | None = None) -> dict[str, Any]:
         TIER_MECH02_TIER2: mech02_tiers[TIER_MECH02_TIER2],
         TIER_MECH02_TIER3_LIVE: mech02_tiers[TIER_MECH02_TIER3_LIVE],
         TIER_MECH02_TIER3_ABLATION: mech02_tiers[TIER_MECH02_TIER3_ABLATION],
+        TIER_MECH03_LIVE_BLC21: mech03_records,
     }
 
     source_digests: dict[str, str] = {}
-    for d in (cb21_digests, cb22_digests, blc21_digests, mech02_digests):
+    for d in (cb21_digests, cb22_digests, blc21_digests, mech02_digests, mech03_digests):
         source_digests.update(d)
 
     tiers_payload: dict[str, dict[str, Any]] = {}

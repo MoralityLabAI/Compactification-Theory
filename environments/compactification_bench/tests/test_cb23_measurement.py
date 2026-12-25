@@ -284,6 +284,8 @@ def test_schema_is_valid_draft_2020_12_and_matches_exported_constants() -> None:
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert schema["properties"]["schema_version"]["const"] == SCHEMA_VERSION_CB23
     assert tuple(schema["properties"]["evidence_tier"]["enum"]) == EVIDENCE_TIERS
+    assert "MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY" in EVIDENCE_TIERS
+    assert len(EVIDENCE_TIERS) == 11
 
     defs = schema["$defs"]
     assert tuple(defs["costEntry"]["properties"]["measurement_class"]["enum"]) == MEASUREMENT_CLASSES
@@ -369,6 +371,65 @@ def test_valid_records_across_tiers_pass_with_zero_errors() -> None:
     assert validate_cb23_record(rec_mech02) == []
     assert rec_mech02["non_compensatory_gates"]["admissibility_label"] == "INADMISSIBLE_GATE_FAIL"
     assert rec_mech02["non_compensatory_gates"]["failed_hard_gates"] == ["correctness"]
+
+    # Mechanism-03 live BLC-21 XDNA2 NPU factorial replay with 3,707 B zstd-19 counter & simulated review
+    dep_mech03 = make_deployment_cost_vector(
+        accelerator_class="xdna2_npu",
+        entries={
+            "peak_hbm_bytes": make_cost_entry(
+                value=0,
+                unit="bytes",
+                measurement_class="zero_exact",
+                source_note="0 MiB discrete GPU VRAM",
+            ),
+            "latency_ms_per_item": make_cost_entry(
+                value=40_925.3,
+                unit="ms/item",
+                measurement_class="measured",
+                source_note="measured live XDNA2 NPU wall latency per 4-play BLC-21 quad",
+            ),
+            "external_symbolic_code_zstd_bytes": make_cost_entry(
+                value=3_707,
+                unit="bytes",
+                measurement_class="measured",
+                source_note="witness_counter.py zstd -19 compressed bytes (12,042 B raw)",
+            ),
+            "human_review_time_s": make_cost_entry(
+                value=2.625,
+                unit="s/item",
+                measurement_class="simulated",
+                source_note="modeled deterministic proxy (is_measured_human_time=false)",
+            ),
+            "per_query_compute_gpu_sec": make_cost_entry(
+                value=0.0,
+                unit="gpu_s/query",
+                measurement_class="zero_exact",
+                source_note="XDNA2 NPU only; 0 GPU compute",
+            ),
+        },
+    )
+    rec_mech03 = _make_valid_record(
+        record_id="cb23_rec_mech03_fixed_plus_counter",
+        candidate_id="fixed_workflow_plus_counter",
+        evidence_tier="MECH03_LIVE_BLC21_NPU_FACTORIAL_REPLAY",
+        deployment_cost_vector=dep_mech03,
+        non_compensatory_gates=make_non_compensatory_gates(
+            correctness=make_hard_gate(
+                passed=False,
+                failure_reasons=["hard_floors_passed(8/16)<16/16"],
+                details={"joint_count": "8/16", "play_exact_count": "52/64"},
+            ),
+            authorization=make_hard_gate(passed=True),
+            provenance=make_hard_gate(passed=True),
+            privacy=make_hard_gate(passed=True, status="NOT_APPLICABLE"),
+            cost_complete=True,
+        ),
+        historical_verdict="HOLD",
+    )
+    assert validate_cb23_record(rec_mech03) == []
+    assert rec_mech03["non_compensatory_gates"]["admissibility_label"] == "INADMISSIBLE_GATE_FAIL"
+    assert rec_mech03["deployment_cost_vector"]["entries"]["external_symbolic_code_zstd_bytes"]["value"] == 3_707
+    assert rec_mech03["deployment_cost_vector"]["entries"]["human_review_time_s"]["measurement_class"] == "simulated"
 
     # BLC21 dual NPU exploratory with unsolved_ceiling (both numeric 0.0 and null ood_score)
     rec_blc21_zero = _make_valid_record(
