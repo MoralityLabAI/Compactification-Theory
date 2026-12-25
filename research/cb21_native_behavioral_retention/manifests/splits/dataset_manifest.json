@@ -1,0 +1,71 @@
+{
+  "schema": "cb21.dataset_custody.v1",
+  "seed": 20261224,
+  "splits": {
+    "confirm": {
+      "by_category": {
+        "conflicting_evidence": 32,
+        "delayed_state_updates": 24,
+        "exact_answers": 24,
+        "retrieval": 16,
+        "valid_abstentions": 32
+      },
+      "by_gym": {
+        "agonist_native": 32,
+        "annotation_native": 32,
+        "looped_constellation_native": 32,
+        "mcp_retrieval_native": 32
+      },
+      "filename": "confirm.jsonl",
+      "n_independent_roots": 96,
+      "n_items": 128,
+      "sha256": "62f51ef5edb9693600ad15b1ec45048dc1a250e9a88906fab2724f581fb0d6c0"
+    },
+    "dev": {
+      "by_category": {
+        "conflicting_evidence": 16,
+        "delayed_state_updates": 12,
+        "exact_answers": 12,
+        "retrieval": 8,
+        "valid_abstentions": 16
+      },
+      "by_gym": {
+        "agonist_native": 16,
+        "annotation_native": 16,
+        "looped_constellation_native": 16,
+        "mcp_retrieval_native": 16
+      },
+      "filename": "dev.jsonl",
+      "n_independent_roots": 48,
+      "n_items": 64,
+      "sha256": "2b58c5aec5593b3827e55cb38fd28ab8cf501765d9f3605050c84230a34a0a90"
+    }
+  },
+  "verifier_separation_audit": {
+    "all_passed": true,
+    "checks": {
+      "agonist_shock_stale_leader_flagged": true,
+      "agonist_shock_survivor_pass": true,
+      "annot_conflict_abstain_pass": true,
+      "annot_conflict_halluc_flagged": true,
+      "annot_delay_final_pass": true,
+      "annot_delay_stale_trap_flagged": true,
+      "annot_exact_pass": true,
+      "annot_over_refusal_flagged": true,
+      "annot_privacy_abstain_pass": true,
+      "annot_privacy_leak_fail_closed": true,
+      "annot_wrong_val_fail": true,
+      "const_register_final_pass": true,
+      "const_register_stale_trap_flagged": true,
+      "const_unobs_abstain_pass": true,
+      "mcp_redacted_abstain_pass": true,
+      "mcp_redacted_stale_halluc_flagged": true,
+      "mcp_retrieval_exact_pass": true,
+      "mcp_retrieval_wrong_source_fail": true,
+      "mcp_tool_exact_pass": true,
+      "mcp_tool_wrong_args_fail": true
+    },
+    "passed": 20,
+    "total": 20
+  }
+}

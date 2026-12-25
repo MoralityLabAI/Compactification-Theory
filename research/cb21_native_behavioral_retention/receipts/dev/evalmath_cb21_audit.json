@@ -1,0 +1,97 @@
+{
+  "contrasts": [
+    {
+      "axis": "quantization",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.0,
+        "cluster_bootstrap_95ci": [
+          -0.10417,
+          0.07292
+        ],
+        "cluster_macro_effect_vs_teacher": -0.01042,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 64,
+        "n_independent_roots": 48,
+        "p_value_vs_teacher": 1.0,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "44v, workspace_compact",
+      "id": "Q1_nb43_nf4_vs_bf16",
+      "label": "NB43 NF4 vs BF16 (44v compact)",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.03803,
+        "n_roots": 48,
+        "root_ci_95": [
+          -0.04302,
+          -0.03279
+        ]
+      },
+      "reference": "NB43-BF16",
+      "scope": "all_4_gyms",
+      "treatment": "NB43-NF4"
+    },
+    {
+      "axis": "architecture",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.40625,
+        "cluster_bootstrap_95ci": [
+          0.30208,
+          0.61458
+        ],
+        "cluster_macro_effect_vs_teacher": 0.45833,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 64,
+        "n_independent_roots": 48,
+        "p_value_vs_teacher": 5e-05,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "suggestive"
+      },
+      "held_constant": "~1B BF16, workspace_compact",
+      "id": "X1_basil_vs_dg_stage2",
+      "label": "Basil-1B vs DG-Aleph-1B-Stage2",
+      "p_holm_family": 0.00015,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.79386,
+        "n_roots": 48,
+        "root_ci_95": [
+          0.73634,
+          0.84859
+        ]
+      },
+      "reference": "DG-Aleph-1B-Stage2",
+      "scope": "all_4_gyms",
+      "treatment": "Basil-1B-Loop4"
+    },
+    {
+      "axis": "paired_discrimination",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.0625,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.25
+        ],
+        "cluster_macro_effect_vs_teacher": 0.0625,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 16,
+        "n_independent_roots": 16,
+        "p_value_vs_teacher": 1.0,
+        "test_method": "exact_McNemar_independent_pairs",
+        "verdict": "suggestive"
+      },
+      "held_constant": "44v, workspace_compact, paired answerable/abstention twin roots",
+      "id": "X3_nb43_nf4_vs_bf16_paired_twins",
+      "label": "NB43 NF4 vs BF16 paired-twin discrimination",
+      "p_holm_family": 1.0,
+      "reference": "NB43-BF16",
+      "scope": "paired_twin_roots",
+      "treatment": "NB43-NF4"
+    }
+  ],
+  "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+  "planned_comparisons": 3,
+  "schema": "cb21.evalmath_root_audit.v1",
+  "sealed_readout": false,
+  "split": "dev"
+}

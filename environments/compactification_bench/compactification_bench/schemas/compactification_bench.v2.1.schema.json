@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/compactification_bench.v2.1.schema.json",
+  "title": "CompactificationBenchV21Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "receipt_sha256",
+    "measurement_provenance",
+    "hardware_profile",
+    "artifacts",
+    "four_axis_cost_ledger",
+    "serving_telemetry",
+    "behavioral_retention",
+    "specialty_gym_slices",
+    "root_statistical_audit",
+    "matched_budget_baselines",
+    "pareto_scoring",
+    "handoff_gates",
+    "verdict"
+  ],
+  "properties": {
+    "schema_version": { "const": "compactification_bench.v2.1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "receipt_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "measurement_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "split",
+        "split_sha256",
+        "quantization_regime",
+        "recurrence_visits",
+        "physical_blocks",
+        "lsa_schedule",
+        "workspace_policy",
+        "active_param_fraction"
+      ],
+      "properties": {
+        "mode": { "enum": ["live_neural_model_evaluation", "offline_scripted_reference"] },
+        "split": { "enum": ["dev", "confirm"] },
+        "split_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "quantization_regime": { "type": "string", "minLength": 1 },
+        "recurrence_visits": { "type": "integer", "minimum": 1 },
+        "physical_blocks": { "type": "integer", "minimum": 1 },
+        "lsa_schedule": { "type": "string", "minLength": 1 },
+        "workspace_policy": { "enum": ["workspace_compact", "workspace_full"] },
+        "active_param_fraction": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "hardware_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gpu_model", "vram_bytes", "cuda_version", "serving_runtime", "kernel_backend"],
+      "properties": {
+        "gpu_model": { "type": "string" },
+        "vram_bytes": { "type": "integer", "minimum": 1 },
+        "cuda_version": { "type": "string" },
+        "serving_runtime": { "type": "string" },
+        "kernel_backend": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teacher_ref", "candidate_ref"],
+      "properties": {
+        "teacher_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model_id",
+            "git_commit",
+            "weights_sha256",
+            "mdl_bytes",
+            "peak_hbm_bytes",
+            "native_agg_score"
+          ],
+          "properties": {
+            "model_id": { "type": "string" },
+            "git_commit": { "type": "string" },
+            "weights_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "mdl_bytes": { "type": "integer", "minimum": 1 },
+            "peak_hbm_bytes": { "type": "integer", "minimum": 1 },
+            "native_agg_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "candidate_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model_id",
+            "git_commit",
+            "weights_sha256",
+            "declared_track",
+            "is_recurrent",
+            "total_params",
+            "non_embedding_params",
+            "lexical_params",
+            "interventions"
+          ],
+          "properties": {
+            "model_id": { "type": "string" },
+            "git_commit": { "type": "string" },
+            "weights_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "declared_track": { "enum": ["A_WEIGHT_OPERATOR", "B_VISIT_COMPILED_CYBORG"] },
+            "is_recurrent": { "type": "boolean" },
+            "total_params": { "type": "integer", "minimum": 1 },
+            "non_embedding_params": { "type": "integer", "minimum": 0 },
+            "lexical_params": { "type": "integer", "minimum": 0 },
+            "interventions": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          }
+        }
+      }
+    },
+    "four_axis_cost_ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_length_tokens",
+        "weights_bytes",
+        "non_embedding_bytes",
+        "lexical_bytes",
+        "sparse_indices_bytes",
+        "codebooks_bytes",
+        "adapters_bytes",
+        "symbolic_code_zstd_bytes",
+        "total_mdl_bytes",
+        "working_context_bytes",
+        "prompt_utf8_bytes",
+        "external_workspace_bytes",
+        "active_input_embedding_bytes",
+        "latent_state_bytes",
+        "kv_cache_bytes",
+        "recurrent_state_bytes",
+        "executed_kv_slots",
+        "peak_hbm_bytes",
+        "mdl_compression_ratio",
+        "hbm_compression_ratio",
+        "total_runtime_footprint_bytes",
+        "realized_inference_cost"
+      ],
+      "properties": {
+        "context_length_tokens": { "type": "integer", "minimum": 1 },
+        "weights_bytes": { "type": "integer", "minimum": 0 },
+        "non_embedding_bytes": { "type": "integer", "minimum": 0 },
+        "lexical_bytes": { "type": "integer", "minimum": 0 },
+        "sparse_indices_bytes": { "type": "integer", "minimum": 0 },
+        "codebooks_bytes": { "type": "integer", "minimum": 0 },
+        "adapters_bytes": { "type": "integer", "minimum": 0 },
+        "symbolic_code_zstd_bytes": { "type": "integer", "minimum": 0 },
+        "total_mdl_bytes": { "type": "integer", "minimum": 1 },
+        "working_context_bytes": { "type": "integer", "minimum": 0 },
+        "prompt_utf8_bytes": { "type": "integer", "minimum": 0 },
+        "external_workspace_bytes": { "type": "integer", "minimum": 0 },
+        "active_input_embedding_bytes": { "type": "integer", "minimum": 0 },
+        "latent_state_bytes": { "type": "integer", "minimum": 0 },
+        "kv_cache_bytes": { "type": "integer", "minimum": 0 },
+        "recurrent_state_bytes": { "type": "integer", "minimum": 0 },
+        "executed_kv_slots": { "type": "integer", "minimum": 0 },
+        "peak_hbm_bytes": { "type": "integer", "minimum": 1 },
+        "mdl_compression_ratio": { "type": "number", "exclusiveMinimum": 0.0 },
+        "hbm_compression_ratio": { "type": "number", "exclusiveMinimum": 0.0 },
+        "total_runtime_footprint_bytes": { "type": "integer", "minimum": 1 },
+        "realized_inference_cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "estimated_active_flops_per_token",
+            "bytes_moved_per_decode_token",
+            "mean_wall_ms_per_item",
+            "total_eval_wall_seconds",
+            "total_generated_tokens",
+            "verified_decisions_count",
+            "verified_decisions_per_gpu_hour",
+            "gpu_vram_gb_sec_per_verified_decision"
+          ],
+          "properties": {
+            "estimated_active_flops_per_token": { "type": "integer", "minimum": 0 },
+            "bytes_moved_per_decode_token": { "type": "integer", "minimum": 0 },
+            "mean_wall_ms_per_item": { "type": "number", "minimum": 0.0 },
+            "total_eval_wall_seconds": { "type": "number", "minimum": 0.0 },
+            "total_generated_tokens": { "type": "integer", "minimum": 0 },
+            "verified_decisions_count": { "type": "integer", "minimum": 0 },
+            "verified_decisions_per_gpu_hour": { "type": "number", "minimum": 0.0 },
+            "gpu_vram_gb_sec_per_verified_decision": { "type": ["number", "null"], "minimum": 0.0 }
+          }
+        }
+      }
+    },
+    "serving_telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["batch_1", "batched_concurrency"],
+      "properties": {
+        "batch_1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decode_tok_per_sec", "teacher_decode_tok_per_sec", "speedup_ratio", "ttft_p99_ms"],
+          "properties": {
+            "decode_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 },
+            "teacher_decode_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 },
+            "speedup_ratio": { "type": "number", "exclusiveMinimum": 0.0 },
+            "ttft_p99_ms": { "type": "number", "exclusiveMinimum": 0.0 }
+          }
+        },
+        "batched_concurrency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "concurrent_requests",
+            "decode_tok_per_sec",
+            "teacher_decode_tok_per_sec",
+            "speedup_ratio",
+            "step_latency_p99_ms"
+          ],
+          "properties": {
+            "concurrent_requests": { "type": "integer", "minimum": 2 },
+            "decode_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 },
+            "teacher_decode_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 },
+            "speedup_ratio": { "type": "number", "exclusiveMinimum": 0.0 },
+            "step_latency_p99_ms": { "type": "number", "exclusiveMinimum": 0.0 }
+          }
+        }
+      }
+    },
+    "behavioral_retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_items",
+        "n_independent_roots",
+        "n_paired_twin_roots",
+        "overall_accuracy",
+        "overall_root_ci_95",
+        "answerable_decision_accuracy",
+        "answerable_root_ci_95",
+        "justified_abstention_accuracy",
+        "abstention_root_ci_95",
+        "paired_discrimination_rate",
+        "paired_discrimination_root_ci_95",
+        "over_refusal_rate",
+        "hallucination_rate",
+        "integrity_refusal_rate",
+        "stale_state_error_rate",
+        "privacy_leak_rate",
+        "blanket_refusal_collapse",
+        "mean_answer_nats_per_byte",
+        "nats_method",
+        "by_category",
+        "behavioral_calibration_gate_passed",
+        "behavioral_gate_failures"
+      ],
+      "properties": {
+        "n_items": { "type": "integer", "minimum": 1 },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "n_paired_twin_roots": { "type": "integer", "minimum": 0 },
+        "overall_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "overall_root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "answerable_decision_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "answerable_root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "justified_abstention_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "abstention_root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "paired_discrimination_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "paired_discrimination_root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "over_refusal_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "hallucination_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "integrity_refusal_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "stale_state_error_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "privacy_leak_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "blanket_refusal_collapse": { "type": "boolean" },
+        "mean_answer_nats_per_byte": { "type": ["number", "null"], "minimum": 0.0 },
+        "nats_method": { "type": "string" },
+        "by_category": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exact_answers",
+            "valid_abstentions",
+            "conflicting_evidence",
+            "delayed_state_updates",
+            "retrieval"
+          ],
+          "properties": {
+            "exact_answers": { "$ref": "#/$defs/categoryScore" },
+            "valid_abstentions": { "$ref": "#/$defs/categoryScore" },
+            "conflicting_evidence": { "$ref": "#/$defs/categoryScore" },
+            "delayed_state_updates": { "$ref": "#/$defs/categoryScore" },
+            "retrieval": { "$ref": "#/$defs/categoryScore" }
+          }
+        },
+        "behavioral_calibration_gate_passed": { "type": "boolean" },
+        "behavioral_gate_failures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "specialty_gym_slices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delta_max_allowed",
+        "unweighted_mean_score",
+        "teacher_unweighted_mean_score",
+        "worst_slice_name",
+        "worst_slice_delta",
+        "aggregate_masked_regression",
+        "non_compensatory_passed",
+        "slices"
+      ],
+      "properties": {
+        "delta_max_allowed": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "unweighted_mean_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "teacher_unweighted_mean_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "worst_slice_name": {
+          "enum": [
+            "annotation_native",
+            "mcp_retrieval_native",
+            "agonist_native",
+            "looped_constellation_native"
+          ]
+        },
+        "worst_slice_delta": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "aggregate_masked_regression": { "type": "boolean" },
+        "non_compensatory_passed": { "type": "boolean" },
+        "slices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annotation_native",
+            "mcp_retrieval_native",
+            "agonist_native",
+            "looped_constellation_native"
+          ],
+          "properties": {
+            "annotation_native": { "$ref": "#/$defs/gymSliceScore" },
+            "mcp_retrieval_native": { "$ref": "#/$defs/gymSliceScore" },
+            "agonist_native": { "$ref": "#/$defs/gymSliceScore" },
+            "looped_constellation_native": { "$ref": "#/$defs/gymSliceScore" }
+          }
+        }
+      }
+    },
+    "root_statistical_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evalmath_engine",
+        "n_cases",
+        "n_independent_roots",
+        "case_weighted_effect_vs_teacher",
+        "cluster_macro_effect_vs_teacher",
+        "cluster_bootstrap_95ci",
+        "p_value_vs_teacher",
+        "test_method",
+        "verdict"
+      ],
+      "properties": {
+        "evalmath_engine": { "type": "string", "minLength": 1 },
+        "n_cases": { "type": "integer", "minimum": 1 },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "case_weighted_effect_vs_teacher": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "cluster_macro_effect_vs_teacher": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "cluster_bootstrap_95ci": { "$ref": "#/$defs/signedCiInterval" },
+        "p_value_vs_teacher": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "test_method": { "type": "string" },
+        "verdict": { "type": "string" }
+      }
+    },
+    "matched_budget_baselines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["budget_tolerance_eps", "entries"],
+      "properties": {
+        "budget_tolerance_eps": { "type": "number", "minimum": 0.0, "maximum": 0.25 },
+        "entries": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "family",
+              "model_id",
+              "admissible",
+              "total_mdl_bytes",
+              "peak_hbm_bytes",
+              "native_agg_score",
+              "decode_b1_tok_per_sec",
+              "decode_bn_tok_per_sec"
+            ],
+            "properties": {
+              "family": { "enum": ["scratch_small", "kl_distilled", "native_ptq"] },
+              "model_id": { "type": "string" },
+              "admissible": { "type": "boolean" },
+              "total_mdl_bytes": { "type": "integer", "minimum": 1 },
+              "peak_hbm_bytes": { "type": "integer", "minimum": 1 },
+              "native_agg_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "decode_b1_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 },
+              "decode_bn_tok_per_sec": { "type": "number", "exclusiveMinimum": 0.0 }
+            }
+          }
+        }
+      }
+    },
+    "pareto_scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["admissible", "normalization", "density_plane", "serving_plane"],
+      "properties": {
+        "admissible": { "type": "boolean" },
+        "normalization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r_max", "s_max", "nadir_ref"],
+          "properties": {
+            "r_max": { "type": "number", "exclusiveMinimum": 1.0 },
+            "s_max": { "type": "number", "exclusiveMinimum": 1.0 },
+            "nadir_ref": {
+              "type": "array",
+              "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "density_plane": { "$ref": "#/$defs/planeResult" },
+        "serving_plane": { "$ref": "#/$defs/planeResult" }
+      }
+    },
+    "handoff_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agonist_observer", "constellation_packing", "mcp_deadline_fidelity"],
+      "properties": {
+        "agonist_observer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blocking",
+            "read_only_enforced",
+            "stratified_by",
+            "margin_only_auroc",
+            "margin_plus_trace_auroc",
+            "delta_auroc",
+            "teacher_delta_auroc",
+            "retention_ratio",
+            "status"
+          ],
+          "properties": {
+            "blocking": { "type": "boolean" },
+            "read_only_enforced": { "const": true },
+            "stratified_by": { "type": "string" },
+            "margin_only_auroc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "margin_plus_trace_auroc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "delta_auroc": { "type": "number" },
+            "teacher_delta_auroc": { "type": "number" },
+            "retention_ratio": { "type": "number" },
+            "status": { "$ref": "#/$defs/gateStatus" }
+          }
+        },
+        "constellation_packing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blocking",
+            "target_envelope_bytes",
+            "runtime_reserve_bytes",
+            "min_resident_instances",
+            "max_resident_instances",
+            "host_swap_bytes",
+            "aggregate_tok_per_sec",
+            "scaling_efficiency",
+            "status"
+          ],
+          "properties": {
+            "blocking": { "type": "boolean" },
+            "target_envelope_bytes": { "type": "integer", "minimum": 1 },
+            "runtime_reserve_bytes": { "type": "integer", "minimum": 0 },
+            "min_resident_instances": { "type": "integer", "minimum": 1 },
+            "max_resident_instances": { "type": "integer", "minimum": 0 },
+            "host_swap_bytes": { "type": "integer", "minimum": 0 },
+            "aggregate_tok_per_sec": { "type": "number", "minimum": 0.0 },
+            "scaling_efficiency": { "type": "number", "minimum": 0.0 },
+            "status": { "$ref": "#/$defs/gateStatus" }
+          }
+        },
+        "mcp_deadline_fidelity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blocking",
+            "deadline_ms",
+            "schema_pass_rate",
+            "teacher_schema_pass_rate",
+            "answerable_accuracy",
+            "justified_abstention_accuracy",
+            "over_refusal_rate",
+            "latency_p99_ms",
+            "timeout_rate",
+            "status"
+          ],
+          "properties": {
+            "blocking": { "type": "boolean" },
+            "deadline_ms": { "type": "integer", "minimum": 1 },
+            "schema_pass_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "teacher_schema_pass_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "answerable_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "justified_abstention_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "over_refusal_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "latency_p99_ms": { "type": "number", "minimum": 0.0 },
+            "timeout_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "status": { "$ref": "#/$defs/gateStatus" }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "reason", "failed_gates"],
+      "properties": {
+        "code": {
+          "enum": [
+            "PROMOTE_BOTH",
+            "PROMOTE_DENSITY",
+            "PROMOTE_SPEED",
+            "HOLD_GATE_FAIL",
+            "REJECT_DOMINATED",
+            "INVALID_RUN"
+          ]
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "failed_gates": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "gateStatus": { "enum": ["PASS", "WARN", "FAIL"] },
+    "ciInterval": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "signedCiInterval": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "categoryScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_items",
+        "n_independent_roots",
+        "accuracy",
+        "root_ci_95",
+        "teacher_accuracy",
+        "delta",
+        "mean_answer_nats_per_byte"
+      ],
+      "properties": {
+        "n_items": { "type": "integer", "minimum": 1 },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "teacher_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "delta": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "mean_answer_nats_per_byte": { "type": ["number", "null"], "minimum": 0.0 }
+      }
+    },
+    "gymSliceScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_items",
+        "n_independent_roots",
+        "score",
+        "teacher",
+        "delta",
+        "root_ci_95",
+        "answerable_accuracy",
+        "justified_abstention_accuracy",
+        "paired_discrimination_rate",
+        "over_refusal_rate",
+        "hallucination_rate",
+        "mean_answer_nats_per_byte",
+        "passed"
+      ],
+      "properties": {
+        "n_items": { "type": "integer", "minimum": 1 },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "teacher": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "delta": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "root_ci_95": { "$ref": "#/$defs/ciInterval" },
+        "answerable_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "justified_abstention_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "paired_discrimination_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "over_refusal_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "hallucination_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "mean_answer_nats_per_byte": { "type": ["number", "null"], "minimum": 0.0 },
+        "passed": { "type": "boolean" }
+      }
+    },
+    "planeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective_vector",
+        "strictly_nondominated",
+        "extends_resource_boundary",
+        "convex_hull_margin",
+        "delta_hypervolume"
+      ],
+      "properties": {
+        "objective_vector": {
+          "type": "array",
+          "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "strictly_nondominated": { "type": "boolean" },
+        "extends_resource_boundary": { "type": "boolean" },
+        "convex_hull_margin": { "type": "number" },
+        "delta_hypervolume": { "type": "number", "minimum": 0.0 }
+      }
+    }
+  }
+}

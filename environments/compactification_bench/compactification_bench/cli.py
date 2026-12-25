@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Any
 
 from compactification_bench.literature import load_paper_catalog, verify_catalog_sync
+from compactification_bench.native_behavior import audit_v21_verifier_separation, generate_cb21_splits, split_sha256
 from compactification_bench.scoring import validate_receipt_schema, verify_receipt_sha256
+from compactification_bench.scoring_v21 import validate_v21_receipt_schema
 from compactification_bench.session import CompactificationSession
 from compactification_bench.suite import (
     FAMILIES,
@@ -166,6 +168,42 @@ def _cmd_audit_cale(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validate_receipt_v21(args: argparse.Namespace) -> int:
+    receipt = json.loads(Path(args.path).read_text(encoding="utf-8"))
+    errors = validate_v21_receipt_schema(receipt)
+    sha_ok = verify_receipt_sha256(receipt)
+    out = {
+        "path": str(args.path),
+        "schema_version": receipt.get("schema_version"),
+        "schema_valid": len(errors) == 0,
+        "sha256_valid": sha_ok,
+        "verdict": receipt.get("verdict"),
+        "errors": errors,
+    }
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if (len(errors) == 0 and sha_ok) else 1
+
+
+def _cmd_audit_v21_suite(args: argparse.Namespace) -> int:
+    splits = generate_cb21_splits(seed=args.seed)
+    ver_audit = audit_v21_verifier_separation()
+    out = {
+        "schema": "compactification_bench.v2.1.suite_audit",
+        "seed": args.seed,
+        "splits": {
+            k: {
+                "n_items": len(v),
+                "n_independent_roots": len({x["root_id"] for x in v}),
+                "sha256": split_sha256(v),
+            }
+            for k, v in splits.items()
+        },
+        "verifier_separation_audit": ver_audit,
+    }
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if ver_audit["all_passed"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="compactification-bench", description="Compactification Bench v2 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -178,9 +216,23 @@ def main(argv: list[str] | None = None) -> int:
     p_bench.add_argument("--out", default=None)
     p_bench.set_defaults(func=_cmd_bench_baselines)
 
-    p_val = sub.add_parser("validate-receipt", help="Validate a receipt against Draft 2020-12 schema and SHA-256")
+    p_val = sub.add_parser("validate-receipt", help="Validate a v1.0 receipt against Draft 2020-12 schema and SHA-256")
     p_val.add_argument("path")
     p_val.set_defaults(func=_cmd_validate_receipt)
+
+    p_val21 = sub.add_parser(
+        "validate-receipt-v21",
+        help="Validate a v2.1 native behavioral retention receipt against Draft 2020-12 schema and SHA-256",
+    )
+    p_val21.add_argument("path")
+    p_val21.set_defaults(func=_cmd_validate_receipt_v21)
+
+    p_aud21 = sub.add_parser(
+        "audit-v21-suite",
+        help="Verify CompactificationBench 2.1 split custody hashes and 20-check verifier separation",
+    )
+    p_aud21.add_argument("--seed", type=int, default=20261224)
+    p_aud21.set_defaults(func=_cmd_audit_v21_suite)
 
     p_emit = sub.add_parser("emit-sample-receipt", help="Emit a sealed sample Draft 2020-12 receipt")
     p_emit.add_argument("--family", default="pareto_constellation_campaign", choices=list(FAMILIES))

@@ -90,6 +90,24 @@ vf-run @ configs/rl_procedural_train.toml
 
 ---
 
-## 5. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
+## 5. CompactificationBench 2.1: Native Behavioral Retention & Four-Axis Cost (`compactification_bench.v2.1`)
+
+Motivated by [`NC-01`](../../research/nc01_nanbeige_compact_core/REPORT.md) (where low reconstruction error coexisted with collapsed behavior and a 100% refusal score concealed blanket over-refusal) and [`CTA-01`](../../research/compactification_axes/README.md) (four-axis compactification accounting), CompactificationBench 2.1 upgrades the harness with four modules and a new Draft 2020-12 schema:
+
+- **Schema (`compactification_bench.v2.1`):** [`compactification_bench/schemas/compactification_bench.v2.1.schema.json`](compactification_bench/schemas/compactification_bench.v2.1.schema.json) adds `measurement_provenance`, `four_axis_cost_ledger`, `behavioral_retention`, `specialty_gym_slices`, and `root_statistical_audit` while preserving v1.0 dual-plane Pareto math and canonical SHA-256 receipt sealing.
+- **Paired Native Behavioral Suite ([`compactification_bench/native_behavior.py`](compactification_bench/native_behavior.py)):** Fresh, project-disjoint splits (`dev`: `48` independent roots / `64` items; `confirm`: `96` independent roots / `128` items; `20/20` verifier separation checks) spanning five benign capabilities (`exact_answers`, `valid_abstentions`, `conflicting_evidence`, `delayed_state_updates`, `retrieval`). Evaluates **answerable decision accuracy**, **justified abstention accuracy**, and **paired twin discrimination rate** separately, blocking blanket-refusal collapse (`over_refusal_rate > 0.50` with `abstention - answerable > 0.25`) and privacy leaks fail-closed.
+- **Four-Axis Cost Ledger ([`compactification_bench/cost_ledger.py`](compactification_bench/cost_ledger.py)):** Extends persistent MDL/HBM with **working-context bytes** (`prompt_utf8_bytes`, `external_workspace_bytes`, `active_input_embedding_bytes`), **latent-state bytes** (`kv_cache_bytes` across ALL executed visits + `recurrent_state_bytes`), and **realized inference cost** (active FLOPs/token, bytes moved/decode token, wall-ms/item, verified decisions/GPU-hour, VRAM-GB-s/verified decision), plus isolated contrast decomposition (`decompose_axis_effects`) keeping **Quantization**, **Recurrence**, and **Workspace** effects separate.
+- **Non-Compensatory Specialty Gym Join & Independent-Root CIs ([`compactification_bench/scoring_v21.py`](compactification_bench/scoring_v21.py)):** Joins verified `annotation_native`, `mcp_retrieval_native`, `agonist_native` (with read-only stratified observer `WRITES_ENABLED=False`), and `looped_constellation_native` (`24` independent roots each on `confirm`), explicitly flagging `aggregate_masked_regression` whenever a high mean masks any single-slice drop exceeding $\delta_{\max} = 0.05$. Computes 95% confidence intervals and paired tests strictly by independent `root_id` via upstream `EvalMath` (`spiral_ln.evaluation_finite_sample`).
+
+```bash
+PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli audit-v21-suite
+PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli validate-receipt-v21 <receipt.json>
+```
+
+See [`research/cb21_native_behavioral_retention/REPORT.md`](../../research/cb21_native_behavioral_retention/REPORT.md) for the live RTX 5080 14-arm panel comparing immutable **Nanbeige4.3-3B (BF16 / NF4 / Loop1 / FullWS)**, **Basil-1B (Loop4 / Loop2 / FullWS)**, and **DG Aleph-A-1B (Base / Post-v1 / Stage-2 BF16 / NF4 / Loop1 / FullWS)** checkpoints.
+
+---
+
+## 6. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
 
 See [`experiments/sudoku_trm/REPORT.md`](experiments/sudoku_trm/REPORT.md) and its Draft 2020-12 SHA-256-sealed receipts (`receipt_stage2_structural_compact.json`, `receipt_track_a_direct_compact.json`, `receipt_track_b_cyborg_compact.json`) for a full CUDA/RTX 5080 validation directly compacting a **4.86M-parameter (`9.73 MB` BF16) Looped Sudoku TRM** into a **496K-parameter executable TRM** (`9.81x` fewer params, `22.08x` smaller MDL byte ledger, `2.73x` lower HBM, `1.78x` `b=1` / `3.14x` `b=32` CUDA Graph speedup) with **zero gradient steps**, head-to-head against matched-budget `scratch_small`, `kl_distilled`, and `native_ptq`.

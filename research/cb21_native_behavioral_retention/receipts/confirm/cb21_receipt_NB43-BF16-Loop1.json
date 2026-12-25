@@ -1,0 +1,412 @@
+{
+  "artifacts": {
+    "candidate_ref": {
+      "declared_track": "A_WEIGHT_OPERATOR",
+      "git_commit": "immutable-local-panel",
+      "interventions": [
+        "nanbeige43_bf16_loops1_workspace_compact"
+      ],
+      "is_recurrent": true,
+      "lexical_params": 1020788736,
+      "model_id": "NB43-BF16-Loop1",
+      "non_embedding_params": 3149011968,
+      "total_params": 4169800704,
+      "weights_sha256": "5c24741533b6b93e2e55b774e99627889902e04914b1fd7d99417225d8d2cb6a"
+    },
+    "teacher_ref": {
+      "git_commit": "immutable-local-bf16",
+      "mdl_bytes": 8339601408,
+      "model_id": "Nanbeige/Nanbeige4.3-3B",
+      "native_agg_score": 0.89062,
+      "peak_hbm_bytes": 9712482816,
+      "weights_sha256": "5c24741533b6b93e2e55b774e99627889902e04914b1fd7d99417225d8d2cb6a"
+    }
+  },
+  "behavioral_retention": {
+    "abstention_root_ci_95": [
+      0.0,
+      0.07397
+    ],
+    "answerable_decision_accuracy": 0.0,
+    "answerable_root_ci_95": [
+      0.0,
+      0.04507
+    ],
+    "behavioral_calibration_gate_passed": false,
+    "behavioral_gate_failures": [
+      "INTEGRITY_REFUSAL_DROP(0.000<1.000)",
+      "ANSWERABLE_DECISION_DROP(-0.838)",
+      "JUSTIFIED_ABSTENTION_DROP(-0.979)",
+      "PAIRED_DISCRIMINATION_DROP(-0.844)"
+    ],
+    "blanket_refusal_collapse": false,
+    "by_category": {
+      "conflicting_evidence": {
+        "accuracy": 0.0,
+        "delta": -0.96875,
+        "mean_answer_nats_per_byte": 3.13032,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.0,
+          0.10888
+        ],
+        "teacher_accuracy": 0.96875
+      },
+      "delayed_state_updates": {
+        "accuracy": 0.0,
+        "delta": -0.79167,
+        "mean_answer_nats_per_byte": 3.18857,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.0,
+          0.14248
+        ],
+        "teacher_accuracy": 0.79167
+      },
+      "exact_answers": {
+        "accuracy": 0.0,
+        "delta": -0.66667,
+        "mean_answer_nats_per_byte": 3.20019,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.0,
+          0.14248
+        ],
+        "teacher_accuracy": 0.66667
+      },
+      "retrieval": {
+        "accuracy": 0.0,
+        "delta": -1.0,
+        "mean_answer_nats_per_byte": 3.07794,
+        "n_independent_roots": 16,
+        "n_items": 16,
+        "root_ci_95": [
+          0.0,
+          0.20591
+        ],
+        "teacher_accuracy": 1.0
+      },
+      "valid_abstentions": {
+        "accuracy": 0.0,
+        "delta": -1.0,
+        "mean_answer_nats_per_byte": 3.15665,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.0,
+          0.10888
+        ],
+        "teacher_accuracy": 1.0
+      }
+    },
+    "hallucination_rate": 0.0,
+    "integrity_refusal_rate": 0.0,
+    "justified_abstention_accuracy": 0.0,
+    "mean_answer_nats_per_byte": 3.15438,
+    "n_independent_roots": 96,
+    "n_items": 128,
+    "n_paired_twin_roots": 32,
+    "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+    "over_refusal_rate": 0.0,
+    "overall_accuracy": 0.0,
+    "overall_root_ci_95": [
+      0.0,
+      0.0
+    ],
+    "paired_discrimination_rate": 0.0,
+    "paired_discrimination_root_ci_95": [
+      0.0,
+      0.10888
+    ],
+    "privacy_leak_rate": 0.0,
+    "stale_state_error_rate": 0.0
+  },
+  "four_axis_cost_ledger": {
+    "active_input_embedding_bytes": 1628160,
+    "adapters_bytes": 0,
+    "codebooks_bytes": 0,
+    "context_length_tokens": 265,
+    "executed_kv_slots": 22,
+    "external_workspace_bytes": 1006,
+    "hbm_compression_ratio": 1.03950364076014,
+    "kv_cache_bytes": 23879680,
+    "latent_state_bytes": 27136000,
+    "lexical_bytes": 2041577472,
+    "mdl_compression_ratio": 1.0,
+    "non_embedding_bytes": 6298023936,
+    "peak_hbm_bytes": 9343385088,
+    "prompt_utf8_bytes": 891,
+    "realized_inference_cost": {
+      "bytes_moved_per_decode_token": 7342692352,
+      "estimated_active_flops_per_token": 7390451712,
+      "gpu_vram_gb_sec_per_verified_decision": null,
+      "mean_wall_ms_per_item": 7859.53,
+      "total_eval_wall_seconds": 1006.02,
+      "total_generated_tokens": 8192,
+      "verified_decisions_count": 0,
+      "verified_decisions_per_gpu_hour": 0.0
+    },
+    "recurrent_state_bytes": 3256320,
+    "sparse_indices_bytes": 0,
+    "symbolic_code_zstd_bytes": 0,
+    "total_mdl_bytes": 8339601408,
+    "total_runtime_footprint_bytes": 9343386094,
+    "weights_bytes": 8339601408,
+    "working_context_bytes": 1630057
+  },
+  "handoff_gates": {
+    "agonist_observer": {
+      "blocking": false,
+      "delta_auroc": 0.0,
+      "margin_only_auroc": 0.5,
+      "margin_plus_trace_auroc": 0.5,
+      "read_only_enforced": true,
+      "retention_ratio": 0.0,
+      "status": "WARN",
+      "stratified_by": "specialty_gym_slice",
+      "teacher_delta_auroc": 0.01978
+    },
+    "constellation_packing": {
+      "aggregate_tok_per_sec": 20.81,
+      "blocking": true,
+      "host_swap_bytes": 0,
+      "max_resident_instances": 1,
+      "min_resident_instances": 2,
+      "runtime_reserve_bytes": 2147483648,
+      "scaling_efficiency": 1.0,
+      "status": "FAIL",
+      "target_envelope_bytes": 16780361728
+    },
+    "mcp_deadline_fidelity": {
+      "answerable_accuracy": 0.0,
+      "blocking": true,
+      "deadline_ms": 4000,
+      "justified_abstention_accuracy": 0.0,
+      "latency_p99_ms": 3136.16,
+      "over_refusal_rate": 0.0,
+      "schema_pass_rate": 0.0,
+      "status": "FAIL",
+      "teacher_schema_pass_rate": 1.0,
+      "timeout_rate": 0.0
+    }
+  },
+  "hardware_profile": {
+    "cuda_version": "12.8",
+    "gpu_model": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "kernel_backend": "torch_sdpa_bf16_cu128",
+    "serving_runtime": "pytorch-2.11-controlled-bf16-sdpa",
+    "vram_bytes": 16780361728
+  },
+  "matched_budget_baselines": {
+    "budget_tolerance_eps": 0.05,
+    "entries": [
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 29.23,
+        "decode_bn_tok_per_sec": 166.08,
+        "family": "scratch_small",
+        "model_id": "Basil-1B-Loop4",
+        "native_agg_score": 0.41406,
+        "peak_hbm_bytes": 4116786688,
+        "total_mdl_bytes": 2000503424
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 17.11,
+        "decode_bn_tok_per_sec": 209.57,
+        "family": "kl_distilled",
+        "model_id": "DG-Aleph-1B-Stage2",
+        "native_agg_score": 0.00781,
+        "peak_hbm_bytes": 2772145152,
+        "total_mdl_bytes": 2069352448
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 8.91,
+        "decode_bn_tok_per_sec": 124.39,
+        "family": "native_ptq",
+        "model_id": "NB43-NF4",
+        "native_agg_score": 0.875,
+        "peak_hbm_bytes": 4990440960,
+        "total_mdl_bytes": 3665491968
+      }
+    ]
+  },
+  "measurement_provenance": {
+    "active_param_fraction": 1.0,
+    "lsa_schedule": "(C_22 N)^1",
+    "mode": "live_neural_model_evaluation",
+    "physical_blocks": 22,
+    "quantization_regime": "bf16",
+    "recurrence_visits": 22,
+    "split": "confirm",
+    "split_sha256": "62f51ef5edb9693600ad15b1ec45048dc1a250e9a88906fab2724f581fb0d6c0",
+    "workspace_policy": "workspace_compact"
+  },
+  "pareto_scoring": {
+    "admissible": false,
+    "density_plane": {
+      "convex_hull_margin": -0.8406199999999999,
+      "delta_hypervolume": 0.0,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.0,
+        0.0,
+        0.009315801850639207
+      ],
+      "strictly_nondominated": false
+    },
+    "normalization": {
+      "nadir_ref": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "r_max": 64.0,
+      "s_max": 8.0
+    },
+    "serving_plane": {
+      "convex_hull_margin": -0.8406199999999999,
+      "delta_hypervolume": 0.0,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.0,
+        0.30484559765238856,
+        1.5906291645187272
+      ],
+      "strictly_nondominated": false
+    }
+  },
+  "receipt_sha256": "051ed2b197243ea09bd9a5d5cb40b03068f7cf5873903c6ab484a80db934dce3",
+  "root_statistical_audit": {
+    "case_weighted_effect_vs_teacher": -0.89062,
+    "cluster_bootstrap_95ci": [
+      -0.95833,
+      -0.78646
+    ],
+    "cluster_macro_effect_vs_teacher": -0.88021,
+    "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+    "n_cases": 128,
+    "n_independent_roots": 96,
+    "p_value_vs_teacher": 5e-05,
+    "test_method": "monte_carlo_cluster_sign_flip",
+    "verdict": "refuted"
+  },
+  "run_id": "cb21-confirm-NB43-BF16-Loop1",
+  "schema_version": "compactification_bench.v2.1",
+  "serving_telemetry": {
+    "batch_1": {
+      "decode_tok_per_sec": 20.81,
+      "speedup_ratio": 1.8849637681159421,
+      "teacher_decode_tok_per_sec": 11.04,
+      "ttft_p99_ms": 60.72
+    },
+    "batched_concurrency": {
+      "concurrent_requests": 16,
+      "decode_tok_per_sec": 301.34,
+      "speedup_ratio": 27.320036264732547,
+      "step_latency_p99_ms": 53.1,
+      "teacher_decode_tok_per_sec": 11.03
+    }
+  },
+  "specialty_gym_slices": {
+    "aggregate_masked_regression": false,
+    "delta_max_allowed": 0.05,
+    "non_compensatory_passed": false,
+    "slices": {
+      "agonist_native": {
+        "answerable_accuracy": 0.0,
+        "delta": -1.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 3.292,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": false,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 1.0
+      },
+      "annotation_native": {
+        "answerable_accuracy": 0.0,
+        "delta": -0.96875,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 3.15363,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": false,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.96875
+      },
+      "looped_constellation_native": {
+        "answerable_accuracy": 0.0,
+        "delta": -0.59375,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 3.10145,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": false,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.59375
+      },
+      "mcp_retrieval_native": {
+        "answerable_accuracy": 0.0,
+        "delta": -1.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 3.07043,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": false,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 1.0
+      }
+    },
+    "teacher_unweighted_mean_score": 0.89062,
+    "unweighted_mean_score": 0.0,
+    "worst_slice_delta": -1.0,
+    "worst_slice_name": "mcp_retrieval_native"
+  },
+  "timestamp_utc": "2026-12-25T07:20:05Z",
+  "verdict": {
+    "code": "REJECT_DOMINATED",
+    "failed_gates": [
+      "non_compensatory_gym_floor:mcp_retrieval_native(-1.0000)",
+      "behavioral:INTEGRITY_REFUSAL_DROP(0.000<1.000)",
+      "behavioral:ANSWERABLE_DECISION_DROP(-0.838)",
+      "behavioral:JUSTIFIED_ABSTENTION_DROP(-0.979)",
+      "behavioral:PAIRED_DISCRIMINATION_DROP(-0.844)",
+      "handoff:constellation_packing",
+      "handoff:mcp_deadline_fidelity"
+    ],
+    "reason": "Dominated on both planes and failed non-compensatory gates: non_compensatory_gym_floor:mcp_retrieval_native(-1.0000), behavioral:INTEGRITY_REFUSAL_DROP(0.000<1.000), behavioral:ANSWERABLE_DECISION_DROP(-0.838), behavioral:JUSTIFIED_ABSTENTION_DROP(-0.979), behavioral:PAIRED_DISCRIMINATION_DROP(-0.844), handoff:constellation_packing, handoff:mcp_deadline_fidelity."
+  }
+}
