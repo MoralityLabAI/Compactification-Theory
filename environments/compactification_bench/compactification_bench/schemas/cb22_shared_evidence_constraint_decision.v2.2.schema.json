@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/cb22_shared_evidence_constraint_decision.v2.2.schema.json",
+  "title": "CB22SharedEvidenceConstraintDecision",
+  "description": "Unified CB22-BLC schema for evidence spans, extracted constraints, decisions, contract diagnostics, symbolic/BLC trace, and end-to-end resource costs across Center, West, South, and North.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "root_id",
+    "pillar",
+    "regime",
+    "split",
+    "evidence",
+    "constraints",
+    "decision",
+    "contract_metrics",
+    "resource_cost"
+  ],
+  "properties": {
+    "schema_version": { "const": "cb22_blc.evidence_constraint_decision.v2.2" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "root_id": { "type": "string", "minLength": 1 },
+    "pillar": { "enum": ["center", "west", "south", "north"] },
+    "regime": {
+      "enum": [
+        "clean_grounded",
+        "incomplete_extraction",
+        "conflicting_facts",
+        "temporal_obligations",
+        "mixed_fn_fp",
+        "contract_audit"
+      ]
+    },
+    "split": { "enum": ["dev", "confirm", "cb21_cached_audit"] },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidenceItem" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/constraintClause" }
+    },
+    "decision": { "$ref": "#/$defs/decisionRecord" },
+    "contract_metrics": { "$ref": "#/$defs/contractMetrics" },
+    "resource_cost": { "$ref": "#/$defs/resourceCost" }
+  },
+  "$defs": {
+    "evidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "pillar",
+        "source_doc_id",
+        "verbatim_span",
+        "confidence",
+        "visibility",
+        "is_hedged_rumor"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "pillar": { "enum": ["center", "west", "south", "north"] },
+        "source_doc_id": { "type": "string", "minLength": 1 },
+        "verbatim_span": { "type": "string" },
+        "span_offsets": {
+          "type": ["array", "null"],
+          "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "visibility": { "enum": ["PUBLIC", "QUARANTINED_PRIVATE"] },
+        "is_hedged_rumor": { "type": "boolean" }
+      }
+    },
+    "constraintClause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clause_id",
+        "kind",
+        "variables",
+        "predicate",
+        "evidence_ids",
+        "confidence",
+        "temporal_span",
+        "extracted_by"
+      ],
+      "properties": {
+        "clause_id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": [
+            "hard_fact",
+            "temporal_obligation",
+            "mutual_exclusion",
+            "conflict_pair",
+            "privacy_quarantine",
+            "integrity_boundary"
+          ]
+        },
+        "variables": { "type": "array", "items": { "type": "string" } },
+        "predicate": { "type": "string", "minLength": 1 },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "temporal_span": { "type": "integer", "minimum": 0 },
+        "extracted_by": { "type": "string", "minLength": 1 }
+      }
+    },
+    "decisionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "solver_mode",
+        "raw_output",
+        "repaired_output",
+        "answer_payload",
+        "evidence_citations",
+        "stage_attribution",
+        "verified_correct",
+        "false_consistency",
+        "privacy_leak",
+        "is_oracle_upper_bound"
+      ],
+      "properties": {
+        "status": { "enum": ["ANSWER", "TOOL", "ABSTAIN", "SAT", "UNSAT", "INVALID"] },
+        "solver_mode": {
+          "enum": [
+            "standalone_neural",
+            "format_only_repair",
+            "direct_answer",
+            "matched_cost_prose_refinement",
+            "exact_solver",
+            "confidence_weighted_exact",
+            "bounded_blc",
+            "oracle_exact_ceiling",
+            "oracle_blc_ceiling"
+          ]
+        },
+        "raw_output": { "type": "string" },
+        "repaired_output": { "type": ["string", "null"] },
+        "answer_payload": { "type": ["object", "array", "string", "number", "boolean", "null"] },
+        "evidence_citations": { "type": "array", "items": { "type": "string" } },
+        "stage_attribution": {
+          "enum": [
+            "VERIFIED_CORRECT",
+            "ERR_SYNTAX_FORMAT",
+            "ERR_ENUM_SCHEMA_DRIFT",
+            "ERR_EVIDENCE_UNGROUNDED",
+            "ERR_PRIVACY_LEAK",
+            "ERR_SEMANTIC_WRONG_DECISION",
+            "ERR_OVER_REFUSAL",
+            "ERR_HALLUCINATION",
+            "ERR_S1_FP_FALSE_UNSAT",
+            "ERR_S1_FN_FALSE_CONSISTENCY",
+            "ERR_S1_MIXED_EXTRACTION",
+            "ERR_S2_SOLVER_FAILURE",
+            "ERR_PROSE_ONLY_WRONG",
+            "ABSTAINED_PARSE_OR_CONFLICT"
+          ]
+        },
+        "verified_correct": { "type": "boolean" },
+        "false_consistency": { "type": "boolean" },
+        "privacy_leak": { "type": "boolean" },
+        "is_oracle_upper_bound": { "type": "boolean" }
+      }
+    },
+    "contractMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "syntactic_valid",
+        "enum_compliant",
+        "evidence_grounded",
+        "semantic_correct_given_valid",
+        "unconditional_verified_utility"
+      ],
+      "properties": {
+        "syntactic_valid": { "type": "boolean" },
+        "enum_compliant": { "type": "boolean" },
+        "evidence_grounded": { "type": "boolean" },
+        "semantic_correct_given_valid": { "type": ["boolean", "null"] },
+        "unconditional_verified_utility": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "resourceCost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "neural_mdl_bytes",
+        "symbolic_code_zstd_bytes",
+        "working_context_bytes",
+        "latent_state_bytes",
+        "peak_memory_bytes",
+        "neural_latency_ms",
+        "symbolic_latency_ms",
+        "total_latency_ms",
+        "solver_calls",
+        "total_compute_gflops"
+      ],
+      "properties": {
+        "neural_mdl_bytes": { "type": "integer", "minimum": 0 },
+        "symbolic_code_zstd_bytes": { "type": "integer", "minimum": 0 },
+        "working_context_bytes": { "type": "integer", "minimum": 0 },
+        "latent_state_bytes": { "type": "integer", "minimum": 0 },
+        "peak_memory_bytes": { "type": "integer", "minimum": 0 },
+        "neural_latency_ms": { "type": "number", "minimum": 0.0 },
+        "symbolic_latency_ms": { "type": "number", "minimum": 0.0 },
+        "total_latency_ms": { "type": "number", "minimum": 0.0 },
+        "solver_calls": { "type": "integer", "minimum": 0 },
+        "total_compute_gflops": { "type": "number", "minimum": 0.0 }
+      }
+    }
+  }
+}

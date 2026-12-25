@@ -7,8 +7,6 @@ import math
 
 import numpy as np
 import pytest
-from scipy.optimize import linprog
-
 from compactification_bench.scoring import (
     ALL_SLICES,
     DEFAULT_NADIR_REF,
@@ -26,6 +24,7 @@ from compactification_bench.scoring import (
     verify_receipt_sha256,
     zstd19_byte_length,
 )
+from scipy.optimize import linprog
 
 
 def _sample_hw() -> dict:

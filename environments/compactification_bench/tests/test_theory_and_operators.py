@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-
 from compactification_bench.operators import (
     build_teacher_bundle,
     exact_minimal_rectangle_cover,

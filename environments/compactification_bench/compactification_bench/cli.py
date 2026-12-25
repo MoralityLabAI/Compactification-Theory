@@ -3,11 +3,30 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import sys
 from pathlib import Path
 from typing import Any
 
+from compactification_bench.blc_stagecraft_suite import (
+    compute_symbolic_code_zstd_bytes,
+    generate_cb22_constraint_split,
+    solve_bounded_blc,
+    solve_confidence_weighted_exact,
+    solve_direct_answer,
+    solve_exact,
+    solve_matched_cost_prose_refinement,
+)
+from compactification_bench.cb22_schema import (
+    SCHEMA_VERSION_CB22_RECORD,
+    validate_cb22_record,
+)
+from compactification_bench.contract_competence import (
+    generate_cb22_contract_dev_fixtures,
+    measure_format_repair_zstd_bytes,
+)
+from compactification_bench.evalmath_mam02_v22 import verify_mam02_exact_rational_witnesses
 from compactification_bench.literature import load_paper_catalog, verify_catalog_sync
 from compactification_bench.native_behavior import audit_v21_verifier_separation, generate_cb21_splits, split_sha256
 from compactification_bench.scoring import validate_receipt_schema, verify_receipt_sha256
@@ -204,6 +223,61 @@ def _cmd_audit_v21_suite(args: argparse.Namespace) -> int:
     return 0 if ver_audit["all_passed"] else 1
 
 
+def _cmd_audit_cb22_suite(args: argparse.Namespace) -> int:
+    """Verify CB22-BLC shared schema, contract fixtures, Stagecraft split hashes, and MAM-02 rational witnesses."""
+    fixtures = generate_cb22_contract_dev_fixtures(seed=20261225)
+    fixture_errors = [
+        err
+        for fx in fixtures
+        for rec in (fx["cb22_record_before"], fx["cb22_record_after_repair"])
+        for err in validate_cb22_record(rec)
+    ]
+    repair_bytes = measure_format_repair_zstd_bytes()
+    dev_split = generate_cb22_constraint_split("dev")
+    confirm_split = generate_cb22_constraint_split("confirm")
+    forbidden = {"canonical_world", "world", "oracle_cert", "solutions"}
+    solvers = {
+        "direct_answer": solve_direct_answer,
+        "matched_cost_prose_refinement": solve_matched_cost_prose_refinement,
+        "exact_solver": solve_exact,
+        "confidence_weighted_exact": solve_confidence_weighted_exact,
+        "bounded_blc": solve_bounded_blc,
+    }
+    sig_checks = {name: not bool(set(inspect.signature(fn).parameters) & forbidden) for name, fn in solvers.items()}
+    sig_audit = {"all_isolated": all(sig_checks.values()), "checks": sig_checks}
+    witnesses = verify_mam02_exact_rational_witnesses()
+    all_ok = (
+        len(fixture_errors) == 0
+        and bool(sig_audit["all_isolated"])
+        and bool(witnesses["all_rational_witnesses_verified"])
+    )
+    out = {
+        "schema": "compactification_bench.cb22_blc.suite_audit.v2.2",
+        "shared_record_schema": SCHEMA_VERSION_CB22_RECORD,
+        "contract_dev_fixtures": len(fixtures),
+        "contract_fixture_schema_errors": len(fixture_errors),
+        "format_repair_zstd19_bytes": repair_bytes["repair_function_zstd19_bytes"],
+        "stagecraft_symbolic_zstd19_bytes": compute_symbolic_code_zstd_bytes(),
+        "stagecraft_splits": {
+            "dev": {
+                "n_roots": dev_split["num_roots"],
+                "n_worlds": dev_split["num_worlds"],
+                "sha256": dev_split["split_sha256"],
+            },
+            "confirm": {
+                "n_roots": confirm_split["num_roots"],
+                "n_worlds": confirm_split["num_worlds"],
+                "sha256": confirm_split["split_sha256"],
+            },
+        },
+        "solver_signature_isolation": sig_audit,
+        "mam02_exact_rational_witnesses": witnesses,
+        "all_passed": all_ok,
+    }
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if all_ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="compactification-bench", description="Compactification Bench v2 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -233,6 +307,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_aud21.add_argument("--seed", type=int, default=20261224)
     p_aud21.set_defaults(func=_cmd_audit_v21_suite)
+
+    p_aud22 = sub.add_parser(
+        "audit-cb22-suite",
+        help="Verify CB22-BLC shared schema, contract fixtures, Stagecraft split hashes, and MAM-02 witnesses",
+    )
+    p_aud22.set_defaults(func=_cmd_audit_cb22_suite)
 
     p_emit = sub.add_parser("emit-sample-receipt", help="Emit a sealed sample Draft 2020-12 receipt")
     p_emit.add_argument("--family", default="pareto_constellation_campaign", choices=list(FAMILIES))

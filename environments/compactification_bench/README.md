@@ -108,6 +108,23 @@ See [`research/cb21_native_behavioral_retention/REPORT.md`](../../research/cb21_
 
 ---
 
-## 6. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
+## 6. CB22-BLC: Constraint-Aware Compactification & Hybrid Symbolic Interface (`v2.2`)
+
+Extends CompactificationBench 2.1 with a shared Draft 2020-12 `evidence / constraint / decision` schema across **Center, West, South, and North** ([`cb22_schema.py`](compactification_bench/cb22_schema.py)) and four composable modules testing whether a compact LM can serve as a reliable interface to a symbolic substrate:
+
+- **Contract Competence ([`contract_competence.py`](compactification_bench/contract_competence.py)):** Separates `syntactic_valid`, `enum_compliant`, `evidence_grounded`, `semantic_correct_given_valid`, and `unconditional_verified_utility`, paired with an anti-cheating `deterministic_format_only_repair` control (`2,592` zstd-19 B) that cannot supply missing evidence, alter substantive decisions, or erase privacy leaks.
+- **Stagecraft-Derived Constraint & BLC Suite ([`blc_stagecraft_suite.py`](compactification_bench/blc_stagecraft_suite.py)):** Fresh disjoint `dev` (`32` roots / `128` worlds) and sealed `confirm` (`64` roots / `256` worlds) temporal constraint splits covering `temporal_obligations`, `incomplete_extraction` (FN), `conflicting_facts` (FP), and `mixed_fn_fp`, comparing `direct_answer`, `matched_cost_prose_refinement`, `exact_solver`, `confidence_weighted_exact`, `bounded_blc`, and labeled `oracle_*_ceiling` on identical extracted constraints.
+- **Extended Three-Axis + Symbolic Cost Ledger ([`cost_ledger_v22.py`](compactification_bench/cost_ledger_v22.py)):** Separates weight precision, recurrent visits, workspace size, and non-zero external symbolic cost (`zstd -19` code bytes, extraction/solver calls, cold `Q=1` and amortized `Q=64` latency, peak RSS, compute-equivalent GFLOPs).
+- **EvalMath MAM-02 Non-Compensatory Qualification ([`evalmath_mam02_v22.py`](compactification_bench/evalmath_mam02_v22.py)):** 3D simultaneous paired root-bootstrap Pareto frontiers $F_3 = (U, R, -C)$ over unique world roots with separate correctness and fail-closed privacy-canary floors, local-vs-global neighborhood analysis, root-pooling inflation audits, and exact rational witnesses.
+
+```bash
+PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli audit-cb22-suite
+```
+
+See [`research/cb22_blc_constraint_compactification/REPORT.md`](../../research/cb22_blc_constraint_compactification/REPORT.md) and [`gpu_npu_preregistered_manifest.json`](../../research/cb22_blc_constraint_compactification/manifests/gpu_npu_preregistered_manifest.json) for the PI synthesis, 3D Pareto tables, and Phase-2 preregistered hardware manifest.
+
+---
+
+## 7. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
 
 See [`experiments/sudoku_trm/REPORT.md`](experiments/sudoku_trm/REPORT.md) and its Draft 2020-12 SHA-256-sealed receipts (`receipt_stage2_structural_compact.json`, `receipt_track_a_direct_compact.json`, `receipt_track_b_cyborg_compact.json`) for a full CUDA/RTX 5080 validation directly compacting a **4.86M-parameter (`9.73 MB` BF16) Looped Sudoku TRM** into a **496K-parameter executable TRM** (`9.81x` fewer params, `22.08x` smaller MDL byte ledger, `2.73x` lower HBM, `1.78x` `b=1` / `3.14x` `b=32` CUDA Graph speedup) with **zero gradient steps**, head-to-head against matched-budget `scratch_small`, `kl_distilled`, and `native_ptq`.

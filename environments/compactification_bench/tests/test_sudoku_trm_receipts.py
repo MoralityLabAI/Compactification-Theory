@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from compactification_bench.scoring import (
     validate_receipt_schema,
     verify_receipt_sha256,
