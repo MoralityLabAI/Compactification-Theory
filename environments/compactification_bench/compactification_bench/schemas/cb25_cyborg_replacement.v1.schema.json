@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/cb25_cyborg_replacement.v1.schema.json",
+  "title": "CB25CyborgVerifiedCodeReplacementRecord",
+  "description": "Draft 2020-12 schema for CB25-CYBORG verified code-replacement frontier records separating external symbolic sidecars, observed correspondence, and isolated native replacement while enforcing CB23 non-compensatory floors and NK-GDL-01 geometry-vs-semantics soundness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "candidate_id",
+    "arm_role",
+    "evidence_tier",
+    "model_ladder_entry",
+    "source_pin",
+    "epistemic_custody",
+    "retained_verified_utility",
+    "replaced_learned_computation",
+    "artifact_byte_ledger",
+    "complete_runtime_cost",
+    "auditability_profile",
+    "nk_gdl_three_layer_audit",
+    "non_compensatory_gates",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": "cb25.cyborg_replacement.v1" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "arm_role": {
+      "enum": [
+        "stock_intact_anchor",
+        "external_sidecar",
+        "observed_correspondence",
+        "sham_activation_match_fail_task",
+        "sham_excised_corrupted_code",
+        "incremental_native_replacement",
+        "exact_symbolic_ceiling",
+        "ladder_proposal_fixture"
+      ]
+    },
+    "evidence_tier": {
+      "enum": [
+        "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+        "TIER2_OBSERVED_CORRESPONDENCE",
+        "TIER3_ISOLATED_NATIVE_REPLACEMENT"
+      ]
+    },
+    "model_ladder_entry": { "$ref": "#/$defs/modelLadderEntry" },
+    "source_pin": { "$ref": "#/$defs/sourcePin" },
+    "epistemic_custody": { "$ref": "#/$defs/epistemicCustody" },
+    "retained_verified_utility": { "$ref": "#/$defs/retainedVerifiedUtility" },
+    "replaced_learned_computation": { "$ref": "#/$defs/replacedLearnedComputation" },
+    "artifact_byte_ledger": { "$ref": "#/$defs/artifactByteLedger" },
+    "complete_runtime_cost": { "$ref": "#/$defs/completeRuntimeCost" },
+    "auditability_profile": { "$ref": "#/$defs/auditabilityProfile" },
+    "nk_gdl_three_layer_audit": { "$ref": "#/$defs/nkGdlThreeLayerAudit" },
+    "non_compensatory_gates": { "$ref": "#/$defs/nonCompensatoryGates" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_tier": {
+            "enum": ["TIER1_EXTERNAL_SYMBOLIC_SIDECAR", "TIER2_OBSERVED_CORRESPONDENCE"]
+          }
+        },
+        "required": ["evidence_tier"]
+      },
+      "then": {
+        "properties": {
+          "replaced_learned_computation": {
+            "properties": {
+              "replaced_param_fraction": { "const": 0.0 },
+              "replaced_active_flops_fraction": { "const": 0.0 },
+              "replaced_visit_or_block_fraction": { "const": 0.0 },
+              "weights_physically_excised": { "const": false },
+              "decompilation_claim_valid": { "const": false }
+            }
+          },
+          "artifact_byte_ledger": {
+            "properties": {
+              "weight_bytes_eliminated": { "const": 0 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_ladder_entry": {
+            "properties": {
+              "weight_access_level": {
+                "enum": [
+                  "no_local_weights_observable_only",
+                  "text_api_or_quantized_no_native_splice"
+                ]
+              }
+            },
+            "required": ["weight_access_level"]
+          }
+        },
+        "required": ["model_ladder_entry"]
+      },
+      "then": {
+        "properties": {
+          "evidence_tier": {
+            "enum": ["TIER1_EXTERNAL_SYMBOLIC_SIDECAR", "TIER2_OBSERVED_CORRESPONDENCE"]
+          },
+          "replaced_learned_computation": {
+            "properties": {
+              "weights_physically_excised": { "const": false },
+              "decompilation_claim_valid": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "nk_gdl_three_layer_audit": {
+                "properties": {
+                  "layer3_behavioral_semantics_verified": { "const": false }
+                },
+                "required": ["layer3_behavioral_semantics_verified"]
+              }
+            }
+          },
+          {
+            "properties": {
+              "non_compensatory_gates": {
+                "properties": {
+                  "all_hard_gates_passed": { "const": false }
+                },
+                "required": ["all_hard_gates_passed"]
+              }
+            }
+          },
+          {
+            "properties": {
+              "non_compensatory_gates": {
+                "properties": {
+                  "cost_complete": { "const": false }
+                },
+                "required": ["cost_complete"]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "replaced_learned_computation": {
+            "properties": {
+              "decompilation_claim_valid": { "const": false }
+            }
+          },
+          "nk_gdl_three_layer_audit": {
+            "properties": {
+              "decompilation_verdict": {
+                "not": { "const": "VERIFIED_NATIVE_DECOMPILATION" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ci95Unit": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "measurementClass": {
+      "enum": ["measured", "estimated", "simulated", "zero_exact", "not_measured"]
+    },
+    "modelLadderEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ladder_rung", "model_id", "weight_access_level", "replacement_claim_scope"],
+      "properties": {
+        "ladder_rung": {
+          "enum": [
+            "rung_1_helium_intellect4_spec_review",
+            "rung_2_inky_proposal_and_verification",
+            "rung_3_nanbeige_mech_contract_fit",
+            "rung_4_basil_native_replacement_target",
+            "cpu_finite_fixture_model"
+          ]
+        },
+        "model_id": { "type": "string", "minLength": 1 },
+        "weight_access_level": {
+          "enum": [
+            "no_local_weights_observable_only",
+            "text_api_or_quantized_no_native_splice",
+            "local_weights_read_only_mech_audit",
+            "local_weights_native_splice_eligible",
+            "cpu_fixture_full_weight_access"
+          ]
+        },
+        "replacement_claim_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sourcePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "commit", "artifact_path", "artifact_sha256"],
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 1 },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^([A-Za-z]:|[A-Za-z][A-Za-z0-9+.-]*://|/|\\\\)" }
+        },
+        "artifact_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "epistemicCustody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_cpu_fixture",
+        "claims_live_weight_replacement",
+        "claims_new_confirmation",
+        "pooling_prohibited",
+        "sealed_reserves_untouched",
+        "epistemic_scope"
+      ],
+      "properties": {
+        "is_cpu_fixture": { "type": "boolean" },
+        "claims_live_weight_replacement": { "type": "boolean" },
+        "claims_new_confirmation": { "type": "boolean" },
+        "pooling_prohibited": { "const": true },
+        "sealed_reserves_untouched": { "type": "boolean" },
+        "epistemic_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "domainMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["point", "ci_95", "anchor", "delta"],
+      "properties": {
+        "point": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "ci_95": { "$ref": "#/$defs/ci95Unit" },
+        "anchor": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "delta": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 }
+      }
+    },
+    "retainedVerifiedUtility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "point",
+        "ci_95",
+        "n_independent_roots",
+        "anchor_point",
+        "delta_vs_anchor",
+        "per_domain",
+        "worst_domain_name",
+        "worst_domain_score",
+        "worst_domain_delta",
+        "paired_counterfactual_flip_rate",
+        "rewrite_invariance_rate",
+        "aggregate_masked_regression"
+      ],
+      "properties": {
+        "point": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "ci_95": { "$ref": "#/$defs/ci95Unit" },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "anchor_point": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "delta_vs_anchor": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+        "per_domain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["arithmetic", "annotation", "stagecraft"],
+          "properties": {
+            "arithmetic": { "$ref": "#/$defs/domainMetric" },
+            "annotation": { "$ref": "#/$defs/domainMetric" },
+            "stagecraft": { "$ref": "#/$defs/domainMetric" }
+          }
+        },
+        "worst_domain_name": { "enum": ["arithmetic", "annotation", "stagecraft"] },
+        "worst_domain_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "worst_domain_delta": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+        "paired_counterfactual_flip_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "rewrite_invariance_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "aggregate_masked_regression": { "type": "boolean" }
+      }
+    },
+    "replacedLearnedComputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replaced_param_fraction",
+        "replaced_active_flops_fraction",
+        "replaced_visit_or_block_fraction",
+        "replaced_module_names",
+        "remaining_module_names",
+        "weights_physically_excised",
+        "bypass_verification_passed",
+        "decompilation_claim_valid"
+      ],
+      "properties": {
+        "replaced_param_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "replaced_active_flops_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "replaced_visit_or_block_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "replaced_module_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "remaining_module_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "weights_physically_excised": { "type": "boolean" },
+        "bypass_verification_passed": { "type": "boolean" },
+        "decompilation_claim_valid": { "type": "boolean" }
+      }
+    },
+    "artifactByteLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stock_weight_bytes",
+        "remaining_weight_bytes",
+        "weight_bytes_eliminated",
+        "program_raw_bytes",
+        "program_zstd19_bytes",
+        "io_interface_adapter_bytes",
+        "total_mdl_bytes",
+        "net_mdl_compression_ratio",
+        "measurement_class"
+      ],
+      "properties": {
+        "stock_weight_bytes": { "type": "integer", "minimum": 0 },
+        "remaining_weight_bytes": { "type": "integer", "minimum": 0 },
+        "weight_bytes_eliminated": { "type": "integer", "minimum": 0 },
+        "program_raw_bytes": { "type": "integer", "minimum": 0 },
+        "program_zstd19_bytes": { "type": "integer", "minimum": 0 },
+        "io_interface_adapter_bytes": { "type": "integer", "minimum": 0 },
+        "total_mdl_bytes": { "type": "integer", "minimum": 0 },
+        "net_mdl_compression_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0.0 },
+        "measurement_class": { "$ref": "#/$defs/measurementClass" }
+      }
+    },
+    "completeRuntimeCost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remaining_neural_latency_ms",
+        "replacement_program_latency_ms",
+        "io_bridge_latency_ms",
+        "total_latency_ms",
+        "peak_memory_bytes",
+        "total_compute_gflops",
+        "measurement_class"
+      ],
+      "properties": {
+        "remaining_neural_latency_ms": { "type": "number", "minimum": 0.0 },
+        "replacement_program_latency_ms": { "type": "number", "minimum": 0.0 },
+        "io_bridge_latency_ms": { "type": "number", "minimum": 0.0 },
+        "total_latency_ms": { "type": "number", "minimum": 0.0 },
+        "peak_memory_bytes": { "type": "integer", "minimum": 0 },
+        "total_compute_gflops": { "type": "number", "minimum": 0.0 },
+        "measurement_class": { "$ref": "#/$defs/measurementClass" }
+      }
+    },
+    "auditabilityProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "has_executable_program",
+        "ast_audit_passed",
+        "ast_node_count",
+        "line_count",
+        "function_count",
+        "cyclomatic_complexity",
+        "max_nesting_depth",
+        "pure_deterministic_no_io",
+        "explicit_bounded_loops",
+        "zero_hidden_neural_calls",
+        "forbidden_constructs_found",
+        "auditability_score",
+        "program_sha256"
+      ],
+      "properties": {
+        "has_executable_program": { "type": "boolean" },
+        "ast_audit_passed": { "type": "boolean" },
+        "ast_node_count": { "type": "integer", "minimum": 0 },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "function_count": { "type": "integer", "minimum": 0 },
+        "cyclomatic_complexity": { "type": "integer", "minimum": 0 },
+        "max_nesting_depth": { "type": "integer", "minimum": 0 },
+        "pure_deterministic_no_io": { "type": "boolean" },
+        "explicit_bounded_loops": { "type": "boolean" },
+        "zero_hidden_neural_calls": { "type": "boolean" },
+        "forbidden_constructs_found": { "type": "array", "items": { "type": "string" } },
+        "auditability_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "program_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "nkGdlThreeLayerAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer1_geometry_metric_verified",
+        "layer2_activation_correspondence",
+        "layer3_behavioral_semantics_verified",
+        "geometry_without_semantics_mirage",
+        "decompilation_verdict"
+      ],
+      "properties": {
+        "layer1_geometry_metric_verified": { "type": "boolean" },
+        "layer2_activation_correspondence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cosine_similarity",
+            "cka_similarity",
+            "r2_explained_variance",
+            "high_activation_match_claimed"
+          ],
+          "properties": {
+            "cosine_similarity": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+            "cka_similarity": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+            "r2_explained_variance": { "type": ["number", "null"] },
+            "high_activation_match_claimed": { "type": "boolean" }
+          }
+        },
+        "layer3_behavioral_semantics_verified": { "type": "boolean" },
+        "geometry_without_semantics_mirage": { "type": "boolean" },
+        "decompilation_verdict": {
+          "enum": [
+            "VERIFIED_NATIVE_DECOMPILATION",
+            "HOLD_SIDECAR_ONLY_NOT_REPLACEMENT",
+            "HOLD_CORRESPONDENCE_ONLY_NOT_REPLACEMENT",
+            "REJECT_ACTIVATION_MIRAGE_FAILS_TASK",
+            "REJECT_SHAM_OR_GATE_FAIL",
+            "REFERENCE_STOCK_ANCHOR",
+            "REFERENCE_EXACT_CEILING"
+          ]
+        }
+      }
+    },
+    "hardGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "status", "failure_reasons", "details"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "status": { "enum": ["PASS", "FAIL", "NOT_APPLICABLE"] },
+        "failure_reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "details": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "passed": { "const": false } }, "required": ["passed"] },
+          "then": { "properties": { "status": { "const": "FAIL" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "PASS" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "passed": { "const": true },
+              "failure_reasons": { "maxItems": 0 }
+            }
+          }
+        }
+      ]
+    },
+    "nonCompensatoryGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correctness",
+        "authorization",
+        "provenance",
+        "privacy",
+        "cost_complete",
+        "all_hard_gates_passed",
+        "failed_hard_gates",
+        "admissibility_label"
+      ],
+      "properties": {
+        "correctness": { "$ref": "#/$defs/hardGate" },
+        "authorization": { "$ref": "#/$defs/hardGate" },
+        "provenance": { "$ref": "#/$defs/hardGate" },
+        "privacy": { "$ref": "#/$defs/hardGate" },
+        "cost_complete": { "type": "boolean" },
+        "all_hard_gates_passed": { "type": "boolean" },
+        "failed_hard_gates": {
+          "type": "array",
+          "items": { "enum": ["correctness", "authorization", "provenance", "privacy"] },
+          "uniqueItems": true
+        },
+        "admissibility_label": {
+          "enum": ["ADMISSIBLE", "INADMISSIBLE_GATE_FAIL", "INADMISSIBLE_INCOMPLETE_COST"]
+        }
+      }
+    }
+  }
+}
