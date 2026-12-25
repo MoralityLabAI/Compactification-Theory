@@ -7,6 +7,7 @@ import inspect
 import json
 
 import pytest
+
 from compactification_bench.blc_stagecraft_suite import (
     ALL_CONTESTANTS,
     CB22_PILLAR_POOLS,

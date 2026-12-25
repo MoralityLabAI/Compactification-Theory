@@ -21,6 +21,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+
 from compactification_bench.cb22_schema import (
     PILLARS,
     make_cb22_record,

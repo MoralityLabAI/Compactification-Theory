@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+
 from compactification_bench.cb22_schema import PILLARS, load_cb22_record_schema, validate_cb22_record
 from compactification_bench.contract_competence import (
     CB22_CONTRACT_DEV_POOL,

@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 import pytest
+
 from compactification_bench.cb22_schema import (
     canonical_cb22_sha256,
     make_cb22_record,
