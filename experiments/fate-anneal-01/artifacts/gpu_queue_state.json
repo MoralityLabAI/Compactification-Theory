@@ -1,0 +1,19 @@
+{
+  "schema": "FATE-ANNEAL-01/gpu_queue/v1",
+  "status": "PARTIAL_COMPLETE_SOFT_STOP_0705",
+  "completed_at_local": "2026-12-28T07:03:00+08:00",
+  "deadline_local": "2026-12-28T08:00:00+08:00",
+  "completed_models": [
+    "30m_q1_ord__base",
+    "30m_q2_ord__base",
+    "stock_qwen08b__base",
+    "30m_q1_ord__A_uniform",
+    "30m_q1_ord__C_qubo_sa"
+  ],
+  "queued_remaining_commands": [
+    "python src\\train_adapter.py --arm 30m_q1_ord --selector B_greedy --epochs 1 --lr 0.0003 --grad-accum 8 --max-seq-len 512",
+    "python src\\evaluate.py --arm 30m_q1_ord --label 30m_q1_ord__B_greedy --adapter artifacts\\adapters\\30m_q1_ord__B_greedy\\adapter.safetensors --stratified-pairs-per-task 2",
+    "python src\\run_tournament.py --run-gpu --epochs 1 --lr 0.0003 --grad-accum 8 --max-seq-len 512 --stratified-pairs-per-task 2"
+  ],
+  "note": "Completed all 3 frozen baselines + matched Q1 A_uniform vs C_qubo_sa before 07:05 Manila soft stop after waiting for BAE-CORPUS-01 until 04:31 Manila. Remaining cells (Q1 B_greedy, Q2 x {A,B,C}, Stock x {A,B,C}, and stock_q1_loop44) are cleanly queued; run_tournament.py is resume-safe."
+}

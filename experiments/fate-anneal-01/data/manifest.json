@@ -1,0 +1,486 @@
+{
+  "compact_scale": false,
+  "excluded_prior_bands": {
+    "bae02_dev": [
+      920001,
+      920064
+    ],
+    "bae02_holdout_sealed": [
+      930001,
+      930064
+    ],
+    "bae02_train": [
+      910001,
+      910096
+    ],
+    "bae03_fresh_confirm": [
+      970001,
+      970060
+    ],
+    "bae04_inky": [
+      980001,
+      980102
+    ],
+    "bae05_nanbeige": [
+      990001,
+      990160
+    ],
+    "bae_corpus_01_all": [
+      1100001,
+      1189999
+    ],
+    "blc23_anchor_band": [
+      230001,
+      386207
+    ],
+    "gimme_confirm_sealed": [
+      64001,
+      64128
+    ],
+    "gimme_dev_eval": [
+      61001,
+      61096
+    ],
+    "gimme_ebr01_shared": [
+      81001,
+      81999
+    ],
+    "gimme_heldout_lineage": [
+      62001,
+      62096
+    ],
+    "gimme_train_sft": [
+      50001,
+      54096
+    ],
+    "positron03_04": [
+      940001,
+      950096
+    ]
+  },
+  "generation_seconds": 18.829,
+  "holdout_invariants_verified": {
+    "dp_heldout_bands": [
+      "n=6",
+      "n=7",
+      "n=8"
+    ],
+    "dp_heldout_motifs": [
+      "tie_break",
+      "all_nonpos",
+      "alternating_sign"
+    ],
+    "einstein_heldout_bands": [
+      "3x3",
+      "4x2"
+    ],
+    "einstein_heldout_motif": [
+      "ordered_skip"
+    ],
+    "mult_heldout_bands": [
+      "3x2",
+      "3x3",
+      "4x2"
+    ],
+    "mult_heldout_motif": [
+      "carry_chain"
+    ],
+    "stagecraft_heldout_bands": [
+      "G4_W2_K3",
+      "G5_W2_K3"
+    ],
+    "stagecraft_heldout_motifs": [
+      "pivot_star_alibi_web",
+      "bipartite_cuesync_hypergraph"
+    ],
+    "zero_cross_split_canonical_input_overlap": true,
+    "zero_cross_split_prompt_overlap": true,
+    "zero_cross_split_root_overlap": true,
+    "zero_seed_band_overlap_with_prior": true
+  },
+  "pins": {
+    "faith_and_fate_commit": "1e90edb54b4ed0fa150259a72c994b0fee90d388",
+    "stagecraft_commit": "a8a3d9365b784dc5a44d0313344ccf08d6902cff",
+    "stagecraft_repo": "MoralityLabAI/GPTStoryworld"
+  },
+  "schema": "FATE-ANNEAL-01/data_manifest/v1",
+  "seed_bands": {
+    "dev_dp": [
+      2210001,
+      2219999
+    ],
+    "dev_einstein": [
+      2220001,
+      2229999
+    ],
+    "dev_mult": [
+      2200001,
+      2209999
+    ],
+    "dev_stagecraft": [
+      2230001,
+      2239999
+    ],
+    "replay_eval": [
+      2905001,
+      2909999
+    ],
+    "replay_train": [
+      2900001,
+      2904999
+    ],
+    "test_id_dp": [
+      2310001,
+      2319999
+    ],
+    "test_id_einstein": [
+      2320001,
+      2329999
+    ],
+    "test_id_mult": [
+      2300001,
+      2309999
+    ],
+    "test_id_stagecraft": [
+      2330001,
+      2339999
+    ],
+    "test_ood_band_dp": [
+      2510001,
+      2519999
+    ],
+    "test_ood_band_einstein": [
+      2520001,
+      2529999
+    ],
+    "test_ood_band_mult": [
+      2500001,
+      2509999
+    ],
+    "test_ood_band_stagecraft": [
+      2530001,
+      2539999
+    ],
+    "test_ood_motif_dp": [
+      2410001,
+      2419999
+    ],
+    "test_ood_motif_einstein": [
+      2420001,
+      2429999
+    ],
+    "test_ood_motif_mult": [
+      2400001,
+      2409999
+    ],
+    "test_ood_motif_stagecraft": [
+      2430001,
+      2439999
+    ],
+    "train_dp": [
+      2110001,
+      2119999
+    ],
+    "train_einstein": [
+      2120001,
+      2129999
+    ],
+    "train_mult": [
+      2100001,
+      2109999
+    ],
+    "train_stagecraft": [
+      2130001,
+      2139999
+    ]
+  },
+  "split_files_sha256": {
+    "dev.jsonl": "35798f783d76215fafc2c1f3b80e5c6609c8dfbe40be9dd26da538ab8ed2ab50",
+    "eval_replay.jsonl": "3b86c8c4256773d429c3456c9629b7222f77a1d8dfdb803689bc729cd4d992ab",
+    "test_id.jsonl": "e48e859b8b2d44dec304034a5ce33e3dcbd02f799ae786550752ba84652a6e8a",
+    "test_ood_band.jsonl": "5885916beb920259f46f1471d75c226b65764265324a95ab54ce6f2d084c18df",
+    "test_ood_motif.jsonl": "32972b15a2a26a30a9b74749ec0a8d2542195946aecfbe7bb0ac91747585716d",
+    "train_pool.jsonl": "3134e4c62be61cefdaf49f854e7a8946585a4b9c446e4e6232e4ba6e99e30906"
+  },
+  "splits": {
+    "dev": {
+      "all_verified": true,
+      "by_band": {
+        "dynamic_programming:n=4": 10,
+        "dynamic_programming:n=5": 10,
+        "einstein:2x3": 10,
+        "einstein:3x2": 10,
+        "multiplication:2x2": 12,
+        "multiplication:3x1": 8,
+        "stagecraft:G4_W1_K3": 16
+      },
+      "by_motif": {
+        "dynamic_programming:mixed_standard": 20,
+        "einstein:adjacent": 20,
+        "multiplication:no_carry": 4,
+        "multiplication:single_carry": 16,
+        "stagecraft:cyclic_disguise_ring": 8,
+        "stagecraft:epistemic_cascade_dag": 8
+      },
+      "by_task": {
+        "dynamic_programming": 20,
+        "einstein": 20,
+        "multiplication": 20,
+        "stagecraft": 16
+      },
+      "depth_min_max": [
+        3,
+        18
+      ],
+      "n_items": 76,
+      "n_roots": 38,
+      "total_completion_tokens": 12337,
+      "total_tokens": 21715,
+      "total_tokens_min_med_max": [
+        153,
+        238,
+        464
+      ],
+      "width_min_max": [
+        2,
+        6
+      ]
+    },
+    "eval_replay": {
+      "all_verified": true,
+      "by_band": {
+        "replay:replay_short": 24
+      },
+      "by_motif": {
+        "replay:replay_clearance": 8,
+        "replay:replay_mod_arith": 8,
+        "replay:replay_redacted": 8
+      },
+      "by_task": {
+        "replay": 24
+      },
+      "depth_min_max": [
+        2,
+        2
+      ],
+      "n_items": 24,
+      "n_roots": 24,
+      "total_completion_tokens": 632,
+      "total_tokens": 2056,
+      "total_tokens_min_med_max": [
+        58,
+        97,
+        101
+      ],
+      "width_min_max": [
+        1,
+        1
+      ]
+    },
+    "test_id": {
+      "all_verified": true,
+      "by_band": {
+        "dynamic_programming:n=3": 8,
+        "dynamic_programming:n=4": 12,
+        "dynamic_programming:n=5": 12,
+        "einstein:2x2": 8,
+        "einstein:2x3": 12,
+        "einstein:3x2": 12,
+        "multiplication:2x1": 8,
+        "multiplication:2x2": 16,
+        "multiplication:3x1": 8,
+        "stagecraft:G3_W1_K3": 8,
+        "stagecraft:G4_W1_K3": 24
+      },
+      "by_motif": {
+        "dynamic_programming:mixed_standard": 32,
+        "einstein:adjacent": 32,
+        "multiplication:no_carry": 8,
+        "multiplication:single_carry": 24,
+        "stagecraft:cyclic_disguise_ring": 16,
+        "stagecraft:epistemic_cascade_dag": 16
+      },
+      "by_task": {
+        "dynamic_programming": 32,
+        "einstein": 32,
+        "multiplication": 32,
+        "stagecraft": 32
+      },
+      "depth_min_max": [
+        3,
+        18
+      ],
+      "n_items": 128,
+      "n_roots": 64,
+      "total_completion_tokens": 18310,
+      "total_tokens": 33912,
+      "total_tokens_min_med_max": [
+        131,
+        235,
+        464
+      ],
+      "width_min_max": [
+        1,
+        6
+      ]
+    },
+    "test_ood_band": {
+      "all_verified": true,
+      "by_band": {
+        "dynamic_programming:n=6": 12,
+        "dynamic_programming:n=7": 12,
+        "dynamic_programming:n=8": 8,
+        "einstein:3x3": 20,
+        "einstein:4x2": 8,
+        "multiplication:3x2": 16,
+        "multiplication:3x3": 8,
+        "multiplication:4x2": 8,
+        "stagecraft:G4_W2_K3": 24,
+        "stagecraft:G5_W2_K3": 8
+      },
+      "by_motif": {
+        "dynamic_programming:alternating_sign": 2,
+        "dynamic_programming:mixed_standard": 20,
+        "dynamic_programming:tie_break": 10,
+        "einstein:adjacent": 20,
+        "einstein:ordered_skip": 8,
+        "multiplication:carry_chain": 11,
+        "multiplication:single_carry": 9,
+        "multiplication:zero_digit": 12,
+        "stagecraft:bipartite_cuesync_hypergraph": 8,
+        "stagecraft:cyclic_disguise_ring": 8,
+        "stagecraft:epistemic_cascade_dag": 8,
+        "stagecraft:pivot_star_alibi_web": 8
+      },
+      "by_task": {
+        "dynamic_programming": 32,
+        "einstein": 28,
+        "multiplication": 32,
+        "stagecraft": 32
+      },
+      "depth_min_max": [
+        3,
+        27
+      ],
+      "n_items": 124,
+      "n_roots": 62,
+      "total_completion_tokens": 42223,
+      "total_tokens": 69373,
+      "total_tokens_min_med_max": [
+        251,
+        532,
+        1262
+      ],
+      "width_min_max": [
+        4,
+        10
+      ]
+    },
+    "test_ood_motif": {
+      "all_verified": true,
+      "by_band": {
+        "dynamic_programming:n=4": 20,
+        "dynamic_programming:n=5": 20,
+        "einstein:3x2": 20,
+        "einstein:3x3": 12,
+        "multiplication:3x1": 32,
+        "stagecraft:G4_W1_K3": 32
+      },
+      "by_motif": {
+        "dynamic_programming:all_nonpos": 8,
+        "dynamic_programming:alternating_sign": 8,
+        "dynamic_programming:tie_break": 24,
+        "einstein:ordered_skip": 32,
+        "multiplication:carry_chain": 16,
+        "multiplication:single_carry": 16,
+        "stagecraft:bipartite_cuesync_hypergraph": 16,
+        "stagecraft:pivot_star_alibi_web": 16
+      },
+      "by_task": {
+        "dynamic_programming": 40,
+        "einstein": 32,
+        "multiplication": 32,
+        "stagecraft": 32
+      },
+      "depth_min_max": [
+        3,
+        18
+      ],
+      "n_items": 136,
+      "n_roots": 68,
+      "total_completion_tokens": 22864,
+      "total_tokens": 40476,
+      "total_tokens_min_med_max": [
+        155,
+        287,
+        469
+      ],
+      "width_min_max": [
+        3,
+        6
+      ]
+    },
+    "train_pool": {
+      "all_verified": true,
+      "by_band": {
+        "dynamic_programming:n=3": 28,
+        "dynamic_programming:n=4": 36,
+        "dynamic_programming:n=5": 36,
+        "einstein:2x2": 28,
+        "einstein:2x3": 28,
+        "einstein:3x2": 32,
+        "multiplication:1x1": 12,
+        "multiplication:2x1": 36,
+        "multiplication:2x2": 40,
+        "multiplication:3x1": 24,
+        "replay:replay_short": 60,
+        "stagecraft:G3_W1_K3": 48,
+        "stagecraft:G4_W1_K3": 48
+      },
+      "by_motif": {
+        "dynamic_programming:all_positive": 50,
+        "dynamic_programming:mixed_standard": 50,
+        "einstein:adjacent": 44,
+        "einstein:local_only": 44,
+        "multiplication:no_carry": 40,
+        "multiplication:single_carry": 56,
+        "multiplication:zero_digit": 16,
+        "replay:replay_clearance": 20,
+        "replay:replay_mod_arith": 20,
+        "replay:replay_redacted": 20,
+        "stagecraft:cyclic_disguise_ring": 48,
+        "stagecraft:epistemic_cascade_dag": 48
+      },
+      "by_task": {
+        "dynamic_programming": 100,
+        "einstein": 88,
+        "multiplication": 112,
+        "replay": 60,
+        "stagecraft": 96
+      },
+      "depth_min_max": [
+        2,
+        18
+      ],
+      "n_items": 456,
+      "n_roots": 456,
+      "total_completion_tokens": 56092,
+      "total_tokens": 107510,
+      "total_tokens_min_med_max": [
+        54,
+        227,
+        469
+      ],
+      "width_min_max": [
+        1,
+        6
+      ]
+    }
+  },
+  "tokenizer_info": "local:Qwen3.5-0.8B-Instruct:vocab=248044",
+  "upstream_bugs_fixed": [
+    "faith-and-fate@1e90edb5 multiplication/graph_error_analysis.py:91 exp_add summed node value instead of parent values",
+    "faith-and-fate@1e90edb5 dynamic_programming/graph_error_analysis.py:157 compute_depth_graph used len(str(x)) instead of len(x)",
+    "faith-and-fate@1e90edb5 compute_width computed max BFS distance instead of antichain topological width (we report both)"
+  ]
+}

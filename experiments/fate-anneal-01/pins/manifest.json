@@ -1,0 +1,125 @@
+{
+  "schema": "FATE-ANNEAL-01/pins_and_custody/v1",
+  "recorded_local_time": "2026-12-27T23:39:00+08:00",
+  "deadline_local_time": "2026-12-28T08:00:00+08:00",
+  "checkpoints": {
+    "stock_qwen08b": {
+      "display_name": "Stock Qwen3.5-0.8B (24v)",
+      "model_repo": "Qwen/Qwen3.5-0.8B",
+      "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "weights_path": "<LOCAL_STOCK_QWEN08B_DIR>\\model.safetensors",
+      "tokenizer_dir": "<LOCAL_STOCK_QWEN08B_DIR>",
+      "weights_bytes": 1746942600,
+      "weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "verified_locally": true,
+      "schedule_arm": "Q0",
+      "lsa_word": "P4 A4 B4 M4 C8",
+      "num_visits": 24,
+      "linear_visits": 18,
+      "full_visits": 6,
+      "steps_completed": 0,
+      "cumulative_positions": 0,
+      "stage_supervised_tokens": 0
+    },
+    "30m_q1_ord": {
+      "display_name": "Gimme-0.8B 30M Q1 Flat (44v)",
+      "model_revision": "gimme:QWEN-GIMME-02/30M/Q1_ord_step610",
+      "weights_path": "<LOCAL_30M_Q1_ORD_DIR>\\model.safetensors",
+      "manifest_path": "<LOCAL_30M_Q1_ORD_DIR>\\checkpoint_manifest.json",
+      "tokenizer_dir": "<LOCAL_STOCK_QWEN08B_DIR>",
+      "weights_bytes": 1504827520,
+      "weights_sha256": "00f03ac87a0ed24af7caa79a7163013e87542a2302e49fd6c8e470361fbd7f3d",
+      "verified_locally": true,
+      "schedule_arm": "Q1",
+      "lsa_word": "P4 A4^4 B4^2 M4^2 C8",
+      "num_visits": 44,
+      "linear_visits": 33,
+      "full_visits": 11,
+      "schedule_fingerprint": "3df0c8f88f54cd49ed9db99e0ab2e7851e95067082e245faba59152bcedf042b",
+      "parent_checkpoint": "Q1_step305",
+      "parent_sha256": "d75bcd8df9bbefdbe4d50259d057a9dd2260a0ba78a83c3c884878b8b5d39a3f",
+      "steps_completed": 610,
+      "cumulative_positions": 29988864,
+      "stage_forward_positions": 19988480,
+      "stage_supervised_tokens": 6267303
+    },
+    "30m_q2_ord": {
+      "display_name": "Gimme-0.8B 30M Q2 Nested (44v)",
+      "model_revision": "gimme:QWEN-GIMME-02/30M/Q2_ord_step610",
+      "weights_path": "<LOCAL_30M_Q2_ORD_DIR>\\model.safetensors",
+      "manifest_path": "<LOCAL_30M_Q2_ORD_DIR>\\checkpoint_manifest.json",
+      "tokenizer_dir": "<LOCAL_STOCK_QWEN08B_DIR>",
+      "weights_bytes": 1504827520,
+      "weights_sha256": "947c2e5bcf074ef5a0a90b1be88af3a2fb91375696f4535b665c6abd773c3180",
+      "verified_locally": true,
+      "schedule_arm": "Q2",
+      "lsa_word": "P4 ((A4)^2 B4 M4)^2 C8",
+      "num_visits": 44,
+      "linear_visits": 33,
+      "full_visits": 11,
+      "schedule_fingerprint": "2d5b9a5cc3b89a973f445eec510cb29691ed0302c905f06ae2bc3b960d2b3029",
+      "parent_checkpoint": "Q2_step305",
+      "parent_sha256": "0a784e2113176963c00cb026d5eae75af64f8c2449b5677df33eaa014d6a1e44",
+      "steps_completed": 610,
+      "cumulative_positions": 29988864,
+      "stage_forward_positions": 19988480,
+      "stage_supervised_tokens": 6267303
+    }
+  },
+  "confound_matrix": {
+    "30m_q2_ord_vs_30m_q1_ord": "UNCONFOUNDED_MATCHED_30M_POST_TRAINING",
+    "30m_q1_ord_vs_stock_qwen08b": "CONFOUNDED_ARCHITECTURE_PLUS_30M_GIMME_POST_TRAINING",
+    "30m_q2_ord_vs_stock_qwen08b": "CONFOUNDED_ARCHITECTURE_PLUS_30M_GIMME_POST_TRAINING"
+  },
+  "upstream_pins": {
+    "faith_and_fate": {
+      "repo": "https://github.com/nouhadziri/faith-and-fate",
+      "commit": "1e90edb54b4ed0fa150259a72c994b0fee90d388",
+      "paper": "https://arxiv.org/abs/2305.18654"
+    },
+    "iir2024_qubo_is": {
+      "title": "A Quantum Annealing-Based Instance Selection Approach for Transformer Fine-Tuning",
+      "authors": "Pasin, Cunha, Goncalves, Ferro (IIR 2024)",
+      "url": "https://www.dei.unipd.it/~ferro/papers/2024/IIR2024-PCGF.pdf"
+    },
+    "stagecraft": {
+      "repo": "https://github.com/MoralityLabAI/GPTStoryworld",
+      "path": "storyworlds/stagecraft",
+      "commit": "a8a3d9365b784dc5a44d0313344ccf08d6902cff",
+      "date": "2026-12-24T22:51:46Z",
+      "local_gptstoryworld_head_note": "<LOCAL_GPTSTORYWORLD_CLONE> was at 5cd0b480e9a01d07418cdf8cb3bedbc9d38ef906 (older, missing stagecraft); pinned files fetched directly from a8a3d936 into vendor/stagecraft."
+    },
+    "bpd_bae03": {
+      "repo": "https://github.com/MoralityLabAI/BPD",
+      "pr": 449,
+      "commit": "a43a67314de04ad2c67d409cde6724f998d4907e",
+      "date": "2026-12-26T14:00:12Z"
+    },
+    "bpd_blc_stagecraft": {
+      "blc23_commit": "3fea310d01490f039dc803e709331f0e533ef703",
+      "blc24_commit": "b7d6575c9ca51e274801e99a639528968342cb45"
+    },
+    "evalmath_mam02": {
+      "repo": "https://github.com/MoralityLabAI/EvalMath",
+      "commit": "dc5a0d28b731c2d25cfff02d5b08ec0062767577",
+      "doc": "docs/multivariate_assurance_maxima.md",
+      "date": "2026-12-24T22:01:14Z"
+    },
+    "datagoblin_gimme": {
+      "repo": "https://github.com/MoralityLabAI/DataGoblin",
+      "commit": "af53fb3ff549e753a115a687f8c36dee51268d66",
+      "manifests_vendored": [
+        "vendor/prior_manifests/Gimme__qwen_gimme_01__receipts__colab_a100_10m__run_summary.json",
+        "vendor/prior_manifests/Gimme__qwen_gimme_02__receipts__colab_a100_r2__r2_master_summary.json",
+        "vendor/prior_manifests/Gimme__qwen_gimme_ebr_01__receipts__BANKED_COST_BASELINE.json",
+        "vendor/prior_manifests/Gimme__qwen_gimme_ebr_01__receipts__PARENT_VERIFICATION_RECEIPT.json"
+      ]
+    }
+  },
+  "active_competing_job_observed": {
+    "lease_id": "BAE-CORPUS-01-3050-OVERNIGHT-20261227",
+    "script": "BPD/mechinterp/bpd/experiments/bae_corpus_01/overnight_pipeline.py",
+    "observed_vram_used_mib": 2081,
+    "policy": "DO_NOT_DISPLACE_WAIT_FOR_IDLE_OR_STAGE_QUEUE"
+  }
+}
