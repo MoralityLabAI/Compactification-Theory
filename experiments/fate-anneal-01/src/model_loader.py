@@ -16,6 +16,7 @@ import gc
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -37,8 +38,8 @@ from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5DynamicCache
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_TZ = timezone(timedelta(hours=8))
-SOFT_STOP_ISO = "2026-12-28T07:05:00+08:00"
-HARD_STOP_ISO = "2026-12-28T07:40:00+08:00"
+SOFT_STOP_ISO = os.environ.get("FATE_SOFT_STOP_ISO", "").strip()
+HARD_STOP_ISO = os.environ.get("FATE_HARD_STOP_ISO", "").strip()
 
 STAGE_BLOCKS_24L: dict[str, tuple[int, ...]] = {
     "P4": (0, 1, 2, 3),
@@ -141,7 +142,7 @@ def check_gpu_admission(*, max_used_mib: float = 300.0, min_free_ram_mib: float 
         reasons.append(f"ram_low_{ram_free:.0f}MiB")
     if disk_free_gb < 15.0:
         reasons.append(f"disk_low_{disk_free_gb:.1f}GB")
-    if now >= datetime.fromisoformat(SOFT_STOP_ISO):
+    if SOFT_STOP_ISO and now >= datetime.fromisoformat(SOFT_STOP_ISO):
         reasons.append(f"past_soft_stop_{SOFT_STOP_ISO}")
     return {
         "admitted": len(reasons) == 0,
@@ -167,12 +168,12 @@ class ThermalGuard:
         self.max_temp_c = 0.0
         self.max_vram_mib = 0.0
         self.cooldowns = 0
-        self.hard_dt = datetime.fromisoformat(HARD_STOP_ISO)
+        self.hard_dt = datetime.fromisoformat(HARD_STOP_ISO) if HARD_STOP_ISO else None
 
     def check(self, tag: str, *, force: bool = False) -> dict[str, Any]:
         self.count += 1
         now = datetime.now(LOCAL_TZ)
-        if now >= self.hard_dt:
+        if self.hard_dt is not None and now >= self.hard_dt:
             raise ThermalStop(f"Reached hard deadline {HARD_STOP_ISO}")
         if not force and (self.count % self.sample_every) != 0:
             if self.base_pace_s > 0:

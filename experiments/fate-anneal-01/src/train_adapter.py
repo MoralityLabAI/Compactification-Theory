@@ -238,7 +238,7 @@ def train_adapter(
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=["stock_qwen08b", "30m_q1_ord", "30m_q2_ord"])
-    ap.add_argument("--selector", required=True, choices=["A_uniform", "B_greedy", "C_qubo_sa"])
+    ap.add_argument("--selector", required=True, choices=["A_uniform", "B_greedy", "C_qubo_sa", "R_rco", "R_rco_pure_ablation", "M_milp_linear_ref"])
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data")
     ap.add_argument("--selector-receipt", type=Path, default=ROOT / "artifacts" / "selector" / "selector_receipt.json")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "artifacts" / "adapters")

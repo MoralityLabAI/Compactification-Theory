@@ -40,11 +40,11 @@ from src.stats_and_frontier import (
 
 
 ARMS_ORDER = ("30m_q1_ord", "30m_q2_ord", "stock_qwen08b")
-SELECTORS_ORDER = ("A_uniform", "B_greedy", "C_qubo_sa")
+SELECTORS_ORDER = ("A_uniform", "B_greedy", "C_qubo_sa", "R_rco")
 
 
 def _past_soft_stop() -> bool:
-    return datetime.now(LOCAL_TZ) >= datetime.fromisoformat(SOFT_STOP_ISO)
+    return bool(SOFT_STOP_ISO) and datetime.now(LOCAL_TZ) >= datetime.fromisoformat(SOFT_STOP_ISO)
 
 
 def _run_py(cmd: list[str], log_path: Path) -> int:
@@ -105,7 +105,9 @@ def _summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
 def analyze_all(artifacts_dir: Path, data_dir: Path) -> dict[str, Any]:
     evals_dir = artifacts_dir / "evals"
     adapters_dir = artifacts_dir / "adapters"
-    sel_receipt = json.loads((artifacts_dir / "selector" / "selector_receipt.json").read_text(encoding="utf-8"))
+    sel_merged = artifacts_dir / "selector" / "selector_receipt_merged.json"
+    sel_path = sel_merged if sel_merged.is_file() else (artifacts_dir / "selector" / "selector_receipt.json")
+    sel_receipt = json.loads(sel_path.read_text(encoding="utf-8"))
     analysis_dir = artifacts_dir / "analysis"
     analysis_dir.mkdir(parents=True, exist_ok=True)
 
@@ -146,6 +148,34 @@ def analyze_all(artifacts_dir: Path, data_dir: Path) -> dict[str, Any]:
             trp = adapters_dir / lbl / "train_receipt.json"
             if trp.is_file():
                 train_receipts[lbl] = json.loads(trp.read_text(encoding="utf-8"))
+
+    # Also compute exact paired root-level contrasts between EVERY trained adapter on same arm (incl. R_rco!)
+    adapter_contrasts: dict[str, Any] = {}
+    adapter_p_final: dict[str, float] = {}
+    adapter_p_trans: dict[str, float] = {}
+    for arm in ARMS_ORDER:
+        avail_sels = [s for s in ("A_uniform", "B_greedy", "C_qubo_sa", "R_rco") if f"{arm}__{s}" in models_preds]
+        for i in range(len(avail_sels)):
+            for j in range(i + 1, len(avail_sels)):
+                sa, sb = avail_sels[i], avail_sels[j]
+                la, lb = f"{arm}__{sa}", f"{arm}__{sb}"
+                for sp_name, sf_set in (("ood_combined", {"test_ood_motif", "test_ood_band"}), ("test_id", {"test_id"}), ("eval_replay", {"eval_replay"}), ("all_eval", {"test_id", "test_ood_motif", "test_ood_band"})):
+                    af = aggregate_root_scores(models_preds[la], "final_correct", split_filter=sf_set)
+                    bf = aggregate_root_scores(models_preds[lb], "final_correct", split_filter=sf_set)
+                    at = aggregate_root_scores(models_preds[la], "verified_transition_accuracy", split_filter=sf_set)
+                    bt = aggregate_root_scores(models_preds[lb], "verified_transition_accuracy", split_filter=sf_set)
+                    kf = f"{sb}_minus_{sa}__{arm}__{sp_name}__final"
+                    kt = f"{sb}_minus_{sa}__{arm}__{sp_name}__trans"
+                    adapter_contrasts[kf] = paired_root_bootstrap(af, bf)
+                    adapter_contrasts[kt] = paired_root_bootstrap(at, bt)
+                    if sp_name == "ood_combined":
+                        adapter_p_final[kf] = adapter_contrasts[kf]["p_signflip"]
+                        adapter_p_trans[kt] = adapter_contrasts[kt]["p_signflip"]
+    from src.stats_and_frontier import holm_bonferroni
+    adapter_holm_ood = {
+        "final": holm_bonferroni(adapter_p_final) if adapter_p_final else {},
+        "trans": holm_bonferroni(adapter_p_trans) if adapter_p_trans else {},
+    }
 
     fac_ood_final = decompose_recurrence_vs_selection(eval_by_arm_sel, "final_correct", {"test_ood_motif", "test_ood_band"})
     fac_ood_trans = decompose_recurrence_vs_selection(eval_by_arm_sel, "verified_transition_accuracy", {"test_ood_motif", "test_ood_band"})
@@ -220,6 +250,8 @@ def analyze_all(artifacts_dir: Path, data_dir: Path) -> dict[str, Any]:
         "summaries": summaries,
         "eval_receipts": eval_receipts,
         "baseline_contrasts": baseline_contrasts,
+        "adapter_pairwise_contrasts": adapter_contrasts,
+        "adapter_holm_ood": adapter_holm_ood,
         "factorial_ood_final": fac_ood_final,
         "factorial_ood_transition": fac_ood_trans,
         "improvement_per_charged_machine_hour": gain_per_hr,
