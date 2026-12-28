@@ -29,6 +29,27 @@ from compactification_bench.contract_competence import (
 from compactification_bench.evalmath_mam02_v22 import verify_mam02_exact_rational_witnesses
 from compactification_bench.literature import load_paper_catalog, verify_catalog_sync
 from compactification_bench.native_behavior import audit_v21_verifier_separation, generate_cb21_splits, split_sha256
+from compactification_bench.sc01_models import (
+    PARAMETER_DIVISIONS,
+    PLUTO_REFERENCE_SPEC,
+    PREFERRED_10M_BLUEPRINT,
+    TINY_PLUTO_BASELINE_SPEC,
+    TOURNAMENT_ARMS,
+    build_sc01_model,
+    count_parameters,
+)
+from compactification_bench.sc01_openbw_harness import (
+    detect_openbw_environment,
+    generate_openbw_bwapi_bridge_cpp,
+    generate_openbw_headless_build_script,
+)
+from compactification_bench.sc01_pluto_challenge import (
+    build_sc01_receipt,
+    evaluate_sc01_policy,
+    run_sc01_cpu_tournament,
+    train_sc01_policy_cpu,
+    validate_sc01_receipt,
+)
 from compactification_bench.scoring import validate_receipt_schema, verify_receipt_sha256
 from compactification_bench.scoring_v21 import validate_v21_receipt_schema
 from compactification_bench.session import CompactificationSession
@@ -274,8 +295,119 @@ def _cmd_audit_cb22_suite(args: argparse.Namespace) -> int:
         "mam02_exact_rational_witnesses": witnesses,
         "all_passed": all_ok,
     }
-    print(json.dumps(out, indent=2, sort_keys=True))
+    out_text = json.dumps(out, indent=2, sort_keys=True)
+    print(out_text)
     return 0 if all_ok else 1
+
+
+def _cmd_sc01_audit(args: argparse.Namespace) -> int:
+    """Audit COMPACT-SC-01 StarCraft Pluto Compressor spec, OpenBW detection, and runnable arms."""
+    env_info = detect_openbw_environment()
+    blueprint_sum = sum(PREFERRED_10M_BLUEPRINT["components"].values())
+    arm_params: dict[str, dict[str, int]] = {}
+    for arm in ("A", "B", "C", "D", "F", "G"):
+        m_nano = build_sc01_model(arm, scale="nano")
+        arm_params[arm] = {
+            "nano_params": count_parameters(m_nano),
+            "code_zstd19_bytes": m_nano.code_zstd19_bytes(),
+        }
+    out = {
+        "schema": "compact_sc01.audit.v1",
+        "challenge_id": "COMPACT-SC-01",
+        "pluto_reference": PLUTO_REFERENCE_SPEC,
+        "tiny_pluto_baseline": TINY_PLUTO_BASELINE_SPEC,
+        "divisions": [
+            {
+                "name": d.name,
+                "max_parameters": d.max_parameters,
+                "compression_vs_pluto": d.compression_vs_pluto,
+            }
+            for d in PARAMETER_DIVISIONS
+        ],
+        "tournament_arms": TOURNAMENT_ARMS,
+        "preferred_10m_blueprint_sum": blueprint_sum,
+        "runnable_cpu_arms": arm_params,
+        "openbw_environment": env_info,
+    }
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0 if blueprint_sum == 10_000_000 else 1
+
+
+def _cmd_sc01_train(args: argparse.Namespace) -> int:
+    """Train and evaluate a single COMPACT-SC-01 arm on CPU and emit a sealed receipt."""
+    policy = build_sc01_model(args.arm, scale=args.scale)
+    t_stats = train_sc01_policy_cpu(
+        policy,
+        num_episodes=args.episodes,
+        leaderboard_track=args.track,
+        seed=args.seed,
+        cpu_threads=args.cpu_threads,
+    )
+    e_stats = evaluate_sc01_policy(
+        policy,
+        games_per_matchup=args.games_per_matchup,
+        direct_ref_games=args.direct_ref_games,
+        seed=args.seed,
+        cpu_threads=1,
+    )
+    receipt = build_sc01_receipt(
+        policy,
+        t_stats,
+        e_stats,
+        run_id=f"sc01-{args.scale}-arm-{args.arm.lower()}-{args.seed}",
+        seed=args.seed,
+        leaderboard_track=args.track,
+    )
+    errors, sha_ok = validate_sc01_receipt(receipt)
+    txt = json.dumps(receipt, indent=2, sort_keys=True)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(txt + "\n", encoding="utf-8")
+    print(txt)
+    return 0 if (len(errors) == 0 and sha_ok) else 1
+
+
+def _cmd_sc01_tournament(args: argparse.Namespace) -> int:
+    """Run a multi-arm COMPACT-SC-01 CPU tournament and compute empirical kappa(t)."""
+    arms = tuple(a.strip().upper() for a in args.arms.split(",") if a.strip())
+    summary = run_sc01_cpu_tournament(
+        arms=arms,
+        scale=args.scale,
+        train_episodes=args.episodes,
+        games_per_matchup=args.games_per_matchup,
+        direct_ref_games=args.direct_ref_games,
+        leaderboard_track=args.track,
+        seed=args.seed,
+        cpu_threads=args.cpu_threads,
+    )
+    txt = json.dumps(summary, indent=2, sort_keys=True)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(txt + "\n", encoding="utf-8")
+    print(txt)
+    return 0
+
+
+def _cmd_sc01_emit_openbw_bridge(args: argparse.Namespace) -> int:
+    """Emit headless OpenBW build script and C++ BWAPI 4 Hz bridge to a target directory."""
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sh_path = out_dir / "build_openbw_headless.sh"
+    cpp_path = out_dir / "compact_sc01_bwapi_bridge.cpp"
+    sh_path.write_text(generate_openbw_headless_build_script(), encoding="utf-8")
+    cpp_path.write_text(generate_openbw_bwapi_bridge_cpp(), encoding="utf-8")
+    print(
+        json.dumps(
+            {
+                "build_script": str(sh_path),
+                "cpp_bridge": str(cpp_path),
+                "openbw_environment": detect_openbw_environment(),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -333,6 +465,53 @@ def main(argv: list[str] | None = None) -> int:
     p_cale.add_argument("--family", default=None, choices=list(FAMILIES))
     p_cale.add_argument("--out", default=None)
     p_cale.set_defaults(func=_cmd_audit_cale)
+
+    p_sc01_aud = sub.add_parser(
+        "sc01-audit",
+        help="Audit COMPACT-SC-01 StarCraft Pluto Compressor spec, OpenBW detection, and runnable CPU arms",
+    )
+    p_sc01_aud.set_defaults(func=_cmd_sc01_audit)
+
+    p_sc01_train = sub.add_parser(
+        "sc01-train",
+        help="Train and evaluate a single COMPACT-SC-01 arm on CPU (low-RAM) and emit a sealed receipt",
+    )
+    p_sc01_train.add_argument("--arm", default="D", choices=["A", "B", "C", "D", "F", "G"])
+    p_sc01_train.add_argument("--scale", default="nano", choices=["nano", "micro"])
+    p_sc01_train.add_argument("--episodes", type=int, default=36)
+    p_sc01_train.add_argument("--games-per-matchup", type=int, default=2)
+    p_sc01_train.add_argument("--direct-ref-games", type=int, default=18)
+    p_sc01_train.add_argument(
+        "--track", default="independent_self_play", choices=["independent_self_play", "imitation_learning"]
+    )
+    p_sc01_train.add_argument("--seed", type=int, default=20261228)
+    p_sc01_train.add_argument("--cpu-threads", type=int, default=2)
+    p_sc01_train.add_argument("--out", default=None)
+    p_sc01_train.set_defaults(func=_cmd_sc01_train)
+
+    p_sc01_tourn = sub.add_parser(
+        "sc01-tournament",
+        help="Run a multi-arm COMPACT-SC-01 CPU tournament and compute empirical compactification rate kappa(t)",
+    )
+    p_sc01_tourn.add_argument("--arms", default="A,B,C,D,F,G")
+    p_sc01_tourn.add_argument("--scale", default="nano", choices=["nano", "micro"])
+    p_sc01_tourn.add_argument("--episodes", type=int, default=36)
+    p_sc01_tourn.add_argument("--games-per-matchup", type=int, default=2)
+    p_sc01_tourn.add_argument("--direct-ref-games", type=int, default=18)
+    p_sc01_tourn.add_argument(
+        "--track", default="independent_self_play", choices=["independent_self_play", "imitation_learning"]
+    )
+    p_sc01_tourn.add_argument("--seed", type=int, default=20261228)
+    p_sc01_tourn.add_argument("--cpu-threads", type=int, default=2)
+    p_sc01_tourn.add_argument("--out", default=None)
+    p_sc01_tourn.set_defaults(func=_cmd_sc01_tournament)
+
+    p_sc01_bridge = sub.add_parser(
+        "sc01-emit-openbw-bridge",
+        help="Emit headless OpenBW build script and C++ BWAPI 4 Hz bridge",
+    )
+    p_sc01_bridge.add_argument("--out-dir", required=True)
+    p_sc01_bridge.set_defaults(func=_cmd_sc01_emit_openbw_bridge)
 
     ns = parser.parse_args(argv)
     return int(ns.func(ns))

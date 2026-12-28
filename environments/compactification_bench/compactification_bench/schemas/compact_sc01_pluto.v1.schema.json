@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/compact_sc01_pluto.v1.schema.json",
+  "title": "COMPACT-SC-01 The Pluto Challenge Receipt Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "challenge_id",
+    "run_id",
+    "seed",
+    "leaderboard_track",
+    "engine_backend",
+    "openbw_provenance",
+    "division",
+    "architecture_arm",
+    "model_name",
+    "accounting_ledger",
+    "evaluation_summary",
+    "certification_gate",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compact_sc01.pluto_compressor.v1"
+    },
+    "challenge_id": {
+      "const": "COMPACT-SC-01"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "leaderboard_track": {
+      "type": "string",
+      "enum": ["independent_self_play", "imitation_learning"]
+    },
+    "engine_backend": {
+      "type": "string",
+      "enum": ["openbw_native_bwapi", "openbw_protocol_headless_sim"]
+    },
+    "openbw_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openbw_repo",
+        "openbw_commit",
+        "bwapi_repo",
+        "bwapi_commit",
+        "mpq_assets_present",
+        "native_openbw_binary_present",
+        "evidence_label"
+      ],
+      "properties": {
+        "openbw_repo": { "type": "string" },
+        "openbw_commit": { "type": "string" },
+        "bwapi_repo": { "type": "string" },
+        "bwapi_commit": { "type": "string" },
+        "mpq_assets_present": { "type": "boolean" },
+        "native_openbw_binary_present": { "type": "boolean" },
+        "evidence_label": {
+          "type": "string",
+          "enum": ["native_openbw_games", "headless_protocol_sim_no_mpq"]
+        }
+      }
+    },
+    "division": {
+      "type": "string",
+      "enum": [
+        "Reference",
+        "Heavyweight",
+        "Middleweight",
+        "Lightweight",
+        "Featherweight",
+        "Micro",
+        "Nano",
+        "Heuristic"
+      ]
+    },
+    "architecture_arm": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+    },
+    "model_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accounting_ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learned_parameters",
+        "compression_ratio_vs_pluto",
+        "weight_bytes",
+        "weight_quantization",
+        "code_zstd19_bytes",
+        "total_executable_bytes",
+        "inference_flops_per_step",
+        "peak_rss_mb",
+        "training_cpu_seconds",
+        "training_flops_estimate",
+        "energy_per_game_joules",
+        "mean_step_latency_ms",
+        "p99_step_latency_ms"
+      ],
+      "properties": {
+        "learned_parameters": { "type": "integer", "minimum": 0 },
+        "compression_ratio_vs_pluto": { "type": ["number", "null"] },
+        "weight_bytes": { "type": "integer", "minimum": 0 },
+        "weight_quantization": { "type": "string" },
+        "code_zstd19_bytes": { "type": "integer", "minimum": 0 },
+        "total_executable_bytes": { "type": "integer", "minimum": 0 },
+        "inference_flops_per_step": { "type": "integer", "minimum": 0 },
+        "peak_rss_mb": { "type": "number", "minimum": 0 },
+        "training_cpu_seconds": { "type": "number", "minimum": 0 },
+        "training_flops_estimate": { "type": "number", "minimum": 0 },
+        "energy_per_game_joules": { "type": "number", "minimum": 0 },
+        "mean_step_latency_ms": { "type": "number", "minimum": 0 },
+        "p99_step_latency_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "evaluation_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certification_tier",
+        "games_played",
+        "matchup_coverage",
+        "matchup_win_rates",
+        "held_out_maps",
+        "held_out_map_win_rate",
+        "direct_reference_games",
+        "direct_reference_win_rate",
+        "direct_reference_wilson_ci95_low",
+        "direct_reference_wilson_ci95_high",
+        "pool_elo",
+        "reference_elo",
+        "elo_delta_vs_reference",
+        "fog_of_war_equivalent",
+        "decision_hz",
+        "action_latency_frames",
+        "cpu_threads"
+      ],
+      "properties": {
+        "certification_tier": {
+          "type": "string",
+          "enum": ["dev_smoke", "confirm_panel", "finalist_10k"]
+        },
+        "games_played": { "type": "integer", "minimum": 1 },
+        "matchup_coverage": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "matchup_win_rates": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "held_out_maps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "held_out_map_win_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "direct_reference_games": { "type": "integer", "minimum": 1 },
+        "direct_reference_win_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "direct_reference_wilson_ci95_low": { "type": "number", "minimum": 0, "maximum": 1 },
+        "direct_reference_wilson_ci95_high": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pool_elo": { "type": "number" },
+        "reference_elo": { "type": "number" },
+        "elo_delta_vs_reference": { "type": "number" },
+        "fog_of_war_equivalent": { "type": "boolean" },
+        "decision_hz": { "type": "number", "minimum": 0 },
+        "action_latency_frames": { "type": "integer", "minimum": 0 },
+        "cpu_threads": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "certification_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_nine_matchups_covered",
+        "held_out_maps_evaluated",
+        "direct_matchup_ci95_ge_45",
+        "pool_elo_within_50",
+        "fog_of_war_parity",
+        "action_frequency_le_4hz",
+        "action_latency_ge_4_frames",
+        "finalist_10k_games_met",
+        "native_openbw_verified",
+        "certified_parity",
+        "verdict"
+      ],
+      "properties": {
+        "all_nine_matchups_covered": { "type": "boolean" },
+        "held_out_maps_evaluated": { "type": "boolean" },
+        "direct_matchup_ci95_ge_45": { "type": "boolean" },
+        "pool_elo_within_50": { "type": "boolean" },
+        "fog_of_war_parity": { "type": "boolean" },
+        "action_frequency_le_4hz": { "type": "boolean" },
+        "action_latency_ge_4_frames": { "type": "boolean" },
+        "finalist_10k_games_met": { "type": "boolean" },
+        "native_openbw_verified": { "type": "boolean" },
+        "certified_parity": { "type": "boolean" },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "CERTIFIED_PARITY",
+            "PROVISIONAL_DEV_PASS",
+            "HOLD_BELOW_PARITY",
+            "REJECT_CONSTRAINT_VIOLATION",
+            "REFERENCE_ANCHOR"
+          ]
+        }
+      }
+    },
+    "training_trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "receipt_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

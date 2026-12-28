@@ -128,3 +128,20 @@ See [`research/cb22_blc_constraint_compactification/REPORT.md`](../../research/c
 ## 7. Empirical GPU Pilot: Large 9x9 Sudoku TRM Compactification
 
 See [`experiments/sudoku_trm/REPORT.md`](experiments/sudoku_trm/REPORT.md) and its Draft 2020-12 SHA-256-sealed receipts (`receipt_stage2_structural_compact.json`, `receipt_track_a_direct_compact.json`, `receipt_track_b_cyborg_compact.json`) for a full CUDA/RTX 5080 validation directly compacting a **4.86M-parameter (`9.73 MB` BF16) Looped Sudoku TRM** into a **496K-parameter executable TRM** (`9.81x` fewer params, `22.08x` smaller MDL byte ledger, `2.73x` lower HBM, `1.78x` `b=1` / `3.14x` `b=32` CUDA Graph speedup) with **zero gradient steps**, head-to-head against matched-budget `scratch_small`, `kl_distilled`, and `native_ptq`.
+
+---
+
+## 8. COMPACT-SC-01 — The Pluto Challenge (Headless StarCraft Compressor)
+
+Adds a full **StarCraft: Brood War** compactification benchmark targeting Pluto (CoG 2026, `315M` INT8) across 8 parameter divisions (`Reference` 315M down to `Nano` 100K + `Heuristic` 0), 10 architecture tournament arms (`A–J`), separate `independent_self_play` vs `imitation_learning` leaderboards, Draft 2020-12 SHA-256 receipt sealing (`compact_sc01.pluto_compressor.v1`), and empirical compactification rate tracking $\kappa(t) = -d\log_2 P^*(t)/dt$:
+
+- **OpenBW Headless Harness & Protocol RTS ([`sc01_openbw_harness.py`](compactification_bench/sc01_openbw_harness.py)):** Emits reproducible Linux headless `OpenBW/openbw` + `OpenBW/bwapi` build scripts and a C++ 4 Hz BWAPI bridge (external user-supplied MPQs via `OPENBW_MPQ_DIR`), paired with a deterministic CPU-only `< 50 MB` RAM OpenBW-protocol simulator (all 3 races, 9 matchups, 4 Hz / 4-frame latency, strict fog-of-war, held-out maps, frozen 5-bot pool).
+- **Runnable CPU Architectures ([`sc01_models.py`](compactification_bench/sc01_models.py)):** Implements Arm A (Transformer), Arm B (CNN+GRU / TinyPluto-style), Arm C (Basil Looped Transformer), Arm D (Nested 6/24/96-frame Multi-Frequency Recurrent Transformer + adaptive depth), Arm F (Zero-Param Heuristic, `zstd -19` code-billed), and Arm G (Heuristic + Neural Residual), plus the 10M blueprint.
+- **CPU Trainer, Certification Gate & $\kappa(t)$ ([`sc01_pluto_challenge.py`](compactification_bench/sc01_pluto_challenge.py)):** Trains and evaluates strictly on CPU (`< 400 MB` RSS), enforcing fail-closed `CERTIFIED_PARITY` (`>= 10,000` games, native OpenBW, all 9 matchups, held-out maps, Wilson 95% CI $\ge 45\%$, Elo within 50).
+
+```bash
+PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli sc01-audit
+PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli sc01-tournament --arms A,B,C,D,F,G --scale nano --cpu-threads 1
+```
+
+See [`research/compact_sc01_pluto_compressor/REPORT.md`](../../research/compact_sc01_pluto_compressor/REPORT.md) for the CPU-only Nano pilot results and sealed tournament receipts.

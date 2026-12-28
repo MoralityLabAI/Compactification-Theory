@@ -1,0 +1,636 @@
+{
+  "challenge_id": "COMPACT-SC-01",
+  "compactification_rate_kappa": {
+    "elo_margin": 50.0,
+    "final_p_star": null,
+    "overall_kappa_halvings_per_unit_t": 0.0,
+    "reference_elo": 1500.0,
+    "trajectory": [
+      {
+        "candidate_parameters": 54397,
+        "expenditure_t": 0.017404,
+        "log2_p_star": null,
+        "model_name": "arm_a_transformer_nano",
+        "p_star": null,
+        "pool_elo": 800.0,
+        "qualifies_parity": false
+      },
+      {
+        "candidate_parameters": 61637,
+        "expenditure_t": 0.027873,
+        "log2_p_star": null,
+        "model_name": "arm_b_cnn_gru_nano",
+        "p_star": null,
+        "pool_elo": 800.0,
+        "qualifies_parity": false
+      },
+      {
+        "candidate_parameters": 56849,
+        "expenditure_t": 0.044301,
+        "log2_p_star": null,
+        "model_name": "arm_c_basil_looped_nano",
+        "p_star": null,
+        "pool_elo": 800.0,
+        "qualifies_parity": false
+      },
+      {
+        "candidate_parameters": 90304,
+        "expenditure_t": 0.061948,
+        "log2_p_star": null,
+        "model_name": "arm_d_nested_multifreq_nano",
+        "p_star": null,
+        "pool_elo": 800.0,
+        "qualifies_parity": false
+      }
+    ],
+    "transitions": []
+  },
+  "cpu_threads": 1,
+  "leaderboard_track": "imitation_learning",
+  "openbw_environment": {
+    "bwapi_commit": "38343b0263e7de72f4a7ab66d897a879b4a97802",
+    "bwapi_repo": "https://github.com/OpenBW/bwapi",
+    "evidence_label": "headless_protocol_sim_no_mpq",
+    "missing_mpq_files": [
+      "StarDat.mpq",
+      "BrooDat.mpq",
+      "patch_rt.mpq"
+    ],
+    "mpq_assets_present": false,
+    "mpq_dir_configured": false,
+    "native_openbw_binary_present": false,
+    "native_openbw_ready": false,
+    "openbw_commit": "4b046d5f65302b10cb0a745f0fecd37ec85b20a8",
+    "openbw_repo": "https://github.com/OpenBW/openbw",
+    "recommended_backend": "openbw_protocol_headless_sim"
+  },
+  "receipts": [
+    {
+      "accounting_ledger": {
+        "code_zstd19_bytes": 0,
+        "compression_ratio_vs_pluto": 5790.76,
+        "energy_per_game_joules": 8.8537,
+        "inference_flops_per_step": 816864,
+        "learned_parameters": 54397,
+        "mean_step_latency_ms": 4.2776,
+        "p99_step_latency_ms": 16.2673,
+        "peak_rss_mb": 333.91,
+        "total_executable_bytes": 54397,
+        "training_cpu_seconds": 62.654,
+        "training_flops_estimate": 6609246624.0,
+        "weight_bytes": 54397,
+        "weight_quantization": "INT8_REPORTED_FP32_CPU_TRAIN"
+      },
+      "architecture_arm": "A",
+      "certification_gate": {
+        "action_frequency_le_4hz": true,
+        "action_latency_ge_4_frames": true,
+        "all_nine_matchups_covered": true,
+        "certified_parity": false,
+        "direct_matchup_ci95_ge_45": false,
+        "finalist_10k_games_met": false,
+        "fog_of_war_parity": true,
+        "held_out_maps_evaluated": true,
+        "native_openbw_verified": false,
+        "pool_elo_within_50": false,
+        "verdict": "HOLD_BELOW_PARITY"
+      },
+      "challenge_id": "COMPACT-SC-01",
+      "division": "Nano",
+      "engine_backend": "openbw_protocol_headless_sim",
+      "evaluation_summary": {
+        "action_latency_frames": 4,
+        "certification_tier": "dev_smoke",
+        "cpu_threads": 1,
+        "decision_hz": 4.0,
+        "direct_reference_games": 18,
+        "direct_reference_wilson_ci95_high": 0.1759,
+        "direct_reference_wilson_ci95_low": 0.0,
+        "direct_reference_win_rate": 0.0,
+        "elo_delta_vs_reference": -700.0,
+        "fog_of_war_equivalent": true,
+        "games_played": 36,
+        "held_out_map_win_rate": 0.0,
+        "held_out_maps": [
+          "Polypoid_HeldOut",
+          "Eclipse_HeldOut"
+        ],
+        "matchup_coverage": [
+          "TvT",
+          "TvP",
+          "TvZ",
+          "PvT",
+          "PvP",
+          "PvZ",
+          "ZvT",
+          "ZvP",
+          "ZvZ"
+        ],
+        "matchup_win_rates": {
+          "PvP": 0.0,
+          "PvT": 0.0,
+          "PvZ": 0.0,
+          "TvP": 0.0,
+          "TvT": 0.0,
+          "TvZ": 0.0,
+          "ZvP": 0.0,
+          "ZvT": 0.0,
+          "ZvZ": 0.0
+        },
+        "pool_elo": 800.0,
+        "reference_elo": 1500.0
+      },
+      "leaderboard_track": "imitation_learning",
+      "model_name": "arm_a_transformer_nano",
+      "openbw_provenance": {
+        "bwapi_commit": "38343b0263e7de72f4a7ab66d897a879b4a97802",
+        "bwapi_repo": "https://github.com/OpenBW/bwapi",
+        "evidence_label": "headless_protocol_sim_no_mpq",
+        "mpq_assets_present": false,
+        "native_openbw_binary_present": false,
+        "openbw_commit": "4b046d5f65302b10cb0a745f0fecd37ec85b20a8",
+        "openbw_repo": "https://github.com/OpenBW/openbw"
+      },
+      "receipt_sha256": "35aef8bea0c8d9e73f8a040c6054171e51d9a36bbb7a1798905946a1eb83f18e",
+      "run_id": "sc01-nano-arm-a-20261228",
+      "schema_version": "compact_sc01.pluto_compressor.v1",
+      "seed": 20261228,
+      "training_trace": [
+        {
+          "episode": 6,
+          "loss": 13.3739,
+          "matchup": "PvZ",
+          "rss_mb": 327.79,
+          "total_reward": -4.687,
+          "winner": 1
+        },
+        {
+          "episode": 12,
+          "loss": 8.2296,
+          "matchup": "TvZ",
+          "rss_mb": 315.45,
+          "total_reward": -4.623,
+          "winner": 1
+        },
+        {
+          "episode": 18,
+          "loss": 8.2168,
+          "matchup": "ZvZ",
+          "rss_mb": 320.67,
+          "total_reward": -4.438,
+          "winner": 1
+        },
+        {
+          "episode": 24,
+          "loss": 9.3625,
+          "matchup": "PvZ",
+          "rss_mb": 328.95,
+          "total_reward": -4.572,
+          "winner": 1
+        },
+        {
+          "episode": 30,
+          "loss": 9.0383,
+          "matchup": "TvZ",
+          "rss_mb": 324.82,
+          "total_reward": -6.004,
+          "winner": 1
+        },
+        {
+          "episode": 36,
+          "loss": 9.4201,
+          "matchup": "ZvZ",
+          "rss_mb": 333.33,
+          "total_reward": -4.683,
+          "winner": 1
+        }
+      ]
+    },
+    {
+      "accounting_ledger": {
+        "code_zstd19_bytes": 0,
+        "compression_ratio_vs_pluto": 5110.57,
+        "energy_per_game_joules": 4.2605,
+        "inference_flops_per_step": 382608,
+        "learned_parameters": 61637,
+        "mean_step_latency_ms": 1.7081,
+        "p99_step_latency_ms": 9.37,
+        "peak_rss_mb": 327.3,
+        "total_executable_bytes": 61637,
+        "training_cpu_seconds": 37.69,
+        "training_flops_estimate": 3210463728.0,
+        "weight_bytes": 61637,
+        "weight_quantization": "INT8_REPORTED_FP32_CPU_TRAIN"
+      },
+      "architecture_arm": "B",
+      "certification_gate": {
+        "action_frequency_le_4hz": true,
+        "action_latency_ge_4_frames": true,
+        "all_nine_matchups_covered": true,
+        "certified_parity": false,
+        "direct_matchup_ci95_ge_45": false,
+        "finalist_10k_games_met": false,
+        "fog_of_war_parity": true,
+        "held_out_maps_evaluated": true,
+        "native_openbw_verified": false,
+        "pool_elo_within_50": false,
+        "verdict": "HOLD_BELOW_PARITY"
+      },
+      "challenge_id": "COMPACT-SC-01",
+      "division": "Nano",
+      "engine_backend": "openbw_protocol_headless_sim",
+      "evaluation_summary": {
+        "action_latency_frames": 4,
+        "certification_tier": "dev_smoke",
+        "cpu_threads": 1,
+        "decision_hz": 4.0,
+        "direct_reference_games": 18,
+        "direct_reference_wilson_ci95_high": 0.1759,
+        "direct_reference_wilson_ci95_low": 0.0,
+        "direct_reference_win_rate": 0.0,
+        "elo_delta_vs_reference": -700.0,
+        "fog_of_war_equivalent": true,
+        "games_played": 36,
+        "held_out_map_win_rate": 0.0,
+        "held_out_maps": [
+          "Polypoid_HeldOut",
+          "Eclipse_HeldOut"
+        ],
+        "matchup_coverage": [
+          "TvT",
+          "TvP",
+          "TvZ",
+          "PvT",
+          "PvP",
+          "PvZ",
+          "ZvT",
+          "ZvP",
+          "ZvZ"
+        ],
+        "matchup_win_rates": {
+          "PvP": 0.0,
+          "PvT": 0.0,
+          "PvZ": 0.0,
+          "TvP": 0.0,
+          "TvT": 0.0,
+          "TvZ": 0.0,
+          "ZvP": 0.0,
+          "ZvT": 0.0,
+          "ZvZ": 0.0
+        },
+        "pool_elo": 800.0,
+        "reference_elo": 1500.0
+      },
+      "leaderboard_track": "imitation_learning",
+      "model_name": "arm_b_cnn_gru_nano",
+      "openbw_provenance": {
+        "bwapi_commit": "38343b0263e7de72f4a7ab66d897a879b4a97802",
+        "bwapi_repo": "https://github.com/OpenBW/bwapi",
+        "evidence_label": "headless_protocol_sim_no_mpq",
+        "mpq_assets_present": false,
+        "native_openbw_binary_present": false,
+        "openbw_commit": "4b046d5f65302b10cb0a745f0fecd37ec85b20a8",
+        "openbw_repo": "https://github.com/OpenBW/openbw"
+      },
+      "receipt_sha256": "7eea658c1b2abb9d6c9335dc8d80f5778186adcce3b262cb446c820333e07a80",
+      "run_id": "sc01-nano-arm-b-20261228",
+      "schema_version": "compact_sc01.pluto_compressor.v1",
+      "seed": 20261329,
+      "training_trace": [
+        {
+          "episode": 6,
+          "loss": 15.32,
+          "matchup": "PvZ",
+          "rss_mb": 322.67,
+          "total_reward": -4.53,
+          "winner": 1
+        },
+        {
+          "episode": 12,
+          "loss": 8.3119,
+          "matchup": "TvZ",
+          "rss_mb": 325.94,
+          "total_reward": -4.455,
+          "winner": 1
+        },
+        {
+          "episode": 18,
+          "loss": 11.3756,
+          "matchup": "ZvZ",
+          "rss_mb": 318.82,
+          "total_reward": -4.418,
+          "winner": 1
+        },
+        {
+          "episode": 24,
+          "loss": 9.8254,
+          "matchup": "PvZ",
+          "rss_mb": 322.11,
+          "total_reward": -4.718,
+          "winner": 1
+        },
+        {
+          "episode": 30,
+          "loss": 11.6521,
+          "matchup": "TvZ",
+          "rss_mb": 322.64,
+          "total_reward": -6.034,
+          "winner": 1
+        },
+        {
+          "episode": 36,
+          "loss": 11.5922,
+          "matchup": "ZvZ",
+          "rss_mb": 323.92,
+          "total_reward": -4.601,
+          "winner": 1
+        }
+      ]
+    },
+    {
+      "accounting_ledger": {
+        "code_zstd19_bytes": 0,
+        "compression_ratio_vs_pluto": 5540.99,
+        "energy_per_game_joules": 10.1653,
+        "inference_flops_per_step": 674352,
+        "learned_parameters": 56849,
+        "mean_step_latency_ms": 4.9678,
+        "p99_step_latency_ms": 16.3177,
+        "peak_rss_mb": 356.03,
+        "total_executable_bytes": 56849,
+        "training_cpu_seconds": 59.139,
+        "training_flops_estimate": 5332775616.0,
+        "weight_bytes": 56849,
+        "weight_quantization": "INT8_REPORTED_FP32_CPU_TRAIN"
+      },
+      "architecture_arm": "C",
+      "certification_gate": {
+        "action_frequency_le_4hz": true,
+        "action_latency_ge_4_frames": true,
+        "all_nine_matchups_covered": true,
+        "certified_parity": false,
+        "direct_matchup_ci95_ge_45": false,
+        "finalist_10k_games_met": false,
+        "fog_of_war_parity": true,
+        "held_out_maps_evaluated": true,
+        "native_openbw_verified": false,
+        "pool_elo_within_50": false,
+        "verdict": "HOLD_BELOW_PARITY"
+      },
+      "challenge_id": "COMPACT-SC-01",
+      "division": "Nano",
+      "engine_backend": "openbw_protocol_headless_sim",
+      "evaluation_summary": {
+        "action_latency_frames": 4,
+        "certification_tier": "dev_smoke",
+        "cpu_threads": 1,
+        "decision_hz": 4.0,
+        "direct_reference_games": 18,
+        "direct_reference_wilson_ci95_high": 0.1759,
+        "direct_reference_wilson_ci95_low": 0.0,
+        "direct_reference_win_rate": 0.0,
+        "elo_delta_vs_reference": -700.0,
+        "fog_of_war_equivalent": true,
+        "games_played": 36,
+        "held_out_map_win_rate": 0.0,
+        "held_out_maps": [
+          "Polypoid_HeldOut",
+          "Eclipse_HeldOut"
+        ],
+        "matchup_coverage": [
+          "TvT",
+          "TvP",
+          "TvZ",
+          "PvT",
+          "PvP",
+          "PvZ",
+          "ZvT",
+          "ZvP",
+          "ZvZ"
+        ],
+        "matchup_win_rates": {
+          "PvP": 0.0,
+          "PvT": 0.0,
+          "PvZ": 0.0,
+          "TvP": 0.0,
+          "TvT": 0.0,
+          "TvZ": 0.0,
+          "ZvP": 0.0,
+          "ZvT": 0.0,
+          "ZvZ": 0.0
+        },
+        "pool_elo": 800.0,
+        "reference_elo": 1500.0
+      },
+      "leaderboard_track": "imitation_learning",
+      "model_name": "arm_c_basil_looped_nano",
+      "openbw_provenance": {
+        "bwapi_commit": "38343b0263e7de72f4a7ab66d897a879b4a97802",
+        "bwapi_repo": "https://github.com/OpenBW/bwapi",
+        "evidence_label": "headless_protocol_sim_no_mpq",
+        "mpq_assets_present": false,
+        "native_openbw_binary_present": false,
+        "openbw_commit": "4b046d5f65302b10cb0a745f0fecd37ec85b20a8",
+        "openbw_repo": "https://github.com/OpenBW/openbw"
+      },
+      "receipt_sha256": "c42c4a66be302b1c9cf45a59575c7737656d8f9369fee5e5adea9c9577734fd1",
+      "run_id": "sc01-nano-arm-c-20261228",
+      "schema_version": "compact_sc01.pluto_compressor.v1",
+      "seed": 20261430,
+      "training_trace": [
+        {
+          "episode": 6,
+          "loss": 9.8547,
+          "matchup": "PvZ",
+          "rss_mb": 352.01,
+          "total_reward": -4.626,
+          "winner": 1
+        },
+        {
+          "episode": 12,
+          "loss": 7.0951,
+          "matchup": "TvZ",
+          "rss_mb": 337.63,
+          "total_reward": -4.558,
+          "winner": 1
+        },
+        {
+          "episode": 18,
+          "loss": 7.7729,
+          "matchup": "ZvZ",
+          "rss_mb": 345.84,
+          "total_reward": -4.436,
+          "winner": 1
+        },
+        {
+          "episode": 24,
+          "loss": 8.7755,
+          "matchup": "PvZ",
+          "rss_mb": 348.62,
+          "total_reward": -4.617,
+          "winner": 1
+        },
+        {
+          "episode": 30,
+          "loss": 7.6971,
+          "matchup": "TvZ",
+          "rss_mb": 354.96,
+          "total_reward": -5.852,
+          "winner": 1
+        },
+        {
+          "episode": 36,
+          "loss": 9.3821,
+          "matchup": "ZvZ",
+          "rss_mb": 354.67,
+          "total_reward": -4.693,
+          "winner": 1
+        }
+      ]
+    },
+    {
+      "accounting_ledger": {
+        "code_zstd19_bytes": 0,
+        "compression_ratio_vs_pluto": 3488.22,
+        "energy_per_game_joules": 11.7926,
+        "inference_flops_per_step": 1058288,
+        "learned_parameters": 90304,
+        "mean_step_latency_ms": 5.5399,
+        "p99_step_latency_ms": 19.5423,
+        "peak_rss_mb": 364.08,
+        "total_executable_bytes": 90304,
+        "training_cpu_seconds": 63.529,
+        "training_flops_estimate": 8543559024.0,
+        "weight_bytes": 90304,
+        "weight_quantization": "INT8_REPORTED_FP32_CPU_TRAIN"
+      },
+      "architecture_arm": "D",
+      "certification_gate": {
+        "action_frequency_le_4hz": true,
+        "action_latency_ge_4_frames": true,
+        "all_nine_matchups_covered": true,
+        "certified_parity": false,
+        "direct_matchup_ci95_ge_45": false,
+        "finalist_10k_games_met": false,
+        "fog_of_war_parity": true,
+        "held_out_maps_evaluated": true,
+        "native_openbw_verified": false,
+        "pool_elo_within_50": false,
+        "verdict": "HOLD_BELOW_PARITY"
+      },
+      "challenge_id": "COMPACT-SC-01",
+      "division": "Nano",
+      "engine_backend": "openbw_protocol_headless_sim",
+      "evaluation_summary": {
+        "action_latency_frames": 4,
+        "certification_tier": "dev_smoke",
+        "cpu_threads": 1,
+        "decision_hz": 4.0,
+        "direct_reference_games": 18,
+        "direct_reference_wilson_ci95_high": 0.1759,
+        "direct_reference_wilson_ci95_low": 0.0,
+        "direct_reference_win_rate": 0.0,
+        "elo_delta_vs_reference": -700.0,
+        "fog_of_war_equivalent": true,
+        "games_played": 36,
+        "held_out_map_win_rate": 0.0,
+        "held_out_maps": [
+          "Polypoid_HeldOut",
+          "Eclipse_HeldOut"
+        ],
+        "matchup_coverage": [
+          "TvT",
+          "TvP",
+          "TvZ",
+          "PvT",
+          "PvP",
+          "PvZ",
+          "ZvT",
+          "ZvP",
+          "ZvZ"
+        ],
+        "matchup_win_rates": {
+          "PvP": 0.0,
+          "PvT": 0.0,
+          "PvZ": 0.0,
+          "TvP": 0.0,
+          "TvT": 0.0,
+          "TvZ": 0.0,
+          "ZvP": 0.0,
+          "ZvT": 0.0,
+          "ZvZ": 0.0
+        },
+        "pool_elo": 800.0,
+        "reference_elo": 1500.0
+      },
+      "leaderboard_track": "imitation_learning",
+      "model_name": "arm_d_nested_multifreq_nano",
+      "openbw_provenance": {
+        "bwapi_commit": "38343b0263e7de72f4a7ab66d897a879b4a97802",
+        "bwapi_repo": "https://github.com/OpenBW/bwapi",
+        "evidence_label": "headless_protocol_sim_no_mpq",
+        "mpq_assets_present": false,
+        "native_openbw_binary_present": false,
+        "openbw_commit": "4b046d5f65302b10cb0a745f0fecd37ec85b20a8",
+        "openbw_repo": "https://github.com/OpenBW/openbw"
+      },
+      "receipt_sha256": "588c8e9edd67695e1e14b3719bcf086849204b1f101d2d3452ed76fe2d9bbeb9",
+      "run_id": "sc01-nano-arm-d-20261228",
+      "schema_version": "compact_sc01.pluto_compressor.v1",
+      "seed": 20261531,
+      "training_trace": [
+        {
+          "episode": 6,
+          "loss": 11.2862,
+          "matchup": "PvZ",
+          "rss_mb": 355.62,
+          "total_reward": -4.766,
+          "winner": 1
+        },
+        {
+          "episode": 12,
+          "loss": 8.0613,
+          "matchup": "TvZ",
+          "rss_mb": 344.12,
+          "total_reward": -4.328,
+          "winner": 1
+        },
+        {
+          "episode": 18,
+          "loss": 12.9908,
+          "matchup": "ZvZ",
+          "rss_mb": 347.45,
+          "total_reward": 4.674,
+          "winner": 0
+        },
+        {
+          "episode": 24,
+          "loss": 9.404,
+          "matchup": "PvZ",
+          "rss_mb": 364.08,
+          "total_reward": -4.603,
+          "winner": 1
+        },
+        {
+          "episode": 30,
+          "loss": 8.0297,
+          "matchup": "TvZ",
+          "rss_mb": 353.23,
+          "total_reward": -4.529,
+          "winner": 1
+        },
+        {
+          "episode": 36,
+          "loss": 12.9637,
+          "matchup": "ZvZ",
+          "rss_mb": 357.6,
+          "total_reward": -4.554,
+          "winner": 1
+        }
+      ]
+    }
+  ],
+  "scale": "nano",
+  "schema": "compact_sc01.tournament_summary.v1",
+  "seed": 20261228
+}
