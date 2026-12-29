@@ -1,0 +1,1347 @@
+{
+  "schema": "gln_pfaffian_spectrum_01.receipt.v1",
+  "seed": 20261229,
+  "hardware": "CPU-only (0 MiB GPU)",
+  "rrc25_model_anchor": {
+    "source_file": "research/rrc_compactification/model25.py",
+    "checkpoint_sha256": "54f225f2a61c52fee5a740576eaab3bcbc5280a595fc1ac1ac115ec8ac26c41b",
+    "hidden_dim": 12,
+    "vocab_dim": 16,
+    "parameter_count": 1000,
+    "nor07_nor08_certified_attractors": 2,
+    "nor04_12step_contraction_K1_upper": "928242792263/1000000000000",
+    "nor08_24step_contraction_K2_upper": "20757737384308237464323670318943/25000000000000000000000000000000",
+    "nor08d_cross_basin_separation_lower": 5.020911335789842
+  },
+  "activation_formats": {
+    "exp_affine": {
+      "n_vars": 1,
+      "chain_len": 1,
+      "chain_deg": 1,
+      "eq_deg": 1
+    },
+    "sigmoid_affine": {
+      "n_vars": 1,
+      "chain_len": 1,
+      "chain_deg": 2,
+      "eq_deg": 1
+    },
+    "tanh_affine": {
+      "n_vars": 1,
+      "chain_len": 1,
+      "chain_deg": 2,
+      "eq_deg": 1
+    },
+    "softplus_affine": {
+      "n_vars": 1,
+      "chain_len": 2,
+      "chain_deg": 2,
+      "eq_deg": 1
+    },
+    "gelu_sigmoid_affine": {
+      "n_vars": 1,
+      "chain_len": 1,
+      "chain_deg": 2,
+      "eq_deg": 2
+    },
+    "gelu_erf_affine": {
+      "n_vars": 1,
+      "chain_len": 2,
+      "chain_deg": 2,
+      "eq_deg": 2
+    }
+  },
+  "architecture_bounds": [
+    {
+      "label": "1D tanh/sigmoid 1-step RNN",
+      "spec": {
+        "n_vars": 1,
+        "chain_len": 1,
+        "chain_deg": 2,
+        "eq_deg": 1
+      },
+      "min_gln_format_S": 16,
+      "khovanskii_exact": 3,
+      "khovanskii_log2": 1.585,
+      "khovanskii_log10": 0.4771,
+      "khovanskii_bit_budget_ceil_log2": 2,
+      "gln_iter_rolle_bezout_log2": 3566.3749,
+      "gln_iter_rolle_bezout_log10": 1073.5858,
+      "gln_tw3_tower": {
+        "S": 16,
+        "expression": "2^(2^(2^16))",
+        "log2_log2_tw3_exact_int": 65536,
+        "log10_of_log2_log2_tw3": 4.816479930623699,
+        "pila_wilkie_height_exponent": "1/16",
+        "pila_wilkie_height_exponent_float": 0.0625
+      }
+    },
+    {
+      "label": "2D tanh/sigmoid 1-step RNN",
+      "spec": {
+        "n_vars": 2,
+        "chain_len": 2,
+        "chain_deg": 2,
+        "eq_deg": 1
+      },
+      "min_gln_format_S": 16,
+      "khovanskii_exact": 50,
+      "khovanskii_log2": 5.6439,
+      "khovanskii_log10": 1.699,
+      "khovanskii_bit_budget_ceil_log2": 6,
+      "gln_iter_rolle_bezout_log2": 5476.9598,
+      "gln_iter_rolle_bezout_log10": 1648.7292,
+      "gln_tw3_tower": {
+        "S": 16,
+        "expression": "2^(2^(2^16))",
+        "log2_log2_tw3_exact_int": 65536,
+        "log10_of_log2_log2_tw3": 4.816479930623699,
+        "pila_wilkie_height_exponent": "1/16",
+        "pila_wilkie_height_exponent_float": 0.0625
+      }
+    },
+    {
+      "label": "RRC-25 GRU (d=12, 1-step, z-gate reduced)",
+      "spec": {
+        "n_vars": 12,
+        "chain_len": 24,
+        "chain_deg": 5,
+        "eq_deg": 1
+      },
+      "min_gln_format_S": 36,
+      "khovanskii_exact": 855450419312691885806671090705968397219886275889228808721706101249852749757723949481323441588546951109895664448320560301080576,
+      "khovanskii_log2": 418.3377,
+      "khovanskii_log10": 125.9322,
+      "khovanskii_bit_budget_ceil_log2": 419,
+      "gln_iter_rolle_bezout_log2": 270965.2716,
+      "gln_iter_rolle_bezout_log10": 81568.6745,
+      "gln_tw3_tower": {
+        "S": 36,
+        "expression": "2^(2^(2^36))",
+        "log2_log2_tw3_exact_int": 68719476736,
+        "log10_of_log2_log2_tw3": 10.837079843903323,
+        "pila_wilkie_height_exponent": "1/36",
+        "pila_wilkie_height_exponent_float": 0.027777777777777776
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 418
+    },
+    {
+      "label": "RRC-25 GRU (d=12, 1-step, full 3d chain)",
+      "spec": {
+        "n_vars": 12,
+        "chain_len": 36,
+        "chain_deg": 5,
+        "eq_deg": 2
+      },
+      "min_gln_format_S": 48,
+      "khovanskii_exact": 219220003633704264418097095944198051997188957130820185649718302576408475901278912964218762850166818931875374123268450592240368059176327925984727184763456556560771100398974454256765057914734784312430347785277470159998020237727685933653185644433404925786292486144,
+      "khovanskii_log2": 864.8337,
+      "khovanskii_log10": 260.3409,
+      "khovanskii_bit_budget_ceil_log2": 865,
+      "gln_iter_rolle_bezout_log2": 746485.6915,
+      "gln_iter_rolle_bezout_log10": 224714.5845,
+      "gln_tw3_tower": {
+        "S": 48,
+        "expression": "2^(2^(2^48))",
+        "log2_log2_tw3_exact_int": 281474976710656,
+        "log10_of_log2_log2_tw3": 14.449439791871097,
+        "pila_wilkie_height_exponent": "1/48",
+        "pila_wilkie_height_exponent_float": 0.020833333333333332
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 864
+    },
+    {
+      "label": "RRC-25 GRU (d=12, 12-step NOR-04 block)",
+      "spec": {
+        "n_vars": 12,
+        "chain_len": 432,
+        "chain_deg": 137,
+        "eq_deg": 13
+      },
+      "min_gln_format_S": 444,
+      "khovanskii_exact": null,
+      "khovanskii_log2": 97808.1384,
+      "khovanskii_log10": 29443.1835,
+      "khovanskii_bit_budget_ceil_log2": 97809,
+      "gln_iter_rolle_bezout_log2": 1009400171.7706,
+      "gln_iter_rolle_bezout_log10": 303859729.3313,
+      "gln_tw3_tower": {
+        "S": 444,
+        "expression": "2^(2^(2^444))",
+        "log2_log2_tw3_exact_int": "2^444",
+        "log10_of_log2_log2_tw3": 133.65731807480765,
+        "pila_wilkie_height_exponent": "1/444",
+        "pila_wilkie_height_exponent_float": 0.0022522522522522522
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 97808
+    },
+    {
+      "label": "RRC-25 GRU (d=12, 24-step NOR-07/08 block)",
+      "spec": {
+        "n_vars": 12,
+        "chain_len": 864,
+        "chain_deg": 419,
+        "eq_deg": 25
+      },
+      "min_gln_format_S": 876,
+      "khovanskii_exact": null,
+      "khovanskii_log2": 383564.9331,
+      "khovanskii_log10": 115464.5501,
+      "khovanskii_bit_budget_ceil_log2": 383565,
+      "gln_iter_rolle_bezout_log2": 8491417749.0774,
+      "gln_iter_rolle_bezout_log10": 2556171448.1858,
+      "gln_tw3_tower": {
+        "S": 876,
+        "expression": "2^(2^(2^876))",
+        "log2_log2_tw3_exact_int": "2^876",
+        "log10_of_log2_log2_tw3": 263.7022762016475,
+        "pila_wilkie_height_exponent": "1/876",
+        "pila_wilkie_height_exponent_float": 0.001141552511415525
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 383564
+    },
+    {
+      "label": "GRU comparison (d=16, 1-step, z-gate reduced)",
+      "spec": {
+        "n_vars": 16,
+        "chain_len": 32,
+        "chain_deg": 5,
+        "eq_deg": 1
+      },
+      "min_gln_format_S": 48,
+      "khovanskii_exact": 2412117466383213594402501148974250258938684488778783131533034428507725153538040485939431137590581827766432950510933106250630021681331079111468561931369935699257655923868875694827749244820203127126647488848592896,
+      "khovanskii_log2": 698.8752,
+      "khovanskii_log10": 210.3824,
+      "khovanskii_bit_budget_ceil_log2": 699,
+      "gln_iter_rolle_bezout_log2": 664309.8528,
+      "gln_iter_rolle_bezout_log10": 199977.1921,
+      "gln_tw3_tower": {
+        "S": 48,
+        "expression": "2^(2^(2^48))",
+        "log2_log2_tw3_exact_int": 281474976710656,
+        "log10_of_log2_log2_tw3": 14.449439791871097,
+        "pila_wilkie_height_exponent": "1/48",
+        "pila_wilkie_height_exponent_float": 0.020833333333333332
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 698
+    },
+    {
+      "label": "GRU comparison (d=16, 1-step, full 3d chain)",
+      "spec": {
+        "n_vars": 16,
+        "chain_len": 48,
+        "chain_deg": 5,
+        "eq_deg": 2
+      },
+      "min_gln_format_S": 64,
+      "khovanskii_exact": null,
+      "khovanskii_log2": 1460.7958,
+      "khovanskii_log10": 439.7434,
+      "khovanskii_bit_budget_ceil_log2": 1461,
+      "gln_iter_rolle_bezout_log2": 1833338.5723,
+      "gln_iter_rolle_bezout_log10": 551889.9025,
+      "gln_tw3_tower": {
+        "S": 64,
+        "expression": "2^(2^(2^64))",
+        "log2_log2_tw3_exact_int": 18446744073709551616,
+        "log10_of_log2_log2_tw3": 19.265919722494797,
+        "pila_wilkie_height_exponent": "1/64",
+        "pila_wilkie_height_exponent_float": 0.015625
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 1460
+    },
+    {
+      "label": "GRU comparison (d=16, 12-step unrolled)",
+      "spec": {
+        "n_vars": 16,
+        "chain_len": 576,
+        "chain_deg": 137,
+        "eq_deg": 13
+      },
+      "min_gln_format_S": 592,
+      "khovanskii_exact": null,
+      "khovanskii_log2": 172121.7966,
+      "khovanskii_log10": 51813.8237,
+      "khovanskii_bit_budget_ceil_log2": 172122,
+      "gln_iter_rolle_bezout_log2": 2473780604.8073,
+      "gln_iter_rolle_bezout_log10": 744682164.7388,
+      "gln_tw3_tower": {
+        "S": 592,
+        "expression": "2^(2^(2^592))",
+        "log2_log2_tw3_exact_int": "2^592",
+        "log10_of_log2_log2_tw3": 178.20975743307687,
+        "pila_wilkie_height_exponent": "1/592",
+        "pila_wilkie_height_exponent_float": 0.0016891891891891893
+      },
+      "certified_attractors": 2,
+      "nor08_lower_bit_budget": 1,
+      "bit_budget_gap_kh_minus_lower": 172121
+    }
+  ],
+  "empirical_1d_suite": [
+    {
+      "activation": "tanh",
+      "w": 0.5,
+      "b": 0.1,
+      "roots": [
+        0.194945148158
+      ],
+      "n_nondegenerate_roots": 1,
+      "n_attractors": 1,
+      "critical_points": [],
+      "n_critical_points": 0,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "tanh",
+      "w": 2.0,
+      "b": 0.0,
+      "roots": [
+        -0.957504024077,
+        0.0,
+        0.957504024077
+      ],
+      "n_nondegenerate_roots": 3,
+      "n_attractors": 2,
+      "critical_points": [
+        -0.44068679351,
+        0.44068679351
+      ],
+      "n_critical_points": 2,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "tanh",
+      "w": 4.5,
+      "b": 0.25,
+      "roots": [
+        -0.999591648343,
+        -0.071463436936,
+        0.999850105481
+      ],
+      "n_nondegenerate_roots": 3,
+      "n_attractors": 2,
+      "critical_points": [
+        -0.363184375924,
+        0.252073264813
+      ],
+      "n_critical_points": 2,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "tanh",
+      "w": 4.5,
+      "b": 3.0,
+      "roots": [
+        0.999999388192
+      ],
+      "n_nondegenerate_roots": 1,
+      "n_attractors": 1,
+      "critical_points": [
+        -0.974295487035,
+        -0.359037846298
+      ],
+      "n_critical_points": 2,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "sigmoid",
+      "w": 2.0,
+      "b": -1.0,
+      "roots": [
+        0.5
+      ],
+      "n_nondegenerate_roots": 1,
+      "n_attractors": 1,
+      "critical_points": [],
+      "n_critical_points": 0,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "sigmoid",
+      "w": 6.0,
+      "b": -3.0,
+      "roots": [
+        0.07072018168,
+        0.5,
+        0.92927981832
+      ],
+      "n_nondegenerate_roots": 3,
+      "n_attractors": 2,
+      "critical_points": [
+        0.280507017179,
+        0.719492982821
+      ],
+      "n_critical_points": 2,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    },
+    {
+      "activation": "sigmoid",
+      "w": 8.0,
+      "b": -4.1,
+      "roots": [
+        0.018915519628,
+        0.525020917107,
+        0.976074555148
+      ],
+      "n_nondegenerate_roots": 3,
+      "n_attractors": 2,
+      "critical_points": [
+        0.292156603245,
+        0.732843396755
+      ],
+      "n_critical_points": 2,
+      "rolle_interleaved": true,
+      "obeys_rolle_bound": true,
+      "khovanskii_bound": 3,
+      "obeys_khovanskii_bound": true
+    }
+  ],
+  "empirical_2d_and_pila_wilkie_suite": [
+    {
+      "case_name": "tanh_2d_uncoupled_bistable",
+      "continuous_fixed_points": {
+        "activation": "tanh",
+        "W": [
+          [
+            2.2,
+            0.0
+          ],
+          [
+            0.0,
+            2.2
+          ]
+        ],
+        "b": [
+          0.0,
+          0.0
+        ],
+        "n_nondegenerate_fixed_points": 9,
+        "n_attractors": 4,
+        "khovanskii_bound": 50,
+        "obeys_khovanskii_bound": true,
+        "fixed_points": [
+          {
+            "h": [
+              -0.9726880308,
+              -0.9726880308
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.7769865605,
+            "df_spectral_radius": 0.1185315885,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              -0.9726880308,
+              -0.0
+            ],
+            "residual_inf": 1.0452251043846507e-16,
+            "jacobian_det": -1.0577620938,
+            "df_spectral_radius": 2.2,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              -0.9726880308,
+              0.9726880308
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.7769865605,
+            "df_spectral_radius": 0.1185315885,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              -0.0,
+              -0.9726880308
+            ],
+            "residual_inf": 1.0452251043846507e-16,
+            "jacobian_det": -1.0577620938,
+            "df_spectral_radius": 2.2,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              -0.0,
+              -0.0
+            ],
+            "residual_inf": 1.0452251043846507e-16,
+            "jacobian_det": 1.44,
+            "df_spectral_radius": 2.2,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.0,
+              0.9726880308
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": -1.0577620938,
+            "df_spectral_radius": 2.2,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.9726880308,
+              -0.9726880308
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.7769865605,
+            "df_spectral_radius": 0.1185315885,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              0.9726880308,
+              0.0
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": -1.0577620938,
+            "df_spectral_radius": 2.2,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.9726880308,
+              0.9726880308
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.7769865605,
+            "df_spectral_radius": 0.1185315885,
+            "is_attractor": true
+          }
+        ]
+      },
+      "quantized_int4_T7": {
+        "activation": "tanh",
+        "height_T": 7,
+        "grid_points_evaluated": 225,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.024256869968548478,
+        "quantized_lattice_fixed_points": 9,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.129324
+      },
+      "quantized_int4_T8": {
+        "activation": "tanh",
+        "height_T": 8,
+        "grid_points_evaluated": 289,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.024256869968548478,
+        "quantized_lattice_fixed_points": 9,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.138789
+      },
+      "quantized_int8_T127": {
+        "activation": "tanh",
+        "height_T": 127,
+        "grid_points_evaluated": 65025,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.0032559856003981924,
+        "quantized_lattice_fixed_points": 25,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.353592
+      },
+      "quantized_int8_T128": {
+        "activation": "tanh",
+        "height_T": 128,
+        "grid_points_evaluated": 66049,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.00341900948393703,
+        "quantized_lattice_fixed_points": 25,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.354256
+      }
+    },
+    {
+      "case_name": "tanh_2d_coupled_symmetric",
+      "continuous_fixed_points": {
+        "activation": "tanh",
+        "W": [
+          [
+            1.8,
+            0.7
+          ],
+          [
+            0.7,
+            1.8
+          ]
+        ],
+        "b": [
+          0.0,
+          0.0
+        ],
+        "n_nondegenerate_fixed_points": 5,
+        "n_attractors": 2,
+        "khovanskii_bound": 50,
+        "obeys_khovanskii_bound": true,
+        "fixed_points": [
+          {
+            "h": [
+              -0.9856238716,
+              -0.9856238716
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.8994767373,
+            "df_spectral_radius": 0.0713639592,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              -0.5029405749,
+              0.5029405749
+            ],
+            "residual_inf": 7.09432512735475e-14,
+            "jacobian_det": -0.1546494223,
+            "df_spectral_radius": 1.8676269452,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              -0.0,
+              0.0
+            ],
+            "residual_inf": 5.048709793414476e-29,
+            "jacobian_det": 0.15,
+            "df_spectral_radius": 2.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.5029405749,
+              -0.5029405749
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": -0.1546494223,
+            "df_spectral_radius": 1.8676269452,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.9856238716,
+              0.9856238716
+            ],
+            "residual_inf": 0.0,
+            "jacobian_det": 0.8994767373,
+            "df_spectral_radius": 0.0713639592,
+            "is_attractor": true
+          }
+        ]
+      },
+      "quantized_int4_T7": {
+        "activation": "tanh",
+        "height_T": 7,
+        "grid_points_evaluated": 225,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.010781422450495626,
+        "quantized_lattice_fixed_points": 13,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.129324
+      },
+      "quantized_int4_T8": {
+        "activation": "tanh",
+        "height_T": 8,
+        "grid_points_evaluated": 289,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.0005202111902352646,
+        "quantized_lattice_fixed_points": 13,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.138789
+      },
+      "quantized_int8_T127": {
+        "activation": "tanh",
+        "height_T": 127,
+        "grid_points_evaluated": 65025,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.00017805979975193953,
+        "quantized_lattice_fixed_points": 29,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.353592
+      },
+      "quantized_int8_T128": {
+        "activation": "tanh",
+        "height_T": 128,
+        "grid_points_evaluated": 66049,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            0,
+            0
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.0005202111902352646,
+        "quantized_lattice_fixed_points": 29,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.354256
+      }
+    },
+    {
+      "case_name": "tanh_2d_coupled_skew_biased",
+      "continuous_fixed_points": {
+        "activation": "tanh",
+        "W": [
+          [
+            2.1,
+            -0.8
+          ],
+          [
+            0.6,
+            1.9
+          ]
+        ],
+        "b": [
+          0.15,
+          -0.1
+        ],
+        "n_nondegenerate_fixed_points": 1,
+        "n_attractors": 0,
+        "khovanskii_bound": 50,
+        "obeys_khovanskii_bound": true,
+        "fixed_points": [
+          {
+            "h": [
+              -0.0369565483,
+              0.1367057945
+            ],
+            "residual_inf": 4.163336342344337e-17,
+            "jacobian_det": 1.4188478016,
+            "df_spectral_radius": 2.092957608,
+            "is_attractor": false
+          }
+        ]
+      },
+      "quantized_int4_T7": {
+        "activation": "tanh",
+        "height_T": 7,
+        "grid_points_evaluated": 225,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.019503043970976353,
+        "quantized_lattice_fixed_points": 7,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.129324
+      },
+      "quantized_int4_T8": {
+        "activation": "tanh",
+        "height_T": 8,
+        "grid_points_evaluated": 289,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.021745794018188547,
+        "quantized_lattice_fixed_points": 7,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.138789
+      },
+      "quantized_int8_T127": {
+        "activation": "tanh",
+        "height_T": 127,
+        "grid_points_evaluated": 65025,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.003888929364864041,
+        "quantized_lattice_fixed_points": 1,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.353592
+      },
+      "quantized_int8_T128": {
+        "activation": "tanh",
+        "height_T": 128,
+        "grid_points_evaluated": 66049,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.004615539954765269,
+        "quantized_lattice_fixed_points": 0,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.354256
+      }
+    },
+    {
+      "case_name": "sigmoid_2d_uncoupled_bistable",
+      "continuous_fixed_points": {
+        "activation": "sigmoid",
+        "W": [
+          [
+            6.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.0
+          ]
+        ],
+        "b": [
+          -3.0,
+          -3.0
+        ],
+        "n_nondegenerate_fixed_points": 9,
+        "n_attractors": 4,
+        "khovanskii_bound": 50,
+        "obeys_khovanskii_bound": true,
+        "fixed_points": [
+          {
+            "h": [
+              0.0707201817,
+              0.0707201817
+            ],
+            "residual_inf": 1.3877787807814457e-17,
+            "jacobian_det": 0.3668567111,
+            "df_spectral_radius": 0.3943130255,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              0.0707201817,
+              0.5
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": -0.3028434873,
+            "df_spectral_radius": 1.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.0707201817,
+              0.9292798183
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": 0.3668567111,
+            "df_spectral_radius": 0.3943130255,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              0.5,
+              0.0707201817
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": -0.3028434873,
+            "df_spectral_radius": 1.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.5,
+              0.5
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": 0.25,
+            "df_spectral_radius": 1.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.5,
+              0.9292798183
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": -0.3028434873,
+            "df_spectral_radius": 1.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.9292798183,
+              0.0707201817
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": 0.3668567111,
+            "df_spectral_radius": 0.3943130255,
+            "is_attractor": true
+          },
+          {
+            "h": [
+              0.9292798183,
+              0.5
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": -0.3028434873,
+            "df_spectral_radius": 1.5,
+            "is_attractor": false
+          },
+          {
+            "h": [
+              0.9292798183,
+              0.9292798183
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": 0.3668567111,
+            "df_spectral_radius": 0.3943130255,
+            "is_attractor": true
+          }
+        ]
+      },
+      "quantized_int4_T7": {
+        "activation": "sigmoid",
+        "height_T": 7,
+        "grid_points_evaluated": 64,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.03410391579201422,
+        "quantized_lattice_fixed_points": 64,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.129324
+      },
+      "quantized_int4_T8": {
+        "activation": "sigmoid",
+        "height_T": 8,
+        "grid_points_evaluated": 81,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            4,
+            4
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.0,
+        "quantized_lattice_fixed_points": 49,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.138789
+      },
+      "quantized_int8_T127": {
+        "activation": "sigmoid",
+        "height_T": 127,
+        "grid_points_evaluated": 16384,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 8.838446085235319e-05,
+        "quantized_lattice_fixed_points": 16,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.353592
+      },
+      "quantized_int8_T128": {
+        "activation": "sigmoid",
+        "height_T": 128,
+        "grid_points_evaluated": 16641,
+        "exact_rational_grid_fixed_points": 1,
+        "exact_rational_grid_coords": [
+          [
+            64,
+            64
+          ]
+        ],
+        "min_nonzero_grid_residual": 0.0,
+        "quantized_lattice_fixed_points": 25,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.354256
+      }
+    },
+    {
+      "case_name": "sigmoid_2d_coupled_random_seed",
+      "continuous_fixed_points": {
+        "activation": "sigmoid",
+        "W": [
+          [
+            1.42,
+            5.2
+          ],
+          [
+            5.17,
+            0.6
+          ]
+        ],
+        "b": [
+          -2.91,
+          0.35
+        ],
+        "n_nondegenerate_fixed_points": 1,
+        "n_attractors": 1,
+        "khovanskii_bound": 50,
+        "obeys_khovanskii_bound": true,
+        "fixed_points": [
+          {
+            "h": [
+              0.9749478972,
+              0.997500048
+            ],
+            "residual_inf": 1.1102230246251565e-16,
+            "jacobian_det": 0.9622354539,
+            "df_spectral_radius": 0.061824751,
+            "is_attractor": true
+          }
+        ]
+      },
+      "quantized_int4_T7": {
+        "activation": "sigmoid",
+        "height_T": 7,
+        "grid_points_evaluated": 64,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.023892689410582868,
+        "quantized_lattice_fixed_points": 1,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.129324
+      },
+      "quantized_int4_T8": {
+        "activation": "sigmoid",
+        "height_T": 8,
+        "grid_points_evaluated": 81,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.023892689410582868,
+        "quantized_lattice_fixed_points": 1,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.138789
+      },
+      "quantized_int8_T127": {
+        "activation": "sigmoid",
+        "height_T": 127,
+        "grid_points_evaluated": 16384,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.0024778724669496377,
+        "quantized_lattice_fixed_points": 1,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.353592
+      },
+      "quantized_int8_T128": {
+        "activation": "sigmoid",
+        "height_T": 128,
+        "grid_points_evaluated": 16641,
+        "exact_rational_grid_fixed_points": 0,
+        "exact_rational_grid_coords": [],
+        "min_nonzero_grid_residual": 0.0024755152831046345,
+        "quantized_lattice_fixed_points": 1,
+        "pila_wilkie_S": 16,
+        "pila_wilkie_T_pow_inv_S": 1.354256
+      }
+    }
+  ],
+  "cta01_strassen_spectrum": {
+    "axes": [
+      "mdl_weight_bytes",
+      "peak_hbm_bytes",
+      "kv_cache_bytes",
+      "latency_us",
+      "utility_deficit_bps"
+    ],
+    "note": "Illustrative normalized 5D profiles verifying Strassen separation & amortization theorems; not new pretrained benchmark claims.",
+    "profiles": [
+      {
+        "name": "Dense-FullAttn-Baseline",
+        "axis_family": "baseline_dense",
+        "costs": {
+          "mdl_weight_bytes": "4000",
+          "peak_hbm_bytes": "8200",
+          "kv_cache_bytes": "3200",
+          "latency_us": "1800",
+          "utility_deficit_bps": "50"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 4000.0,
+          "peak_hbm_bytes": 8200.0,
+          "kv_cache_bytes": 3200.0,
+          "latency_us": 1800.0,
+          "utility_deficit_bps": 50.0
+        }
+      },
+      {
+        "name": "TokenAxis-GatedDeltaNet",
+        "axis_family": "token_recurrence",
+        "costs": {
+          "mdl_weight_bytes": "4000",
+          "peak_hbm_bytes": "5100",
+          "kv_cache_bytes": "400",
+          "latency_us": "1100",
+          "utility_deficit_bps": "85"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 4000.0,
+          "peak_hbm_bytes": 5100.0,
+          "kv_cache_bytes": 400.0,
+          "latency_us": 1100.0,
+          "utility_deficit_bps": 85.0
+        }
+      },
+      {
+        "name": "DepthAxis-LoopedRecurrent",
+        "axis_family": "depth_sharing",
+        "costs": {
+          "mdl_weight_bytes": "2200",
+          "peak_hbm_bytes": "5400",
+          "kv_cache_bytes": "450",
+          "latency_us": "1450",
+          "utility_deficit_bps": "90"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 2200.0,
+          "peak_hbm_bytes": 5400.0,
+          "kv_cache_bytes": 450.0,
+          "latency_us": 1450.0,
+          "utility_deficit_bps": 90.0
+        }
+      },
+      {
+        "name": "SparseAxis-MoE-Active",
+        "axis_family": "sparse_activation",
+        "costs": {
+          "mdl_weight_bytes": "12000",
+          "peak_hbm_bytes": "13500",
+          "kv_cache_bytes": "1600",
+          "latency_us": "650",
+          "utility_deficit_bps": "45"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 12000.0,
+          "peak_hbm_bytes": 13500.0,
+          "kv_cache_bytes": 1600.0,
+          "latency_us": 650.0,
+          "utility_deficit_bps": 45.0
+        }
+      },
+      {
+        "name": "WorkspaceAxis-RLM-External",
+        "axis_family": "external_workspace",
+        "costs": {
+          "mdl_weight_bytes": "4000",
+          "peak_hbm_bytes": "4800",
+          "kv_cache_bytes": "250",
+          "latency_us": "2400",
+          "utility_deficit_bps": "60"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 4000.0,
+          "peak_hbm_bytes": 4800.0,
+          "kv_cache_bytes": 250.0,
+          "latency_us": 2400.0,
+          "utility_deficit_bps": 60.0
+        }
+      },
+      {
+        "name": "Strictly-Dominated-Naive",
+        "axis_family": "dominated_control",
+        "costs": {
+          "mdl_weight_bytes": "4200",
+          "peak_hbm_bytes": "5500",
+          "kv_cache_bytes": "500",
+          "latency_us": "1300",
+          "utility_deficit_bps": "110"
+        },
+        "costs_float": {
+          "mdl_weight_bytes": 4200.0,
+          "peak_hbm_bytes": 5500.0,
+          "kv_cache_bytes": 500.0,
+          "latency_us": 1300.0,
+          "utility_deficit_bps": 110.0
+        }
+      }
+    ],
+    "pareto_frontier_additive_replicas": [
+      "Dense-FullAttn-Baseline",
+      "TokenAxis-GatedDeltaNet",
+      "DepthAxis-LoopedRecurrent",
+      "SparseAxis-MoE-Active",
+      "WorkspaceAxis-RLM-External"
+    ],
+    "pareto_frontier_amortized_shared_weights": [
+      "Dense-FullAttn-Baseline",
+      "TokenAxis-GatedDeltaNet",
+      "SparseAxis-MoE-Active",
+      "WorkspaceAxis-RLM-External"
+    ],
+    "amortization_collapses_depth_axis_example": true,
+    "n_pairs_checked": 30,
+    "additive_dominated_pairs": [
+      {
+        "a": "TokenAxis-GatedDeltaNet",
+        "b": "Strictly-Dominated-Naive"
+      }
+    ],
+    "amortized_dominated_pairs": [
+      {
+        "a": "TokenAxis-GatedDeltaNet",
+        "b": "DepthAxis-LoopedRecurrent"
+      },
+      {
+        "a": "TokenAxis-GatedDeltaNet",
+        "b": "Strictly-Dominated-Naive"
+      }
+    ],
+    "sample_separation_witnesses": [
+      {
+        "mode": "additive_independent_replicas",
+        "claim_refuted": "Dense-FullAttn-Baseline <=_inf TokenAxis-GatedDeltaNet",
+        "witness_axis_index": 2,
+        "witness_axis_name": "kv_cache_bytes",
+        "coord_phi_a": "3200",
+        "coord_phi_b": "400",
+        "coord_strict_gap": "2800",
+        "positive_rat_weights": [
+          "1/10",
+          "1/10",
+          "1",
+          "1/10",
+          "1/10"
+        ],
+        "positive_rat_phi_a": "4605",
+        "positive_rat_phi_b": "2857/2",
+        "positive_rat_strict_gap": "6353/2"
+      },
+      {
+        "mode": "additive_independent_replicas",
+        "claim_refuted": "Dense-FullAttn-Baseline <=_inf DepthAxis-LoopedRecurrent",
+        "witness_axis_index": 2,
+        "witness_axis_name": "kv_cache_bytes",
+        "coord_phi_a": "3200",
+        "coord_phi_b": "450",
+        "coord_strict_gap": "2750",
+        "positive_rat_weights": [
+          "1/10",
+          "1/10",
+          "1",
+          "1/10",
+          "1/10"
+        ],
+        "positive_rat_phi_a": "4605",
+        "positive_rat_phi_b": "1364",
+        "positive_rat_strict_gap": "3241"
+      },
+      {
+        "mode": "additive_independent_replicas",
+        "claim_refuted": "Dense-FullAttn-Baseline <=_inf SparseAxis-MoE-Active",
+        "witness_axis_index": 3,
+        "witness_axis_name": "latency_us",
+        "coord_phi_a": "1800",
+        "coord_phi_b": "650",
+        "coord_strict_gap": "1150",
+        "positive_rat_weights": [
+          "575/13301",
+          "575/13301",
+          "575/13301",
+          "1",
+          "575/13301"
+        ],
+        "positive_rat_phi_a": "32825550/13301",
+        "positive_rat_phi_b": "24254025/13301",
+        "positive_rat_strict_gap": "8571525/13301"
+      },
+      {
+        "mode": "additive_independent_replicas",
+        "claim_refuted": "TokenAxis-GatedDeltaNet <=_inf DepthAxis-LoopedRecurrent",
+        "witness_axis_index": 0,
+        "witness_axis_name": "mdl_weight_bytes",
+        "coord_phi_a": "4000",
+        "coord_phi_b": "2200",
+        "coord_strict_gap": "1800",
+        "positive_rat_weights": [
+          "1",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10"
+        ],
+        "positive_rat_phi_a": "9337/2",
+        "positive_rat_phi_b": "2939",
+        "positive_rat_strict_gap": "3459/2"
+      },
+      {
+        "mode": "additive_independent_replicas",
+        "claim_refuted": "TokenAxis-GatedDeltaNet <=_inf SparseAxis-MoE-Active",
+        "witness_axis_index": 4,
+        "witness_axis_name": "utility_deficit_bps",
+        "coord_phi_a": "85",
+        "coord_phi_b": "45",
+        "coord_strict_gap": "40",
+        "positive_rat_weights": [
+          "20/17601",
+          "20/17601",
+          "20/17601",
+          "20/17601",
+          "1"
+        ],
+        "positive_rat_phi_a": "1708085/17601",
+        "positive_rat_phi_b": "449015/5867",
+        "positive_rat_strict_gap": "361040/17601"
+      }
+    ]
+  },
+  "discrete_log_mass_check": {
+    "u": [
+      1,
+      2,
+      1
+    ],
+    "h_u": 2,
+    "v": [
+      3,
+      5
+    ],
+    "h_v": 3,
+    "kron_sum": 32,
+    "expected_product_sum": 32,
+    "bound_2_pow_sum_h": 32,
+    "subadditive_holds": true
+  }
+}
