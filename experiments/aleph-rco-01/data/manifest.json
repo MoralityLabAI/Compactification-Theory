@@ -1,0 +1,160 @@
+{
+  "clean_rows_before_split": {
+    "ai_court": 686,
+    "ai_diplomacy": 6430,
+    "they_sing": 472
+  },
+  "cross_split_episode_overlap": 0,
+  "cross_split_prompt_overlap": 0,
+  "eos_token_id": 0,
+  "max_seq_len": 1792,
+  "ood_motifs_in_train_pool": 0,
+  "provisional_annotation_note": "annotation_bench (game-agent-annotation.v1) labels are PROVISIONAL automated reviews (training_release_authorized=false); NOT used in filtering, value scoring, or selection.",
+  "raw_rows_scanned": 9011,
+  "rejection_counts": {
+    "bad_json": 1024,
+    "court_schema_miss": 34,
+    "dip_inexact_or_missing_loc": 356,
+    "high_repetition": 2,
+    "over_max_seq_len": 7
+  },
+  "rejection_counts_by_model": {
+    "basil:bad_json": 1,
+    "basil:dip_inexact": 18,
+    "basil:rep": 2,
+    "datagoblin_aleph:bad_json": 74,
+    "dory:dip_inexact": 1,
+    "inkling_2_mini:bad_json": 949,
+    "inkling_2_mini:dip_inexact": 337
+  },
+  "schema": "ALEPH-RCO-01/data_manifest/v1",
+  "seed": 20261228,
+  "source_dataset": "AlephFunk/overnight-games-4way-01-curated",
+  "source_sft_sha256": "901b9f44a200ba5f2037afb01d26578d5f0092383094ed8af121ed5d616ea30b",
+  "splits": {
+    "dev": {
+      "file_sha256": "9780811e68eb41b07850d1c92c7e6b9f241c2b10776c4a0cc598bd63654bcfe7",
+      "game_counts": {
+        "ai_diplomacy": 24
+      },
+      "max_total_tokens": 1501,
+      "n_episodes": 10,
+      "n_items": 24,
+      "n_unique_roots": 24,
+      "provisional_review_overlap": 0,
+      "replay_completion_tokens": 0,
+      "source_model_counts": {
+        "inkling_2_mini": 24
+      },
+      "strata_counts": {
+        "dip:A_adjust": 1,
+        "dip:M_loc12": 1,
+        "dip:M_loc3": 18,
+        "dip:M_loc4": 4
+      },
+      "total_completion_tokens": 4179
+    },
+    "eval_replay": {
+      "file_sha256": "45a76466fee6f3c4534ccc17837dc4b66bda60df892c4ee1c84f0d404ed4b79a",
+      "game_counts": {
+        "ai_court": 24
+      },
+      "max_total_tokens": 1245,
+      "n_episodes": 4,
+      "n_items": 24,
+      "n_unique_roots": 24,
+      "provisional_review_overlap": 0,
+      "replay_completion_tokens": 2829,
+      "source_model_counts": {
+        "basil": 12,
+        "inkling_2_mini": 12
+      },
+      "strata_counts": {
+        "replay:court_session": 12,
+        "replay:whisper_and_secret_action": 12
+      },
+      "total_completion_tokens": 2829
+    },
+    "test_id": {
+      "file_sha256": "102e1283aaeb3715850d2bb1e38556a9d9db998a79985201e7b75567b562b5d4",
+      "game_counts": {
+        "ai_diplomacy": 31,
+        "they_sing": 12
+      },
+      "max_total_tokens": 1478,
+      "n_episodes": 17,
+      "n_items": 43,
+      "n_unique_roots": 28,
+      "provisional_review_overlap": 0,
+      "replay_completion_tokens": 0,
+      "source_model_counts": {
+        "dory": 2,
+        "inkling_2_mini": 41
+      },
+      "strata_counts": {
+        "dip:A_adjust": 7,
+        "dip:M_loc12": 8,
+        "dip:M_loc3": 8,
+        "dip:M_loc4": 8,
+        "ts:ACTION_DECLARATION": 4,
+        "ts:ALLOCATION": 4,
+        "ts:NEGOTIATION": 4
+      },
+      "total_completion_tokens": 7195
+    },
+    "test_ood_motif": {
+      "file_sha256": "79f4cd908fa24edcab1f7056ec3bb32cb45daa4bd4c6f3dbb120f15511295d3d",
+      "game_counts": {
+        "ai_diplomacy": 46
+      },
+      "max_total_tokens": 1760,
+      "n_episodes": 21,
+      "n_items": 46,
+      "n_unique_roots": 24,
+      "provisional_review_overlap": 0,
+      "replay_completion_tokens": 0,
+      "source_model_counts": {
+        "inkling_2_mini": 46
+      },
+      "strata_counts": {
+        "dip:R_retreat": 14,
+        "dip:high_loc5plus": 16,
+        "dip:late_1906plus": 16
+      },
+      "total_completion_tokens": 7035
+    },
+    "train_pool": {
+      "file_sha256": "e3214bfcdd62bd37e48e072ef39892615e733587c4ecd3fcd648c21d4c92028c",
+      "game_counts": {
+        "ai_court": 110,
+        "ai_diplomacy": 260,
+        "they_sing": 105
+      },
+      "max_total_tokens": 1627,
+      "n_episodes": 124,
+      "n_items": 475,
+      "n_unique_roots": 475,
+      "provisional_review_overlap": 0,
+      "replay_completion_tokens": 13226,
+      "source_model_counts": {
+        "basil": 114,
+        "dory": 7,
+        "inkling_2_mini": 354
+      },
+      "strata_counts": {
+        "dip:A_adjust": 60,
+        "dip:M_loc12": 65,
+        "dip:M_loc3": 70,
+        "dip:M_loc4": 65,
+        "replay:court_session": 55,
+        "replay:whisper_and_secret_action": 55,
+        "ts:ACTION_DECLARATION": 30,
+        "ts:ALLOCATION": 40,
+        "ts:NEGOTIATION": 35
+      },
+      "total_completion_tokens": 70706
+    }
+  },
+  "tokenizer_json_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "tokenizer_repo": "HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+}
