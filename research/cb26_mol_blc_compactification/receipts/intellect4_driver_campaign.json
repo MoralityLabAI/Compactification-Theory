@@ -1,0 +1,1603 @@
+{
+  "study_id": "CB26-MOL-BLC-INTELLECT4-LOG",
+  "usage_summary": {
+    "model": "PrimeIntellect/INTELLECT-4-free",
+    "n_calls": 30,
+    "n_ok": 15,
+    "total_prompt_tokens": 63799,
+    "total_completion_tokens": 132646,
+    "total_reasoning_tokens": 122472,
+    "total_tokens": 196445,
+    "total_wall_s": 643.475,
+    "total_cost_usd": 0.0
+  },
+  "official_arc2_audit": {
+    "schema": "cb26.official_arc2_intellect4_audit.v1",
+    "evidence_tier": "TIER_D_API_REFERENCE_PROPOSER",
+    "model": "PrimeIntellect/INTELLECT-4-free",
+    "dev_exact_rate": 0.5,
+    "dev_mean_cell_acc": 0.713,
+    "holdout_exact_rate": 0.0,
+    "holdout_mean_cell_acc": 0.0,
+    "tasks": [
+      {
+        "task_id": "00576224",
+        "split": "dev",
+        "upstream_raw_sha256": "0eec5237d183b37d4a8f56ea9a193b5680e08faa2f865026cabb2e2b1a307e51",
+        "max_grid_dim": 6,
+        "api_status": "ok",
+        "shape_match": true,
+        "exact_match": true,
+        "cell_accuracy": 1.0,
+        "forward_rule": "Tile the 2x2 input block 3x3 times into a 6x6 grid; blocks in block-row 0 and 2 keep the input block unchanged, while blocks in block-row 1 (output rows 2-3) use the horizontally flipped input block. ",
+        "backward_constraints": [
+          "Output grid is 6x6 (3x3 tiling of 2x2 blocks).",
+          "Color conservation: each input color appears exactly 9 times in the output (each of the 4 input cells is replicated 9 times).",
+          "Row structure: rows 4,5 equal rows 0,1 respectively; rows 2,3 are the horizontal flips of rows 0,1 respectively; every row is its own 3-periodic horizontal repeat of a 2-cell pattern.",
+          "Column structure: columns 2-3 equal columns 0-1 and columns 4-5 equal columns 0-1 within each row-pair band (blocks repeat identically across block-columns)."
+        ],
+        "wall_s": 11.778,
+        "total_tokens": 2869,
+        "reasoning_tokens": 2014,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "007bbfb7",
+        "split": "dev",
+        "upstream_raw_sha256": "874eaabcd015d8ca1fd5d1a9ba14b9e17f29d39ed583ae200f6adabc2ef40156",
+        "max_grid_dim": 9,
+        "api_status": "ok",
+        "shape_match": true,
+        "exact_match": true,
+        "cell_accuracy": 1.0,
+        "forward_rule": "The 3x3 input is expanded to a 9x9 output divided into nine 3x3 blocks. Block (i,j) (rows 3i-3i+2, cols 3j-3j+2) is an exact copy of the input grid if input cell (i,j) is nonzero, and an all-zero 3x3 ",
+        "backward_constraints": [
+          "Output must be 9x9, partitioned into nine 3x3 blocks aligned at multiples of 3.",
+          "Each block is either an exact copy of the input grid or an all-zero block; block (i,j) is nonzero iff input[i][j] != 0, so the number of nonzero blocks equals the number of nonzero input cells.",
+          "Color palette is preserved: only colors present in the input (plus 0) appear, and each color's total count equals (number of nonzero input cells) times its count in the input grid.",
+          "Blocks corresponding to zero input cells must be entirely zeros, and blocks corresponding to nonzero cells must reproduce the input's structure exactly (including its zero positions)."
+        ],
+        "wall_s": 18.147,
+        "total_tokens": 6201,
+        "reasoning_tokens": 4081,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "017c7c7b",
+        "split": "dev",
+        "upstream_raw_sha256": "29f11661862ea0556201b2ab46f8f67e0c80ce2ea118e7c21183d4964bb282c2",
+        "max_grid_dim": 9,
+        "api_status": "ok",
+        "shape_match": true,
+        "exact_match": false,
+        "cell_accuracy": 0.85185,
+        "forward_rule": "Replace every 1 with 2 in the input grid, then append rows 2, 3, and 4 (1\u21922 converted) of the result to the bottom, producing a 9-row grid.",
+        "backward_constraints": [
+          "Output grid must be 9 rows x 3 columns.",
+          "Output grid contains only colors 0 and 2 (no 1s remain).",
+          "Rows 0-5 of output equal input rows 0-5 with 1\u21922; rows 6-8 equal converted input rows 2-4."
+        ],
+        "wall_s": 6.777,
+        "total_tokens": 2268,
+        "reasoning_tokens": 1363,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "03560426",
+        "split": "dev",
+        "upstream_raw_sha256": "752ca005aa855cfa62f6e181a7de4f5ca99a767145cbfa1bd2af36e598da2fbd",
+        "max_grid_dim": 10,
+        "api_status": "parse_error",
+        "shape_match": false,
+        "exact_match": false,
+        "cell_accuracy": 0.0,
+        "forward_rule": "",
+        "backward_constraints": [],
+        "wall_s": 27.304,
+        "total_tokens": 8314,
+        "reasoning_tokens": 6000,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "20270e3b",
+        "split": "holdout",
+        "upstream_raw_sha256": "e062a7cf0577a3d1a83d2d6f100f126fc5e58b8a5171f3e42d84c3963a512ae2",
+        "max_grid_dim": 13,
+        "api_status": "parse_error",
+        "shape_match": false,
+        "exact_match": false,
+        "cell_accuracy": 0.0,
+        "forward_rule": "",
+        "backward_constraints": [],
+        "wall_s": 23.696,
+        "total_tokens": 7898,
+        "reasoning_tokens": 6000,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "28a6681f",
+        "split": "holdout",
+        "upstream_raw_sha256": "67509accc3dd81ea6375dc93c0277a27bc01acba93e4900f76b0e238bab7d3d3",
+        "max_grid_dim": 10,
+        "api_status": "parse_error",
+        "shape_match": false,
+        "exact_match": false,
+        "cell_accuracy": 0.0,
+        "forward_rule": "",
+        "backward_constraints": [],
+        "wall_s": 31.08,
+        "total_tokens": 8317,
+        "reasoning_tokens": 6000,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "3dc255db",
+        "split": "holdout",
+        "upstream_raw_sha256": "aaf8cab74a989e96efba12b1ace44fefea16463b053672e9e413fef9826e43ca",
+        "max_grid_dim": 13,
+        "api_status": "parse_error",
+        "shape_match": false,
+        "exact_match": false,
+        "cell_accuracy": 0.0,
+        "forward_rule": "",
+        "backward_constraints": [],
+        "wall_s": 32.995,
+        "total_tokens": 9012,
+        "reasoning_tokens": 6000,
+        "cost_usd": 0.0
+      },
+      {
+        "task_id": "409aa875",
+        "split": "holdout",
+        "upstream_raw_sha256": "4c1632034d67820603e0a7f5b89ea0e130dcf2089187cc3a15b166f963220fe1",
+        "max_grid_dim": 16,
+        "api_status": "parse_error",
+        "shape_match": false,
+        "exact_match": false,
+        "cell_accuracy": 0.0,
+        "forward_rule": "",
+        "backward_constraints": [],
+        "wall_s": 30.475,
+        "total_tokens": 11591,
+        "reasoning_tokens": 6000,
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  "calls": [
+    {
+      "tag": "cb26_driver_stagecraft_iter1",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 8.275,
+      "finish_reason": "stop",
+      "prompt_tokens": 1242,
+      "completion_tokens": 1658,
+      "reasoning_tokens": 968,
+      "total_tokens": 2900,
+      "cost_usd": 0.0,
+      "prompt_sha256": "2cd53a1ed1aadca535098e6623e48eea9e829fd6b6f51fdbc950fd629fd1793e",
+      "response_sha256": "a5ccdd9f658cbc614d11b82be065af281f1acb2720ffe428aff8efbd65fdba57",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"BLC backward adjoint constraints anchored on DUAL_CORE modules (k0-k2, ab_drop\u22480.91-0.97) preserve causal fidelity under compaction, while DARK_REDUNDANT k3 (ab_drop=0.094, fwd=bwd\u22480.08) contributes only forward/dark fiber and can be pruned at high Z without X/Y loss; untied specialists on the highest-sensitivity cores (k0,k1) carry the Z-axis survival.\",\n  \"module_role_diagnosis\": \"k0,k1,k2 = DUAL_CORE backward-constraint carriers (high fwd\u2248bwd, ab_drop 0.906-0.969); k3 = DARK_REDUNDANT forward/dark-only (ab_drop 0.094, beta 0.497) \u2014 prune at Z>=8; k0/k1 highest sen",
+      "reasoning_preview": "Let me analyze the DEV receipt.\n\nModules: k0 DUAL_CORE fwd .463 bwd .449 beta .493 ab_drop .969; k1 DUAL_CORE fwd .297 bwd .285 beta .489 ab_drop .969; k2 DUAL_CORE fwd .158 bwd .185 beta .54 ab_drop .906; k3 DARK_REDUNDANT fwd .082 bwd .081 beta .497 ab_drop .094.\n\nSo modules 0-2 are dual core (high ab_drop ~0.9-0.97, high fwd/bwd sensitivity), module 3 dark redundant (low ab_drop 0.094, low sens",
+      "parsed_json": {
+        "hypothesis": "BLC backward adjoint constraints anchored on DUAL_CORE modules (k0-k2, ab_drop\u22480.91-0.97) preserve causal fidelity under compaction, while DARK_REDUNDANT k3 (ab_drop=0.094, fwd=bwd\u22480.08) contributes only forward/dark fiber and can be pruned at high Z without X/Y loss; untied specialists on the highest-sensitivity cores (k0,k1) carry the Z-axis survival.",
+        "module_role_diagnosis": "k0,k1,k2 = DUAL_CORE backward-constraint carriers (high fwd\u2248bwd, ab_drop 0.906-0.969); k3 = DARK_REDUNDANT forward/dark-only (ab_drop 0.094, beta 0.497) \u2014 prune at Z>=8; k0/k1 highest sensitivity (fwd 0.463/0.297) get untied specialists at low Z.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              1
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              1
+            ],
+            "adapter_rank_scale": 0.8,
+            "kv_frac": 0.9,
+            "use_pass_calibrator": true,
+            "calibration_steps": 50
+          },
+          "8": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              0
+            ],
+            "adapter_rank_scale": 0.6,
+            "kv_frac": 0.75,
+            "use_pass_calibrator": true,
+            "calibration_steps": 40
+          },
+          "16": {
+            "blc_backward_alpha": 0.75,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              0
+            ],
+            "adapter_rank_scale": 0.4,
+            "kv_frac": 0.5,
+            "use_pass_calibrator": true,
+            "calibration_steps": 30
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward adjoint constraint preservation is removed: causal fidelity Y collapses (readout+backward+prefix-KV fidelity drop toward fwd-only baseline), 4x_X utility falls from ~0.22 toward ~0, and the collapse knee regresses from ~4 back to ~2, matching bae_fwd_only_a1 behavior."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_stagecraft_iter2",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 17.518,
+      "finish_reason": "stop",
+      "prompt_tokens": 1303,
+      "completion_tokens": 3401,
+      "reasoning_tokens": 2651,
+      "total_tokens": 4704,
+      "cost_usd": 0.0,
+      "prompt_sha256": "09feac70a776f4edba8ae0bca479d3df4c221466097cf9f3c2d14187f4fde050",
+      "response_sha256": "9bc7a9125755cc57f38782a2208766444f524497bf4ed0d24bb4e08d77e04a18",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"Dual-core modules 0-2 carry matched forward/backward adjoint sensitivity (bwd\u2248fwd, ab_drop\u22650.9); their survival across Z-rungs depends on blc_backward_alpha preserving backward constraints, while dark-redundant module 3 (ab_drop=0.094) can be untied as a dark-fiber specialist so core loops stay clean. Prior 8x_X=0.031 indicates the knee sits at Z=8 where forward-only drift (alpha too low) kills backward-constraint fidelity before parameter count is the binding constraint.\",\n  \"module_role_diagnosis\": \"Modules 0,1,2 = backward-constraint DUAL_CORE (bwd 0.449/0.285/0.1",
+      "reasoning_preview": "Let me analyze the Stagecraft iteration 2/3 data.\n\nThe teacher has 4 modules:\n- k=0: DUAL_CORE, fwd=0.463, bwd=0.449, beta=0.493, ab_drop=0.969\n- k=1: DUAL_CORE, fwd=0.297, bwd=0.285, beta=0.489, ab_drop=0.969\n- k=2: DUAL_CORE, fwd=0.158, bwd=0.185, beta=0.54, ab_drop=0.906\n- k=3: DARK_REDUNDANT, fwd=0.082, bwd=0.081, beta=0.497, ab_drop=0.094\n\nSo modules 0,1,2 are dual-core (high ablation drop = ",
+      "parsed_json": {
+        "hypothesis": "Dual-core modules 0-2 carry matched forward/backward adjoint sensitivity (bwd\u2248fwd, ab_drop\u22650.9); their survival across Z-rungs depends on blc_backward_alpha preserving backward constraints, while dark-redundant module 3 (ab_drop=0.094) can be untied as a dark-fiber specialist so core loops stay clean. Prior 8x_X=0.031 indicates the knee sits at Z=8 where forward-only drift (alpha too low) kills backward-constraint fidelity before parameter count is the binding constraint.",
+        "module_role_diagnosis": "Modules 0,1,2 = backward-constraint DUAL_CORE (bwd 0.449/0.285/0.185, ab_drop 0.969/0.969/0.906) \u2014 must keep high blc_backward_alpha and KV memory. Module 3 = DARK_REDUNDANT forward/dark (bwd=0.081, ab_drop=0.094) \u2014 untie as specialist to absorb dark-fiber variance without contaminating core; prune-safe at tight rungs.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 0,
+            "specialist_indices": [],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              2
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.5,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.2,
+            "kv_frac": 0.95,
+            "use_pass_calibrator": true,
+            "calibration_steps": 50
+          },
+          "16": {
+            "blc_backward_alpha": 0.45,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              3
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 40
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward adjoint constraints on dual-core modules 0/1 are lost: 4x_X utility collapses from ~0.65 toward the a1 baseline (~0.22), BiBAE_Positron causal fidelity Y drops below readout-only level, and 3D HV falls to ~baseline blc_mol_decomp_a1 (\u22480.19) \u2014 confirming backward alpha, not rank or KV, carries the 4x rung."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_stagecraft_iter3",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 10.993,
+      "finish_reason": "stop",
+      "prompt_tokens": 1367,
+      "completion_tokens": 2164,
+      "reasoning_tokens": 1432,
+      "total_tokens": 3531,
+      "cost_usd": 0.0,
+      "prompt_sha256": "3548928fb368eabab2da2857c2a4a164c67c95f1beeda0f011c126784f6df444",
+      "response_sha256": "37428c383907d8936ec0398bbd73364713697c52ead451fda49d1db2b8114842",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"DUAL_CORE modules k0-k2 carry both forward predictive sensitivity and backward adjoint constraints (high ab_drop ~0.9-0.97), so Z-axis survival requires preserving their backward constraints via blc_backward_alpha while the DARK_REDUNDANT module k3 (ab_drop 0.094, dark_ratio 0.08) is the safe pruning target; untied specialists on k0/k1 protect the highest-fwd/bwd core at low Z, and tying/pruning k3 plus rank/KV shrinkage buys parameter compactness at high Z without collapsing verified utility.\",\n  \"module_role_diagnosis\": \"k0,k1,k2 = DUAL_CORE (forward+backward const",
+      "reasoning_preview": "Let me analyze the evidence.\n\nModules: k0, k1, k2 are DUAL_CORE with high ab_drop (0.969, 0.969, 0.906) \u2014 critical. k3 is DARK_REDUNDANT with ab_drop 0.094 \u2014 safe to prune/prune at high Z.\n\nPrior iter1: hv3d 0.2713, auc_z 0.3937, rungs X: 2x=1.0, 4x=0.656, 8x=0.031, 16x=0.0. Iter2 failed (ctrl_dX negative, zero-SGD? calibration_steps=0 likely). Iter2 hv3d 0.0047 \u2014 collapse. So iter2 recipe was bad",
+      "parsed_json": {
+        "hypothesis": "DUAL_CORE modules k0-k2 carry both forward predictive sensitivity and backward adjoint constraints (high ab_drop ~0.9-0.97), so Z-axis survival requires preserving their backward constraints via blc_backward_alpha while the DARK_REDUNDANT module k3 (ab_drop 0.094, dark_ratio 0.08) is the safe pruning target; untied specialists on k0/k1 protect the highest-fwd/bwd core at low Z, and tying/pruning k3 plus rank/KV shrinkage buys parameter compactness at high Z without collapsing verified utility.",
+        "module_role_diagnosis": "k0,k1,k2 = DUAL_CORE (forward+backward constraint carriers; ab_drop 0.969/0.969/0.906) -> keep backward alpha high, untie specialists here; k3 = DARK_REDUNDANT (fwd 0.082, bwd 0.081, ab_drop 0.094) -> prune first at high Z; dark-fiber variance concentrated in k3, BiBAE_Positron fidelity driven by k0-k2 readout+backward path.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.8,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              1
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              1
+            ],
+            "adapter_rank_scale": 0.8,
+            "kv_frac": 0.9,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              0
+            ],
+            "adapter_rank_scale": 0.5,
+            "kv_frac": 0.7,
+            "use_pass_calibrator": true,
+            "calibration_steps": 50
+          },
+          "16": {
+            "blc_backward_alpha": 0.5,
+            "n_untied_specialists": 0,
+            "specialist_indices": [],
+            "adapter_rank_scale": 0.3,
+            "kv_frac": 0.5,
+            "use_pass_calibrator": true,
+            "calibration_steps": 40
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward adjoint constraints on k0-k2 are severed: BLC causal fidelity Y collapses (readout+backward+prefix-KV fidelity drop), 4x_X verified utility falls toward the a0 baselines (~0.0-0.2) while forward-only fidelity partially survives, confirming backward constraints are the Z-survival bottleneck at mid rungs."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_sudoku_iter1",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 13.179,
+      "finish_reason": "stop",
+      "prompt_tokens": 1243,
+      "completion_tokens": 2052,
+      "reasoning_tokens": 1284,
+      "total_tokens": 3295,
+      "cost_usd": 0.0,
+      "prompt_sha256": "95f550c03692270d60c9f5085ab1f3c67e93c7cc997dd0faafb4002bf4f609c6",
+      "response_sha256": "82d224c3df6dffe681bcc46ded6b6e0969122ba54088d4a08d595b3966eaa718",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"Sudoku MoL has three DUAL_CORE loops (k=0,1,2) carrying near-balanced forward/backward sensitivity with beta\u22480.5, while k=3 is DARK_REDUNDANT (fwd/bwd\u22480.03, ab_drop\u22480, ablation slightly helps). Z-axis survival therefore hinges on preserving the tied core-loop backward constraints (Y) while compactifying by pruning/merging the dark loop and tying specialists; at high Z the parameter-count win must come from tying + dark-loop removal, not from weakening backward adjoint coupling, which is what collapses baselines past knee\u22482-4.\",\n  \"module_role_diagnosis\": \"k=0,1,2 = D",
+      "reasoning_preview": "Let me analyze the Sudoku DEV receipt.\n\nModules: k=0,1,2 DUAL_CORE with high fwd/bwd sensitivity; k=3 DARK_REDUNDANT (fwd 0.036, bwd 0.032, ab_drop negative -0.021 \u2014 removing it helps!). So module 3 is dark/redundant \u2014 prune it at high Z.\n\nBaselines: scratch_small_z best hv3d 0.2641, knee 3.8577. blc_mol_decomp_a1 hv3d 0.1923 knee 1.99. bae_fwd_only_a1 0.1773.\n\nGoal: beat DEV baselines on 3D HV. Z",
+      "parsed_json": {
+        "hypothesis": "Sudoku MoL has three DUAL_CORE loops (k=0,1,2) carrying near-balanced forward/backward sensitivity with beta\u22480.5, while k=3 is DARK_REDUNDANT (fwd/bwd\u22480.03, ab_drop\u22480, ablation slightly helps). Z-axis survival therefore hinges on preserving the tied core-loop backward constraints (Y) while compactifying by pruning/merging the dark loop and tying specialists; at high Z the parameter-count win must come from tying + dark-loop removal, not from weakening backward adjoint coupling, which is what collapses baselines past knee\u22482-4.",
+        "module_role_diagnosis": "k=0,1,2 = DUAL_CORE (forward+backward constraint carriers; k=2 highest fwd 0.397/bwd 0.411 and ab_drop 0.75 = most critical, k=1 ab_drop 0.708 next, k=0 ab_drop 0.375 least critical core). k=3 = DARK_REDUNDANT (fwd 0.036, bwd 0.032, beta 0.469, ab_drop -0.021): carries no backward constraint, safe to prune at high Z. Dark-fiber variance ratio 0.215 concentrated in k=3.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          },
+          "4": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              2
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 70
+          },
+          "8": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 0,
+            "specialist_indices": [],
+            "adapter_rank_scale": 0.75,
+            "kv_frac": 0.9,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "16": {
+            "blc_backward_alpha": 0.55,
+            "n_untied_specialists": 0,
+            "specialist_indices": [],
+            "adapter_rank_scale": 0.5,
+            "kv_frac": 0.8,
+            "use_pass_calibrator": true,
+            "calibration_steps": 50
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-constraint adjoint sensitivity is dropped entirely: readout+backward constraint causal fidelity (Y) collapses while forward utility (X) may partially hold; prefix-KV memory preservation degrades, HV3D falls below the a1 baseline (0.1923) toward the a0 mirage regime (0.05), confirming backward alpha is the Y-axis lifeline at mid Z."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_sudoku_iter2",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 12.536,
+      "finish_reason": "stop",
+      "prompt_tokens": 1304,
+      "completion_tokens": 2433,
+      "reasoning_tokens": 1580,
+      "total_tokens": 3737,
+      "cost_usd": 0.0,
+      "prompt_sha256": "2df8af7d04037d6744e45ed8c7d42242f767ebc81129f9501f283a3d5d1623a0",
+      "response_sha256": "7f661994b042b8517367aa092881ec73511183f3e11fa5e1f8f18ec4a2f832b4",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"Z-axis survival at high compression is bottlenecked by the constraint-critical DUAL_CORE modules (k=1,2: ab_drop 0.708/0.75, high fwd+bwd), not by the DARK_REDUNDANT module k=3 (fwd 0.036, bwd 0.032, ab_drop -0.021 = free capacity to shed). Untying specialists on k=1,2 with backward alpha scaled up with compression ratio preserves adjoint/backward constraints and prefix-KV memory, letting dark-fiber variance absorb the pruning shock; pass-calibration counters the high stale_drop (0.667) so readout fidelity Y survives at Z=8/16 where tied/pruned baselines collapse.\",\n",
+      "reasoning_preview": "Let me analyze the Sudoku iteration 2/3 data.\n\nKey observations:\n- Modules 0-2 are DUAL_CORE with high fwd/bwd sensitivity, module 3 is DARK_REDUNDANT with near-zero fwd/bwd and negative ab_drop (-0.021, meaning ablation actually helps slightly).\n- Module 2 has highest fwd (0.397) and bwd (0.411) but highest ab_drop (0.75) \u2014 critical.\n- Module 1: ab_drop 0.708, fwd 0.329/bwd 0.315.\n- Module 0: ab_",
+      "parsed_json": {
+        "hypothesis": "Z-axis survival at high compression is bottlenecked by the constraint-critical DUAL_CORE modules (k=1,2: ab_drop 0.708/0.75, high fwd+bwd), not by the DARK_REDUNDANT module k=3 (fwd 0.036, bwd 0.032, ab_drop -0.021 = free capacity to shed). Untying specialists on k=1,2 with backward alpha scaled up with compression ratio preserves adjoint/backward constraints and prefix-KV memory, letting dark-fiber variance absorb the pruning shock; pass-calibration counters the high stale_drop (0.667) so readout fidelity Y survives at Z=8/16 where tied/pruned baselines collapse.",
+        "module_role_diagnosis": "k=0 DUAL_CORE moderate (fwd 0.238/bwd 0.242, ab_drop 0.375) - shared/backup constraint carrier, safe to tie; k=1 DUAL_CORE high-critical (fwd 0.329/bwd 0.315, ab_drop 0.708) - backward-constraint specialist; k=2 DUAL_CORE highest-critical (fwd 0.397/bwd 0.411, ab_drop 0.75) - forward+backward dual specialist, most ablation-sensitive; k=3 DARK_REDUNDANT (near-zero fwd/bwd, negative ab_drop) - pure dark fiber, prune/absorb, never untie.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.55,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.2,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 70
+          },
+          "8": {
+            "blc_backward_alpha": 0.75,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          },
+          "16": {
+            "blc_backward_alpha": 0.85,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 2.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-constraint preservation on k=1,2 collapses: causal fidelity Y (readout + backward constraint + prefix-KV memory) drops sharply, and task utility X at 4x falls from ~0.79 toward the a0-pruned baseline regime (~0.33 or below) because k=2's ab_drop 0.75 constraint channels are severed; HV3D regresses below blc_mol_decomp_a1, confirming backward alpha is the causal-fidelity lever, not forward-only BiBAE readout."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_sudoku_iter3",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 12.367,
+      "finish_reason": "stop",
+      "prompt_tokens": 1367,
+      "completion_tokens": 2279,
+      "reasoning_tokens": 1533,
+      "total_tokens": 3646,
+      "cost_usd": 0.0,
+      "prompt_sha256": "dbd604ac12254d1f61dd47105e2bff5842470bf1d82dc39f3c16cea0071eea93",
+      "response_sha256": "d2f19c71cbb3867a202e854e267ce50c9a9521911c790978e93889a1fbe34f87",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"Z-axis survival in Sudoku MoL is governed by backward-adjoint constraint capacity in DUAL_CORE modules k=0-2 (bwd\u2248fwd\u22480.24-0.41, beta\u22480.5, ab_drop>0), while dark module k=3 (fwd/bwd\u22480.03, ab_drop=-0.021) is redundant fiber whose ablation improves utility. Raising blc_backward_alpha preserves the backward constraints that carry task utility through compression; pruning dark fiber and untieing the highest-ab_drop cores (k=1,2) delays the collapse knee from Z=4 toward Z=8+.\",\n  \"module_role_diagnosis\": \"k=0,1,2 = DUAL_CORE: carry both forward predictive sensitivity and ",
+      "reasoning_preview": "Let me analyze the Sudoku DEV receipts.\n\nTeacher dev U = 0.7708. Modules: k=0,1,2 DUAL_CORE with high fwd/bwd; k=3 DARK_REDUNDANT with ab_drop negative (-0.021) \u2014 ablation actually helps? ab_drop negative means removing it improves? Actually ab_drop = drop in utility when ablated; negative means ablation improves utility \u2192 redundant/dark fiber.\n\nPrior iterations: iter1 hv3d 0.2018, iter2 0.2494, c",
+      "parsed_json": {
+        "hypothesis": "Z-axis survival in Sudoku MoL is governed by backward-adjoint constraint capacity in DUAL_CORE modules k=0-2 (bwd\u2248fwd\u22480.24-0.41, beta\u22480.5, ab_drop>0), while dark module k=3 (fwd/bwd\u22480.03, ab_drop=-0.021) is redundant fiber whose ablation improves utility. Raising blc_backward_alpha preserves the backward constraints that carry task utility through compression; pruning dark fiber and untieing the highest-ab_drop cores (k=1,2) delays the collapse knee from Z=4 toward Z=8+.",
+        "module_role_diagnosis": "k=0,1,2 = DUAL_CORE: carry both forward predictive sensitivity and backward adjoint constraints (bwd/fwd\u22481.0, beta\u22480.49-0.51, ab_drop 0.375/0.708/0.75); k=3 = DARK_REDUNDANT: forward/dark fiber only (fwd=bwd\u22480.03, ab_drop negative), safe to prune at high Z rungs.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.55,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.2,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 0.9,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.75,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              2
+            ],
+            "adapter_rank_scale": 0.8,
+            "kv_frac": 0.75,
+            "use_pass_calibrator": true,
+            "calibration_steps": 50
+          },
+          "16": {
+            "blc_backward_alpha": 0.85,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              2
+            ],
+            "adapter_rank_scale": 0.6,
+            "kv_frac": 0.5,
+            "use_pass_calibrator": true,
+            "calibration_steps": 40
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-adjoint constraints on DUAL_CORE modules k=0-2 are dropped, so readout+backward causal fidelity Y collapses and verified task utility X at the 4x rung falls toward the tied/uniform baseline (4x_X drops from ~0.65 toward ~0.3-0.4), confirming backward alpha is the causal carrier of Z-axis survival rather than forward-only sensitivity."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_arc2_iter1",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 10.27,
+      "finish_reason": "stop",
+      "prompt_tokens": 1241,
+      "completion_tokens": 1883,
+      "reasoning_tokens": 1231,
+      "total_tokens": 3124,
+      "cost_usd": 0.0,
+      "prompt_sha256": "2e2391c875fac2eebab1b79d014574d123be5278a7ab6eb5f3d72d7c6633775c",
+      "response_sha256": "7447ec5cd859d11f5ea1ae7261fe1d4dc69fff65285c59e26d964ee94d6753c9",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"Z-axis survival is governed by dual-core modules (k0,k1,k3) whose high backward adjoint sensitivity (bwd\u2248fwd\u22480.27-0.34) must be preserved via untied specialists and pass-calibration, while dark-redundant k2 (ab_drop=-0.021, beta\u22480.5, fwd/bwd\u22480.11) is pruneable dark fiber whose removal frees compactification budget without Y loss.\",\n  \"module_role_diagnosis\": \"k0,k1,k3 = DUAL_CORE: carry both forward predictive and backward constraint adjoint paths (ab_drop 0.354/0.229/0.292); k2 = DARK_REDUNDANT: forward/dark-only, negative ablation drop means it contributes nothing ",
+      "reasoning_preview": "Let me analyze the ARC2 DEV receipts.\n\nModules: k0 DUAL_CORE fwd .272 bwd .264 beta .492 ab_drop .354; k1 DUAL_CORE fwd .308 bwd .285 beta .481 ab_drop .229; k2 DARK_REDUNDANT fwd .113 bwd .114 beta .503 ab_drop -.021 (negative ab_drop = ablation improves? redundant); k3 DUAL_CORE fwd .307 bwd .337 beta .523 ab_drop .292.\n\nSo modules 0,1,3 are dual-core (both fwd and bwd important), module 2 is da",
+      "parsed_json": {
+        "hypothesis": "Z-axis survival is governed by dual-core modules (k0,k1,k3) whose high backward adjoint sensitivity (bwd\u2248fwd\u22480.27-0.34) must be preserved via untied specialists and pass-calibration, while dark-redundant k2 (ab_drop=-0.021, beta\u22480.5, fwd/bwd\u22480.11) is pruneable dark fiber whose removal frees compactification budget without Y loss.",
+        "module_role_diagnosis": "k0,k1,k3 = DUAL_CORE: carry both forward predictive and backward constraint adjoint paths (ab_drop 0.354/0.229/0.292); k2 = DARK_REDUNDANT: forward/dark-only, negative ablation drop means it contributes nothing causal \u2014 prune at every Z rung.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              1
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              3
+            ],
+            "adapter_rank_scale": 1.25,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.5,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              0
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 0.75,
+            "use_pass_calibrator": true,
+            "calibration_steps": 45
+          },
+          "16": {
+            "blc_backward_alpha": 0.4,
+            "n_untied_specialists": 0,
+            "specialist_indices": [],
+            "adapter_rank_scale": 0.8,
+            "kv_frac": 0.5,
+            "use_pass_calibrator": true,
+            "calibration_steps": 30
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-constraint fidelity Y collapses (readout/backward/prefix-KV preservation drops toward bae_fwd_only regime), knee shifts from ~2 to ~1, while forward utility X partially survives via fwd-only path \u2014 confirming backward adjoint sensitivity, not forward sensitivity alone, carries the Y-axis Pareto gain."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_arc2_iter2",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 11.993,
+      "finish_reason": "stop",
+      "prompt_tokens": 1303,
+      "completion_tokens": 2162,
+      "reasoning_tokens": 1414,
+      "total_tokens": 3465,
+      "cost_usd": 0.0,
+      "prompt_sha256": "571e2000302d307bb9123e4498befe2bbaf6b60732d9f9e046bedf8123b1f106",
+      "response_sha256": "7c04f7782d48c5f2d82117c4495796db56b982323e0af076dbe2d32b758ae748",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"DUAL_CORE modules k0/k1/k3 carry the backward adjoint constraints (balanced fwd/bwd, beta\u22480.5, high ab_drop) that anchor causal fidelity Y; k2 is dark redundant fiber (negative ab_drop) that can be untied/pruned without X loss. Scaling blc_backward_alpha down with Z while shrinking adapter_rank_scale and kv_frac preserves the Y-anchoring cores at high compactification, pushing the collapse knee past Z=8 where prior rungs died (8x=0.188, 16x=0.0) due to KV-memory saturation.\",\n  \"module_role_diagnosis\": \"Backward-constraint dual cores: k0 (ab_drop .354, bwd .264), k1 ",
+      "reasoning_preview": "Let me analyze the ARC2 iteration 2/3 data.\n\nTeacher dev U = 0.3854. Modules: k0 DUAL_CORE fwd .272 bwd .264 beta .492 ab_drop .354; k1 DUAL_CORE fwd .308 bwd .285 beta .481 ab_drop .229; k2 DARK_REDUNDANT fwd .113 bwd .114 beta .503 ab_drop -.021 (negative ab_drop = ablation improves? redundant); k3 DUAL_CORE fwd .307 bwd .337 beta .523 ab_drop .292.\n\nDark ratio 0.293, stale_drop 0.042, BiBAE vs ",
+      "parsed_json": {
+        "hypothesis": "DUAL_CORE modules k0/k1/k3 carry the backward adjoint constraints (balanced fwd/bwd, beta\u22480.5, high ab_drop) that anchor causal fidelity Y; k2 is dark redundant fiber (negative ab_drop) that can be untied/pruned without X loss. Scaling blc_backward_alpha down with Z while shrinking adapter_rank_scale and kv_frac preserves the Y-anchoring cores at high compactification, pushing the collapse knee past Z=8 where prior rungs died (8x=0.188, 16x=0.0) due to KV-memory saturation.",
+        "module_role_diagnosis": "Backward-constraint dual cores: k0 (ab_drop .354, bwd .264), k1 (ab_drop .229, bwd .285), k3 (ab_drop .292, bwd .337, highest bwd). Forward/dark fiber: k2 (fwd .113, bwd .114, ab_drop -.021) \u2014 ablation-neutral/redundant, safe to untie or prune; its dark ratio contribution (~0.293 dark_ratio) should be compactified first.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.8,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              3
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              3
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 0.85,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              3
+            ],
+            "adapter_rank_scale": 0.75,
+            "kv_frac": 0.7,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          },
+          "16": {
+            "blc_backward_alpha": 0.5,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              3
+            ],
+            "adapter_rank_scale": 0.5,
+            "kv_frac": 0.5,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-constraint fidelity Y collapses to fwd-only level (BiBAE readout drops toward SAE-only ~0.866 regime), 4x_X utility falls below 0.25 toward bae_fwd_only baseline (0.229), and ab_drop on k0/k3 cores spikes; only forward predictive utility survives, confirming backward adjoint sensitivity is the Y-axis carrier."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_arc2_iter3",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 15.167,
+      "finish_reason": "stop",
+      "prompt_tokens": 1367,
+      "completion_tokens": 3151,
+      "reasoning_tokens": 2372,
+      "total_tokens": 4518,
+      "cost_usd": 0.0,
+      "prompt_sha256": "2b7985875943602a4f55df448356fb992c5adec77815f395218d2c6f04063267",
+      "response_sha256": "166a079761889cc2c0b922592c95fbde2d9b3e4ac42d8adf910468d8f60e99c2",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"BLC backward constraints concentrate in DUAL_CORE modules 0/1/3 (bwd\u22480.26\u20130.34, ab_drop\u22480.23\u20130.35) while module 2 is dark redundant fiber (ab_drop=\u22120.021, prune-safe). Z-axis survival therefore requires untied specialists anchored on dual cores with blc_backward_alpha scaled inversely to compression: high alpha preserves backward/prefix-KV fidelity at low Z, while aggressive Z must trade backward weight for forward utility to avoid the 8x\u201316x X-collapse seen in priors (8x=0.188, 16x\u22480.02).\",\n  \"module_role_diagnosis\": \"Backward-constraint carriers: k=0 (DUAL_CORE bwd",
+      "reasoning_preview": "Let me analyze the ARC2 data carefully.\n\nThe task: propose BLC-guided Z-axis recipes for Z=2,4,8,16 to beat DEV baselines on 3D HV(X,Y,Z).\n\nKey data:\n- Teacher dev U = 0.3854\n- stale_drop = 0.042\n- dark_ratio = 0.293\n- bibae_vs_sae_F = [0.8659, 0.9071] (BiBAE better than SAE)\n- Modules:\n  - k=0: DUAL_CORE, fwd=0.272, bwd=0.264, beta=0.492, ab_drop=0.354\n  - k=1: DUAL_CORE, fwd=0.308, bwd=0.285, be",
+      "parsed_json": {
+        "hypothesis": "BLC backward constraints concentrate in DUAL_CORE modules 0/1/3 (bwd\u22480.26\u20130.34, ab_drop\u22480.23\u20130.35) while module 2 is dark redundant fiber (ab_drop=\u22120.021, prune-safe). Z-axis survival therefore requires untied specialists anchored on dual cores with blc_backward_alpha scaled inversely to compression: high alpha preserves backward/prefix-KV fidelity at low Z, while aggressive Z must trade backward weight for forward utility to avoid the 8x\u201316x X-collapse seen in priors (8x=0.188, 16x\u22480.02).",
+        "module_role_diagnosis": "Backward-constraint carriers: k=0 (DUAL_CORE bwd=0.264), k=1 (DUAL_CORE bwd=0.285), k=3 (DUAL_CORE bwd=0.337, highest ab_drop=0.292). Forward/dark: k=2 DARK_REDUNDANT (fwd=0.113, bwd=0.114, beta\u22480.503, negative ab_drop) carries ~all dark fiber (dark_ratio 0.293) and can be dropped at high Z without X loss; k=1 leads forward (fwd=0.308).",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.75,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              3
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              1,
+              3
+            ],
+            "adapter_rank_scale": 0.85,
+            "kv_frac": 0.95,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.5,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              0,
+              3
+            ],
+            "adapter_rank_scale": 0.6,
+            "kv_frac": 0.8,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          },
+          "16": {
+            "blc_backward_alpha": 0.35,
+            "n_untied_specialists": 1,
+            "specialist_indices": [
+              3
+            ],
+            "adapter_rank_scale": 0.4,
+            "kv_frac": 0.6,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward adjoint constraints vanish: dual-core modules 0/1/3 lose bwd sensitivity, prefix-KV memory preservation and readout causal fidelity (Y-axis) collapse, ab_drop on cores rises toward ablation levels; forward X may transiently hold but 3D HV drops mainly on Y, confirming backward alpha is the Y-carrying lever at mid-Z."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_arc3_iter1",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 10.839,
+      "finish_reason": "stop",
+      "prompt_tokens": 1246,
+      "completion_tokens": 2321,
+      "reasoning_tokens": 1315,
+      "total_tokens": 3567,
+      "cost_usd": 0.0,
+      "prompt_sha256": "acb2a8e3a3cec7f09c48f22bbacae6334f2de5e823a7824cb261aec32a21f13d",
+      "response_sha256": "eba708f59bf07ae08949b24643c478100671a6634c35dcdf4743ce52819e5653",
+      "content_preview": "**Reasoning (brief):** Modules k=2,3 are DUAL_CORE \u2014 high fwd (~0.44\u20130.48), high bwd (~0.44\u20130.52), beta\u22480.5, ab_drop\u22480.41\u20130.44 \u2014 they carry both forward predictive sensitivity and backward adjoint constraints. Modules k=0,1 are DARK_REDUNDANT (bwd\u22480.018, beta\u22480.27\u20130.34, ab_drop\u22640.07) \u2014 dark fiber, prunable/tieable without X/Y loss. Best DEV baseline (blc_mol_decomp_a1, HV=0.2401) collapses at Z=8 (8x_X=0.155); bae_fwd_only_a1 keeps 8x_X=0.168 but knee\u22482. Recipe: preserve core specialists [2,3] untied with high backward alpha rising with Z, tie/prune dark modules 0,1, scale adapter rank to comp",
+      "reasoning_preview": "Let me analyze the ARC3 iteration 1/3 data.\n\nThe task: propose BLC-guided Z-axis recipes for Z=2,4,8,16 to beat DEV baselines on 3D HV(X,Y,Z).\n\nKey observations from the data:\n- Modules k=2,3 are DUAL_CORE (high fwd ~0.44-0.48, high bwd ~0.44-0.52, high beta ~0.50-0.52, high ab_drop ~0.41-0.44) \u2014 these carry both forward and backward constraints.\n- Modules k=0,1 are DARK_REDUNDANT (low fwd ~0.04, ",
+      "parsed_json": {
+        "hypothesis": "Z-axis survival is carried by DUAL_CORE modules k=2,3 whose high backward adjoint sensitivity (bwd\u22480.44\u20130.52, beta\u22480.5) encodes the backward constraints; preserving them untied with strong blc_backward_alpha (rising with Z) plus adapter-rank compensation lets dark modules k=0,1 be tied/pruned, pushing the collapse knee from ~2\u20138 up toward Z=16.",
+        "module_role_diagnosis": "k=2,3: backward-constraint + forward core (DUAL_CORE, bwd 0.442/0.522, ab_drop 0.406/0.438) \u2014 must keep untied specialists with high backward alpha. k=0,1: DARK_REDUNDANT dark fiber (bwd\u22480.018, beta\u22480.27\u20130.34, ab_drop\u22640.07) \u2014 tie/prune, no X/Y loss.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.8,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.75,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.2,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.85,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 70
+          },
+          "16": {
+            "blc_backward_alpha": 0.9,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 2.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-constraint fidelity Y collapses: bwd-sensitive readout on core modules k=2,3 falls toward dark-module levels (ab_drop\u2192~0.05\u20130.1), causal fidelity HV drops below blc_mol_decomp_a1 baseline (~0.24) toward sae_only_mirage levels; forward X partially survives but Y-axis loss dominates HV, confirming backward alpha on core specialists is the causal-fidelity carrier."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "cb26_driver_arc3_iter2",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 27.603,
+      "finish_reason": "length",
+      "prompt_tokens": 1308,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 5771,
+      "total_tokens": 7308,
+      "cost_usd": 0.0,
+      "prompt_sha256": "d6c78463bbd81755138af2b1c9672bf6d1b4fd94084bcc3b3ed2a37e44b4bab3",
+      "response_sha256": "3a7b764afc5f11b7a173cdcc8ca3330edb8ddb3245578720744da3ca5eb78666",
+      "content_preview": "```json\n{\n  \"hypothesis\": \"DUAL_CORE modules k=2,3 are bidirectionally tied fiber (beta\u22480.50-0.52, bwd\u2248fwd\u22480.44-0.52, ab_drop 0.41-0.44): their forward predictive and backward adjoint constraints share one latent, so Z-axis survival requires untied specialist preservation of [2,3] with blc_backward_alpha matched to module beta (~0.6-0.75, rising with Z since adjoint constraints are the binding fidelity at high compression \u2014 fwd-only baselines collapse at 8x_X=0.168 vs blc 0.616). Dark modules k=0,1 (dark_ratio 0.122) are variance-dark redundancy (fwd\u22640.048, bwd=0.018, ab_drop\u22640.07): pruning th",
+      "reasoning_preview": "Let me analyze this ARC3 iteration 2/3 task carefully.\n\nThe setup: We're doing BLC-guided Z-axis recipes for Z=2,4,8,16 to beat DEV baselines on 3D Hypervolume (X=Verified Task Utility, Y=BLC Causal Fidelity, Z=Parameter Compactness).\n\nKey data from the receipt:\n- teacher_dev_U = 0.7559 (teacher utility)\n- stale_drop = 0.297\n- dark_ratio = 0.122\n- bibae_vs_sae_F = [0.9634, 0.9655] (BiBAE fidelity ",
+      "parsed_json": {
+        "z_rung": "4",
+        "override_field": "blc_backward_alpha",
+        "override_value": 0.0,
+        "prediction": "<what drops>"
+      }
+    },
+    {
+      "tag": "cb26_driver_arc3_iter3",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 22.463,
+      "finish_reason": "stop",
+      "prompt_tokens": 1371,
+      "completion_tokens": 4545,
+      "reasoning_tokens": 3463,
+      "total_tokens": 5916,
+      "cost_usd": 0.0,
+      "prompt_sha256": "a480ce81768f8f92f178775ca94856a4cadfff118526f645f30bb5e2f12f0d7b",
+      "response_sha256": "cb5baeac65923d48bf5057a82deb947df6eb461807b2c9712e0fd40b2eaa54d6",
+      "content_preview": "**Reasoning (brief):** Modules 2\u20133 are DUAL_CORE (fwd\u22480.44\u20130.48, bwd\u22480.44\u20130.52, \u03b2\u22480.51, ab_drop\u22480.42): they carry both forward predictive and backward adjoint constraints and must survive every Z rung untied. Modules 0\u20131 are DARK_REDUNDANT (fwd\u22640.048, bwd=0.018, ab_drop\u22640.07): prune-first, absorb compaction at high Z. Iter-2's 8x collapse (0.174 vs iter-1 0.616) came from over-tied cores losing backward adjoint paths; iter-1's win (HV 0.3237) kept cores untied with moderate backward alpha \u2248 core \u03b2. Recipes: untie specialists [2,3] at all rungs, ramp adapter rank and calibration with Z to compe",
+      "reasoning_preview": "Let me analyze the ARC3 data carefully.\n\nThe teacher has 4 modules:\n- k=0: DARK_REDUNDANT, fwd=0.048, bwd=0.018, beta=0.272, ab_drop=0.031\n- k=1: DARK_REDUNDANT, fwd=0.036, bwd=0.018, beta=0.338, ab_drop=0.07\n- k=2: DUAL_CORE, fwd=0.437, bwd=0.442, beta=0.503, ab_drop=0.406\n- k=3: DUAL_CORE, fwd=0.48, bwd=0.522, beta=0.521, ab_drop=0.438\n\nSo modules 2 and 3 are DUAL_CORE (high fwd AND high bwd sen",
+      "parsed_json": {
+        "hypothesis": "Z-axis survival is gated by DUAL_CORE modules 2-3, whose balanced forward/backward adjoint sensitivities (beta~0.51, ab_drop~0.42) require untied-specialist preservation with backward alpha matched to core beta; DARK_REDUNDANT modules 0-1 (ab_drop<=0.07) are prune-absorbing and can be sacrificed at high Z without fidelity loss. Iter-2's 8x collapse (0.174 vs iter-1 0.616) resulted from over-tied cores losing backward adjoint paths, so untied cores + moderate backward alpha + rising adapter rank/calibration with Z should restore the iter-1 knee at 8x and push HV above DEV best 0.2401.",
+        "module_role_diagnosis": "Modules 2,3 = DUAL_CORE: carry backward constraints (bwd 0.442/0.522) AND forward signal (fwd 0.437/0.480), beta~0.50-0.52, ab_drop 0.406/0.438 -> must stay untied specialists [2,3] at every rung. Modules 0,1 = DARK_REDUNDANT: fwd<=0.048, bwd=0.018, beta<=0.34, ab_drop<=0.07 -> prune-first, absorb compaction at Z>=8, fully pruned at Z=16.",
+        "z_recipes": {
+          "2": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.0,
+            "kv_frac": 1.0,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "4": {
+            "blc_backward_alpha": 0.6,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.2,
+            "kv_frac": 0.95,
+            "use_pass_calibrator": true,
+            "calibration_steps": 60
+          },
+          "8": {
+            "blc_backward_alpha": 0.65,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 1.5,
+            "kv_frac": 0.9,
+            "use_pass_calibrator": true,
+            "calibration_steps": 70
+          },
+          "16": {
+            "blc_backward_alpha": 0.7,
+            "n_untied_specialists": 2,
+            "specialist_indices": [
+              2,
+              3
+            ],
+            "adapter_rank_scale": 2.0,
+            "kv_frac": 0.85,
+            "use_pass_calibrator": true,
+            "calibration_steps": 80
+          }
+        },
+        "discriminating_control": {
+          "z_rung": "4",
+          "override_field": "blc_backward_alpha",
+          "override_value": 0.0,
+          "prediction": "Backward-adjoint fidelity Y collapses: core backward paths (bwd 0.442/0.522) are unconstrained, so readout+backward-constraint fidelity drops ~40-50% and 4x_X utility falls from ~0.67 toward the a0 prune baseline ~0.48; HV3D sinks below DEV best 0.2401, confirming backward alpha on untied cores 2-3 is the causal lever for Z-rung survival."
+        },
+        "expected_collapse_knee_z": 8.0
+      }
+    },
+    {
+      "tag": "official_arc2_dev_00576224",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 11.778,
+      "finish_reason": "stop",
+      "prompt_tokens": 459,
+      "completion_tokens": 2410,
+      "reasoning_tokens": 2014,
+      "total_tokens": 2869,
+      "cost_usd": 0.0,
+      "prompt_sha256": "2736f8f3d89671116feb968e9f7077204e3bac9d0392b2098a08888651636bb1",
+      "response_sha256": "3569bb89772a6666ac215ecf039ed3b693d577878f85edec483aa7d8286ad8c2",
+      "content_preview": "```json\n{\n  \"forward_rule\": \"Tile the 2x2 input block 3x3 times into a 6x6 grid; blocks in block-row 0 and 2 keep the input block unchanged, while blocks in block-row 1 (output rows 2-3) use the horizontally flipped input block. Equivalently: output rows 0,1,4,5 are the input rows repeated 3x horizontally, and output rows 2,3 are the horizontally flipped input rows repeated 3x horizontally.\",\n  \"backward_constraints\": [\n    \"Output grid is 6x6 (3x3 tiling of 2x2 blocks).\",\n    \"Color conservation: each input color appears exactly 9 times in the output (each of the 4 input cells is replicated 9",
+      "reasoning_preview": "Let me analyze the pattern.\n\nInput 2x2: [[7,9],[4,3]]. Output 6x6.\n\nOutput rows:\nRow0: 7 9 7 9 7 9\nRow1: 4 3 4 3 4 3\nRow2: 9 7 9 7 9 7\nRow3: 3 4 3 4 3 4\nRow4: 7 9 7 9 7 9\nRow5: 4 3 4 3 4 3\n\nSo rows 0,2,4: row0 pattern 7,9 alternating; row2 is 9,7 alternating (swapped); row4 same as row0. Rows 1,3,5: row1 4,3; row3 3,4 swapped; row5 same as row1.\n\nSo the 2x2 block [[7,9],[4,3]] tiled 3x3 times, but",
+      "parsed_json": {
+        "forward_rule": "Tile the 2x2 input block 3x3 times into a 6x6 grid; blocks in block-row 0 and 2 keep the input block unchanged, while blocks in block-row 1 (output rows 2-3) use the horizontally flipped input block. Equivalently: output rows 0,1,4,5 are the input rows repeated 3x horizontally, and output rows 2,3 are the horizontally flipped input rows repeated 3x horizontally.",
+        "backward_constraints": [
+          "Output grid is 6x6 (3x3 tiling of 2x2 blocks).",
+          "Color conservation: each input color appears exactly 9 times in the output (each of the 4 input cells is replicated 9 times).",
+          "Row structure: rows 4,5 equal rows 0,1 respectively; rows 2,3 are the horizontal flips of rows 0,1 respectively; every row is its own 3-periodic horizontal repeat of a 2-cell pattern.",
+          "Column structure: columns 2-3 equal columns 0-1 and columns 4-5 equal columns 0-1 within each row-pair band (blocks repeat identically across block-columns)."
+        ],
+        "predicted_output": [
+          [
+            3,
+            2,
+            3,
+            2,
+            3,
+            2
+          ],
+          [
+            7,
+            8,
+            7,
+            8,
+            7,
+            8
+          ],
+          [
+            2,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            8,
+            7,
+            8,
+            7,
+            8,
+            7
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            3,
+            2
+          ],
+          [
+            7,
+            8,
+            7,
+            8,
+            7,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "tag": "official_arc2_dev_007bbfb7",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 18.147,
+      "finish_reason": "stop",
+      "prompt_tokens": 1606,
+      "completion_tokens": 4595,
+      "reasoning_tokens": 4081,
+      "total_tokens": 6201,
+      "cost_usd": 0.0,
+      "prompt_sha256": "23eafa1b70997462326a8c202f2a6e627fe7418434cb975cecf729c54141d60a",
+      "response_sha256": "189b9f707f51f6278b439c86c64bd927403be68db7e008363acfab4c0e2ae7c0",
+      "content_preview": "```json\n{\n  \"forward_rule\": \"The 3x3 input is expanded to a 9x9 output divided into nine 3x3 blocks. Block (i,j) (rows 3i-3i+2, cols 3j-3j+2) is an exact copy of the input grid if input cell (i,j) is nonzero, and an all-zero 3x3 block if input cell (i,j) is zero.\",\n  \"backward_constraints\": [\n    \"Output must be 9x9, partitioned into nine 3x3 blocks aligned at multiples of 3.\",\n    \"Each block is either an exact copy of the input grid or an all-zero block; block (i,j) is nonzero iff input[i][j] != 0, so the number of nonzero blocks equals the number of nonzero input cells.\",\n    \"Color palette",
+      "reasoning_preview": "Let me analyze the pattern. Input 3x3, output 9x9. Output seems to be input tiled 3x3? Check example 1: input [[6,6,0],[6,0,0],[0,6,6]]. Output 9x9. Let's check tiling: tile input 3x3 gives rows: row0: 6 6 0 6 6 0 6 6 0 \u2014 but output row0 is [6,6,0,6,6,0,0,0,0]. Not simple tiling.\n\nLet me look at example 5: input [[0,7,7],[7,7,7],[0,7,7]]. Output row0: [0,0,0,0,7,7,0,7,7]. Hmm.\n\nMaybe output is 3x3",
+      "parsed_json": {
+        "forward_rule": "The 3x3 input is expanded to a 9x9 output divided into nine 3x3 blocks. Block (i,j) (rows 3i-3i+2, cols 3j-3j+2) is an exact copy of the input grid if input cell (i,j) is nonzero, and an all-zero 3x3 block if input cell (i,j) is zero.",
+        "backward_constraints": [
+          "Output must be 9x9, partitioned into nine 3x3 blocks aligned at multiples of 3.",
+          "Each block is either an exact copy of the input grid or an all-zero block; block (i,j) is nonzero iff input[i][j] != 0, so the number of nonzero blocks equals the number of nonzero input cells.",
+          "Color palette is preserved: only colors present in the input (plus 0) appear, and each color's total count equals (number of nonzero input cells) times its count in the input grid.",
+          "Blocks corresponding to zero input cells must be entirely zeros, and blocks corresponding to nonzero cells must reproduce the input's structure exactly (including its zero positions)."
+        ],
+        "predicted_output": [
+          [
+            7,
+            0,
+            7,
+            0,
+            0,
+            0,
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            0,
+            7,
+            0,
+            0,
+            0,
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            7,
+            0,
+            0,
+            0,
+            0,
+            7,
+            7,
+            0
+          ],
+          [
+            7,
+            0,
+            7,
+            0,
+            0,
+            0,
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            0,
+            7,
+            0,
+            0,
+            0,
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            7,
+            0,
+            0,
+            0,
+            0,
+            7,
+            7,
+            0
+          ],
+          [
+            7,
+            0,
+            7,
+            7,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            7,
+            7,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            7,
+            0,
+            7,
+            7,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "tag": "official_arc2_dev_017c7c7b",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "ok",
+      "http_status": 200,
+      "wall_s": 6.777,
+      "finish_reason": "stop",
+      "prompt_tokens": 676,
+      "completion_tokens": 1592,
+      "reasoning_tokens": 1363,
+      "total_tokens": 2268,
+      "cost_usd": 0.0,
+      "prompt_sha256": "13b3d4c873d1e3c8cbfe291b9a67bd3791a97d1df9897592be95e5c5ffd26742",
+      "response_sha256": "772aeb1264c6af442adc081c3ec06c4f84cc48d3390a8a68e729c9a70dd6c1d3",
+      "content_preview": "```json\n{\n  \"forward_rule\": \"Replace every 1 with 2 in the input grid, then append rows 2, 3, and 4 (1\u21922 converted) of the result to the bottom, producing a 9-row grid.\",\n  \"backward_constraints\": [\n    \"Output grid must be 9 rows x 3 columns.\",\n    \"Output grid contains only colors 0 and 2 (no 1s remain).\",\n    \"Rows 0-5 of output equal input rows 0-5 with 1\u21922; rows 6-8 equal converted input rows 2-4.\"\n  ],\n  \"predicted_output\": [[2, 2, 2], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0]]\n}\n```",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain pair 1: input 6 rows \u00d7 3 cols checkerboard-ish. Output 9 rows \u00d7 3 cols. Input rows: alternating [0,1,0],[1,0,1]... Output rows: [0,2,0],[2,0,2] alternating, 9 rows. So output = input pattern with 1\u21922, repeated? Input 6 rows, output 9 rows. Hmm, output rows pattern: rows 0-8 alternate [0,2,0],[2,0,2]... Actually output rows: 0:[0,2,0],1:[2,0,2],2:[0,2,0],3:[2,0,2]",
+      "parsed_json": {
+        "forward_rule": "Replace every 1 with 2 in the input grid, then append rows 2, 3, and 4 (1\u21922 converted) of the result to the bottom, producing a 9-row grid.",
+        "backward_constraints": [
+          "Output grid must be 9 rows x 3 columns.",
+          "Output grid contains only colors 0 and 2 (no 1s remain).",
+          "Rows 0-5 of output equal input rows 0-5 with 1\u21922; rows 6-8 equal converted input rows 2-4."
+        ],
+        "predicted_output": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "tag": "official_arc2_dev_03560426",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 27.484,
+      "finish_reason": "length",
+      "prompt_tokens": 2314,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8314,
+      "cost_usd": 0.0,
+      "prompt_sha256": "0e3ccc27a9a2de67e073a127a1fadeecb38adb92c3afd423be2f27c73c7e71dd",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain 1: input bottom rows have blocks. Output: blocks moved up? Let's look.\n\nTrain 1 input: 8-block at rows6-9 cols0-2 (3x4? rows6-9, cols0-2, 4 rows x3 cols). 7-block rows8-9 cols4-5 (2x2). 2-block rows8-9 cols7-9 (2x3).\n\nOutput: 8-block rows0-3 cols0-2 (moved up by 6). 7-block: output rows3-4 cols2-3: shape? input 7-block 2x2 at rows8-9 cols4-5. Output has 7 at row3",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_dev_03560426",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 29.531,
+      "finish_reason": "length",
+      "prompt_tokens": 2314,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8314,
+      "cost_usd": 0.0,
+      "prompt_sha256": "0e3ccc27a9a2de67e073a127a1fadeecb38adb92c3afd423be2f27c73c7e71dd",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain 1: input has blocks at bottom rows. Output: blocks moved up? Let's look.\n\nTrain 1 input bottom rows:\nrow6: 8 8 8 0...\nrow7: 8 8 8 0...\nrow8: 8 8 8 0 7 7 0 2 2 2\nrow9: 8 8 8 0 7 7 0 2 2 2\n\nOutput:\nrow0: 8 8 8...\nrow1: 8 8 8\nrow2: 8 8 8\nrow3: 8 8 7 7 0...\nrow4: 0 0 7 2 2 2...\nrow5: 0 0 0 2 2 2...\n\nHmm. It seems like blocks are \"falling\" upward? Actually looks like ",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_dev_03560426",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 27.304,
+      "finish_reason": "length",
+      "prompt_tokens": 2314,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8314,
+      "cost_usd": 0.0,
+      "prompt_sha256": "0e3ccc27a9a2de67e073a127a1fadeecb38adb92c3afd423be2f27c73c7e71dd",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain 1: input bottom rows have blocks. Output: blocks moved up? Let's look.\n\nTrain 1 input: 8-block at rows6-9 cols0-2 (3x4? rows6-9, cols0-2 = 4 rows x3 cols). 7-block rows8-9 cols4-5 (2x2). 2-block rows8-9 cols7-9 (2x3).\n\nOutput: 8-block rows0-3 cols0-2 (4x3) same shape moved up by 6? Actually rows6-9 \u2192 rows0-3: shift up 6. 7-block: input rows8-9 cols4-5 \u2192 output ro",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_20270e3b",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 24.249,
+      "finish_reason": "length",
+      "prompt_tokens": 1898,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 7898,
+      "cost_usd": 0.0,
+      "prompt_sha256": "429f1643e3f5bc6947a7026c9f952a35e80d32b9d28c538c758de4241558217c",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task. This is ARC-AGI-2 task 20270e3b. Let me look at the train pairs.\n\nTrain pair 1: input 7x13, output 7x8. Hmm, output is narrower. Let me check: input columns 13 \u2192 output 8? Actually maybe the transformation removes columns? Let me check pair 3: input 9x3, output 6x3. Rows 9\u21926? Pair 4: input 7x9, output 5x12? Wait output rows 5, cols 12? Input 7 rows, 9 cols \u2192 output 5 rows,",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_20270e3b",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 23.757,
+      "finish_reason": "length",
+      "prompt_tokens": 1898,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 7898,
+      "cost_usd": 0.0,
+      "prompt_sha256": "429f1643e3f5bc6947a7026c9f952a35e80d32b9d28c538c758de4241558217c",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task. This is ARC-AGI-2 task 20270e3b. Let me look at the train pairs.\n\nTrain pair 1: input 7x13, output 7x8. Train pair 2: input 7x13, output 7x6. Train pair 3: input 9x3, output 6x3. Train pair 4: input 7x9, output 5x12.\n\nHmm, dimensions change. Let me think about what transformation happens.\n\nLet me look at pair 3: input 9x3:\n```\n4 4 4\n4 1 4\n4 4 4\n7 7 7\n1 1 1\n7 7 7\n4 4 4\n4 1 ",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_20270e3b",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 23.696,
+      "finish_reason": "length",
+      "prompt_tokens": 1898,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 7898,
+      "cost_usd": 0.0,
+      "prompt_sha256": "429f1643e3f5bc6947a7026c9f952a35e80d32b9d28c538c758de4241558217c",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task. This is ARC-AGI-2 task 20270e3b. Let me look at the train pairs.\n\nTrain pair 1: input 7x13, output 7x8. Train pair 2: input 7x13, output 7x6. Train pair 3: input 9x3, output 6x3. Train pair 4: input 7x9, output 5x12.\n\nHmm, dimensions change. Let me think about what transformation happens.\n\nLet me look at pair 3: input 9x3:\n```\n4 4 4\n4 1 4\n4 4 4\n7 7 7\n1 1 1\n7 7 7\n4 4 4\n4 1 ",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_28a6681f",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 30.006,
+      "finish_reason": "length",
+      "prompt_tokens": 2317,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8317,
+      "cost_usd": 0.0,
+      "prompt_sha256": "c356a725329ba8581645d6db532728860c65fdb658ff9e67aa6c359526d8de2d",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain pair 1: input has blue(1) region top-right, green(3) column, red(2) bottom-left. Output: some cells changed from 0\u21921? Let's compare.\n\nInput row0: 0 0 0 0 0 0 0 0 1 1 \u2192 output row0 all zeros. So blue cells at top rows removed? Actually output row0: all 0. Input rows 0-1 have blue at cols 8-9; output rows 0-1 all zeros. Rows 2-4 keep blue at cols 8-9. Row5 input: c",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_28a6681f",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 34.145,
+      "finish_reason": "length",
+      "prompt_tokens": 2317,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8317,
+      "cost_usd": 0.0,
+      "prompt_sha256": "c356a725329ba8581645d6db532728860c65fdb658ff9e67aa6c359526d8de2d",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain pair 1: input has blue(1) region top-right, green(3) column, red(2) bottom-left. Output: some cells changed from 0 to 1? Let's compare.\n\nInput row0: 0000000011 \u2192 output 0000000000. So blue cells at top-right removed? Actually output row0 all zeros. Row1 input 0000000011 \u2192 output 0000000000. Row2 input 0000000311 \u2192 output 0000000311 unchanged? Output row2: 0000000",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_28a6681f",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 31.08,
+      "finish_reason": "length",
+      "prompt_tokens": 2317,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 8317,
+      "cost_usd": 0.0,
+      "prompt_sha256": "c356a725329ba8581645d6db532728860c65fdb658ff9e67aa6c359526d8de2d",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the pattern.\n\nTrain pair 1: input has blue(1) region top-right, green(3) column, red(2) bottom-left. Output: some blue cells became 0? Let's compare.\n\nInput row0: cols8-9 =1,1. Output row0: all 0. Input row1 cols8-9=1,1 output 0. Input row2 col7=3, cols8-9=1,1 output same. Row5: input col5=3, col7=3, cols8-9=1,1; output col6=1 added? Input row5: [0,0,0,0,0,3,0,3,1,1]; output row5: [",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_3dc255db",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 30.416,
+      "finish_reason": "length",
+      "prompt_tokens": 3012,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 9012,
+      "cost_usd": 0.0,
+      "prompt_sha256": "5aefc670f60c737c9a8a49811f21ea61a19de6bae89b157e79623823833a3d10",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task.\n\nTrain pair 1: input has yellow(4) blob top-left, magenta(6) pixels scattered, green(3) blob bottom, orange(7) pixels. Output: magenta moved? Let's compare.\n\nInput row2: [0,0,4,4,...], row3: [6,0,0,6,4,4,...], row4: [0,0,6,0,4,4,4,...], row5: [0,0,4,4,4,4,...].\n\nOutput row2 same [0,0,4,4]. row3: [6,0,0,0,4,4,...] \u2014 the 6 at col3 removed? Input row3 col3=6, output col3=0. I",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_3dc255db",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 31.825,
+      "finish_reason": "length",
+      "prompt_tokens": 3012,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 9012,
+      "cost_usd": 0.0,
+      "prompt_sha256": "5aefc670f60c737c9a8a49811f21ea61a19de6bae89b157e79623823833a3d10",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the transformations.\n\nTrain pair 1: input has yellow(4) blob top-left, magenta(6) scattered, green(3) blob bottom, orange(7) scattered. Output: magenta moved? Let's compare.\n\nInput row2: [0,0,4,4,...], row3: [6,0,0,6,4,4,...], row4: [0,0,6,0,4,4,4,...], row5: [0,0,4,4,4,4,...]\nOutput row2 same [0,0,4,4], row3: [6,0,0,0,4,4] \u2014 the 6 at col3 removed? Input row3 col3=6 \u2192 output 0. Inpu",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_3dc255db",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 32.995,
+      "finish_reason": "length",
+      "prompt_tokens": 3012,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 9012,
+      "cost_usd": 0.0,
+      "prompt_sha256": "5aefc670f60c737c9a8a49811f21ea61a19de6bae89b157e79623823833a3d10",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the transformations.\n\nTrain pair 1: input has yellow(4) blob top-left, magenta(6) scattered, green(3) blob bottom with orange(7) inside. Output: magenta moved? Let's compare.\n\nInput row2: [0,0,4,4,...], row3: [6,0,0,6,4,4,...], row4: [0,0,6,0,4,4,4,...], row5: [0,0,4,4,4,4,...]\nOutput row2 same [0,0,4,4]. row3: [6,0,0,0,4,4] \u2014 the 6 at col3 removed? Input row3 col3=6, output col3=0.",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_409aa875",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 26.631,
+      "finish_reason": "length",
+      "prompt_tokens": 5591,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 11591,
+      "cost_usd": 0.0,
+      "prompt_sha256": "8ac8248fba1a9ffd68da9e5e0734a8b0d44882db1ba984c449af57c9828f2126",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task.\n\nTrain pair 1: input has orange(7) background, some 9s. Output: mostly same, but one 9 changed to 1 at row9 col7 (0-indexed row 9, col 7). Input row9: [7,9,7,...,7,9,7,...] wait input row 9 (index 9): [7,7,...,7,9,7,7,7,7,7,7,9,7]? Let me recheck.\n\nInput row 9 (0-indexed): \"7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\"? Actually input rows: row 14: [7,9,7,7,7,7,7,9,7,7,7,7,7,7,9,7], ro",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_409aa875",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 29.976,
+      "finish_reason": "length",
+      "prompt_tokens": 5591,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 11591,
+      "cost_usd": 0.0,
+      "prompt_sha256": "8ac8248fba1a9ffd68da9e5e0734a8b0d44882db1ba984c449af57c9828f2126",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task.\n\nTrain pair 1: input has orange(7) background, maroon(9) pixels. Output: mostly same, but one 9 changed to 1 (blue) at row9 col7. Input row9: [7,9,7,...,7,9,7,...,9,7] \u2014 9s at cols 1,7,14. Output row9: 9 at col1, 1 at col7, 9 at col14. So one 9 became 1.\n\nTrain pair 2: input black(0) pixels scattered bottom rows; output: some 9s added in rows 5-9, and 0s preserved. Input r",
+      "parsed_json": null
+    },
+    {
+      "tag": "official_arc2_holdout_409aa875",
+      "model": "PrimeIntellect/INTELLECT-4-free",
+      "reasoning_effort": "low",
+      "status": "parse_error",
+      "http_status": 200,
+      "wall_s": 30.475,
+      "finish_reason": "length",
+      "prompt_tokens": 5591,
+      "completion_tokens": 6000,
+      "reasoning_tokens": 6000,
+      "total_tokens": 11591,
+      "cost_usd": 0.0,
+      "prompt_sha256": "8ac8248fba1a9ffd68da9e5e0734a8b0d44882db1ba984c449af57c9828f2126",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_preview": "",
+      "reasoning_preview": "Let me analyze the task.\n\nTrain pair 1: input has orange(7) background, maroon(9) pixels. Output: mostly same, but one 9 changed to 1 (blue) at row9 col7 (0-indexed row 9, col 7). Input row9: [7,9,7,...,7,9,7,...] wait let me check.\n\nInput row 9 (index 9): [7, 9, 7, 7, 7, 7, 7, 9, 7, 7, 7, 7, 7, 7, 9, 7]? Actually input row 15: [9,7,9,...]. Let me re-read.\n\nInput pair1 rows 14-15:\nrow14: [7,9,7,7,",
+      "parsed_json": null
+    }
+  ],
+  "schema_version": "cb26.mol_blc_zaxis.v1",
+  "receipt_sha256": "89bd3d342e6d7e0e96b83b410864a82b6acc676fda6a4fccdfb5adcf29092d78"
+}
