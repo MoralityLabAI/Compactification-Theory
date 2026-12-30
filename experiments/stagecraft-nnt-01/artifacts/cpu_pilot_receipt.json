@@ -1,0 +1,280 @@
+{
+  "device": "cpu",
+  "note": "Matched C*T=32 shared-block calls across all arms; small CPU pilot to qualify harness before GPU scaling.",
+  "projected_5gb_vram_d512_L256_B4": [
+    {
+      "block_calls": 64,
+      "cells": 1,
+      "config": "serial_1x1",
+      "fits_5gb_with_overhead": true,
+      "lowrank_comm_params": 0,
+      "persistent_state_mib_bf16": 1.0,
+      "sync_tick_act_mib_bf16": 16.0,
+      "ticks": 64
+    },
+    {
+      "block_calls": 64,
+      "cells": 8,
+      "config": "nnt_2x4",
+      "fits_5gb_with_overhead": true,
+      "lowrank_comm_params": 16448,
+      "persistent_state_mib_bf16": 8.0,
+      "sync_tick_act_mib_bf16": 128.0,
+      "ticks": 8
+    },
+    {
+      "block_calls": 64,
+      "cells": 16,
+      "config": "nnt_4x4",
+      "fits_5gb_with_overhead": true,
+      "lowrank_comm_params": 16640,
+      "persistent_state_mib_bf16": 16.0,
+      "sync_tick_act_mib_bf16": 256.0,
+      "ticks": 4
+    },
+    {
+      "block_calls": 64,
+      "cells": 64,
+      "config": "nnt_8x8",
+      "fits_5gb_with_overhead": true,
+      "lowrank_comm_params": 20480,
+      "persistent_state_mib_bf16": 64.0,
+      "sync_tick_act_mib_bf16": 1024.0,
+      "ticks": 1
+    }
+  ],
+  "results": [
+    {
+      "evals": {
+        "test_id": {
+          "constraint_sat_rate": 0.3226,
+          "hamming_gate_acc": 0.3073,
+          "n": 48,
+          "unsat_f1": 0.0,
+          "whole_seq_legal": 0.0417
+        },
+        "test_ood_length": {
+          "constraint_sat_rate": 0.2671,
+          "hamming_gate_acc": 0.2724,
+          "n": 48,
+          "unsat_f1": 0.0,
+          "whole_seq_legal": 0.0
+        },
+        "test_ood_topology": {
+          "constraint_sat_rate": 0.345,
+          "hamming_gate_acc": 0.3191,
+          "n": 48,
+          "unsat_f1": 0.1333,
+          "whole_seq_legal": 0.0208
+        }
+      },
+      "ledger": {
+        "arch": "serial_trm",
+        "block_flops_per_sample": 29884416,
+        "comm_flop_overhead_pct": 0.0,
+        "comm_flops_per_sample": 0,
+        "comm_params": 0,
+        "comm_rank": 0,
+        "grid": "1x1",
+        "n_cells": 1,
+        "persistent_state_mib_bf16": 0.0234,
+        "shared_block_params": 27876,
+        "ticks": 32,
+        "total_block_calls": 32,
+        "total_flops_per_sample": 29884416,
+        "total_params": 29897
+      },
+      "loss_first": 1.4768,
+      "loss_last": 1.2009,
+      "name": "serial_trm_1x1_T32",
+      "train_wall_s_cpu": 24.24
+    },
+    {
+      "evals": {
+        "test_id": {
+          "constraint_sat_rate": 0.5321,
+          "hamming_gate_acc": 0.4722,
+          "n": 48,
+          "unsat_f1": 0.6923,
+          "whole_seq_legal": 0.25
+        },
+        "test_ood_length": {
+          "constraint_sat_rate": 0.3552,
+          "hamming_gate_acc": 0.3371,
+          "n": 48,
+          "unsat_f1": 0.4762,
+          "whole_seq_legal": 0.1042
+        },
+        "test_ood_topology": {
+          "constraint_sat_rate": 0.4048,
+          "hamming_gate_acc": 0.4205,
+          "n": 48,
+          "unsat_f1": 0.64,
+          "whole_seq_legal": 0.1667
+        }
+      },
+      "ledger": {
+        "arch": "nnt_disconnected",
+        "block_flops_per_sample": 29884416,
+        "comm_flop_overhead_pct": 0.0,
+        "comm_flops_per_sample": 0,
+        "comm_params": 0,
+        "comm_rank": 0,
+        "grid": "2x4",
+        "n_cells": 8,
+        "persistent_state_mib_bf16": 0.1875,
+        "shared_block_params": 27876,
+        "ticks": 4,
+        "total_block_calls": 32,
+        "total_flops_per_sample": 29884416,
+        "total_params": 30233
+      },
+      "loss_first": 1.5094,
+      "loss_last": 1.1127,
+      "name": "nnt_disc_2x4_T4",
+      "train_wall_s_cpu": 9.66
+    },
+    {
+      "evals": {
+        "test_id": {
+          "constraint_sat_rate": 0.426,
+          "hamming_gate_acc": 0.4201,
+          "n": 48,
+          "unsat_f1": 0.5714,
+          "whole_seq_legal": 0.2708
+        },
+        "test_ood_length": {
+          "constraint_sat_rate": 0.3344,
+          "hamming_gate_acc": 0.3305,
+          "n": 48,
+          "unsat_f1": 0.4516,
+          "whole_seq_legal": 0.1458
+        },
+        "test_ood_topology": {
+          "constraint_sat_rate": 0.424,
+          "hamming_gate_acc": 0.4076,
+          "n": 48,
+          "unsat_f1": 0.56,
+          "whole_seq_legal": 0.1458
+        }
+      },
+      "ledger": {
+        "arch": "nnt_lowrank",
+        "block_flops_per_sample": 29884416,
+        "comm_flop_overhead_pct": 2.741,
+        "comm_flops_per_sample": 819200,
+        "comm_params": 936,
+        "comm_rank": 8,
+        "grid": "2x4",
+        "n_cells": 8,
+        "persistent_state_mib_bf16": 0.1875,
+        "shared_block_params": 27876,
+        "ticks": 4,
+        "total_block_calls": 32,
+        "total_flops_per_sample": 30703616,
+        "total_params": 31169
+      },
+      "loss_first": 1.5325,
+      "loss_last": 1.1728,
+      "name": "nnt_lowrank_2x4_T4_r8",
+      "train_wall_s_cpu": 10.41
+    },
+    {
+      "evals": {
+        "test_id": {
+          "constraint_sat_rate": 0.4568,
+          "hamming_gate_acc": 0.4688,
+          "n": 48,
+          "unsat_f1": 0.5217,
+          "whole_seq_legal": 0.2083
+        },
+        "test_ood_length": {
+          "constraint_sat_rate": 0.3201,
+          "hamming_gate_acc": 0.3037,
+          "n": 48,
+          "unsat_f1": 0.2857,
+          "whole_seq_legal": 0.0625
+        },
+        "test_ood_topology": {
+          "constraint_sat_rate": 0.3481,
+          "hamming_gate_acc": 0.3184,
+          "n": 48,
+          "unsat_f1": 0.2353,
+          "whole_seq_legal": 0.0417
+        }
+      },
+      "ledger": {
+        "arch": "nnt_disconnected",
+        "block_flops_per_sample": 29884416,
+        "comm_flop_overhead_pct": 0.0,
+        "comm_flops_per_sample": 0,
+        "comm_params": 0,
+        "comm_rank": 0,
+        "grid": "4x4",
+        "n_cells": 16,
+        "persistent_state_mib_bf16": 0.375,
+        "shared_block_params": 27876,
+        "ticks": 2,
+        "total_block_calls": 32,
+        "total_flops_per_sample": 29884416,
+        "total_params": 30617
+      },
+      "loss_first": 1.4877,
+      "loss_last": 1.1628,
+      "name": "nnt_disc_4x4_T2",
+      "train_wall_s_cpu": 6.9
+    },
+    {
+      "evals": {
+        "test_id": {
+          "constraint_sat_rate": 0.5019,
+          "hamming_gate_acc": 0.5434,
+          "n": 48,
+          "unsat_f1": 0.6897,
+          "whole_seq_legal": 0.2917
+        },
+        "test_ood_length": {
+          "constraint_sat_rate": 0.3792,
+          "hamming_gate_acc": 0.3428,
+          "n": 48,
+          "unsat_f1": 0.3636,
+          "whole_seq_legal": 0.0833
+        },
+        "test_ood_topology": {
+          "constraint_sat_rate": 0.4583,
+          "hamming_gate_acc": 0.4191,
+          "n": 48,
+          "unsat_f1": 0.5714,
+          "whole_seq_legal": 0.125
+        }
+      },
+      "ledger": {
+        "arch": "nnt_lowrank",
+        "block_flops_per_sample": 29884416,
+        "comm_flop_overhead_pct": 2.741,
+        "comm_flops_per_sample": 819200,
+        "comm_params": 1136,
+        "comm_rank": 8,
+        "grid": "4x4",
+        "n_cells": 16,
+        "persistent_state_mib_bf16": 0.375,
+        "shared_block_params": 27876,
+        "ticks": 2,
+        "total_block_calls": 32,
+        "total_flops_per_sample": 30703616,
+        "total_params": 31753
+      },
+      "loss_first": 1.4963,
+      "loss_last": 0.9691,
+      "name": "nnt_lowrank_4x4_T2_r8",
+      "train_wall_s_cpu": 10.88
+    }
+  ],
+  "schema": "STAGECRAFT-NNT-01/cpu_pilot/v1",
+  "split_sizes": {
+    "test_id": 48,
+    "test_ood_length": 48,
+    "test_ood_topology": 48,
+    "train": 160
+  }
+}
