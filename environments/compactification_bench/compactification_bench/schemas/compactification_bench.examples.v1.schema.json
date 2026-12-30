@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/compactification_bench.examples.v1.schema.json",
+  "title": "Compactification Bench Unified Examples Dataset Record v1",
+  "description": "Draft 2020-12 schema for unified, verifier-backed examples spanning Compactification Bench v1.0 (multi-turn mechanistic episodes), v2.1 (paired native behavioral retention), v2.2 (CB22-BLC Stagecraft constraint extraction & solving), and v2.5 (CB25-CYBORG neural-to-code replacement & NK-GDL-01 mirage witnesses). Strictly disjoint from all sealed confirm splits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "example_id",
+    "track",
+    "split",
+    "root_id",
+    "family_or_pillar",
+    "subfamily",
+    "task_format",
+    "example_polarity",
+    "messages",
+    "gold_target",
+    "contrastive_negative",
+    "verifier_outcome",
+    "cost_and_mdl_summary",
+    "sealed_confirm_disjoint",
+    "provenance",
+    "example_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactification_bench.examples.v1"
+    },
+    "example_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "v1_mechanistic_episodes",
+        "v21_native_behavior",
+        "v22_blc_stagecraft",
+        "v25_cyborg_replacement"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "dev"]
+    },
+    "root_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "family_or_pillar": {
+      "type": "string",
+      "minLength": 2
+    },
+    "subfamily": {
+      "type": "string",
+      "minLength": 2
+    },
+    "task_format": {
+      "type": "string",
+      "enum": [
+        "multi_turn_tool_json",
+        "single_turn_json",
+        "constraint_extract_and_solve",
+        "neural_code_replacement"
+      ]
+    },
+    "example_polarity": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "contrastive_negative",
+        "paired_positive_and_contrastive"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "minLength": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["system", "user", "assistant"]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "gold_target": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "contrastive_negative": {
+      "type": ["object", "null"]
+    },
+    "verifier_outcome": {
+      "type": "object",
+      "required": ["verifier_name", "passed", "verdict_or_tag"],
+      "properties": {
+        "verifier_name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "verdict_or_tag": {
+          "type": "string",
+          "minLength": 2
+        }
+      }
+    },
+    "cost_and_mdl_summary": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "sealed_confirm_disjoint": {
+      "const": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_module", "native_schema_version", "deterministic_seed"],
+      "properties": {
+        "source_module": {
+          "type": "string",
+          "minLength": 2
+        },
+        "native_schema_version": {
+          "type": "string",
+          "minLength": 2
+        },
+        "deterministic_seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "example_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
