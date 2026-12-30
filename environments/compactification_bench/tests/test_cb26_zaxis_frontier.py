@@ -16,9 +16,19 @@ from compactification_bench.cb26_zaxis_frontier import (
 )
 
 
-def _make_pt(method: str, z_param: float, x: float, y: float, *, tier: str = "TIER_A1_BOUNDED_CALIBRATION_COMPACT", sym_bytes: int = 0, fc: float = 0.05, cos: float | None = None):
+def _make_pt(
+    method: str,
+    z_param: float,
+    x: float,
+    y: float,
+    *,
+    tier: str = "TIER_A1_BOUNDED_CALIBRATION_COMPACT",
+    sym_bytes: int = 0,
+    fc: float = 0.05,
+    cos: float | None = None,
+):
     p_teacher = 40000
-    p_cand = max(100, int(round(p_teacher / z_param)))
+    p_cand = max(100, round(p_teacher / z_param))
     mdl_t = p_teacher * 2
     mdl_c = p_cand * 2 + sym_bytes
     return build_zaxis_point(

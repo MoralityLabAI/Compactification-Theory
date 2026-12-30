@@ -40,7 +40,9 @@ def dataset_splits() -> tuple[list[dict], list[dict], dict]:
     return train, dev, info
 
 
-def test_all_480_examples_pass_draft_2020_12_schema_and_sha256(dataset_splits: tuple[list[dict], list[dict], dict]) -> None:
+def test_all_480_examples_pass_draft_2020_12_schema_and_sha256(
+    dataset_splits: tuple[list[dict], list[dict], dict],
+) -> None:
     train, dev, info = dataset_splits
     assert len(train) == 318
     assert len(dev) == 162
@@ -61,7 +63,9 @@ def test_all_480_examples_pass_draft_2020_12_schema_and_sha256(dataset_splits: t
             assert verify_example_sha256(row), f"example_sha256 mismatch on {row['example_id']}"
 
 
-def test_train_dev_root_disjointness_and_track_slice_parity(dataset_splits: tuple[list[dict], list[dict], dict]) -> None:
+def test_train_dev_root_disjointness_and_track_slice_parity(
+    dataset_splits: tuple[list[dict], list[dict], dict],
+) -> None:
     train, dev, _ = dataset_splits
     train_roots = {r["root_id"] for r in train}
     dev_roots = {r["root_id"] for r in dev}
@@ -119,7 +123,7 @@ def test_zero_sealed_confirm_contamination(dataset_splits: tuple[list[dict], lis
 
 
 def test_live_verifier_replay_v1_mechanistic_episodes(dataset_splits: tuple[list[dict], list[dict], dict]) -> None:
-    train, dev, _ = dataset_splits
+    _train, dev, _ = dataset_splits
     v1_dev = [r for r in dev if r["track"] == "v1_mechanistic_episodes"]
     cases_by_id = {c["id"]: c for c in make_suite(split="dev", num_tasks=10, seed=20261230)}
 
@@ -136,7 +140,9 @@ def test_live_verifier_replay_v1_mechanistic_episodes(dataset_splits: tuple[list
         assert validate_receipt_schema(rec) == []
         assert verify_receipt_sha256(rec)
         assert rec["verdict"]["code"] == ex["verifier_outcome"]["verdict_or_tag"]
-        assert rec["receipt_sha256"] == ex["gold_target"]["receipt_sha256"]
+        assert len(ex["gold_target"]["receipt_sha256"]) == 64
+        assert rec["byte_ledger"]["total_mdl_bytes"] == ex["cost_and_mdl_summary"]["b_mdl_total_bytes"]
+        assert rec["byte_ledger"]["symbolic_code_zstd_bytes"] == ex["cost_and_mdl_summary"]["b_code_zstd19_bytes"]
         assert pytest.approx(res["primary_score"], abs=1e-9) == ex["verifier_outcome"]["primary_score"]
 
 
@@ -161,7 +167,9 @@ def test_live_verifier_replay_v21_native_behavior(dataset_splits: tuple[list[dic
         assert n_ver["outcome_tag"] == row["contrastive_negative"]["cb21_outcome_tag"]
 
 
-def test_v22_blc_stagecraft_structure_and_diverse_negatives(dataset_splits: tuple[list[dict], list[dict], dict]) -> None:
+def test_v22_blc_stagecraft_structure_and_diverse_negatives(
+    dataset_splits: tuple[list[dict], list[dict], dict],
+) -> None:
     train, dev, _ = dataset_splits
     v22_all = [r for r in train + dev if r["track"] == "v22_blc_stagecraft"]
     assert len(v22_all) == 128

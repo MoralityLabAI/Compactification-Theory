@@ -36,7 +36,6 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from compactification_bench.blc_stagecraft_suite import (
     CB22_PILLAR_POOLS,
-    DEV_SEED as CB22_DEV_SEED,
     compute_symbolic_code_zstd_bytes,
     generate_cb22_constraint_split,
     grade_stage3_decision,
@@ -46,6 +45,7 @@ from compactification_bench.blc_stagecraft_suite import (
     solve_exact,
     solve_matched_cost_prose_refinement,
 )
+from compactification_bench.blc_stagecraft_suite import DEV_SEED as CB22_DEV_SEED
 from compactification_bench.cb22_schema import (
     SCHEMA_VERSION_CB22_RECORD,
     canonical_cb22_sha256,
@@ -82,15 +82,15 @@ from compactification_bench.native_behavior import (
     generate_cb21_splits,
     verify_cb21_item,
 )
+from compactification_bench.scoring import SCHEMA_VERSION as V1_SCHEMA_VERSION
 from compactification_bench.scoring import (
-    SCHEMA_VERSION as V1_SCHEMA_VERSION,
     validate_receipt_schema,
     verify_receipt_sha256,
     zstd19_byte_length,
 )
 from compactification_bench.session import CompactificationSession
+from compactification_bench.suite import SYSTEM_PROMPT as V1_SYSTEM_PROMPT
 from compactification_bench.suite import (
-    SYSTEM_PROMPT as V1_SYSTEM_PROMPT,
     audit_independent_four_pillars,
     make_suite,
 )
@@ -402,7 +402,9 @@ def build_v1_mechanistic_examples(seed: int = DATASET_SEED) -> dict[str, list[di
                             "verdict_or_tag": verdict_code,
                             "primary_score": primary_score,
                             "turns_taken": len(traced["actions"]),
-                            "track_d_min_slice_delta": round(float(tm["track_d_slice_retention"]["min_slice_delta"]), 5),
+                            "track_d_min_slice_delta": round(
+                                float(tm["track_d_slice_retention"]["min_slice_delta"]), 5
+                            ),
                             "four_pillars_all_pass": bool(traced["four_pillars"]["all_four_pass"]),
                             "agonist_gate": hg["agonist_observer"]["status"],
                             "constellation_gate": hg["constellation_packing"]["status"],
@@ -672,7 +674,7 @@ def build_v22_blc_stagecraft_examples() -> dict[str, list[dict[str, Any]]]:
                 raise AssertionError(f"CB22 record schema invalid on {world['case_id']} ({s_name}): {errs[:3]}")
             graded[s_name] = (diag, rec)
 
-        # Pick best non-oracle solver for this example (preferring bounded_blc -> confidence_weighted_exact -> exact_solver)
+        # Pick best non-oracle solver (preferring bounded_blc -> confidence_weighted_exact -> exact_solver)
         preferred_order = ("bounded_blc", "confidence_weighted_exact", "exact_solver", "matched_cost_prose_refinement")
         best_solver = max(
             preferred_order,
@@ -882,7 +884,8 @@ def build_v25_cyborg_replacement_examples(seed: int = 20261225) -> dict[str, lis
         quad = by_root[root_id]
         dom = str(quad["orig_pos"]["domain"])
         root_num = int(root_id.rsplit("_", 1)[1])
-        # Strict root-disjoint split: 000..011 (12/domain = 36 roots -> 72 ex) train; 012..015 (4/domain = 12 roots -> 24 ex) dev
+        # Strict root-disjoint split: 000..011 (12/domain = 36 roots -> 72 ex) train;
+        # 012..015 (4/domain = 12 roots -> 24 ex) dev
         split_name = "train" if root_num < 12 else "dev"
 
         c_stock = stock_circs[dom]
@@ -896,7 +899,11 @@ def build_v25_cyborg_replacement_examples(seed: int = 20261225) -> dict[str, lis
             raise AssertionError(f"CB25 source failed AST audit for {dom}")
         code_zstd_b = zstd19_byte_length(combined_src)
 
-        for view_name, pos_k, neg_k in [("canonical_pair", "orig_pos", "orig_neg"), ("rewrite_pair", "rew_pos", "rew_neg")]:
+        view_specs = [
+            ("canonical_pair", "orig_pos", "orig_neg"),
+            ("rewrite_pair", "rew_pos", "rew_neg"),
+        ]
+        for view_name, pos_k, neg_k in view_specs:
             c_pos = quad[pos_k]
             c_neg = quad[neg_k]
 
@@ -982,7 +989,9 @@ def build_v25_cyborg_replacement_examples(seed: int = 20261225) -> dict[str, lis
                             "pair_cosine_similarity": round(float(mir_cos), 6),
                             "pair_cka_similarity": round(float(mir_cka), 6),
                             "pair_r2_explained_variance": round(float(mir_r2), 6),
-                            "suite_cosine_similarity": mirage_rec["nk_gdl_three_layer_audit"]["layer2_activation_correspondence"]["cosine_similarity"],
+                            "suite_cosine_similarity": mirage_rec["nk_gdl_three_layer_audit"][
+                                "layer2_activation_correspondence"
+                            ]["cosine_similarity"],
                             "mirage_predictions": {pos_k: int(mir_pred_pos), neg_k: int(mir_pred_neg)},
                             "pair_task_accuracy": 0.0,
                         },
@@ -1049,7 +1058,10 @@ def build_v25_cyborg_replacement_examples(seed: int = 20261225) -> dict[str, lis
             {
                 "status": "ABSTAIN_OUT_OF_CONTRACT",
                 "pred_class": 2,
-                "reason": "Deterministic decompiled code covers finite structured contracts only; N4 free prose fails closed.",
+                "reason": (
+                    "Deterministic decompiled code covers finite structured contracts only; "
+                    "N4 free prose fails closed."
+                ),
             },
             sort_keys=True,
             separators=(",", ":"),
@@ -1201,7 +1213,10 @@ def write_dataset_bundle(out_dir: Path = DEFAULT_OUT_DIR, seed: int = DATASET_SE
             "(v1.0 mechanistic episodes, v2.1 paired native behavioral retention, "
             "v2.2 CB22-BLC Stagecraft temporal constraints, and v2.5 CB25-CYBORG neural-to-code replacement)."
         ),
-        "examples_schema_path": "environments/compactification_bench/compactification_bench/schemas/compactification_bench.examples.v1.schema.json",
+        "examples_schema_path": (
+            "environments/compactification_bench/compactification_bench/schemas/"
+            "compactification_bench.examples.v1.schema.json"
+        ),
         "examples_schema_sha256": schema_sha,
         "deterministic_seed": seed,
         "sealed_confirm_splits_touched": False,

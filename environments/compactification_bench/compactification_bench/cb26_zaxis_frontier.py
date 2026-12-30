@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import json
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
@@ -30,10 +29,11 @@ import numpy as np
 
 from compactification_bench.scoring import (
     DEFAULT_DELTA_MAX,
-    DEFAULT_R_MAX,
     canonical_json_bytes,
-    hypervolume_3d as compute_hypervolume_3d,
     zstd19_byte_length,
+)
+from compactification_bench.scoring import (
+    hypervolume_3d as compute_hypervolume_3d,
 )
 
 SCHEMA_VERSION_CB26 = "cb26.mol_blc_zaxis.v1"
@@ -82,8 +82,8 @@ def compute_mdl_bytes(
     symbolic_source: str | bytes = b"",
 ) -> dict[str, int]:
     """Compute canonical Compactification Bench MDL byte ledger with zstd -19 code billing."""
-    w_bytes = int(round(max(0, int(param_count) - int(adapter_params)) * float(bytes_per_param)))
-    a_bytes = int(round(max(0, int(adapter_params)) * float(adapter_bytes_per_param)))
+    w_bytes = round(max(0, int(param_count) - int(adapter_params)) * float(bytes_per_param))
+    a_bytes = round(max(0, int(adapter_params)) * float(adapter_bytes_per_param))
     c_bytes = max(0, int(codebook_bytes))
     s_bytes = zstd19_byte_length(symbolic_source) if symbolic_source else 0
     total = max(1, w_bytes + a_bytes + c_bytes + s_bytes)
