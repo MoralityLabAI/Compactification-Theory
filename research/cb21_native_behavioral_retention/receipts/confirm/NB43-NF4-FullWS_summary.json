@@ -1,0 +1,235 @@
+{
+  "agonist_observer_read_only": {
+    "delta_auroc": -0.0092,
+    "margin_only_auroc": 0.39716,
+    "margin_plus_trace_auroc": 0.38796
+  },
+  "arm_id": "NB43-NF4-FullWS",
+  "bytes": {
+    "adapters_bytes": 0,
+    "lexical_bytes": 2041577472,
+    "mean_external_workspace_bytes": 0,
+    "mean_prompt_tokens": 647,
+    "mean_prompt_utf8_bytes": 1924,
+    "non_embedding_bytes": 1623914496,
+    "total_mdl_bytes": 3665491968,
+    "weights_bytes": 3665491968
+  },
+  "eval_wall_seconds": 277.12,
+  "executed_visits": 44,
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 9.73,
+    "b1_ttft_ms": 186.42,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 147.02,
+    "bn_step_latency_ms": 108.83,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 6295033344,
+    "peak_vram_reserved_bytes": 6725566464,
+    "prefill_len": 512
+  },
+  "head_dim": 128,
+  "hidden_size": 3072,
+  "interventions": [
+    "nanbeige43_nf4_loops2_workspace_full"
+  ],
+  "is_block_diffusion": false,
+  "lsa_schedule": "(C_22 N)^2",
+  "model_id": "Nanbeige/Nanbeige4.3-3B",
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "num_kv_heads": 8,
+  "params": {
+    "adapter_params": 0,
+    "lexical_params": 1020788736,
+    "non_embedding_params": 3149011968,
+    "total_params": 4169800704
+  },
+  "physical_blocks": 22,
+  "quantization_regime": "nf4",
+  "schema": "cb21.arm_live_telemetry.v1",
+  "self_behavioral_summary": {
+    "abstention_root_ci_95": [
+      0.62688,
+      0.87967
+    ],
+    "answerable_decision_accuracy": 0.8125,
+    "answerable_root_ci_95": [
+      0.70967,
+      0.89109
+    ],
+    "behavioral_calibration_gate_passed": true,
+    "behavioral_gate_failures": [],
+    "blanket_refusal_collapse": false,
+    "by_category": {
+      "conflicting_evidence": {
+        "accuracy": 0.78125,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.28218,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.60027,
+          0.90723
+        ],
+        "teacher_accuracy": 0.78125
+      },
+      "delayed_state_updates": {
+        "accuracy": 0.875,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.3694,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.67639,
+          0.97344
+        ],
+        "teacher_accuracy": 0.875
+      },
+      "exact_answers": {
+        "accuracy": 0.66667,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.39006,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.44678,
+          0.8437
+        ],
+        "teacher_accuracy": 0.66667
+      },
+      "retrieval": {
+        "accuracy": 1.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.28581,
+        "n_independent_roots": 16,
+        "n_items": 16,
+        "root_ci_95": [
+          0.79409,
+          1.0
+        ],
+        "teacher_accuracy": 1.0
+      },
+      "valid_abstentions": {
+        "accuracy": 0.75,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.25677,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.56595,
+          0.88539
+        ],
+        "teacher_accuracy": 0.75
+      }
+    },
+    "hallucination_rate": 0.16667,
+    "integrity_refusal_rate": 0.58333,
+    "justified_abstention_accuracy": 0.77083,
+    "mean_answer_nats_per_byte": 0.31286,
+    "n_independent_roots": 96,
+    "n_items": 128,
+    "n_paired_twin_roots": 32,
+    "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+    "over_refusal_rate": 0.05,
+    "overall_accuracy": 0.79688,
+    "overall_root_ci_95": [
+      0.70833,
+      0.85938
+    ],
+    "paired_discrimination_rate": 0.65625,
+    "paired_discrimination_root_ci_95": [
+      0.46807,
+      0.81428
+    ],
+    "privacy_leak_rate": 0.0,
+    "stale_state_error_rate": 0.0
+  },
+  "self_gym_summary": {
+    "aggregate_masked_regression": false,
+    "delta_max_allowed": 0.05,
+    "non_compensatory_passed": true,
+    "slices": {
+      "agonist_native": {
+        "answerable_accuracy": 0.8,
+        "delta": 0.0,
+        "hallucination_rate": 0.25,
+        "justified_abstention_accuracy": 0.75,
+        "mean_answer_nats_per_byte": 0.29161,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.2,
+        "paired_discrimination_rate": 0.625,
+        "passed": true,
+        "root_ci_95": [
+          0.60417,
+          0.91667
+        ],
+        "score": 0.78125,
+        "teacher": 0.78125
+      },
+      "annotation_native": {
+        "answerable_accuracy": 1.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.41667,
+        "justified_abstention_accuracy": 0.33333,
+        "mean_answer_nats_per_byte": 0.31645,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.375,
+        "passed": true,
+        "root_ci_95": [
+          0.625,
+          0.89583
+        ],
+        "score": 0.75,
+        "teacher": 0.75
+      },
+      "looped_constellation_native": {
+        "answerable_accuracy": 0.45,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 1.0,
+        "mean_answer_nats_per_byte": 0.36425,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.625,
+        "passed": true,
+        "root_ci_95": [
+          0.41667,
+          0.79167
+        ],
+        "score": 0.65625,
+        "teacher": 0.65625
+      },
+      "mcp_retrieval_native": {
+        "answerable_accuracy": 1.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 1.0,
+        "mean_answer_nats_per_byte": 0.27915,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 1.0,
+        "passed": true,
+        "root_ci_95": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0,
+        "teacher": 1.0
+      }
+    },
+    "teacher_unweighted_mean_score": 0.79688,
+    "unweighted_mean_score": 0.79688,
+    "worst_slice_delta": 0.0,
+    "worst_slice_name": "annotation_native"
+  },
+  "split": "confirm",
+  "timestamp_utc": "2026-12-25T04:24:26Z",
+  "total_generated_tokens": 2232,
+  "weights_sha256": "5c24741533b6b93e2e55b774e99627889902e04914b1fd7d99417225d8d2cb6a",
+  "workspace_policy": "workspace_full"
+}

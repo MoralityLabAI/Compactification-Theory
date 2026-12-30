@@ -1,0 +1,134 @@
+{
+  "stage2_asvd_ffn_pss01": {
+    "b1_speedup": 1.7789985759705955,
+    "b32_speedup": 3.1407955401050907,
+    "dens_plane": {
+      "convex_hull_margin": 0.03411458333333339,
+      "delta_hypervolume": 0.0641689017130618,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9840314136125654,
+        0.548925514688285,
+        0.24151140261042045
+      ],
+      "strictly_nondominated": false
+    },
+    "gates": {
+      "agonist_observer": "FAIL",
+      "constellation_packing": "FAIL",
+      "mcp_deadline_fidelity": "FAIL"
+    },
+    "hbm_ratio": 2.7303169101262688,
+    "mdl_bytes": 992180,
+    "mdl_ratio": 9.80524098449878,
+    "min_slice_delta": -0.04166666666666663,
+    "native_agg": 0.97890625,
+    "receipt": "receipt_stage2_structural_compact.json",
+    "receipt_sha256": "9abca9dc70681954862265f53c22f7f17592787059fd6b650807986e4fb4a65d",
+    "serv_plane": {
+      "convex_hull_margin": 0.03411458333333339,
+      "delta_hypervolume": 0.07379849298214333,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9840314136125654,
+        0.2770217852586551,
+        0.550376676435728
+      ],
+      "strictly_nondominated": false
+    },
+    "track_c_passed": true,
+    "track_d_passed": true,
+    "verdict": {
+      "code": "HOLD_GATE_FAIL",
+      "reason": "Beats baseline Pareto front geometrically but failed blocking gates: handoff:agonist_observer, handoff:constellation_packing, handoff:mcp_deadline_fidelity."
+    }
+  },
+  "track_a_direct_compact_z16": {
+    "b1_speedup": 1.7789985759705955,
+    "b32_speedup": 3.1407955401050907,
+    "dens_plane": {
+      "convex_hull_margin": 0.02625868055555569,
+      "delta_hypervolume": 0.08556684646510579,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9761343804537522,
+        0.7441120619680294,
+        0.24151140261042045
+      ],
+      "strictly_nondominated": false
+    },
+    "gates": {
+      "agonist_observer": "FAIL",
+      "constellation_packing": "FAIL",
+      "mcp_deadline_fidelity": "PASS"
+    },
+    "hbm_ratio": 2.7303169101262688,
+    "mdl_bytes": 440604,
+    "mdl_ratio": 22.080062822852266,
+    "min_slice_delta": -0.0625,
+    "native_agg": 0.9710503472222223,
+    "receipt": "receipt_track_a_direct_compact.json",
+    "receipt_sha256": "77a195257a3a2b27e865ef49d751e9e632fdbd0d84ae4a2b55c530a57e8b07be",
+    "serv_plane": {
+      "convex_hull_margin": 0.02625868055555569,
+      "delta_hypervolume": 0.0725944613227087,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9761343804537522,
+        0.2770217852586551,
+        0.550376676435728
+      ],
+      "strictly_nondominated": false
+    },
+    "track_c_passed": true,
+    "track_d_passed": false,
+    "verdict": {
+      "code": "HOLD_GATE_FAIL",
+      "reason": "Beats baseline Pareto front geometrically but failed blocking gates: track_d_slice_retention, handoff:agonist_observer, handoff:constellation_packing."
+    }
+  },
+  "track_b_cyborg_compact_z16": {
+    "b1_speedup": 0.9371381641164407,
+    "b32_speedup": 0.6461346652073358,
+    "dens_plane": {
+      "convex_hull_margin": 0.03281250000000002,
+      "delta_hypervolume": 0.08671914391503792,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9827225130890053,
+        0.7438404437616724,
+        0.24151140261042045
+      ],
+      "strictly_nondominated": false
+    },
+    "gates": {
+      "agonist_observer": "FAIL",
+      "constellation_packing": "PASS",
+      "mcp_deadline_fidelity": "PASS"
+    },
+    "hbm_ratio": 2.7303169101262688,
+    "mdl_bytes": 441102,
+    "mdl_ratio": 22.055134640060576,
+    "min_slice_delta": -0.046875,
+    "native_agg": 0.9776041666666666,
+    "receipt": "receipt_track_b_cyborg_compact.json",
+    "receipt_sha256": "ff902e50f0162b4dda7ccfbab59afc5880ba08da0df939db9087bdd3946221c2",
+    "serv_plane": {
+      "convex_hull_margin": -0.017187500000000022,
+      "delta_hypervolume": 0.0,
+      "extends_resource_boundary": false,
+      "objective_vector": [
+        0.9827225130890053,
+        -0.03122211065476033,
+        -0.21003107233215332
+      ],
+      "strictly_nondominated": false
+    },
+    "track_c_passed": true,
+    "track_d_passed": true,
+    "verdict": {
+      "code": "HOLD_GATE_FAIL",
+      "reason": "Beats baseline Pareto front geometrically but failed blocking gates: handoff:agonist_observer."
+    }
+  }
+}

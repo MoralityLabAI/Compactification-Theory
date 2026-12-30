@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "compactification-bench"
+version = "1.0.0"
+description = "Compactification Bench v2: Prime Intellect Verifiers v2 research environment for direct model compactification via mechanistic intervention, MDL byte accounting, dual-plane Pareto dominance, and Compactification-Theory mathematics."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "verifiers>=0.4.1,<0.6",
+    "pydantic>=2.0",
+    "numpy>=1.26",
+    "zstandard>=0.22",
+    "jsonschema>=4.21",
+]
+tags = [
+    "compactification",
+    "mechanistic-intervention",
+    "model-compression",
+    "mdl",
+    "pareto",
+    "verifiers-v2",
+    "looped-transformers",
+    "moralitylab",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "scipy>=1.11"]
+
+[project.scripts]
+compactification-bench = "compactification_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["compactification_bench"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"compactification_bench/schemas" = "compactification_bench/schemas"
+"compactification_bench/data" = "compactification_bench/data"
+
+[tool.verifiers.eval]
+num_examples = 25
+rollouts_per_example = 1
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

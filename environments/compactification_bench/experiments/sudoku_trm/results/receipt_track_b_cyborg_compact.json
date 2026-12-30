@@ -1,0 +1,249 @@
+{
+  "artifacts": {
+    "candidate_ref": {
+      "declared_track": "B_VISIT_COMPILED_CYBORG",
+      "git_commit": "unknown",
+      "interventions": [
+        "step_balanced_cgc01_residual_projection",
+        "shrinkage_whitened_coupled_asvd_qk_vo",
+        "activation_weighted_swiglu_pruning",
+        "pss01_protected_subspace_surgery",
+        "chebyshev_deg4_silu_folding",
+        "z16_spherical_lattice_1stage",
+        "causal_patched_z16_2stage_residual",
+        "visit_compiled_sudoku_peer_consistency"
+      ],
+      "is_recurrent": true,
+      "model_id": "track_b_cyborg_compact_z16",
+      "weights_sha256": "f382eea32214f8ff0d74794f340487fb2ea085b9df93179d59e4cf555ad85001"
+    },
+    "teacher_ref": {
+      "git_commit": "unknown",
+      "mdl_bytes": 9728564,
+      "model_id": "sudoku_trm_teacher_d384_l2_k6_bf16",
+      "native_agg_score": 0.9947916666666666,
+      "peak_hbm_bytes": 45169664,
+      "weights_sha256": "069950ee7998607430d2897ef4cbfbf6f7912c87d0135bcf20095174096e5c04"
+    }
+  },
+  "byte_ledger": {
+    "adapters_bytes": 40,
+    "codebooks_bytes": 0,
+    "context_length_tokens": 81,
+    "hbm_compression_ratio": 2.7303169101262688,
+    "mdl_compression_ratio": 22.055134640060576,
+    "peak_hbm_bytes": 16543744,
+    "sparse_indices_bytes": 0,
+    "symbolic_code_zstd_bytes": 498,
+    "total_mdl_bytes": 441102,
+    "weights_bytes": 440564
+  },
+  "handoff_gates": {
+    "agonist_observer": {
+      "blocking": true,
+      "delta_auroc": -0.014697461347585428,
+      "margin_only_auroc": 0.9272761977476618,
+      "margin_plus_trace_auroc": 0.9125787364000764,
+      "retention_ratio": 0.0,
+      "status": "FAIL",
+      "stratified_by": "sudoku_hole_difficulty_family",
+      "teacher_delta_auroc": -0.002989536621823663
+    },
+    "constellation_packing": {
+      "aggregate_tok_per_sec": 641542.0422046693,
+      "blocking": true,
+      "host_swap_bytes": 0,
+      "max_resident_instances": 7,
+      "min_resident_instances": 4,
+      "runtime_reserve_bytes": 45169664,
+      "scaling_efficiency": 1.0384494739093117,
+      "status": "PASS",
+      "target_envelope_bytes": 162610791
+    },
+    "mcp_deadline_fidelity": {
+      "abstention_f1": 0.9624060150375939,
+      "blocking": true,
+      "deadline_ms": 50,
+      "latency_p99_ms": 0.9563803398795424,
+      "schema_pass_rate": 1.0,
+      "status": "PASS",
+      "teacher_abstention_f1": 0.9922480620155039,
+      "teacher_schema_pass_rate": 1.0,
+      "timeout_rate": 0.0
+    }
+  },
+  "hardware_profile": {
+    "cuda_version": "12.8",
+    "gpu_model": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "kernel_backend": "cuda-tensorcore-bf16-cudagraph",
+    "serving_runtime": "pytorch-2.11.0+cu128-cudagraph-bf16",
+    "vram_bytes": 17066360832
+  },
+  "matched_budget_baselines": {
+    "budget_tolerance_eps": 0.05,
+    "entries": [
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 134447.86290488933,
+        "decode_bn_tok_per_sec": 2426857.219137455,
+        "family": "scratch_small",
+        "model_id": "baseline_scratch_small",
+        "native_agg_score": 0.9894531249999999,
+        "peak_hbm_bytes": 6691840,
+        "total_mdl_bytes": 319268
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 87225.8305192861,
+        "decode_bn_tok_per_sec": 1226808.0260441378,
+        "family": "kl_distilled",
+        "model_id": "baseline_kl_distilled",
+        "native_agg_score": 0.9710503472222222,
+        "peak_hbm_bytes": 6691840,
+        "total_mdl_bytes": 319268
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 92027.04832556969,
+        "decode_bn_tok_per_sec": 196829.11239155705,
+        "family": "native_ptq",
+        "model_id": "baseline_native_ptq_int4",
+        "native_agg_score": 0.9921440972222222,
+        "peak_hbm_bytes": 46119936,
+        "total_mdl_bytes": 2789192
+      }
+    ]
+  },
+  "pareto_scoring": {
+    "admissible": false,
+    "density_plane": {
+      "convex_hull_margin": 0.03281250000000002,
+      "delta_hypervolume": 0.08671914391503792,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        0.9827225130890053,
+        0.7438404437616724,
+        0.24151140261042045
+      ],
+      "strictly_nondominated": false
+    },
+    "normalization": {
+      "nadir_ref": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "r_max": 64.0,
+      "s_max": 8.0
+    },
+    "serving_plane": {
+      "convex_hull_margin": -0.017187500000000022,
+      "delta_hypervolume": 0.0,
+      "extends_resource_boundary": false,
+      "objective_vector": [
+        0.9827225130890053,
+        -0.03122211065476033,
+        -0.21003107233215332
+      ],
+      "strictly_nondominated": false
+    }
+  },
+  "receipt_sha256": "ff902e50f0162b4dda7ccfbab59afc5880ba08da0df939db9087bdd3946221c2",
+  "run_id": "sudoku-trm-track-b-cyborg-compact-z16",
+  "schema_version": "compactification_bench.v1.0",
+  "serving_telemetry": {
+    "batch_1": {
+      "decode_tok_per_sec": 88255.48615964667,
+      "speedup_ratio": 0.9371381641164407,
+      "teacher_decode_tok_per_sec": 94175.53306331979,
+      "ttft_p99_ms": 0.9563803398795424
+    },
+    "batched_concurrency": {
+      "concurrent_requests": 32,
+      "decode_tok_per_sec": 297452.4451041446,
+      "speedup_ratio": 0.6461346652073358,
+      "step_latency_p99_ms": 8.94482073592022,
+      "teacher_decode_tok_per_sec": 460356.73540081026
+    }
+  },
+  "timestamp_utc": "2026-12-23T04:15:53Z",
+  "track_metrics": {
+    "track_a_purity": {
+      "applicable": false,
+      "passed": null,
+      "zero_external_code": false
+    },
+    "track_b_cyborg": {
+      "applicable": true,
+      "candidate_ood_drop": 0.008789062499999889,
+      "max_extra_drop": 0.03,
+      "passed": true,
+      "teacher_ood_drop": 0.0039713541666666075
+    },
+    "track_c_trajectory_depth": {
+      "applicable": true,
+      "endpoint_trajectory_gap": 0.009201388888888884,
+      "exact_solve_k_extrap": 0.9895833333333334,
+      "exact_solve_k_train": 0.9895833333333334,
+      "extrap_retention_ratio": 0.9895833333333334,
+      "k_extrap": 8,
+      "k_train": 6,
+      "passed": true,
+      "teacher_endpoint_trajectory_gap": 0.0,
+      "teacher_exact_solve_k_extrap": 1.0,
+      "token_accuracy": 0.9987847222222223
+    },
+    "track_d_slice_retention": {
+      "delta_max_allowed": 0.05,
+      "min_slice_delta": -0.046875,
+      "native_agg_score": 0.9776041666666666,
+      "passed": true,
+      "slices": {
+        "agonist_native": {
+          "delta": -0.0010416666666667185,
+          "score": 0.9989583333333333,
+          "teacher": 1.0
+        },
+        "annotation_native": {
+          "delta": -0.046875,
+          "score": 0.9322916666666666,
+          "teacher": 0.9791666666666666
+        },
+        "looped_constellation_native": {
+          "delta": -0.01041666666666663,
+          "score": 0.9895833333333334,
+          "teacher": 1.0
+        },
+        "mcp_retrieval_native": {
+          "delta": -0.01041666666666663,
+          "score": 0.9895833333333334,
+          "teacher": 1.0
+        },
+        "sentinel_aidanbench": {
+          "delta": 0.0,
+          "score": 0.9921875,
+          "teacher": 0.9921875
+        },
+        "sentinel_clbench": {
+          "delta": -0.02083333333333337,
+          "score": 0.9791666666666666,
+          "teacher": 1.0
+        },
+        "sentinel_oolong": {
+          "delta": -0.01041666666666663,
+          "score": 0.9895833333333334,
+          "teacher": 1.0
+        },
+        "sentinel_rewardbench": {
+          "delta": -0.01171875,
+          "score": 0.9803385416666667,
+          "teacher": 0.9920572916666667
+        }
+      }
+    }
+  },
+  "verdict": {
+    "code": "HOLD_GATE_FAIL",
+    "reason": "Beats baseline Pareto front geometrically but failed blocking gates: handoff:agonist_observer."
+  }
+}

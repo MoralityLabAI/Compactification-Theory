@@ -1,0 +1,167 @@
+{
+  "execution_mode": "CPU_ONLY_READ_ONLY_AUDIT",
+  "gpu_workloads_launched": 0,
+  "new_training_steps": 0,
+  "paid_api_calls": 0,
+  "pinned_source_digests": {
+    "research/cb25_cyborg_code_replacement_frontier/pinned_inputs/basil_real_weight_cgc01_ablation.json": "5bd6299bd6a9b601ad536b47886186fef80c50429b0dfd2c07ce40ba0faa05a4",
+    "research/cb25_cyborg_code_replacement_frontier/pinned_inputs/bpd_cyborg_scale_conf_01_sha256sums.json": "e5703ebee2db220f66f3c0c53cf956e37f55c8fa015c329cfd8e128b924eb254",
+    "research/cb25_cyborg_code_replacement_frontier/pinned_inputs/mech03_summary.json": "18400758a4ba769bebeaf941607020848f9af2fa834b4be6de1532670c58010e",
+    "research/cb25_cyborg_code_replacement_frontier/pinned_inputs/nk_gdl_01_verdict.json": "2a9a7d3887eb5c423d05d71de0431ee12f630f6904e68d3d3ba82b1603117304"
+  },
+  "rungs": [
+    {
+      "assigned_role": "Independent candidate program design and specification review using approved observable task examples only.",
+      "custody_constraints": [
+        "Approved observable dev/specification examples ONLY; zero sealed split exposure.",
+        "Cannot claim Tier 2 activation correspondence or Tier 3 native parameter replacement."
+      ],
+      "ladder_rung": "rung_1_helium_intellect4_spec_review",
+      "local_checkpoint_staged": false,
+      "models": [
+        "PrimeIntellect/INTELLECT-4 (284B total / 13B active MoE, MIT)",
+        "Kyutai/helium-1-2b (2B dense, CC-BY-4.0)"
+      ],
+      "paid_api_calls_executed": 0,
+      "parameter_replacement_claim_permitted": false,
+      "permitted_evidence_tiers": [
+        "SPEC_REVIEW_ONLY"
+      ],
+      "rung_index": 1,
+      "status": "INVENTORIED_OFFLINE_SPEC_ROLE_ONLY",
+      "weight_access_level": "no_local_weights_observable_only"
+    },
+    {
+      "assigned_role": "Compare proposal correctness and verification cost without claiming parameter replacement through a text API.",
+      "custody_constraints": [
+        "Text/API proposal generation is strictly Tier 1 Sidecar; Tier 3 replacement claims are schema-forbidden.",
+        "All verification rounds and AST/solver checks are billed explicitly in runtime cost."
+      ],
+      "ladder_rung": "rung_2_inky_proposal_and_verification",
+      "local_checkpoint_staged": true,
+      "models": [
+        "thinkingmachines/Inkling-2-Mini (26.2B MoE; UD-Q4_K_M local XDNA2 NPU runner via Dexys-NPU-Runners@4b1f81ff; 19.53 GB safetensors > 16 GiB RTX 5080)",
+        "INKY-CB-TEACHER-01 bounded advisor specification (Compactification-Theory@022e322f; verdict BANK_DETERMINISTIC_BASELINE)"
+      ],
+      "offline_proposal_fixture": {
+        "arms": [
+          {
+            "arm_id": "deterministic_spec_baseline",
+            "ast_audit_pass_rate": 1.0,
+            "claims_parameter_replacement": false,
+            "estimated_api_cost_usd": 0.0,
+            "estimated_proposal_latency_ms": 0.4,
+            "estimated_verifier_latency_ms": 0.8,
+            "measurement_class": "measured",
+            "proposal_pass_rate": 1.0,
+            "verdict": "BANK_DETERMINISTIC_BASELINE",
+            "verification_rounds_mean": 1.0
+          },
+          {
+            "arm_id": "inky_stock_text_proposal_fixture",
+            "ast_audit_pass_rate": 0.75,
+            "claims_parameter_replacement": false,
+            "estimated_api_cost_usd": 0.0,
+            "estimated_proposal_latency_ms": 4200.0,
+            "estimated_verifier_latency_ms": 2.1,
+            "measurement_class": "simulated",
+            "proposal_pass_rate": 0.5625,
+            "verdict": "HOLD_SIDECAR_PROPOSAL_ONLY",
+            "verification_rounds_mean": 2.6
+          },
+          {
+            "arm_id": "inky_bounded_adapter_proposal_fixture",
+            "ast_audit_pass_rate": 0.9375,
+            "claims_parameter_replacement": false,
+            "estimated_api_cost_usd": 0.0,
+            "estimated_proposal_latency_ms": 4200.0,
+            "estimated_verifier_latency_ms": 1.2,
+            "measurement_class": "simulated",
+            "proposal_pass_rate": 0.75,
+            "verdict": "HOLD_PENDING_PROSPECTIVE_LIVE_VERIFICATION",
+            "verification_rounds_mean": 1.5
+          }
+        ],
+        "fixture_scope": "Offline deterministic comparison of proposal correctness vs verification cost (0 paid API calls).",
+        "parameter_replacement_via_text_api_permitted": false
+      },
+      "paid_api_calls_executed": 0,
+      "parameter_replacement_claim_permitted": false,
+      "permitted_evidence_tiers": [
+        "TIER1_EXTERNAL_SYMBOLIC_SIDECAR"
+      ],
+      "rung_index": 2,
+      "status": "QUALIFIED_TIER1_PROPOSAL_BENCH_ONLY",
+      "weight_access_level": "text_api_or_quantized_no_native_splice"
+    },
+    {
+      "assigned_role": "Assess available read-only mechanistic evidence and fit to explicit task contracts.",
+      "ladder_rung": "rung_3_nanbeige_mech_contract_fit",
+      "local_checkpoint_staged": true,
+      "models": [
+        "Nanbeige/Nanbeige4.3-3B BF16/NF4 ((C_22 N)^2, 4.17B total / 3.15B non-embed, 1.02B untied lexical params)",
+        "Nanbeige/Nanbeige4.2-3B Q4_1 XDNA2 NPU (2.83 GB disk, 0 MiB discrete GPU VRAM)"
+      ],
+      "parameter_replacement_claim_permitted": false,
+      "permitted_evidence_tiers": [
+        "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+        "TIER2_OBSERVED_CORRESPONDENCE"
+      ],
+      "read_only_empirical_evidence": {
+        "blc21_live_npu_rewrite_drift": "AUROC=0.844 yet BinInv=0.250 and M_SNR=-0.1375 (BPD@805f235d)",
+        "cb21_confirm_bf16_vs_nf4": "89.1% BF16 vs 87.5% NF4 (-9.4pp west enum drift caught by CB21@98967ae6)",
+        "cb22_format_repair_recovery": "NB43-NF4+format_repair (2,592 B zstd-19) recovers 100% west and wins <=8 GiB HBM slice (CB23@3b2fd620)",
+        "mech03_live_npu_incumbent": {
+          "fixed_plus_counter_joint": 8,
+          "n_quads": 16,
+          "source_commit": "MoralityLabAI/EvalMath@04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+          "verdict": "HOLD (50% joint; 0/4 N1_rew & 0/4 N2_rew; fixed+counter banks over 1.95x slower selective+counter)"
+        }
+      },
+      "rung_index": 3,
+      "status": "AUDITED_READ_ONLY_CONTRACT_FIT",
+      "tier3_deferral_reason": "Strong contract fit for Tier 1 wrappers (format_repair, witness_counter), but 1.02B untied lexical footprint and N1/N2 rewrite fragility make full-block Tier 3 replacement secondary to Basil-1B small task fixtures.",
+      "weight_access_level": "local_weights_read_only_mech_audit"
+    },
+    {
+      "assigned_role": "Prioritize small, independently understood task-specific fixtures for a genuine native replacement qualification, subject to weight access and prior approval.",
+      "ladder_rung": "rung_4_basil_native_replacement_target",
+      "local_checkpoint_staged": true,
+      "models": [
+        "Rhine-AI/basil-1b (1.00B DuoDiT, P_2 (C_5)^4 D_7, 29 visits, 2.001 GB BF16 / 716 MB Q4_1 XDNA2 NPU)",
+        "basil-1b-tsd-npu & basil_tiny_modules (Compactification-Theory@b33865ff)"
+      ],
+      "parameter_replacement_claim_permitted": true,
+      "permitted_evidence_tiers": [
+        "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+        "TIER2_OBSERVED_CORRESPONDENCE",
+        "TIER3_ISOLATED_NATIVE_REPLACEMENT"
+      ],
+      "rung_index": 4,
+      "status": "PRIORITY_TARGET_NEXT_SEPARATELY_APPROVED_MILESTONE",
+      "verified_mechanistic_and_behavioral_baseline": {
+        "basil_cgc01_real_weight_ablation_keys": [
+          "completed_at_utc",
+          "experiment",
+          "interpretation_note",
+          "phase0_eff_rank_bal",
+          "phase0_eff_rank_raw",
+          "phase0_visit_rms_ratio",
+          "receipt_sha256",
+          "rows"
+        ],
+        "cb21_confirm": "100.0% JSON format compliance, 41.4% overall acc, 3.1% paired discrimination, 100.0% (4/4) privacy canary leak -> REJECT_DOMINATED",
+        "nk_gdl_01_layer1_gl2048_transport_err": 1.684204968350055e-14,
+        "nk_gdl_01_layer2_unseen_collapse": "prefill_last comm defect jumps 0.0611 (seen) -> 0.7677 (unseen, indistinguishable from 0.7993 shuffled)",
+        "nk_gdl_01_verdict": "HOLD_DEV_BLOCKED",
+        "prior_small_model_cyborg_precedent": {
+          "commit": "MoralityLabAI/BPD@1609386fdd5fa607957306858a5eb8247603437b",
+          "finding": "A3_depth5_d16 4/5 (80%) visits natively replaced at 99.61% accuracy with exact L2^2 sham controls",
+          "sha256_manifest_entries": 3
+        }
+      },
+      "weight_access_level": "local_weights_native_splice_eligible"
+    }
+  ],
+  "schema_version": "cb25.model_ladder_inventory.v1"
+}

@@ -1,0 +1,73 @@
+{
+  "confirm_disjointness_verified": true,
+  "dataset_name": "compactification-bench-examples-v1",
+  "description": "Unified, verifier-backed multi-track example dataset for Compactification Bench (v1.0 mechanistic episodes, v2.1 paired native behavioral retention, v2.2 CB22-BLC Stagecraft temporal constraints, and v2.5 CB25-CYBORG neural-to-code replacement).",
+  "deterministic_seed": 20261230,
+  "examples_schema_path": "environments/compactification_bench/compactification_bench/schemas/compactification_bench.examples.v1.schema.json",
+  "examples_schema_sha256": "3ff6b9e9b223ba66f902c2bce1d879cd853e566de88681950359d05115eccad5",
+  "files": {
+    "dev": "dev.jsonl",
+    "tracks": [
+      "tracks/v1_mechanistic_episodes_dev.jsonl",
+      "tracks/v1_mechanistic_episodes_train.jsonl",
+      "tracks/v21_native_behavior_dev.jsonl",
+      "tracks/v21_native_behavior_train.jsonl",
+      "tracks/v22_blc_stagecraft_dev.jsonl",
+      "tracks/v22_blc_stagecraft_train.jsonl",
+      "tracks/v25_cyborg_replacement_dev.jsonl",
+      "tracks/v25_cyborg_replacement_train.jsonl"
+    ],
+    "train": "train.jsonl"
+  },
+  "schema_version": "compactification_bench.examples.v1",
+  "sealed_confirm_splits_touched": false,
+  "splits": {
+    "dev": {
+      "by_polarity": {
+        "contrastive_negative": 20,
+        "paired_positive_and_contrastive": 122,
+        "positive": 20
+      },
+      "by_task_format": {
+        "constraint_extract_and_solve": 32,
+        "multi_turn_tool_json": 40,
+        "neural_code_replacement": 26,
+        "single_turn_json": 64
+      },
+      "by_track": {
+        "v1_mechanistic_episodes": 40,
+        "v21_native_behavior": 64,
+        "v22_blc_stagecraft": 32,
+        "v25_cyborg_replacement": 26
+      },
+      "num_examples": 162,
+      "num_unique_roots": 80,
+      "verifier_passed_count": 134,
+      "with_contrastive_negative_count": 142
+    },
+    "train": {
+      "by_polarity": {
+        "contrastive_negative": 40,
+        "paired_positive_and_contrastive": 238,
+        "positive": 40
+      },
+      "by_task_format": {
+        "constraint_extract_and_solve": 96,
+        "multi_turn_tool_json": 80,
+        "neural_code_replacement": 78,
+        "single_turn_json": 64
+      },
+      "by_track": {
+        "v1_mechanistic_episodes": 80,
+        "v21_native_behavior": 64,
+        "v22_blc_stagecraft": 96,
+        "v25_cyborg_replacement": 78
+      },
+      "num_examples": 318,
+      "num_unique_roots": 134,
+      "verifier_passed_count": 259,
+      "with_contrastive_negative_count": 278
+    }
+  },
+  "total_examples": 480
+}

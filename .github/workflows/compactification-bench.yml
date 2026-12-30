@@ -1,0 +1,43 @@
+name: Compactification Bench v2 & Direct-Compactification Papers
+
+on:
+  push:
+    paths:
+      - "papers/direct_compactification/**"
+      - "papers/README.md"
+      - "environments/compactification_bench/**"
+      - ".github/workflows/compactification-bench.yml"
+  pull_request:
+    paths:
+      - "papers/direct_compactification/**"
+      - "papers/README.md"
+      - "environments/compactification_bench/**"
+      - ".github/workflows/compactification-bench.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  papers-and-env-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install offline dependencies
+        run: python -m pip install pytest ruff numpy scipy pydantic zstandard jsonschema
+      - name: Verify direct-compactification bibliography
+        run: python papers/direct_compactification/verify_catalog.py
+      - name: Verify packaged literature catalog sync
+        run: PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli audit-literature
+      - name: Lint Compactification Bench
+        run: ruff check environments/compactification_bench
+      - name: Run full unit, math, schema, and Verifiers v2 contract tests
+        run: PYTHONPATH=environments/compactification_bench pytest environments/compactification_bench/tests -v
+      - name: Run dev baseline separation calibration smoke
+        run: PYTHONPATH=environments/compactification_bench python -m compactification_bench.cli bench-baselines --split dev --num-tasks 10

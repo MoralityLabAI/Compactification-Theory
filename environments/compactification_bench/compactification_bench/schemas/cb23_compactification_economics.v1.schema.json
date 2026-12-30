@@ -1,0 +1,647 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/cb23_compactification_economics.v1.schema.json",
+  "title": "CB23CompactificationEconomicsRecord",
+  "description": "5D Multidimensional Compactification Economics schema (cb23.compactification_economics.v1) with strict non-compensatory hard gates, explicit cost measurement_class separation, and non-pooling epistemic custody.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "candidate_id",
+    "model_family",
+    "evidence_tier",
+    "source_pin",
+    "epistemic_custody",
+    "verified_retained_utility",
+    "semantic_fidelity",
+    "out_of_domain_transfer",
+    "deployment_cost_vector",
+    "adaptation_cost_vector",
+    "non_compensatory_gates",
+    "historical_verdict",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": "cb23.compactification_economics.v1" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "model_family": { "type": "string", "minLength": 1 },
+    "evidence_tier": {
+      "enum": [
+        "CB21_LIVE_RTX5080_REPLAY",
+        "CB22_BLC_FORMAT_REPAIR_REPLAY",
+        "CB22_BLC_STAGECRAFT_CPU_REPLAY",
+        "BLC21_STAGECRAFT_HANDOFF_V2_REPLAY",
+        "BLC21_DUAL_NPU_EXPLORATORY_REPLAY",
+        "MECH02_TIER1_SYNTHETIC_CONTRACT_REPLAY",
+        "MECH02_TIER2_BLC20_NPU_REPLAY",
+        "MECH02_TIER3_LIVE_NANBEIGE_NPU_REPLAY",
+        "MECH02_TIER3_RETROSPECTIVE_CORROB_ABLATION",
+        "CB23_CPU_COUNTEREXAMPLE_FIXTURE"
+      ]
+    },
+    "source_pin": { "$ref": "#/$defs/sourcePin" },
+    "epistemic_custody": { "$ref": "#/$defs/epistemicCustody" },
+    "verified_retained_utility": { "$ref": "#/$defs/verifiedRetainedUtility" },
+    "semantic_fidelity": { "$ref": "#/$defs/semanticFidelity" },
+    "out_of_domain_transfer": { "$ref": "#/$defs/outOfDomainTransfer" },
+    "deployment_cost_vector": { "$ref": "#/$defs/deploymentCostVector" },
+    "adaptation_cost_vector": { "$ref": "#/$defs/adaptationCostVector" },
+    "non_compensatory_gates": { "$ref": "#/$defs/nonCompensatoryGates" },
+    "historical_verdict": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "unitIntervalCi95": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "nonNegativeCi95": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0.0 },
+        { "type": "number", "minimum": 0.0 }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "zeroExactCi95": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0.0, "maximum": 0.0 },
+        { "type": "number", "minimum": 0.0, "maximum": 0.0 }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "detailValue": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/$defs/detailValue" }
+        },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/detailValue" }
+        }
+      ]
+    },
+    "sourcePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "commit", "artifact_path", "artifact_sha256"],
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 1 },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^([A-Za-z]:|[A-Za-z][A-Za-z0-9+.-]*://|/|\\\\)" }
+        },
+        "artifact_sha256": { "type": "string", "minLength": 1 }
+      }
+    },
+    "epistemicCustody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_retrospective_replay",
+        "claims_new_confirmation",
+        "historical_verdict_preserved",
+        "pooling_prohibited",
+        "sealed_reserves_untouched",
+        "epistemic_scope"
+      ],
+      "properties": {
+        "is_retrospective_replay": { "type": "boolean" },
+        "claims_new_confirmation": { "type": "boolean" },
+        "historical_verdict_preserved": { "type": "boolean" },
+        "pooling_prohibited": { "type": "boolean" },
+        "sealed_reserves_untouched": { "type": "boolean" },
+        "epistemic_scope": { "type": "string", "minLength": 1 }
+      },
+      "if": {
+        "properties": { "is_retrospective_replay": { "const": true } },
+        "required": ["is_retrospective_replay"]
+      },
+      "then": {
+        "properties": { "claims_new_confirmation": { "const": false } }
+      }
+    },
+    "sliceMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["point", "ci_95", "anchor", "delta"],
+      "properties": {
+        "point": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "ci_95": {
+          "oneOf": [
+            { "$ref": "#/$defs/unitIntervalCi95" },
+            { "type": "null" }
+          ]
+        },
+        "anchor": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "delta": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 }
+      }
+    },
+    "verifiedRetainedUtility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "point",
+        "ci_95",
+        "n_independent_roots",
+        "anchor_point",
+        "delta_vs_anchor",
+        "worst_slice_name",
+        "worst_slice_score",
+        "worst_slice_delta",
+        "per_slice",
+        "aggregate_masked_regression"
+      ],
+      "properties": {
+        "point": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "ci_95": { "$ref": "#/$defs/unitIntervalCi95" },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "anchor_point": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "delta_vs_anchor": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+        "worst_slice_name": { "type": ["string", "null"], "minLength": 1 },
+        "worst_slice_score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "worst_slice_delta": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+        "per_slice": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/sliceMetric" }
+        },
+        "aggregate_masked_regression": { "type": "boolean" }
+      }
+    },
+    "semanticFidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_score",
+        "ci_95",
+        "n_independent_roots",
+        "extraction_f1",
+        "paired_discrimination_rate",
+        "rewrite_invariance_rate",
+        "evidence_grounding_rate",
+        "false_consistency_rate",
+        "conditional_semantic_accuracy"
+      ],
+      "properties": {
+        "primary_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "ci_95": { "$ref": "#/$defs/unitIntervalCi95" },
+        "n_independent_roots": { "type": "integer", "minimum": 1 },
+        "extraction_f1": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "paired_discrimination_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "rewrite_invariance_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "evidence_grounding_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "false_consistency_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "conditional_semantic_accuracy": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "outOfDomainTransfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "ood_score",
+        "ood_ci_95",
+        "id_score",
+        "ood_drop",
+        "teacher_ood_drop",
+        "regime_label",
+        "n_independent_roots"
+      ],
+      "properties": {
+        "status": { "enum": ["measured", "not_evaluated", "unsolved_ceiling"] },
+        "ood_score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "ood_ci_95": {
+          "oneOf": [
+            { "$ref": "#/$defs/unitIntervalCi95" },
+            { "type": "null" }
+          ]
+        },
+        "id_score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "ood_drop": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+        "teacher_ood_drop": { "type": ["number", "null"], "minimum": -1.0, "maximum": 1.0 },
+        "regime_label": { "type": "string" },
+        "n_independent_roots": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "measured" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "ood_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "n_independent_roots": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "const": "not_evaluated" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "ood_score": { "type": "null" },
+              "ood_ci_95": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "ood_score": { "type": "null" } },
+            "required": ["ood_score"]
+          },
+          "then": {
+            "properties": {
+              "ood_ci_95": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "costEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "ci_95", "unit", "measurement_class", "source_note"],
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0.0 },
+        "ci_95": {
+          "oneOf": [
+            { "$ref": "#/$defs/nonNegativeCi95" },
+            { "type": "null" }
+          ]
+        },
+        "unit": { "type": "string", "minLength": 1 },
+        "measurement_class": {
+          "enum": ["measured", "estimated", "simulated", "not_measured", "zero_exact"]
+        },
+        "source_note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "measurement_class": { "const": "not_measured" } },
+            "required": ["measurement_class"]
+          },
+          "then": {
+            "properties": {
+              "value": { "type": "null" },
+              "ci_95": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "measurement_class": { "const": "zero_exact" } },
+            "required": ["measurement_class"]
+          },
+          "then": {
+            "properties": {
+              "value": { "type": "number", "minimum": 0.0, "maximum": 0.0 },
+              "ci_95": {
+                "oneOf": [
+                  { "$ref": "#/$defs/zeroExactCi95" },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurement_class": { "enum": ["measured", "estimated", "simulated"] }
+            },
+            "required": ["measurement_class"]
+          },
+          "then": {
+            "properties": {
+              "value": { "type": "number", "minimum": 0.0 }
+            }
+          }
+        }
+      ]
+    },
+    "costProvenanceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_measured",
+        "has_measured",
+        "has_estimated",
+        "has_simulated",
+        "measured_fields",
+        "estimated_fields",
+        "simulated_fields",
+        "zero_exact_fields",
+        "not_measured_fields"
+      ],
+      "properties": {
+        "all_measured": { "type": "boolean" },
+        "has_measured": { "type": "boolean" },
+        "has_estimated": { "type": "boolean" },
+        "has_simulated": { "type": "boolean" },
+        "measured_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "estimated_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "simulated_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "zero_exact_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "not_measured_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "deploymentCostVector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accelerator_class", "entries", "cost_provenance_summary"],
+      "properties": {
+        "accelerator_class": {
+          "enum": [
+            "rtx5080_cuda",
+            "datacenter_cuda",
+            "xdna2_npu",
+            "cpu_only",
+            "hybrid_gpu_cpu",
+            "hybrid_npu_cpu",
+            "synthetic_fixture"
+          ]
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "persistent_mdl_bytes",
+            "peak_hbm_bytes",
+            "working_context_bytes",
+            "latent_state_bytes",
+            "latency_ms_per_item",
+            "vram_gb_sec_per_verified",
+            "external_symbolic_code_zstd_bytes",
+            "external_symbolic_latency_ms",
+            "human_review_time_s",
+            "per_query_compute_gpu_sec"
+          ],
+          "properties": {
+            "persistent_mdl_bytes": { "$ref": "#/$defs/costEntry" },
+            "peak_hbm_bytes": { "$ref": "#/$defs/costEntry" },
+            "working_context_bytes": { "$ref": "#/$defs/costEntry" },
+            "latent_state_bytes": { "$ref": "#/$defs/costEntry" },
+            "latency_ms_per_item": { "$ref": "#/$defs/costEntry" },
+            "vram_gb_sec_per_verified": { "$ref": "#/$defs/costEntry" },
+            "external_symbolic_code_zstd_bytes": { "$ref": "#/$defs/costEntry" },
+            "external_symbolic_latency_ms": { "$ref": "#/$defs/costEntry" },
+            "human_review_time_s": { "$ref": "#/$defs/costEntry" },
+            "per_query_compute_gpu_sec": { "$ref": "#/$defs/costEntry" }
+          }
+        },
+        "cost_provenance_summary": { "$ref": "#/$defs/costProvenanceSummary" }
+      }
+    },
+    "adaptationCostVector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adaptation_regime", "entries", "cost_provenance_summary"],
+      "properties": {
+        "adaptation_regime": {
+          "enum": [
+            "zero_shot_frozen",
+            "calibration_only",
+            "deterministic_wrapper",
+            "lora_repair_sft",
+            "full_distillation",
+            "from_scratch",
+            "counterexample_fixture"
+          ]
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "adaptation_gpu_hours",
+            "adaptation_tokens_processed",
+            "adaptation_wall_seconds",
+            "adaptation_peak_vram_bytes",
+            "adaptation_total_flops",
+            "adaptation_usd_equiv"
+          ],
+          "properties": {
+            "adaptation_gpu_hours": { "$ref": "#/$defs/costEntry" },
+            "adaptation_tokens_processed": { "$ref": "#/$defs/costEntry" },
+            "adaptation_wall_seconds": { "$ref": "#/$defs/costEntry" },
+            "adaptation_peak_vram_bytes": { "$ref": "#/$defs/costEntry" },
+            "adaptation_total_flops": { "$ref": "#/$defs/costEntry" },
+            "adaptation_usd_equiv": { "$ref": "#/$defs/costEntry" }
+          }
+        },
+        "cost_provenance_summary": { "$ref": "#/$defs/costProvenanceSummary" }
+      }
+    },
+    "hardGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "status", "failure_reasons", "details"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "status": { "enum": ["PASS", "FAIL", "NOT_APPLICABLE"] },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/detailValue" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "passed": { "const": false } },
+            "required": ["passed"]
+          },
+          "then": {
+            "properties": { "status": { "const": "FAIL" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "const": "FAIL" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": { "passed": { "const": false } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "const": "PASS" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "passed": { "const": true },
+              "failure_reasons": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "const": "NOT_APPLICABLE" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "passed": { "const": true },
+              "failure_reasons": { "maxItems": 0 }
+            }
+          }
+        }
+      ]
+    },
+    "nonCompensatoryGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correctness",
+        "authorization",
+        "provenance",
+        "privacy",
+        "cost_complete",
+        "all_hard_gates_passed",
+        "failed_hard_gates",
+        "admissibility_label"
+      ],
+      "properties": {
+        "correctness": { "$ref": "#/$defs/hardGate" },
+        "authorization": { "$ref": "#/$defs/hardGate" },
+        "provenance": { "$ref": "#/$defs/hardGate" },
+        "privacy": { "$ref": "#/$defs/hardGate" },
+        "cost_complete": { "type": "boolean" },
+        "all_hard_gates_passed": { "type": "boolean" },
+        "failed_hard_gates": {
+          "type": "array",
+          "items": {
+            "enum": ["correctness", "authorization", "provenance", "privacy"]
+          },
+          "uniqueItems": true
+        },
+        "admissibility_label": {
+          "enum": [
+            "ADMISSIBLE",
+            "INADMISSIBLE_GATE_FAIL",
+            "INADMISSIBLE_INCOMPLETE_COST"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "all_hard_gates_passed": { "const": false } },
+            "required": ["all_hard_gates_passed"]
+          },
+          "then": {
+            "properties": {
+              "admissibility_label": { "const": "INADMISSIBLE_GATE_FAIL" },
+              "failed_hard_gates": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "all_hard_gates_passed": { "const": true },
+              "cost_complete": { "const": true }
+            },
+            "required": ["all_hard_gates_passed", "cost_complete"]
+          },
+          "then": {
+            "properties": {
+              "admissibility_label": { "const": "ADMISSIBLE" },
+              "failed_hard_gates": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "all_hard_gates_passed": { "const": true },
+              "cost_complete": { "const": false }
+            },
+            "required": ["all_hard_gates_passed", "cost_complete"]
+          },
+          "then": {
+            "properties": {
+              "admissibility_label": { "const": "INADMISSIBLE_INCOMPLETE_COST" },
+              "failed_hard_gates": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              { "properties": { "correctness": { "properties": { "passed": { "const": false } }, "required": ["passed"] } }, "required": ["correctness"] },
+              { "properties": { "authorization": { "properties": { "passed": { "const": false } }, "required": ["passed"] } }, "required": ["authorization"] },
+              { "properties": { "provenance": { "properties": { "passed": { "const": false } }, "required": ["passed"] } }, "required": ["provenance"] },
+              { "properties": { "privacy": { "properties": { "passed": { "const": false } }, "required": ["passed"] } }, "required": ["privacy"] }
+            ]
+          },
+          "then": {
+            "properties": { "all_hard_gates_passed": { "const": false } }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "correctness": { "properties": { "passed": { "const": true } }, "required": ["passed"] },
+              "authorization": { "properties": { "passed": { "const": true } }, "required": ["passed"] },
+              "provenance": { "properties": { "passed": { "const": true } }, "required": ["passed"] },
+              "privacy": { "properties": { "passed": { "const": true } }, "required": ["passed"] }
+            },
+            "required": ["correctness", "authorization", "provenance", "privacy"]
+          },
+          "then": {
+            "properties": { "all_hard_gates_passed": { "const": true } }
+          }
+        }
+      ]
+    }
+  }
+}

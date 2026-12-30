@@ -1,0 +1,42 @@
+[
+  {
+    "axis": "quantization",
+    "b1_speedup_vs_ref": 0.9389,
+    "bn_speedup_vs_ref": 1.0508,
+    "delta_answerable_accuracy": 0.05,
+    "delta_hallucination": 0.0,
+    "delta_justified_abstention": -0.08333,
+    "delta_over_refusal": 0.0,
+    "delta_overall_accuracy": 0.0,
+    "delta_paired_discrimination": 0.0625,
+    "delta_worst_gym_slice": -0.125,
+    "held_constant": "44v, workspace_compact",
+    "label": "NB43 NF4 vs BF16 (44v compact)",
+    "latent_state_bytes_ratio": 1.0,
+    "mdl_bytes_ratio": 0.4395,
+    "peak_hbm_ratio": 0.5139,
+    "reference_arm": "NB43-BF16",
+    "treatment_arm": "NB43-NF4",
+    "working_context_bytes_ratio": 1.0
+  },
+  {
+    "axis": "architecture",
+    "b1_speedup_vs_ref": 1.3939,
+    "bn_speedup_vs_ref": 0.2423,
+    "delta_answerable_accuracy": 0.45,
+    "delta_hallucination": 0.54167,
+    "delta_justified_abstention": 0.33333,
+    "delta_over_refusal": -0.025,
+    "delta_overall_accuracy": 0.40625,
+    "delta_paired_discrimination": 0.0,
+    "delta_worst_gym_slice": 0.25,
+    "held_constant": "~1B BF16, workspace_compact",
+    "label": "Basil-1B vs DG-Aleph-1B-Stage2",
+    "latent_state_bytes_ratio": 4.3171,
+    "mdl_bytes_ratio": 0.9667,
+    "peak_hbm_ratio": 1.4852,
+    "reference_arm": "DG-Aleph-1B-Stage2",
+    "treatment_arm": "Basil-1B-Loop4",
+    "working_context_bytes_ratio": 0.9891
+  }
+]

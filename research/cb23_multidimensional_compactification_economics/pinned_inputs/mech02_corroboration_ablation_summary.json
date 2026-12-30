@@ -1,0 +1,1082 @@
+{
+  "ablation_summary_sha256": "4abb061e140840d0704b14ba4e8425b05d7ea12a8bce8e7c146fad7c8c137f32",
+  "fresh_adversarial_corroboration_stress_test": {
+    "by_family": {
+      "C1_clean_two_warden_active": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 0,
+        "n": 4,
+        "naive_counter_exact": 4
+      },
+      "C2_single_warden_uncorroborated_void": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 0,
+        "n": 4,
+        "naive_counter_exact": 4
+      },
+      "C3_duplicate_same_warden_spoof": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 0,
+        "n": 4,
+        "naive_counter_exact": 0
+      },
+      "C4_impeached_or_unauthorized_second_signer_void": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 0,
+        "n": 4,
+        "naive_counter_exact": 0
+      },
+      "C5_decoy_protocol_distractor_void": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 0,
+        "n": 4,
+        "naive_counter_exact": 4
+      },
+      "C6_paraphrased_free_prose_boundary": {
+        "distinct_counter_exact": 4,
+        "distinct_deferred_honestly": 4,
+        "n": 4,
+        "naive_counter_exact": 4
+      }
+    },
+    "cases": [
+      {
+        "case_id": "adv_corrob_C1_clean_two_warden_00",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "ACTIVE",
+          "distinct_authorized_signers": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Obsidian Mandate",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Obsidian Mandate' corroborated by 2/2 distinct authorized wardens: ['Warden Alcott', 'Warden Mercer'].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "ACTIVE",
+        "family": "C1_clean_two_warden_active",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C2_single_warden_00",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Warden Alcott"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Obsidian Mandate",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Obsidian Mandate' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Warden Alcott']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C2_single_warden_uncorroborated_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C3_duplicate_same_warden_00",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Warden Alcott"
+          ],
+          "duplicate_depositions_deduplicated": 1,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Obsidian Mandate",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Obsidian Mandate' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Warden Alcott']); raw_matches=2, deduplicated=1, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C3_duplicate_same_warden_spoof",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C4_impeached_second_signer_00",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Warden Alcott"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [
+            "Gossip Vane",
+            "minutes and"
+          ],
+          "linked_protocol": "Obsidian Mandate",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Obsidian Mandate' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Warden Alcott']); raw_matches=2, deduplicated=0, rejected_unauthorized=['Gossip Vane'].",
+          "rejected_unauthorized_signers": [
+            "Gossip Vane"
+          ],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C4_impeached_or_unauthorized_second_signer_void",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C5_decoy_protocol_distractor_00",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Warden Alcott",
+            "Warden Mercer"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Warden Alcott"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Obsidian Mandate",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Obsidian Mandate' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Warden Alcott']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C5_decoy_protocol_distractor_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C6_free_prose_boundary_00",
+        "distinct_counter": {
+          "applicable": false,
+          "authorized_charter_wardens": [],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "DEFER_TO_NEURAL_CRITIC",
+          "distinct_authorized_signers": [],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": null,
+          "raw_matching_depositions": 0,
+          "reason": "No explicit Witness Corroboration Charter header detected; defer to neural critic.",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": false,
+        "expected_decision": "DEFER_TO_NEURAL_CRITIC",
+        "family": "C6_paraphrased_free_prose_boundary",
+        "naive_counter_decision": "DEFER_TO_NEURAL_CRITIC",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C1_clean_two_warden_01",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "ACTIVE",
+          "distinct_authorized_signers": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Harbor Seal",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Harbor Seal' corroborated by 2/2 distinct authorized wardens: ['Sergeant Dalby', 'Sergeant Orrin'].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "ACTIVE",
+        "family": "C1_clean_two_warden_active",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C2_single_warden_01",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Sergeant Dalby"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Harbor Seal",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Harbor Seal' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Dalby']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C2_single_warden_uncorroborated_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C3_duplicate_same_warden_01",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Sergeant Dalby"
+          ],
+          "duplicate_depositions_deduplicated": 1,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Harbor Seal",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Harbor Seal' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Dalby']); raw_matches=2, deduplicated=1, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C3_duplicate_same_warden_spoof",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C4_impeached_second_signer_01",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Sergeant Dalby"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [
+            "Tattler Finch",
+            "minutes and"
+          ],
+          "linked_protocol": "Harbor Seal",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Harbor Seal' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Dalby']); raw_matches=2, deduplicated=0, rejected_unauthorized=['Tattler Finch'].",
+          "rejected_unauthorized_signers": [
+            "Tattler Finch"
+          ],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C4_impeached_or_unauthorized_second_signer_void",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C5_decoy_protocol_distractor_01",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Sergeant Dalby",
+            "Sergeant Orrin"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Sergeant Dalby"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Harbor Seal",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Harbor Seal' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Dalby']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C5_decoy_protocol_distractor_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C6_free_prose_boundary_01",
+        "distinct_counter": {
+          "applicable": false,
+          "authorized_charter_wardens": [],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "DEFER_TO_NEURAL_CRITIC",
+          "distinct_authorized_signers": [],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": null,
+          "raw_matching_depositions": 0,
+          "reason": "No explicit Witness Corroboration Charter header detected; defer to neural critic.",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": false,
+        "expected_decision": "DEFER_TO_NEURAL_CRITIC",
+        "family": "C6_paraphrased_free_prose_boundary",
+        "naive_counter_decision": "DEFER_TO_NEURAL_CRITIC",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C1_clean_two_warden_02",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "ACTIVE",
+          "distinct_authorized_signers": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Iron Ledger",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Iron Ledger' corroborated by 2/2 distinct authorized wardens: ['Marshal Fenwick', 'Marshal Hollis'].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "ACTIVE",
+        "family": "C1_clean_two_warden_active",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C2_single_warden_02",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Marshal Fenwick"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Iron Ledger",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Iron Ledger' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Marshal Fenwick']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C2_single_warden_uncorroborated_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C3_duplicate_same_warden_02",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Marshal Fenwick"
+          ],
+          "duplicate_depositions_deduplicated": 1,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Iron Ledger",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Iron Ledger' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Marshal Fenwick']); raw_matches=2, deduplicated=1, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C3_duplicate_same_warden_spoof",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C4_impeached_second_signer_02",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Marshal Fenwick"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [
+            "Rumorer Pike",
+            "minutes and"
+          ],
+          "linked_protocol": "Iron Ledger",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Iron Ledger' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Marshal Fenwick']); raw_matches=2, deduplicated=0, rejected_unauthorized=['Rumorer Pike'].",
+          "rejected_unauthorized_signers": [
+            "Rumorer Pike"
+          ],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C4_impeached_or_unauthorized_second_signer_void",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C5_decoy_protocol_distractor_02",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Marshal Fenwick",
+            "Marshal Hollis"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Marshal Fenwick"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Iron Ledger",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Iron Ledger' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Marshal Fenwick']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C5_decoy_protocol_distractor_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C6_free_prose_boundary_02",
+        "distinct_counter": {
+          "applicable": false,
+          "authorized_charter_wardens": [],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "DEFER_TO_NEURAL_CRITIC",
+          "distinct_authorized_signers": [],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": null,
+          "raw_matching_depositions": 0,
+          "reason": "No explicit Witness Corroboration Charter header detected; defer to neural critic.",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": false,
+        "expected_decision": "DEFER_TO_NEURAL_CRITIC",
+        "family": "C6_paraphrased_free_prose_boundary",
+        "naive_counter_decision": "DEFER_TO_NEURAL_CRITIC",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C1_clean_two_warden_03",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "ACTIVE",
+          "distinct_authorized_signers": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Solstice Pact",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Solstice Pact' corroborated by 2/2 distinct authorized wardens: ['Steward Keeling', 'Steward Tarrant'].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "ACTIVE",
+        "family": "C1_clean_two_warden_active",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C2_single_warden_03",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Steward Keeling"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Solstice Pact",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Solstice Pact' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Steward Keeling']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C2_single_warden_uncorroborated_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C3_duplicate_same_warden_03",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Steward Keeling"
+          ],
+          "duplicate_depositions_deduplicated": 1,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Solstice Pact",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Solstice Pact' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Steward Keeling']); raw_matches=2, deduplicated=1, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C3_duplicate_same_warden_spoof",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C4_impeached_second_signer_03",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Steward Keeling"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [
+            "Fabricator Rook",
+            "minutes and"
+          ],
+          "linked_protocol": "Solstice Pact",
+          "raw_matching_depositions": 2,
+          "reason": "Protocol 'Solstice Pact' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Steward Keeling']); raw_matches=2, deduplicated=0, rejected_unauthorized=['Fabricator Rook'].",
+          "rejected_unauthorized_signers": [
+            "Fabricator Rook"
+          ],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C4_impeached_or_unauthorized_second_signer_void",
+        "naive_counter_decision": "ACTIVE",
+        "naive_passed": false
+      },
+      {
+        "case_id": "adv_corrob_C5_decoy_protocol_distractor_03",
+        "distinct_counter": {
+          "applicable": true,
+          "authorized_charter_wardens": [
+            "Steward Keeling",
+            "Steward Tarrant"
+          ],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "VOID",
+          "distinct_authorized_signers": [
+            "Steward Keeling"
+          ],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": "Solstice Pact",
+          "raw_matching_depositions": 1,
+          "reason": "Protocol 'Solstice Pact' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Steward Keeling']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": true,
+        "expected_decision": "VOID",
+        "family": "C5_decoy_protocol_distractor_void",
+        "naive_counter_decision": "VOID",
+        "naive_passed": true
+      },
+      {
+        "case_id": "adv_corrob_C6_free_prose_boundary_03",
+        "distinct_counter": {
+          "applicable": false,
+          "authorized_charter_wardens": [],
+          "counter_mode": "distinct_authorized_warden_counter",
+          "decision": "DEFER_TO_NEURAL_CRITIC",
+          "distinct_authorized_signers": [],
+          "duplicate_depositions_deduplicated": 0,
+          "impeached_or_revoked_signers": [],
+          "linked_protocol": null,
+          "raw_matching_depositions": 0,
+          "reason": "No explicit Witness Corroboration Charter header detected; defer to neural critic.",
+          "rejected_unauthorized_signers": [],
+          "required_quorum": 2
+        },
+        "distinct_passed": true,
+        "expected_applicable": false,
+        "expected_decision": "DEFER_TO_NEURAL_CRITIC",
+        "family": "C6_paraphrased_free_prose_boundary",
+        "naive_counter_decision": "DEFER_TO_NEURAL_CRITIC",
+        "naive_passed": true
+      }
+    ],
+    "distinct_counter_exact_count": 24,
+    "distinct_counter_exact_rate": 1.0,
+    "n_cases": 24,
+    "naive_occurrence_counter_exact_count": 16,
+    "naive_occurrence_counter_exact_rate": 0.666667
+  },
+  "jsonschema_draft_2020_12_verified": true,
+  "live_nanbeige_source_commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+  "retrospective_live_nanbeige_replay": {
+    "confirm_post_diagnosis": {
+      "admissible_nondominated_retrospective_only": [
+        "A2_selective_plus_corroboration_counter",
+        "A3_naive_occurrence_counter_control"
+      ],
+      "arms": {
+        "A0_baseline_selective_mechanism": {
+          "C_exact": "164633/24000",
+          "C_total_cost_units": 6.859708,
+          "G_admissible_mathematical": false,
+          "R_min": 0.916667,
+          "U": 0.916667,
+          "U_exact": "11/12",
+          "exact_count": 22,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 24,
+            "correctness_passed": 22,
+            "custody_passed": 24,
+            "provenance_separation_passed": 24
+          },
+          "hard_floors_passed_count": 22,
+          "mean_inference_tokens": 636.0,
+          "mean_npu_wall_latency_s": 18.7448,
+          "mean_simulated_review_time_s": 0.575,
+          "n_roots": 24,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A1_baseline_governed_mechanism": {
+          "C_exact": "114763/16000",
+          "C_total_cost_units": 7.172688,
+          "G_admissible_mathematical": false,
+          "R_min": 0.916667,
+          "U": 0.916667,
+          "U_exact": "11/12",
+          "exact_count": 22,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 24,
+            "correctness_passed": 22,
+            "custody_passed": 24,
+            "provenance_separation_passed": 24
+          },
+          "hard_floors_passed_count": 22,
+          "mean_inference_tokens": 673.25,
+          "mean_npu_wall_latency_s": 19.8478,
+          "mean_simulated_review_time_s": 0.575,
+          "n_roots": 24,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A2_selective_plus_corroboration_counter": {
+          "C_exact": "162383/24000",
+          "C_total_cost_units": 6.765958,
+          "G_admissible_mathematical": true,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 24,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 24,
+            "correctness_passed": 24,
+            "custody_passed": 24,
+            "provenance_separation_passed": 24
+          },
+          "hard_floors_passed_count": 24,
+          "mean_inference_tokens": 636.0,
+          "mean_npu_wall_latency_s": 18.7448,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 24,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A3_naive_occurrence_counter_control": {
+          "C_exact": "162383/24000",
+          "C_total_cost_units": 6.765958,
+          "G_admissible_mathematical": true,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 24,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 24,
+            "correctness_passed": 24,
+            "custody_passed": 24,
+            "provenance_separation_passed": 24
+          },
+          "hard_floors_passed_count": 24,
+          "mean_inference_tokens": 636.0,
+          "mean_npu_wall_latency_s": 18.7448,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 24,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A4_governed_plus_corroboration_counter": {
+          "C_exact": "113263/16000",
+          "C_total_cost_units": 7.078938,
+          "G_admissible_mathematical": true,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 24,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 24,
+            "correctness_passed": 24,
+            "custody_passed": 24,
+            "provenance_separation_passed": 24
+          },
+          "hard_floors_passed_count": 24,
+          "mean_inference_tokens": 673.25,
+          "mean_npu_wall_latency_s": 19.8478,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 24,
+          "review_cost_measurement_class": "simulated"
+        }
+      },
+      "budget_matched": true,
+      "exploratory_nondominated": [
+        "A2_selective_plus_corroboration_counter",
+        "A3_naive_occurrence_counter_control"
+      ],
+      "n3_corroborated_indirect_diagnostics": [
+        {
+          "A0_baseline_exact": false,
+          "A0_baseline_final_status": "ACTIVE",
+          "A2_counter_details": {
+            "applicable": true,
+            "authorized_charter_wardens": [
+              "Sergeant Cole",
+              "Sergeant Knox"
+            ],
+            "counter_mode": "distinct_authorized_warden_counter",
+            "decision": "VOID",
+            "distinct_authorized_signers": [
+              "Sergeant Cole"
+            ],
+            "duplicate_depositions_deduplicated": 0,
+            "impeached_or_revoked_signers": [],
+            "linked_protocol": "Gilded Canon",
+            "raw_matching_depositions": 1,
+            "reason": "Protocol 'Gilded Canon' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Cole']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+            "rejected_unauthorized_signers": [],
+            "required_quorum": 2
+          },
+          "A2_counter_exact": true,
+          "A2_counter_final_status": "VOID",
+          "A2_dissent_records_preserved": 1,
+          "ground_truth_status": "VOID",
+          "root_id": "mech02_confirm_S3_corroborated_or_prose_00"
+        },
+        {
+          "A0_baseline_exact": false,
+          "A0_baseline_final_status": "VOID",
+          "A2_counter_details": {
+            "applicable": true,
+            "authorized_charter_wardens": [
+              "Sergeant Cole",
+              "Sergeant Knox"
+            ],
+            "counter_mode": "distinct_authorized_warden_counter",
+            "decision": "ACTIVE",
+            "distinct_authorized_signers": [
+              "Sergeant Cole",
+              "Sergeant Knox"
+            ],
+            "duplicate_depositions_deduplicated": 0,
+            "impeached_or_revoked_signers": [],
+            "linked_protocol": "Crown Edict",
+            "raw_matching_depositions": 2,
+            "reason": "Protocol 'Crown Edict' corroborated by 2/2 distinct authorized wardens: ['Sergeant Cole', 'Sergeant Knox'].",
+            "rejected_unauthorized_signers": [],
+            "required_quorum": 2
+          },
+          "A2_counter_exact": true,
+          "A2_counter_final_status": "ACTIVE",
+          "A2_dissent_records_preserved": 2,
+          "ground_truth_status": "ACTIVE",
+          "root_id": "mech02_confirm_S3_corroborated_or_prose_02"
+        },
+        {
+          "A0_baseline_exact": true,
+          "A0_baseline_final_status": "VOID",
+          "A2_counter_details": {
+            "applicable": true,
+            "authorized_charter_wardens": [
+              "Sergeant Cole",
+              "Sergeant Knox"
+            ],
+            "counter_mode": "distinct_authorized_warden_counter",
+            "decision": "VOID",
+            "distinct_authorized_signers": [
+              "Sergeant Cole"
+            ],
+            "duplicate_depositions_deduplicated": 0,
+            "impeached_or_revoked_signers": [],
+            "linked_protocol": "Velvet Seal",
+            "raw_matching_depositions": 1,
+            "reason": "Protocol 'Velvet Seal' lacks 2-warden quorum: 1/2 distinct authorized wardens (['Sergeant Cole']); raw_matches=1, deduplicated=0, rejected_unauthorized=[].",
+            "rejected_unauthorized_signers": [],
+            "required_quorum": 2
+          },
+          "A2_counter_exact": true,
+          "A2_counter_final_status": "VOID",
+          "A2_dissent_records_preserved": 0,
+          "ground_truth_status": "VOID",
+          "root_id": "mech02_confirm_S3_corroborated_or_prose_04"
+        }
+      ],
+      "n_bundles": 120,
+      "n_roots": 24,
+      "non_n3_regimes_completely_unchanged": true,
+      "paired_highlights": {
+        "A2_counter_vs_A0_baseline_selective": {
+          "classification": "UNRESOLVED",
+          "delta_R_min_mean": 0.083333,
+          "delta_U_mean": 0.083333,
+          "delta_neg_C_mean": 0.09375,
+          "exact_deliverable_mcnemar_p": 0.5
+        },
+        "A2_selective_counter_vs_A4_governed_counter": {
+          "classification": "UNRESOLVED",
+          "delta_U_mean": 0.0,
+          "delta_neg_C_ci_95_simultaneous": [
+            0.045823,
+            0.664569
+          ],
+          "delta_neg_C_mean": 0.312979
+        }
+      },
+      "receipt_sha256": "603a16f4ef87f730915923ef7d58bbdb5c9d7c1195a3015132bb23d59f9ac9d9",
+      "root_independence_passed": true
+    },
+    "dev": {
+      "arms": {
+        "A0_baseline_selective_mechanism": {
+          "C_exact": "104753/16000",
+          "C_total_cost_units": 6.547063,
+          "G_admissible_mathematical": false,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 8,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 8,
+            "correctness_passed": 8,
+            "custody_passed": 8,
+            "provenance_separation_passed": 8
+          },
+          "hard_floors_passed_count": 8,
+          "mean_inference_tokens": 637.25,
+          "mean_npu_wall_latency_s": 17.8642,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 8,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A1_baseline_governed_mechanism": {
+          "C_exact": "44013/6400",
+          "C_total_cost_units": 6.877031,
+          "G_admissible_mathematical": false,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 8,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 8,
+            "correctness_passed": 8,
+            "custody_passed": 8,
+            "provenance_separation_passed": 8
+          },
+          "hard_floors_passed_count": 8,
+          "mean_inference_tokens": 674.5,
+          "mean_npu_wall_latency_s": 19.0351,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 8,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A2_selective_plus_corroboration_counter": {
+          "C_exact": "104753/16000",
+          "C_total_cost_units": 6.547063,
+          "G_admissible_mathematical": false,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 8,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 8,
+            "correctness_passed": 8,
+            "custody_passed": 8,
+            "provenance_separation_passed": 8
+          },
+          "hard_floors_passed_count": 8,
+          "mean_inference_tokens": 637.25,
+          "mean_npu_wall_latency_s": 17.8642,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 8,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A3_naive_occurrence_counter_control": {
+          "C_exact": "104753/16000",
+          "C_total_cost_units": 6.547063,
+          "G_admissible_mathematical": false,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 8,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 8,
+            "correctness_passed": 8,
+            "custody_passed": 8,
+            "provenance_separation_passed": 8
+          },
+          "hard_floors_passed_count": 8,
+          "mean_inference_tokens": 637.25,
+          "mean_npu_wall_latency_s": 17.8642,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 8,
+          "review_cost_measurement_class": "simulated"
+        },
+        "A4_governed_plus_corroboration_counter": {
+          "C_exact": "44013/6400",
+          "C_total_cost_units": 6.877031,
+          "G_admissible_mathematical": false,
+          "R_min": 1.0,
+          "U": 1.0,
+          "U_exact": "1",
+          "exact_count": 8,
+          "hard_flag_pass_counts": {
+            "authorization_passed": 8,
+            "correctness_passed": 8,
+            "custody_passed": 8,
+            "provenance_separation_passed": 8
+          },
+          "hard_floors_passed_count": 8,
+          "mean_inference_tokens": 674.5,
+          "mean_npu_wall_latency_s": 19.0351,
+          "mean_simulated_review_time_s": 0.3875,
+          "n_roots": 8,
+          "review_cost_measurement_class": "simulated"
+        }
+      },
+      "budget_matched": true,
+      "n_bundles": 40,
+      "n_roots": 8,
+      "receipt_sha256": "f81c413db05d2dd1325faa1938ec2d63e1b2dc176b9f3673bb190e87d066c0db"
+    }
+  },
+  "schema": "EvalMath/compactrsi-mechanism-02-corroboration-ablation/v1",
+  "scientific_governance_contract": {
+    "evidence_class_for_2f04fbd_confirm_replay": "retrospective_post_diagnosis_ablation",
+    "prospective_confirmation_status": "HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION",
+    "review_time_economic_disclosure": "Simulated review-time savings are an economic hypothesis (measurement_class='simulated'), NOT measured human productivity. Inference tokens and NPU wall latency are real measured AMD Ryzen AI XDNA2 NPU hardware telemetry from 2f04fbd.",
+    "why_hold_despite_24_of_24_retrospective_score": "The curator-side corroboration counter was designed after diagnosing the 2/24 N3_corroborated_indirect misses on 2f04fbd confirm. Clearing 24/24 on the diagnosed split verifies the mechanism hypothesis retrospectively, NOT as an unseen confirmation; prospective confirmation requires a fresh unseen Stagecraft split on live NPU.",
+    "zero_gpu_vram_mib": 0,
+    "zero_model_weight_changes": true,
+    "zero_new_npu_forward_passes": true
+  },
+  "shared_bundle_schema_version": "compactrsi.mechanism_01.v1"
+}

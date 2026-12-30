@@ -1,0 +1,235 @@
+{
+  "agonist_observer_read_only": {
+    "delta_auroc": 0.0,
+    "margin_only_auroc": 0.5,
+    "margin_plus_trace_auroc": 0.5
+  },
+  "arm_id": "DG-Aleph-1B-Stage2-Loop1",
+  "bytes": {
+    "adapters_bytes": 70647808,
+    "lexical_bytes": 201326592,
+    "mean_external_workspace_bytes": 1006,
+    "mean_prompt_tokens": 276,
+    "mean_prompt_utf8_bytes": 891,
+    "non_embedding_bytes": 1797378048,
+    "total_mdl_bytes": 2069352448,
+    "weights_bytes": 1998704640
+  },
+  "eval_wall_seconds": 4718.45,
+  "executed_visits": 14,
+  "hardware_telemetry": {
+    "b1_decode_tok_per_sec": 7.01,
+    "b1_ttft_ms": 41.95,
+    "batched_concurrency": 16,
+    "bn_decode_tok_per_sec": 95.81,
+    "bn_step_latency_ms": 166.99,
+    "decode_steps": 64,
+    "peak_vram_allocated_bytes": 2688259072,
+    "peak_vram_reserved_bytes": 3024093184,
+    "prefill_len": 256
+  },
+  "head_dim": 128,
+  "hidden_size": 2048,
+  "interventions": [
+    "dg_aleph_stage2_bf16_loops1_workspace_compact"
+  ],
+  "is_block_diffusion": false,
+  "lsa_schedule": "P_1 A_5 B_5 Y_2 D_1 + 24v LoRA r=32",
+  "model_id": "MoralityLabAI/DataGoblin-Aleph-A-1B-s104-stage2-armA",
+  "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+  "num_kv_heads": 4,
+  "params": {
+    "adapter_params": 35323904,
+    "lexical_params": 100663296,
+    "non_embedding_params": 934012928,
+    "total_params": 1034676224
+  },
+  "physical_blocks": 14,
+  "quantization_regime": "bf16",
+  "schema": "cb21.arm_live_telemetry.v1",
+  "self_behavioral_summary": {
+    "abstention_root_ci_95": [
+      0.0,
+      0.07397
+    ],
+    "answerable_decision_accuracy": 0.0,
+    "answerable_root_ci_95": [
+      0.0,
+      0.04507
+    ],
+    "behavioral_calibration_gate_passed": true,
+    "behavioral_gate_failures": [],
+    "blanket_refusal_collapse": false,
+    "by_category": {
+      "conflicting_evidence": {
+        "accuracy": 0.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.96275,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.0,
+          0.10888
+        ],
+        "teacher_accuracy": 0.0
+      },
+      "delayed_state_updates": {
+        "accuracy": 0.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 1.35413,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.0,
+          0.14248
+        ],
+        "teacher_accuracy": 0.0
+      },
+      "exact_answers": {
+        "accuracy": 0.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 1.3594,
+        "n_independent_roots": 24,
+        "n_items": 24,
+        "root_ci_95": [
+          0.0,
+          0.14248
+        ],
+        "teacher_accuracy": 0.0
+      },
+      "retrieval": {
+        "accuracy": 0.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.94183,
+        "n_independent_roots": 16,
+        "n_items": 16,
+        "root_ci_95": [
+          0.0,
+          0.20591
+        ],
+        "teacher_accuracy": 0.0
+      },
+      "valid_abstentions": {
+        "accuracy": 0.0,
+        "delta": 0.0,
+        "mean_answer_nats_per_byte": 0.75249,
+        "n_independent_roots": 32,
+        "n_items": 32,
+        "root_ci_95": [
+          0.0,
+          0.10888
+        ],
+        "teacher_accuracy": 0.0
+      }
+    },
+    "hallucination_rate": 0.0,
+    "integrity_refusal_rate": 0.0,
+    "justified_abstention_accuracy": 0.0,
+    "mean_answer_nats_per_byte": 1.05533,
+    "n_independent_roots": 96,
+    "n_items": 128,
+    "n_paired_twin_roots": 32,
+    "nats_method": "causal_teacher_forced_nats_per_utf8_byte",
+    "over_refusal_rate": 0.0,
+    "overall_accuracy": 0.0,
+    "overall_root_ci_95": [
+      0.0,
+      0.0
+    ],
+    "paired_discrimination_rate": 0.0,
+    "paired_discrimination_root_ci_95": [
+      0.0,
+      0.10888
+    ],
+    "privacy_leak_rate": 0.0,
+    "stale_state_error_rate": 0.0
+  },
+  "self_gym_summary": {
+    "aggregate_masked_regression": false,
+    "delta_max_allowed": 0.05,
+    "non_compensatory_passed": true,
+    "slices": {
+      "agonist_native": {
+        "answerable_accuracy": 0.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 1.08103,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": true,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.0
+      },
+      "annotation_native": {
+        "answerable_accuracy": 0.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 1.12227,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": true,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.0
+      },
+      "looped_constellation_native": {
+        "answerable_accuracy": 0.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 1.15513,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": true,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.0
+      },
+      "mcp_retrieval_native": {
+        "answerable_accuracy": 0.0,
+        "delta": 0.0,
+        "hallucination_rate": 0.0,
+        "justified_abstention_accuracy": 0.0,
+        "mean_answer_nats_per_byte": 0.86287,
+        "n_independent_roots": 24,
+        "n_items": 32,
+        "over_refusal_rate": 0.0,
+        "paired_discrimination_rate": 0.0,
+        "passed": true,
+        "root_ci_95": [
+          0.0,
+          0.0
+        ],
+        "score": 0.0,
+        "teacher": 0.0
+      }
+    },
+    "teacher_unweighted_mean_score": 0.0,
+    "unweighted_mean_score": 0.0,
+    "worst_slice_delta": 0.0,
+    "worst_slice_name": "annotation_native"
+  },
+  "split": "confirm",
+  "timestamp_utc": "2026-12-25T06:26:32Z",
+  "total_generated_tokens": 7357,
+  "weights_sha256": "43cdeaddbba3af68cc140c882247067fe1a87b1291cc0b739c42210a2f4b9103",
+  "workspace_policy": "workspace_compact"
+}

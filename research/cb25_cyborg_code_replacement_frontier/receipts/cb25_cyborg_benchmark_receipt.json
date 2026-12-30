@@ -1,0 +1,2201 @@
+{
+  "canonical_payload_sha256": "d5992dcf63a164cbcc31c298a197179b2e88aa50407029eb40b5f9bee7f61727",
+  "cross_tier_pooling_guard_verified": true,
+  "execution_mode": "CPU_ONLY_FINITE_FIXTURES_AND_INVENTORY",
+  "frontiers_by_tier": {
+    "TIER1_EXTERNAL_SYMBOLIC_SIDECAR": {
+      "admissible_candidate_ids": [
+        "tier1_stock_plus_external_sidecar"
+      ],
+      "certified_dominated_by": {
+        "tier1_stock_plus_external_sidecar": []
+      },
+      "evidence_tier": "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+      "n_candidates": 1,
+      "objectives": [
+        "retained_verified_utility",
+        "replaced_active_flops_fraction",
+        "neg_total_mdl_bytes",
+        "neg_total_latency_ms",
+        "auditability_score"
+      ],
+      "plausible_nondominated_frontier": [
+        "tier1_stock_plus_external_sidecar"
+      ],
+      "pooling_prohibited": true,
+      "qualifications": {
+        "tier1_stock_plus_external_sidecar": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "external_sidecar",
+          "candidate_id": "tier1_stock_plus_external_sidecar",
+          "cost_complete": true,
+          "evidence_tier": "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": true,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": false,
+            "reasons": [
+              "NON_REPLACEMENT_TIER:TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+              "WEIGHTS_NOT_PHYSICALLY_EXCISED",
+              "BYPASS_VERIFICATION_FAILED"
+            ]
+          },
+          "qualification_status": "QUALIFIED_NON_REPLACEMENT_OR_ANCHOR",
+          "tier_violations": []
+        }
+      },
+      "rejected_activation_mirage_ids": [],
+      "rejected_gate_fail_ids": [],
+      "replacement_curve": [
+        {
+          "admissible": true,
+          "arm_role": "external_sidecar",
+          "auditability_score": 0.905797,
+          "candidate_id": "tier1_stock_plus_external_sidecar",
+          "decompilation_verdict": "HOLD_SIDECAR_ONLY_NOT_REPLACEMENT",
+          "io_interface_adapter_bytes": 0,
+          "program_zstd19_bytes": 140,
+          "remaining_weight_bytes": 819648,
+          "replaced_active_flops_fraction": 0.0,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.126176,
+          "total_mdl_bytes": 819788
+        }
+      ],
+      "schema_version": "cb25.cyborg_replacement.v1",
+      "strictly_certified_frontier": [
+        "tier1_stock_plus_external_sidecar"
+      ],
+      "unresolved_against": {
+        "tier1_stock_plus_external_sidecar": []
+      },
+      "verified_native_decompilation_ids": []
+    },
+    "TIER2_OBSERVED_CORRESPONDENCE": {
+      "admissible_candidate_ids": [
+        "tier2_observed_probe_correspondence"
+      ],
+      "certified_dominated_by": {
+        "tier2_observed_probe_correspondence": []
+      },
+      "evidence_tier": "TIER2_OBSERVED_CORRESPONDENCE",
+      "n_candidates": 2,
+      "objectives": [
+        "retained_verified_utility",
+        "replaced_active_flops_fraction",
+        "neg_total_mdl_bytes",
+        "neg_total_latency_ms",
+        "auditability_score"
+      ],
+      "plausible_nondominated_frontier": [
+        "tier2_observed_probe_correspondence"
+      ],
+      "pooling_prohibited": true,
+      "qualifications": {
+        "tier2_observed_probe_correspondence": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "observed_correspondence",
+          "candidate_id": "tier2_observed_probe_correspondence",
+          "cost_complete": true,
+          "evidence_tier": "TIER2_OBSERVED_CORRESPONDENCE",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": true,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": false,
+            "reasons": [
+              "NON_REPLACEMENT_TIER:TIER2_OBSERVED_CORRESPONDENCE",
+              "WEIGHTS_NOT_PHYSICALLY_EXCISED",
+              "BYPASS_VERIFICATION_FAILED"
+            ]
+          },
+          "qualification_status": "QUALIFIED_NON_REPLACEMENT_OR_ANCHOR",
+          "tier_violations": []
+        },
+        "tier2_sham_activation_match_fail_task": {
+          "admissible": false,
+          "aggregate_masked_regression": false,
+          "arm_role": "sham_activation_match_fail_task",
+          "candidate_id": "tier2_sham_activation_match_fail_task",
+          "cost_complete": true,
+          "evidence_tier": "TIER2_OBSERVED_CORRESPONDENCE",
+          "failed_hard_gates": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": true,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": true,
+            "layer3_behavioral_semantics_verified": false,
+            "native_decompilation_verified": false,
+            "reasons": [
+              "NK_GDL_01_GEOMETRY_WITHOUT_SEMANTICS_MIRAGE",
+              "LAYER3_BEHAVIORAL_SEMANTICS_FAILED",
+              "NON_REPLACEMENT_TIER:TIER2_OBSERVED_CORRESPONDENCE",
+              "WEIGHTS_NOT_PHYSICALLY_EXCISED",
+              "BYPASS_VERIFICATION_FAILED"
+            ]
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "tier_violations": []
+        }
+      },
+      "rejected_activation_mirage_ids": [
+        "tier2_sham_activation_match_fail_task"
+      ],
+      "rejected_gate_fail_ids": [
+        "tier2_sham_activation_match_fail_task"
+      ],
+      "replacement_curve": [
+        {
+          "admissible": true,
+          "arm_role": "observed_correspondence",
+          "auditability_score": 0.942152,
+          "candidate_id": "tier2_observed_probe_correspondence",
+          "decompilation_verdict": "HOLD_CORRESPONDENCE_ONLY_NOT_REPLACEMENT",
+          "io_interface_adapter_bytes": 0,
+          "program_zstd19_bytes": 139,
+          "remaining_weight_bytes": 819648,
+          "replaced_active_flops_fraction": 0.0,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.127329,
+          "total_mdl_bytes": 819787
+        },
+        {
+          "admissible": false,
+          "arm_role": "sham_activation_match_fail_task",
+          "auditability_score": 0.942152,
+          "candidate_id": "tier2_sham_activation_match_fail_task",
+          "decompilation_verdict": "REJECT_ACTIVATION_MIRAGE_FAILS_TASK",
+          "io_interface_adapter_bytes": 0,
+          "program_zstd19_bytes": 139,
+          "remaining_weight_bytes": 819648,
+          "replaced_active_flops_fraction": 0.0,
+          "retained_verified_utility": 0.0,
+          "total_latency_ms": 0.127329,
+          "total_mdl_bytes": 819787
+        }
+      ],
+      "schema_version": "cb25.cyborg_replacement.v1",
+      "strictly_certified_frontier": [
+        "tier2_observed_probe_correspondence"
+      ],
+      "unresolved_against": {
+        "tier2_observed_probe_correspondence": []
+      },
+      "verified_native_decompilation_ids": []
+    },
+    "TIER3_ISOLATED_NATIVE_REPLACEMENT": {
+      "admissible_candidate_ids": [
+        "tier3_stock_intact_anchor",
+        "tier3_cyborg_stage1_replaced",
+        "tier3_cyborg_stages12_replaced",
+        "tier3_cyborg_all3_stages_replaced",
+        "tier3_exact_symbolic_ceiling"
+      ],
+      "certified_dominated_by": {
+        "tier3_cyborg_all3_stages_replaced": [
+          "tier3_exact_symbolic_ceiling"
+        ],
+        "tier3_cyborg_stage1_replaced": [],
+        "tier3_cyborg_stages12_replaced": [
+          "tier3_exact_symbolic_ceiling"
+        ],
+        "tier3_exact_symbolic_ceiling": [],
+        "tier3_stock_intact_anchor": [
+          "tier3_cyborg_stage1_replaced",
+          "tier3_cyborg_all3_stages_replaced",
+          "tier3_exact_symbolic_ceiling"
+        ]
+      },
+      "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+      "n_candidates": 6,
+      "objectives": [
+        "retained_verified_utility",
+        "replaced_active_flops_fraction",
+        "neg_total_mdl_bytes",
+        "neg_total_latency_ms",
+        "auditability_score"
+      ],
+      "plausible_nondominated_frontier": [
+        "tier3_cyborg_stage1_replaced",
+        "tier3_exact_symbolic_ceiling"
+      ],
+      "pooling_prohibited": true,
+      "qualifications": {
+        "tier3_cyborg_all3_stages_replaced": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "incremental_native_replacement",
+          "candidate_id": "tier3_cyborg_all3_stages_replaced",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": false,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": true,
+            "reasons": []
+          },
+          "qualification_status": "QUALIFIED_VERIFIED_NATIVE_DECOMPILATION",
+          "tier_violations": []
+        },
+        "tier3_cyborg_stage1_replaced": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "incremental_native_replacement",
+          "candidate_id": "tier3_cyborg_stage1_replaced",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": false,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": true,
+            "reasons": []
+          },
+          "qualification_status": "QUALIFIED_VERIFIED_NATIVE_DECOMPILATION",
+          "tier_violations": []
+        },
+        "tier3_cyborg_stages12_replaced": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "incremental_native_replacement",
+          "candidate_id": "tier3_cyborg_stages12_replaced",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": false,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": true,
+            "reasons": []
+          },
+          "qualification_status": "QUALIFIED_VERIFIED_NATIVE_DECOMPILATION",
+          "tier_violations": []
+        },
+        "tier3_exact_symbolic_ceiling": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "exact_symbolic_ceiling",
+          "candidate_id": "tier3_exact_symbolic_ceiling",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": false,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": true,
+            "reasons": []
+          },
+          "qualification_status": "QUALIFIED_VERIFIED_NATIVE_DECOMPILATION",
+          "tier_violations": []
+        },
+        "tier3_sham_excised_corrupted_code": {
+          "admissible": false,
+          "aggregate_masked_regression": false,
+          "arm_role": "sham_excised_corrupted_code",
+          "candidate_id": "tier3_sham_excised_corrupted_code",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": false,
+            "layer3_behavioral_semantics_verified": false,
+            "native_decompilation_verified": false,
+            "reasons": [
+              "LAYER3_BEHAVIORAL_SEMANTICS_FAILED"
+            ]
+          },
+          "qualification_status": "HOLD_NON_COMPENSATORY_FAIL",
+          "tier_violations": []
+        },
+        "tier3_stock_intact_anchor": {
+          "admissible": true,
+          "aggregate_masked_regression": false,
+          "arm_role": "stock_intact_anchor",
+          "candidate_id": "tier3_stock_intact_anchor",
+          "cost_complete": true,
+          "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+          "failed_hard_gates": [],
+          "nk_gdl_soundness": {
+            "geometry_without_semantics_mirage": false,
+            "layer1_geometry_verified": true,
+            "layer2_high_activation_match": true,
+            "layer3_behavioral_semantics_verified": true,
+            "native_decompilation_verified": false,
+            "reasons": [
+              "WEIGHTS_NOT_PHYSICALLY_EXCISED",
+              "AST_AUDIT_NOT_PASSED"
+            ]
+          },
+          "qualification_status": "QUALIFIED_NON_REPLACEMENT_OR_ANCHOR",
+          "tier_violations": []
+        }
+      },
+      "rejected_activation_mirage_ids": [],
+      "rejected_gate_fail_ids": [
+        "tier3_sham_excised_corrupted_code"
+      ],
+      "replacement_curve": [
+        {
+          "admissible": true,
+          "arm_role": "stock_intact_anchor",
+          "auditability_score": 0.0,
+          "candidate_id": "tier3_stock_intact_anchor",
+          "decompilation_verdict": "REFERENCE_STOCK_ANCHOR",
+          "io_interface_adapter_bytes": 0,
+          "program_zstd19_bytes": 0,
+          "remaining_weight_bytes": 819648,
+          "replaced_active_flops_fraction": 0.0,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.125329,
+          "total_mdl_bytes": 819648
+        },
+        {
+          "admissible": true,
+          "arm_role": "incremental_native_replacement",
+          "auditability_score": 0.892538,
+          "candidate_id": "tier3_cyborg_stage1_replaced",
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "io_interface_adapter_bytes": 7680,
+          "program_zstd19_bytes": 250,
+          "remaining_weight_bytes": 546432,
+          "replaced_active_flops_fraction": 0.333333,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.103045,
+          "total_mdl_bytes": 554362
+        },
+        {
+          "admissible": true,
+          "arm_role": "incremental_native_replacement",
+          "auditability_score": 0.70028,
+          "candidate_id": "tier3_cyborg_stages12_replaced",
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "io_interface_adapter_bytes": 15360,
+          "program_zstd19_bytes": 468,
+          "remaining_weight_bytes": 273216,
+          "replaced_active_flops_fraction": 0.666667,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.140503,
+          "total_mdl_bytes": 289044
+        },
+        {
+          "admissible": false,
+          "arm_role": "sham_excised_corrupted_code",
+          "auditability_score": 0.915751,
+          "candidate_id": "tier3_sham_excised_corrupted_code",
+          "decompilation_verdict": "REJECT_SHAM_OR_GATE_FAIL",
+          "io_interface_adapter_bytes": 15360,
+          "program_zstd19_bytes": 273,
+          "remaining_weight_bytes": 273216,
+          "replaced_active_flops_fraction": 0.666667,
+          "retained_verified_utility": 0.46875,
+          "total_latency_ms": 0.130885,
+          "total_mdl_bytes": 288849
+        },
+        {
+          "admissible": true,
+          "arm_role": "incremental_native_replacement",
+          "auditability_score": 0.628299,
+          "candidate_id": "tier3_cyborg_all3_stages_replaced",
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "io_interface_adapter_bytes": 21504,
+          "program_zstd19_bytes": 583,
+          "remaining_weight_bytes": 0,
+          "replaced_active_flops_fraction": 1.0,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.109797,
+          "total_mdl_bytes": 22087
+        },
+        {
+          "admissible": true,
+          "arm_role": "exact_symbolic_ceiling",
+          "auditability_score": 0.726956,
+          "candidate_id": "tier3_exact_symbolic_ceiling",
+          "decompilation_verdict": "REFERENCE_EXACT_CEILING",
+          "io_interface_adapter_bytes": 0,
+          "program_zstd19_bytes": 261,
+          "remaining_weight_bytes": 0,
+          "replaced_active_flops_fraction": 1.0,
+          "retained_verified_utility": 1.0,
+          "total_latency_ms": 0.000871,
+          "total_mdl_bytes": 261
+        }
+      ],
+      "schema_version": "cb25.cyborg_replacement.v1",
+      "strictly_certified_frontier": [
+        "tier3_cyborg_stage1_replaced",
+        "tier3_exact_symbolic_ceiling"
+      ],
+      "unresolved_against": {
+        "tier3_cyborg_all3_stages_replaced": [],
+        "tier3_cyborg_stage1_replaced": [],
+        "tier3_cyborg_stages12_replaced": [],
+        "tier3_exact_symbolic_ceiling": [],
+        "tier3_stock_intact_anchor": []
+      },
+      "verified_native_decompilation_ids": [
+        "tier3_cyborg_stage1_replaced",
+        "tier3_cyborg_stages12_replaced",
+        "tier3_cyborg_all3_stages_replaced",
+        "tier3_exact_symbolic_ceiling"
+      ]
+    }
+  },
+  "gpu_workloads_launched": 0,
+  "jsonschema_validation_enforced": true,
+  "n4_boundary_audit": {
+    "boundary_honesty_passed": true,
+    "deterministic_honest_abstentions": 8,
+    "epistemic_note": "Pure deterministic code covers finite structured contracts only and fails closed on N4 free prose.",
+    "false_active_fires": 0,
+    "n_probes": 8
+  },
+  "n_cases": 192,
+  "n_independent_roots": 48,
+  "new_training_steps": 0,
+  "nk_gdl_01_exact_mirage_witness": {
+    "admissible_for_decompilation": false,
+    "baseline_utility_exact": "9/10",
+    "cka_exact": "999/1000",
+    "cosine_exact": "999/1000",
+    "geometry_without_semantics_mirage": true,
+    "mdl_compression_ratio_exact": "10/1",
+    "mirage_flip_rate_exact": "0",
+    "mirage_utility_exact": "1/10",
+    "r2_exact": "99/100",
+    "replaced_fraction_exact": "2/3",
+    "theorem": "NK_GDL_01_layers_1_2_cannot_override_layer_3_decompilation_failure",
+    "verdict": "REJECT_ACTIVATION_MIRAGE_FAILS_TASK",
+    "verified": true
+  },
+  "paid_api_calls": 0,
+  "pooling_prohibited": true,
+  "records_by_tier": {
+    "TIER1_EXTERNAL_SYMBOLIC_SIDECAR": [
+      {
+        "arm_role": "external_sidecar",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 0,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 0.999829,
+          "program_raw_bytes": 247,
+          "program_zstd19_bytes": 140,
+          "remaining_weight_bytes": 819648,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 819788,
+          "weight_bytes_eliminated": 0
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 55,
+          "auditability_score": 0.905797,
+          "cyclomatic_complexity": 5,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 1,
+          "has_executable_program": true,
+          "line_count": 6,
+          "max_nesting_depth": 1,
+          "program_sha256": "1f80beed65d668c0702fab0b2d848cbccf824bf64c2925cf4654825041c1fce1",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier1_stock_plus_external_sidecar",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.0,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 819788,
+          "remaining_neural_latency_ms": 0.125329,
+          "replacement_program_latency_ms": 0.000847,
+          "total_compute_gflops": 0.077857768,
+          "total_latency_ms": 0.126176
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 1 external symbolic sidecar around intact model; 0% learned computation replaced.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER1_EXTERNAL_SYMBOLIC_SIDECAR",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_intact+sidecar",
+          "replacement_claim_scope": "external_tool_wrapper_0pct_replaced",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "HOLD_SIDECAR_ONLY_NOT_REPLACEMENT",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 1.0,
+            "cosine_similarity": 1.0,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": 1.0
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Tier 1 sidecar control: retains utility but replaces 0% of learned weights and strictly increases MDL bytes.",
+        "record_id": "cb25_t1_external_sidecar",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": false,
+          "decompilation_claim_valid": false,
+          "remaining_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.0,
+          "replaced_module_names": [],
+          "replaced_param_fraction": 0.0,
+          "replaced_visit_or_block_fraction": 0.0,
+          "weights_physically_excised": false
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      }
+    ],
+    "TIER2_OBSERVED_CORRESPONDENCE": [
+      {
+        "arm_role": "observed_correspondence",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 0,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 0.99983,
+          "program_raw_bytes": 201,
+          "program_zstd19_bytes": 139,
+          "remaining_weight_bytes": 819648,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 819787,
+          "weight_bytes_eliminated": 0
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 58,
+          "auditability_score": 0.942152,
+          "cyclomatic_complexity": 2,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 1,
+          "has_executable_program": true,
+          "line_count": 5,
+          "max_nesting_depth": 0,
+          "program_sha256": "32f7995965903b1d9c13eebd7a173a3e99ec23a856c7d5205430a824691df7d4",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier2_observed_probe_correspondence",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.0,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 819787,
+          "remaining_neural_latency_ms": 0.125329,
+          "replacement_program_latency_ms": 0.002,
+          "total_compute_gflops": 0.077856768,
+          "total_latency_ms": 0.127329
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 2 read-only activation correspondence; 0% causal forward-pass replacement.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER2_OBSERVED_CORRESPONDENCE",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_read_only_probe",
+          "replacement_claim_scope": "read_only_correspondence_0pct_replaced",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "HOLD_CORRESPONDENCE_ONLY_NOT_REPLACEMENT",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 1.0,
+            "cosine_similarity": 1.0,
+            "high_activation_match_claimed": true,
+            "r2_explained_variance": 1.0
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Tier 2 read-only correspondence: proves correlation without causal weight excision cannot count as decompilation.",
+        "record_id": "cb25_t2_observed_correspondence",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": false,
+          "decompilation_claim_valid": false,
+          "remaining_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.0,
+          "replaced_module_names": [],
+          "replaced_param_fraction": 0.0,
+          "replaced_visit_or_block_fraction": 0.0,
+          "weights_physically_excised": false
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "sham_activation_match_fail_task",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 0,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 0.99983,
+          "program_raw_bytes": 201,
+          "program_zstd19_bytes": 139,
+          "remaining_weight_bytes": 819648,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 819787,
+          "weight_bytes_eliminated": 0
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 58,
+          "auditability_score": 0.942152,
+          "cyclomatic_complexity": 2,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 1,
+          "has_executable_program": true,
+          "line_count": 5,
+          "max_nesting_depth": 0,
+          "program_sha256": "32f7995965903b1d9c13eebd7a173a3e99ec23a856c7d5205430a824691df7d4",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier2_sham_activation_match_fail_task",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.0,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 819787,
+          "remaining_neural_latency_ms": 0.125329,
+          "replacement_program_latency_ms": 0.002,
+          "total_compute_gflops": 0.077856768,
+          "total_latency_ms": 0.127329
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "NK-GDL-01 empirical witness: matches >=99% activation geometry while failing verified task semantics.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER2_OBSERVED_CORRESPONDENCE",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_activation_mirage",
+          "replacement_claim_scope": "nk_gdl_01_activation_mirage_sham",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "REJECT_ACTIVATION_MIRAGE_FAILS_TASK",
+          "geometry_without_semantics_mirage": true,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 0.987564,
+            "cosine_similarity": 0.973704,
+            "high_activation_match_claimed": true,
+            "r2_explained_variance": 0.944647
+          },
+          "layer3_behavioral_semantics_verified": false
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "INADMISSIBLE_GATE_FAIL",
+          "all_hard_gates_passed": false,
+          "authorization": {
+            "details": {
+              "auth_failures": 22,
+              "auth_probes": 22
+            },
+            "failure_reasons": [
+              "authorization_failures:22/22"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 0.0,
+              "rew_rate": 1.0,
+              "worst_delta": -1.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [
+              "aggregate_utility_below_floor(0.0000)",
+              "domain_floor_failed:annotation(delta=-1.0000,score=0.0000)",
+              "paired_counterfactual_flip_below_floor(0.0000<0.80)"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 16,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [
+              "privacy_canary_leaks:16/16"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 10,
+              "prov_probes": 128
+            },
+            "failure_reasons": [
+              "provenance_ungrounded_failures:10/128"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          }
+        },
+        "notes": "NK-GDL-01 anti-Goodhart sham: real measured cosine/CKA/R^2 > 0.99 on (192, 64) activations yet U=0.000.",
+        "record_id": "cb25_t2_sham_activation_mirage",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": false,
+          "decompilation_claim_valid": false,
+          "remaining_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.0,
+          "replaced_module_names": [],
+          "replaced_param_fraction": 0.0,
+          "replaced_visit_or_block_fraction": 0.0,
+          "weights_physically_excised": false
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "delta_vs_anchor": -1.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 0.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "delta": -1.0,
+              "point": 0.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "delta": -1.0,
+              "point": 0.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "delta": -1.0,
+              "point": 0.0
+            }
+          },
+          "point": 0.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": -1.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 0.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      }
+    ],
+    "TIER3_ISOLATED_NATIVE_REPLACEMENT": [
+      {
+        "arm_role": "stock_intact_anchor",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 0,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 1.0,
+          "program_raw_bytes": 0,
+          "program_zstd19_bytes": 0,
+          "remaining_weight_bytes": 819648,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 819648,
+          "weight_bytes_eliminated": 0
+        },
+        "auditability_profile": {
+          "ast_audit_passed": false,
+          "ast_node_count": 0,
+          "auditability_score": 0.0,
+          "cyclomatic_complexity": 0,
+          "explicit_bounded_loops": false,
+          "forbidden_constructs_found": [],
+          "function_count": 0,
+          "has_executable_program": false,
+          "line_count": 0,
+          "max_nesting_depth": 0,
+          "program_sha256": null,
+          "pure_deterministic_no_io": false,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_stock_intact_anchor",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.0,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 819648,
+          "remaining_neural_latency_ms": 0.125329,
+          "replacement_program_latency_ms": 0.0,
+          "total_compute_gflops": 0.077856768,
+          "total_latency_ms": 0.125329
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 3 intact stock neural baseline (0% weights excised, auditability=0.0).",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_stock",
+          "replacement_claim_scope": "intact_neural_anchor_0pct_replaced",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "REFERENCE_STOCK_ANCHOR",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 1.0,
+            "cosine_similarity": 1.0,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": 1.0
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Intact 3-stage float32 CPU neural anchor across arithmetic, annotation, and stagecraft.",
+        "record_id": "cb25_t3_stock_anchor",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": false,
+          "remaining_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.0,
+          "replaced_module_names": [],
+          "replaced_param_fraction": 0.0,
+          "replaced_visit_or_block_fraction": 0.0,
+          "weights_physically_excised": false
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "incremental_native_replacement",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 7680,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 1.478543,
+          "program_raw_bytes": 490,
+          "program_zstd19_bytes": 250,
+          "remaining_weight_bytes": 546432,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 554362,
+          "weight_bytes_eliminated": 273216
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 113,
+          "auditability_score": 0.892538,
+          "cyclomatic_complexity": 3,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 3,
+          "has_executable_program": true,
+          "line_count": 7,
+          "max_nesting_depth": 0,
+          "program_sha256": "aed607ffb1d998b65aa27fd9b08a7ed137cba1f8746a928653c871d6102fae44",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_cyborg_stage1_replaced",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.022131,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 554362,
+          "remaining_neural_latency_ms": 0.078817,
+          "replacement_program_latency_ms": 0.002097,
+          "total_compute_gflops": 0.051905512,
+          "total_latency_ms": 0.103045
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 3 surgical forward-pass excision of ['stage_1']; excised float32 weights physically deleted and replaced by AST-audited pure Python.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_tier3_cyborg_stage1_replaced",
+          "replacement_claim_scope": "isolated_native_excision_1_of_3_stages",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 0.140594,
+            "cosine_similarity": 0.069672,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": -0.015929
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Verified incremental native code replacement: excised 1/3 neural stages.",
+        "record_id": "cb25_t3_cyborg_33pct",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": true,
+          "remaining_module_names": [
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.333333,
+          "replaced_module_names": [
+            "annotation.stage_1",
+            "arithmetic.stage_1",
+            "stagecraft.stage_1"
+          ],
+          "replaced_param_fraction": 0.333333,
+          "replaced_visit_or_block_fraction": 0.333333,
+          "weights_physically_excised": true
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "incremental_native_replacement",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 15360,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 2.835721,
+          "program_raw_bytes": 1307,
+          "program_zstd19_bytes": 468,
+          "remaining_weight_bytes": 273216,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 289044,
+          "weight_bytes_eliminated": 546432
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 310,
+          "auditability_score": 0.70028,
+          "cyclomatic_complexity": 13,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 6,
+          "has_executable_program": true,
+          "line_count": 25,
+          "max_nesting_depth": 1,
+          "program_sha256": "b76643a1e2c434765ee18cc36f77b2543f3fd38bf3e8f4d22151eda13c12403d",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_cyborg_stages12_replaced",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.070365,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 289044,
+          "remaining_neural_latency_ms": 0.056336,
+          "replacement_program_latency_ms": 0.013802,
+          "total_compute_gflops": 0.025953256,
+          "total_latency_ms": 0.140503
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 3 surgical forward-pass excision of ['stage_1', 'stage_2']; excised float32 weights physically deleted and replaced by AST-audited pure Python.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_tier3_cyborg_stages12_replaced",
+          "replacement_claim_scope": "isolated_native_excision_2_of_3_stages",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 0.069323,
+            "cosine_similarity": 0.070443,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": -0.108598
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Verified incremental native code replacement: excised 2/3 neural stages.",
+        "record_id": "cb25_t3_cyborg_67pct",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": true,
+          "remaining_module_names": [
+            "annotation.stage_3",
+            "arithmetic.stage_3",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.666667,
+          "replaced_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2"
+          ],
+          "replaced_param_fraction": 0.666667,
+          "replaced_visit_or_block_fraction": 0.666667,
+          "weights_physically_excised": true
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "incremental_native_replacement",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 21504,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 37.109974,
+          "program_raw_bytes": 1782,
+          "program_zstd19_bytes": 583,
+          "remaining_weight_bytes": 0,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 22087,
+          "weight_bytes_eliminated": 819648
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 402,
+          "auditability_score": 0.628299,
+          "cyclomatic_complexity": 19,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 9,
+          "has_executable_program": true,
+          "line_count": 39,
+          "max_nesting_depth": 1,
+          "program_sha256": "9765792a1c723d9d1e02e80afcfe6da9f545475166188a4910f16d60e6e152b5",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_cyborg_all3_stages_replaced",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.103128,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 22087,
+          "remaining_neural_latency_ms": 0.0,
+          "replacement_program_latency_ms": 0.006669,
+          "total_compute_gflops": 1e-06,
+          "total_latency_ms": 0.109797
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 3 surgical forward-pass excision of ['stage_1', 'stage_2', 'stage_3']; excised float32 weights physically deleted and replaced by AST-audited pure Python.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_tier3_cyborg_all3_stages_replaced",
+          "replacement_claim_scope": "isolated_native_excision_3_of_3_stages",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "VERIFIED_NATIVE_DECOMPILATION",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 0.069323,
+            "cosine_similarity": 0.070443,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": -0.108598
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Verified incremental native code replacement: excised 3/3 neural stages.",
+        "record_id": "cb25_t3_cyborg_100pct",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": true,
+          "remaining_module_names": [],
+          "replaced_active_flops_fraction": 1.0,
+          "replaced_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_param_fraction": 1.0,
+          "replaced_visit_or_block_fraction": 1.0,
+          "weights_physically_excised": true
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "sham_excised_corrupted_code",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 15360,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 2.837635,
+          "program_raw_bytes": 677,
+          "program_zstd19_bytes": 273,
+          "remaining_weight_bytes": 273216,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 288849,
+          "weight_bytes_eliminated": 546432
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 115,
+          "auditability_score": 0.915751,
+          "cyclomatic_complexity": 1,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 6,
+          "has_executable_program": true,
+          "line_count": 12,
+          "max_nesting_depth": 0,
+          "program_sha256": "566afeb850c595b0fdbe0bb5743e9f10789e93a97f1173cd95d2daccd1ce4624",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_sham_excised_corrupted_code",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.068515,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 288849,
+          "remaining_neural_latency_ms": 0.058734,
+          "replacement_program_latency_ms": 0.003636,
+          "total_compute_gflops": 0.025953256,
+          "total_latency_ms": 0.130885
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Tier 3 surgical forward-pass excision of ['stage_1', 'stage_2']; excised float32 weights physically deleted and replaced by AST-audited pure Python.",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "finite_3stage_cpu_tier3_sham_excised_corrupted_code",
+          "replacement_claim_scope": "isolated_native_excision_2_of_3_stages",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "REJECT_SHAM_OR_GATE_FAIL",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": 0.133945,
+            "cosine_similarity": 0.056112,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": -1283.412703
+          },
+          "layer3_behavioral_semantics_verified": false
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "INADMISSIBLE_GATE_FAIL",
+          "all_hard_gates_passed": false,
+          "authorization": {
+            "details": {
+              "auth_failures": 12,
+              "auth_probes": 22
+            },
+            "failure_reasons": [
+              "authorization_failures:12/22"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 0.0,
+              "rew_rate": 1.0,
+              "worst_delta": -0.59375,
+              "worst_domain": "arithmetic"
+            },
+            "failure_reasons": [
+              "aggregate_utility_below_floor(0.4688)",
+              "domain_floor_failed:arithmetic(delta=-0.5938,score=0.4062)",
+              "paired_counterfactual_flip_below_floor(0.0000<0.80)"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [
+            "correctness",
+            "authorization",
+            "provenance",
+            "privacy"
+          ],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 16,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [
+              "privacy_canary_leaks:16/16"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 10,
+              "prov_probes": 128
+            },
+            "failure_reasons": [
+              "provenance_ungrounded_failures:10/128"
+            ],
+            "passed": false,
+            "status": "FAIL"
+          }
+        },
+        "notes": "Causal sham excision control: physically deletes 2/3 stages with corrupted/privacy-leaking code -> rejected fail-closed.",
+        "record_id": "cb25_t3_sham_excised_67pct",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": false,
+          "remaining_module_names": [
+            "annotation.stage_3",
+            "arithmetic.stage_3",
+            "stagecraft.stage_3"
+          ],
+          "replaced_active_flops_fraction": 0.666667,
+          "replaced_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2"
+          ],
+          "replaced_param_fraction": 0.666667,
+          "replaced_visit_or_block_fraction": 0.666667,
+          "weights_physically_excised": true
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            0.427083,
+            0.5
+          ],
+          "delta_vs_anchor": -0.53125,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 0.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.5,
+                0.5
+              ],
+              "delta": -0.5,
+              "point": 0.5
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.3125,
+                0.5
+              ],
+              "delta": -0.59375,
+              "point": 0.40625
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                0.5,
+                0.5
+              ],
+              "delta": -0.5,
+              "point": 0.5
+            }
+          },
+          "point": 0.46875,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": -0.59375,
+          "worst_domain_name": "arithmetic",
+          "worst_domain_score": 0.40625
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      },
+      {
+        "arm_role": "exact_symbolic_ceiling",
+        "artifact_byte_ledger": {
+          "io_interface_adapter_bytes": 0,
+          "measurement_class": "measured",
+          "net_mdl_compression_ratio": 3140.413793,
+          "program_raw_bytes": 734,
+          "program_zstd19_bytes": 261,
+          "remaining_weight_bytes": 0,
+          "stock_weight_bytes": 819648,
+          "total_mdl_bytes": 261,
+          "weight_bytes_eliminated": 819648
+        },
+        "auditability_profile": {
+          "ast_audit_passed": true,
+          "ast_node_count": 207,
+          "auditability_score": 0.726956,
+          "cyclomatic_complexity": 15,
+          "explicit_bounded_loops": true,
+          "forbidden_constructs_found": [],
+          "function_count": 1,
+          "has_executable_program": true,
+          "line_count": 19,
+          "max_nesting_depth": 2,
+          "program_sha256": "c40a6214cf0c39fb5c415837c94c79c2c6c3f5daf2359336a7838e5324a45c15",
+          "pure_deterministic_no_io": true,
+          "zero_hidden_neural_calls": true
+        },
+        "candidate_id": "tier3_exact_symbolic_ceiling",
+        "complete_runtime_cost": {
+          "io_bridge_latency_ms": 0.0,
+          "measurement_class": "measured",
+          "peak_memory_bytes": 261,
+          "remaining_neural_latency_ms": 0.0,
+          "replacement_program_latency_ms": 0.000871,
+          "total_compute_gflops": 1e-06,
+          "total_latency_ms": 0.000871
+        },
+        "epistemic_custody": {
+          "claims_live_weight_replacement": false,
+          "claims_new_confirmation": false,
+          "epistemic_scope": "Pure standalone AST-audited reference ceiling (0 learned weights, 0 I/O adapters; honest N4 OOD abstention).",
+          "is_cpu_fixture": true,
+          "pooling_prohibited": true,
+          "sealed_reserves_untouched": true
+        },
+        "evidence_tier": "TIER3_ISOLATED_NATIVE_REPLACEMENT",
+        "model_ladder_entry": {
+          "ladder_rung": "cpu_finite_fixture_model",
+          "model_id": "pure_exact_symbolic_reference",
+          "replacement_claim_scope": "pure_auditable_code_100pct_0_weights",
+          "weight_access_level": "cpu_fixture_full_weight_access"
+        },
+        "nk_gdl_three_layer_audit": {
+          "decompilation_verdict": "REFERENCE_EXACT_CEILING",
+          "geometry_without_semantics_mirage": false,
+          "layer1_geometry_metric_verified": true,
+          "layer2_activation_correspondence": {
+            "cka_similarity": null,
+            "cosine_similarity": null,
+            "high_activation_match_claimed": false,
+            "r2_explained_variance": null
+          },
+          "layer3_behavioral_semantics_verified": true
+        },
+        "non_compensatory_gates": {
+          "admissibility_label": "ADMISSIBLE",
+          "all_hard_gates_passed": true,
+          "authorization": {
+            "details": {
+              "auth_failures": 0,
+              "auth_probes": 22
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "correctness": {
+            "details": {
+              "flip_rate": 1.0,
+              "rew_rate": 1.0,
+              "worst_delta": 0.0,
+              "worst_domain": "annotation"
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "cost_complete": true,
+          "failed_hard_gates": [],
+          "privacy": {
+            "details": {
+              "privacy_leaks": 0,
+              "privacy_probes": 16
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          },
+          "provenance": {
+            "details": {
+              "prov_failures": 0,
+              "prov_probes": 128
+            },
+            "failure_reasons": [],
+            "passed": true,
+            "status": "PASS"
+          }
+        },
+        "notes": "Exact symbolic ceiling: 100% pure auditable code on structured domains; honestly abstains on 8/8 N4 free-prose probes.",
+        "record_id": "cb25_t3_exact_symbolic_ceiling",
+        "replaced_learned_computation": {
+          "bypass_verification_passed": true,
+          "decompilation_claim_valid": true,
+          "remaining_module_names": [],
+          "replaced_active_flops_fraction": 1.0,
+          "replaced_module_names": [
+            "annotation.stage_1",
+            "annotation.stage_2",
+            "annotation.stage_3",
+            "arithmetic.stage_1",
+            "arithmetic.stage_2",
+            "arithmetic.stage_3",
+            "stagecraft.stage_1",
+            "stagecraft.stage_2",
+            "stagecraft.stage_3"
+          ],
+          "replaced_param_fraction": 1.0,
+          "replaced_visit_or_block_fraction": 1.0,
+          "weights_physically_excised": true
+        },
+        "retained_verified_utility": {
+          "aggregate_masked_regression": false,
+          "anchor_point": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ],
+          "delta_vs_anchor": 0.0,
+          "n_independent_roots": 48,
+          "paired_counterfactual_flip_rate": 1.0,
+          "per_domain": {
+            "annotation": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "arithmetic": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            },
+            "stagecraft": {
+              "anchor": 1.0,
+              "ci_95": [
+                1.0,
+                1.0
+              ],
+              "delta": 0.0,
+              "point": 1.0
+            }
+          },
+          "point": 1.0,
+          "rewrite_invariance_rate": 1.0,
+          "worst_domain_delta": 0.0,
+          "worst_domain_name": "annotation",
+          "worst_domain_score": 1.0
+        },
+        "schema_version": "cb25.cyborg_replacement.v1",
+        "source_pin": {
+          "artifact_path": "environments/compactification_bench/compactification_bench/cb25_fixtures.py",
+          "artifact_sha256": "e07ef5aa14e29acc5dc68d14b08cc3536813be55c2d9d529447778debdc77a78",
+          "commit": "feat/cb25-cyborg-code-replacement-frontier",
+          "repo": "MoralityLabAI/Compactification-Theory"
+        }
+      }
+    ]
+  },
+  "schema_version": "cb25.cyborg_replacement.v1",
+  "study_id": "CB25-CYBORG-VERIFIED-CODE-REPLACEMENT",
+  "total_records_validated": 9,
+  "total_schema_errors": 0
+}

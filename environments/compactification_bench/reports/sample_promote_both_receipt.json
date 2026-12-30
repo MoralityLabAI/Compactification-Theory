@@ -1,0 +1,250 @@
+{
+  "artifacts": {
+    "candidate_ref": {
+      "declared_track": "A_WEIGHT_OPERATOR",
+      "git_commit": "local-compactbench-v2",
+      "interventions": [
+        "exact_token_factorize+histogram_attn",
+        "cgc01_protected_svd_r16",
+        "pss01_protected_subspace_surgery",
+        "prune_outer_ffn_k24+chebyshev_deg4",
+        "wanda_sparse_80pct+milp_ffn",
+        "attn_lattice_2stage_early",
+        "mixed_prec_e8_l4_r19",
+        "expert_bank_ebc01_hypergraph_k12",
+        "cgc04_quotient_r4"
+      ],
+      "is_recurrent": true,
+      "model_id": "cand-cb-dev-pareto_c-000-s301251",
+      "weights_sha256": "644594af1c455f6109e7a021e20eb17649296189a1df5f5a6bc0ef61a1c2f610"
+    },
+    "teacher_ref": {
+      "git_commit": "a9c6711e",
+      "mdl_bytes": 7344513024,
+      "model_id": "teacher-pareto_constellation_campaign-s301251",
+      "native_agg_score": 0.86436,
+      "peak_hbm_bytes": 8804801904,
+      "weights_sha256": "0732df4cb15baa25a12f01ff5fe9297178c2d9f90cb06fb9c6fb740405540338"
+    }
+  },
+  "byte_ledger": {
+    "adapters_bytes": 4718592,
+    "codebooks_bytes": 0,
+    "context_length_tokens": 4096,
+    "hbm_compression_ratio": 4.706646015160558,
+    "mdl_compression_ratio": 9.17319704713231,
+    "peak_hbm_bytes": 1870716828,
+    "sparse_indices_bytes": 37748736,
+    "symbolic_code_zstd_bytes": 0,
+    "total_mdl_bytes": 800649216,
+    "weights_bytes": 758181888
+  },
+  "handoff_gates": {
+    "agonist_observer": {
+      "blocking": true,
+      "delta_auroc": 0.59765625,
+      "margin_only_auroc": 0.40234375,
+      "margin_plus_trace_auroc": 1.0,
+      "retention_ratio": 1.0,
+      "status": "PASS",
+      "stratified_by": "allocation_family",
+      "teacher_delta_auroc": 0.59765625
+    },
+    "constellation_packing": {
+      "aggregate_tok_per_sec": 1145.9855394172696,
+      "blocking": true,
+      "host_swap_bytes": 0,
+      "max_resident_instances": 8,
+      "min_resident_instances": 2,
+      "runtime_reserve_bytes": 2147483648,
+      "scaling_efficiency": 0.914,
+      "status": "PASS",
+      "target_envelope_bytes": 17179869184
+    },
+    "mcp_deadline_fidelity": {
+      "abstention_f1": 0.9089135341722479,
+      "blocking": true,
+      "deadline_ms": 4000,
+      "latency_p99_ms": 999.1916657013485,
+      "schema_pass_rate": 0.9914784964026789,
+      "status": "PASS",
+      "teacher_abstention_f1": 0.91,
+      "teacher_schema_pass_rate": 0.992,
+      "timeout_rate": 0.002
+    }
+  },
+  "hardware_profile": {
+    "cuda_version": "12.8",
+    "gpu_model": "NVIDIA GeForce RTX 5080 16GB",
+    "kernel_backend": "triton-flash3-int8-lattice",
+    "serving_runtime": "vllm-0.8.4-compact",
+    "vram_bytes": 17179869184
+  },
+  "matched_budget_baselines": {
+    "budget_tolerance_eps": 0.05,
+    "entries": [
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 105.3,
+        "decode_bn_tok_per_sec": 2886.0,
+        "family": "scratch_small",
+        "model_id": "scratch-small-pareto_constellation_campaign-s301251",
+        "native_agg_score": 0.695146,
+        "peak_hbm_bytes": 1813207195,
+        "total_mdl_bytes": 808655708
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 105.3,
+        "decode_bn_tok_per_sec": 2886.0,
+        "family": "kl_distilled",
+        "model_id": "kl-distilled-pareto_constellation_campaign-s301251",
+        "native_agg_score": 0.701646,
+        "peak_hbm_bytes": 1813207195,
+        "total_mdl_bytes": 808655708
+      },
+      {
+        "admissible": false,
+        "decode_b1_tok_per_sec": 87.48,
+        "decode_bn_tok_per_sec": 1312.9997,
+        "family": "native_ptq",
+        "model_id": "native-ptq-nvfp4-pareto_constellation_campaign-s301251",
+        "native_agg_score": 0.718256,
+        "peak_hbm_bytes": 2992053354,
+        "total_mdl_bytes": 1860329472
+      }
+    ]
+  },
+  "pareto_scoring": {
+    "admissible": true,
+    "density_plane": {
+      "convex_hull_margin": 0.053654250000000014,
+      "delta_hypervolume": 0.10007915133558695,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        1.0042276944791522,
+        0.532904105040542,
+        0.3724498921047543
+      ],
+      "strictly_nondominated": true
+    },
+    "normalization": {
+      "nadir_ref": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "r_max": 64.0,
+      "s_max": 8.0
+    },
+    "serving_plane": {
+      "convex_hull_margin": 0.053654250000000014,
+      "delta_hypervolume": 0.1405500071478423,
+      "extends_resource_boundary": true,
+      "objective_vector": [
+        1.0042276944791522,
+        0.512406517236668,
+        0.5439882657866262
+      ],
+      "strictly_nondominated": true
+    }
+  },
+  "receipt_sha256": "d55c3594dfb87c2bf2410edf278b069d222774c32ee8c40e010f9af2f9c4eac0",
+  "run_id": "cb-cb-dev-pareto_c-000-s301251",
+  "schema_version": "compactification_bench.v1.0",
+  "serving_telemetry": {
+    "batch_1": {
+      "decode_tok_per_sec": 156.7266875570664,
+      "speedup_ratio": 2.9023460658716003,
+      "teacher_decode_tok_per_sec": 54.0,
+      "ttft_p99_ms": 48.2368390338582
+    },
+    "batched_concurrency": {
+      "concurrent_requests": 32,
+      "decode_tok_per_sec": 4587.035183452746,
+      "speedup_ratio": 3.0993480969275313,
+      "step_latency_p99_ms": 8.388860878768188,
+      "teacher_decode_tok_per_sec": 1480.0
+    }
+  },
+  "timestamp_utc": "2026-12-23T00:00:00Z",
+  "track_metrics": {
+    "track_a_purity": {
+      "applicable": true,
+      "passed": true,
+      "zero_external_code": true
+    },
+    "track_b_cyborg": {
+      "applicable": false,
+      "candidate_ood_drop": null,
+      "max_extra_drop": 0.03,
+      "passed": null,
+      "teacher_ood_drop": null
+    },
+    "track_c_trajectory_depth": {
+      "applicable": true,
+      "endpoint_trajectory_gap": 0.12739022482105467,
+      "exact_solve_k_extrap": 0.816957895682294,
+      "exact_solve_k_train": 0.8773924820133949,
+      "extrap_retention_ratio": 0.9962901166857245,
+      "k_extrap": 10,
+      "k_train": 6,
+      "passed": true,
+      "teacher_endpoint_trajectory_gap": 0.125,
+      "teacher_exact_solve_k_extrap": 0.82,
+      "token_accuracy": 0.9443481205033487
+    },
+    "track_d_slice_retention": {
+      "delta_max_allowed": 0.05,
+      "min_slice_delta": 0.003653999999999935,
+      "native_agg_score": 0.86801425,
+      "passed": true,
+      "slices": {
+        "agonist_native": {
+          "delta": 0.003654000000000046,
+          "score": 0.867727,
+          "teacher": 0.864073
+        },
+        "annotation_native": {
+          "delta": 0.003653999999999935,
+          "score": 0.88652,
+          "teacher": 0.882866
+        },
+        "looped_constellation_native": {
+          "delta": 0.003654000000000046,
+          "score": 0.83218,
+          "teacher": 0.828526
+        },
+        "mcp_retrieval_native": {
+          "delta": 0.003654000000000046,
+          "score": 0.88563,
+          "teacher": 0.881976
+        },
+        "sentinel_aidanbench": {
+          "delta": 0.003654000000000046,
+          "score": 0.80718,
+          "teacher": 0.803526
+        },
+        "sentinel_clbench": {
+          "delta": 0.003654000000000046,
+          "score": 0.846267,
+          "teacher": 0.842613
+        },
+        "sentinel_oolong": {
+          "delta": 0.003653999999999935,
+          "score": 0.822718,
+          "teacher": 0.819064
+        },
+        "sentinel_rewardbench": {
+          "delta": 0.003653999999999935,
+          "score": 0.834244,
+          "teacher": 0.83059
+        }
+      }
+    }
+  },
+  "verdict": {
+    "code": "PROMOTE_BOTH",
+    "reason": "Admissible candidate dominates baselines on both planes (dens hull=+0.0537, dHV=0.1001; serv hull=+0.0537, dHV=0.1406)."
+  }
+}

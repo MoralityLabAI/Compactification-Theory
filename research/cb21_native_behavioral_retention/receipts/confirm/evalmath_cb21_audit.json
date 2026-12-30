@@ -1,0 +1,385 @@
+{
+  "contrasts": [
+    {
+      "axis": "quantization",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.01562,
+        "cluster_bootstrap_95ci": [
+          -0.08333,
+          0.01562
+        ],
+        "cluster_macro_effect_vs_teacher": -0.02604,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.247538,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "44v, workspace_compact",
+      "id": "Q1_nb43_nf4_vs_bf16",
+      "label": "NB43 NF4 vs BF16 (44v compact)",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.03592,
+        "n_roots": 96,
+        "root_ci_95": [
+          -0.04001,
+          -0.03188
+        ]
+      },
+      "reference": "NB43-BF16",
+      "scope": "all_4_gyms",
+      "treatment": "NB43-NF4"
+    },
+    {
+      "axis": "quantization",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.00781,
+        "cluster_bootstrap_95ci": [
+          -0.02083,
+          0.0
+        ],
+        "cluster_macro_effect_vs_teacher": -0.00521,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 1.0,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "24v, workspace_compact",
+      "id": "Q2_dg_stage2_nf4_vs_bf16",
+      "label": "DG Stage2 NF4 vs BF16 (24v compact)",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.02854,
+        "n_roots": 96,
+        "root_ci_95": [
+          0.01907,
+          0.03772
+        ]
+      },
+      "reference": "DG-Aleph-1B-Stage2",
+      "scope": "all_4_gyms",
+      "treatment": "DG-Aleph-1B-Stage2-NF4"
+    },
+    {
+      "axis": "recurrence",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.89062,
+        "cluster_bootstrap_95ci": [
+          -0.95833,
+          -0.78646
+        ],
+        "cluster_macro_effect_vs_teacher": -0.88021,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 5e-05,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "refuted"
+      },
+      "held_constant": "BF16 weights, workspace_compact",
+      "id": "R1_nb43_loop1_vs_loop2",
+      "label": "NB43 Loop1 (22v) vs Loop2 (44v)",
+      "p_holm_family": 0.0006,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 2.77,
+        "n_roots": 96,
+        "root_ci_95": [
+          2.73088,
+          2.80732
+        ]
+      },
+      "reference": "NB43-BF16",
+      "scope": "all_4_gyms",
+      "treatment": "NB43-BF16-Loop1"
+    },
+    {
+      "axis": "recurrence",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.10156,
+        "cluster_bootstrap_95ci": [
+          -0.23161,
+          -0.0236
+        ],
+        "cluster_macro_effect_vs_teacher": -0.125,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.0011,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "BF16 weights, workspace_compact",
+      "id": "R2_basil_loop2_vs_loop4",
+      "label": "Basil Loop2 (19v) vs Loop4 (29v)",
+      "p_holm_family": 0.011,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.0083,
+        "n_roots": 96,
+        "root_ci_95": [
+          -0.04237,
+          0.02683
+        ]
+      },
+      "reference": "Basil-1B-Loop4",
+      "scope": "all_4_gyms",
+      "treatment": "Basil-1B-Loop2"
+    },
+    {
+      "axis": "recurrence",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.00781,
+        "cluster_bootstrap_95ci": [
+          -0.02083,
+          0.0
+        ],
+        "cluster_macro_effect_vs_teacher": -0.00521,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 1.0,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "BF16 weights, workspace_compact",
+      "id": "R3_dg_stage2_loop1_vs_loop2",
+      "label": "DG Stage2 Loop1 (14v) vs Loop2 (24v)",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.4828,
+        "n_roots": 96,
+        "root_ci_95": [
+          0.45745,
+          0.50731
+        ]
+      },
+      "reference": "DG-Aleph-1B-Stage2",
+      "scope": "all_4_gyms",
+      "treatment": "DG-Aleph-1B-Stage2-Loop1"
+    },
+    {
+      "axis": "workspace",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.03906,
+        "cluster_bootstrap_95ci": [
+          -0.125,
+          0.03369
+        ],
+        "cluster_macro_effect_vs_teacher": -0.04167,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.173541,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "BF16, 44v",
+      "id": "W1_nb43_bf16_full_vs_compact",
+      "label": "NB43 BF16 FullWS vs CompactWS",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.0099,
+        "n_roots": 96,
+        "root_ci_95": [
+          -0.01537,
+          -0.00474
+        ]
+      },
+      "reference": "NB43-BF16",
+      "scope": "all_4_gyms",
+      "treatment": "NB43-BF16-FullWS"
+    },
+    {
+      "axis": "workspace",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.07812,
+        "cluster_bootstrap_95ci": [
+          -0.15348,
+          0.00521
+        ],
+        "cluster_macro_effect_vs_teacher": -0.06771,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.023599,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "NF4, 44v",
+      "id": "W2_nb43_nf4_full_vs_compact",
+      "label": "NB43 NF4 FullWS vs CompactWS",
+      "p_holm_family": 0.212391,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.02071,
+        "n_roots": 96,
+        "root_ci_95": [
+          -0.0268,
+          -0.01466
+        ]
+      },
+      "reference": "NB43-NF4",
+      "scope": "all_4_gyms",
+      "treatment": "NB43-NF4-FullWS"
+    },
+    {
+      "axis": "workspace",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.00781,
+        "cluster_bootstrap_95ci": [
+          -0.0625,
+          0.09896
+        ],
+        "cluster_macro_effect_vs_teacher": 0.01562,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.717764,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "suggestive"
+      },
+      "held_constant": "BF16, 29v",
+      "id": "W3_basil_full_vs_compact",
+      "label": "Basil Loop4 FullWS vs CompactWS",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.03623,
+        "n_roots": 96,
+        "root_ci_95": [
+          0.01724,
+          0.054
+        ]
+      },
+      "reference": "Basil-1B-Loop4",
+      "scope": "all_4_gyms",
+      "treatment": "Basil-1B-Loop4-FullWS"
+    },
+    {
+      "axis": "workspace",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.04688,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.13265
+        ],
+        "cluster_macro_effect_vs_teacher": 0.05208,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.036198,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "suggestive"
+      },
+      "held_constant": "BF16, 24v",
+      "id": "W4_dg_stage2_full_vs_compact",
+      "label": "DG Stage2 FullWS vs CompactWS",
+      "p_holm_family": 0.289584,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": -0.04448,
+        "n_roots": 96,
+        "root_ci_95": [
+          -0.05787,
+          -0.0315
+        ]
+      },
+      "reference": "DG-Aleph-1B-Stage2",
+      "scope": "all_4_gyms",
+      "treatment": "DG-Aleph-1B-Stage2-FullWS"
+    },
+    {
+      "axis": "architecture",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.40625,
+        "cluster_bootstrap_95ci": [
+          0.32568,
+          0.59619
+        ],
+        "cluster_macro_effect_vs_teacher": 0.45833,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 5e-05,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "confirmed"
+      },
+      "held_constant": "~1B BF16, workspace_compact",
+      "id": "X1_basil_vs_dg_stage2",
+      "label": "Basil-1B vs DG-Aleph-1B-Stage2",
+      "p_holm_family": 0.0006,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.79065,
+        "n_roots": 96,
+        "root_ci_95": [
+          0.7531,
+          0.82875
+        ]
+      },
+      "reference": "DG-Aleph-1B-Stage2",
+      "scope": "all_4_gyms",
+      "treatment": "Basil-1B-Loop4"
+    },
+    {
+      "axis": "posttraining",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": -0.01562,
+        "cluster_bootstrap_95ci": [
+          -0.04411,
+          0.01562
+        ],
+        "cluster_macro_effect_vs_teacher": -0.01042,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 128,
+        "n_independent_roots": 96,
+        "p_value_vs_teacher": 0.621919,
+        "test_method": "monte_carlo_cluster_sign_flip",
+        "verdict": "inconclusive"
+      },
+      "held_constant": "24v BF16, workspace_compact",
+      "id": "X2_dg_stage2_vs_dg_base",
+      "label": "DG-Aleph-1B-Stage2 vs DG-Base",
+      "p_holm_family": 1.0,
+      "paired_nats_per_byte": {
+        "mean_delta_nats_per_byte": 0.14441,
+        "n_roots": 96,
+        "root_ci_95": [
+          0.12665,
+          0.16209
+        ]
+      },
+      "reference": "DG-Aleph-1B-Base",
+      "scope": "all_4_gyms",
+      "treatment": "DG-Aleph-1B-Stage2"
+    },
+    {
+      "axis": "paired_discrimination",
+      "evalmath_fsi01": {
+        "case_weighted_effect_vs_teacher": 0.03125,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.15625
+        ],
+        "cluster_macro_effect_vs_teacher": 0.03125,
+        "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+        "n_cases": 32,
+        "n_independent_roots": 32,
+        "p_value_vs_teacher": 1.0,
+        "test_method": "exact_McNemar_independent_pairs",
+        "verdict": "suggestive"
+      },
+      "held_constant": "44v, workspace_compact, paired answerable/abstention twin roots",
+      "id": "X3_nb43_nf4_vs_bf16_paired_twins",
+      "label": "NB43 NF4 vs BF16 paired-twin discrimination",
+      "p_holm_family": 1.0,
+      "reference": "NB43-BF16",
+      "scope": "paired_twin_roots",
+      "treatment": "NB43-NF4"
+    }
+  ],
+  "evalmath_engine": "upstream_spiral_ln.evaluation_finite_sample",
+  "planned_comparisons": 12,
+  "schema": "cb21.evalmath_root_audit.v1",
+  "sealed_readout": true,
+  "split": "confirm"
+}
