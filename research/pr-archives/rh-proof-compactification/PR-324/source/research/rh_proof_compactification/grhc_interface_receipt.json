@@ -1,0 +1,78 @@
+{
+  "schema": "rh-comp-grhc-v1",
+  "upstream_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_samples": {
+    "grh": {
+      "nodes": 4,
+      "ideals": 12,
+      "transitions": 20,
+      "external_edges": 6,
+      "local_lower_bound": 43658,
+      "optimal_peak": 43658,
+      "optimal_order": [
+        "Lib.PadicComparison.Primitive.PeriodCoefficients",
+        "New.Main",
+        "Main",
+        "Statements"
+      ],
+      "lexical_peak": 43658,
+      "greedy_peak": 43658
+    },
+    "grh-compact": {
+      "nodes": 11,
+      "ideals": 136,
+      "transitions": 418,
+      "external_edges": 15,
+      "local_lower_bound": 32240,
+      "optimal_peak": 32240,
+      "optimal_order": [
+        "Lib.PadicComparison.Primitive.TiltedTheory",
+        "New.Rows.RowVolume",
+        "New.Endgame.ShortAndEnough",
+        "New.Selmer.FitTwistsExist",
+        "New.Rows.LiftVolumeHeight",
+        "New.Endgame.LongForms",
+        "New.Endgame.OneSidedCriterion",
+        "New.Data.DataExist",
+        "Statements",
+        "New.Main",
+        "Main"
+      ],
+      "lexical_peak": 39679,
+      "greedy_peak": 40462
+    }
+  },
+  "local_obligations": {
+    "scope": "manually abstracted source-level local named obligations, unit weights, ambient facts omitted",
+    "nodes": 13,
+    "ideals": 105,
+    "transitions": 283,
+    "external_edges": 0,
+    "local_lower_bound": 5,
+    "optimal_peak": 5,
+    "optimal_order": [
+      "enough",
+      "span",
+      "family",
+      "covolume",
+      "index",
+      "long",
+      "rank_upper",
+      "height",
+      "cancel",
+      "error",
+      "half",
+      "positive",
+      "final"
+    ]
+  },
+  "linear_interface": {
+    "pools": 448,
+    "states": 16256,
+    "quotientPairs": 1398016,
+    "selected_basis_rows": 1757,
+    "strict_bit_savings_pools": 31,
+    "negative_controls": 3
+  },
+  "scope": "Exact synthetic no-recompute schedules on partial import graphs and local obligation abstraction; linear finite interface tests; no Lean/RSS replay."
+}

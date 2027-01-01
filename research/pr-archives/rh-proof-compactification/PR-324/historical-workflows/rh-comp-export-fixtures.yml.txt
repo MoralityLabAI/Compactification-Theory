@@ -1,0 +1,19 @@
+name: RH-COMP-04 export reader fixtures
+on:
+  pull_request:
+    paths:
+      - 'research/rh_proof_compactification/grhc_export_*.mjs'
+      - '.github/workflows/rh-comp-export-fixtures.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disk-index-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test disk-backed reader with modern grouped export fixture
+        run: node research/rh_proof_compactification/grhc_export_test.mjs

@@ -1,0 +1,65 @@
+name: RH-COMP-07 native factoring pilot
+on:
+  pull_request:
+    paths:
+      - 'research/rh_proof_compactification/grhc_prepare_refactor.py'
+      - 'research/rh_proof_compactification/grhc_native_factoring.py'
+      - 'research/rh_proof_compactification/GRHCFixtureProbe.lean'
+      - 'research/rh_proof_compactification/GRHCUniformControls.lean'
+      - '.github/workflows/rh-comp-native-factoring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grhc-native-factoring-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install exact Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSfL --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Native paired fixtures under a hard cap
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/grhc"
+          sudo systemd-run --scope --quiet -p MemoryMax=6G -p MemorySwapMax=0 -- \
+            sudo -u "$(id -un)" env HOME="$HOME" PATH="$PATH" \
+            python3 "$GITHUB_WORKSPACE/research/rh_proof_compactification/grhc_native_factoring.py" \
+            "$RUNNER_TEMP/grhc/native-factoring.json" --work "$RUNNER_TEMP/grhc/work"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grhc-native-factoring
+          path: ${{ runner.temp }}/grhc/native-factoring.json
+          if-no-files-found: warn
+  source-patches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lsernau/grh-lean
+          ref: 72fead102f663d5c7a407964a13dc0cf9d977207
+          path: upstream
+          persist-credentials: false
+      - name: Prepare independent source-locked candidates without compiling GRH
+        run: python3 research/research/rh_proof_compactification/grhc_prepare_refactor.py upstream "$RUNNER_TEMP/grhc-patches"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grhc-source-patches
+          path: ${{ runner.temp }}/grhc-patches/

@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import {scan} from "./grhc_export_disk.mjs";
+const manifest=JSON.parse(fs.readFileSync(new URL("./grhc_native_manifest.json",import.meta.url),"utf8"));
+const targets=JSON.parse(fs.readFileSync(new URL("./grhc_targeted_roots.json",import.meta.url),"utf8"));
+const [input,edition,output,scratch]=process.argv.slice(2);
+const pin=manifest.external_exports[edition],cfg=manifest.config[edition];
+if(!input||!output||!scratch||!pin||!cfg||!Array.isArray(targets[edition]))throw Error("usage: node grhc_targeted_probe.mjs EXPORT readable|compact RECEIPT.json SCRATCH");
+if(fs.existsSync(output))throw Error("refuse overwrite");
+const roots=[...new Set([...cfg.roots,...targets[edition]])];
+const result=scan(input,{expected:{bytes:pin.bytes_uncompressed,sha256:pin.sha256_uncompressed,lean:"4.35.0"},roots,depth:0,maxDecls:roots.length,maxExpr:2000000,workParent:scratch});
+fs.writeFileSync(output,JSON.stringify({...result,targeted_selection:targets[edition],first_hop_roots:cfg.roots},null,2)+"\n",{flag:"wx"});
+if(result.missing_roots.length||result.summary.missing_declarations.length)process.exitCode=2;

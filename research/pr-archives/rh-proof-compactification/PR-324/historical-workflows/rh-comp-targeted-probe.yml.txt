@@ -1,0 +1,63 @@
+name: RH-COMP-05 targeted second-hop probes
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rh-comp-targeted-probe.yml'
+      - 'research/rh_proof_compactification/grhc_targeted_*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grhc-targeted-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  root-probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [readable, compact]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EDITION: ${{ matrix.edition }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check fixtures and scratch space
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/rh_proof_compactification/grhc_export_test.mjs
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 9663676416
+          command -v zstd
+      - name: Fetch exact published export, with size and time limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=research/rh_proof_compactification/grhc_native_manifest.json
+          url=$(jq -er --arg e "$EDITION" '.external_exports[$e].url' "$manifest")
+          bytes=$(jq -er --arg e "$EDITION" '.external_exports[$e].bytes_uncompressed' "$manifest")
+          sha=$(jq -er --arg e "$EDITION" '.external_exports[$e].sha256_uncompressed' "$manifest")
+          case "$url" in https://math.mit.edu/~drew/shortgrh/*-solution.ndjson.zst) ;; *) exit 2;; esac
+          mkdir -p "$RUNNER_TEMP/grhc"
+          curl --fail --silent --show-error --location --max-time 600 --max-filesize 838860800 "$url" |
+            zstd -dc | head -c "$((bytes+1))" > "$RUNNER_TEMP/grhc/export.ndjson"
+          test "$(stat -c %s "$RUNNER_TEMP/grhc/export.ndjson")" -eq "$bytes"
+          echo "$sha  $RUNNER_TEMP/grhc/export.ndjson" | sha256sum --check
+      - name: Inspect selected first- and second-hop roots under hard memory cap
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/grhc/scratch" "$RUNNER_TEMP/grhc/receipts"
+          sudo systemd-run --scope --quiet -p MemoryMax=6G -p MemorySwapMax=0 -- \
+            sudo -u "$(id -un)" -- "$(command -v node)" --max-old-space-size=2048 \
+            "$GITHUB_WORKSPACE/research/rh_proof_compactification/grhc_targeted_probe.mjs" \
+            "$RUNNER_TEMP/grhc/export.ndjson" "$EDITION" \
+            "$RUNNER_TEMP/grhc/receipts/$EDITION.json" "$RUNNER_TEMP/grhc/scratch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grhc-${{ matrix.edition }}-targeted-refs
+          path: ${{ runner.temp }}/grhc/receipts/
+          if-no-files-found: warn
